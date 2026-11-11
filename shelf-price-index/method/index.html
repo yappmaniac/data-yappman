@@ -82,8 +82,12 @@
   <li>Product-level shelf prices from Tesco, Sainsbury&rsquo;s, Asda and Aldi can be read on demand with <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=shelf-price-index-method&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a>, a pay-per-event Actor on the Apify Store.</li>
 </ul>
 
+<h2 id="collection">How the prices are read</h2>
+<p>We read public retailer pages logged out, at low request rates, with no personal data fields. We do not claim retailers permit this.</p>
+
 <h2 id="release">Release and cadence</h2>
 <p>Intended weekly, normally on Monday, when the week's snapshots pass the method's checks. The first vintage was published on Monday 5 October 2026 (the 2026-W40 figures, with 2026-W39 as the base). Each week is added to the public dataset <code>uk-shelf-price-index</code> as a vintage. Published index values are not revised except to correct an error. A correction is published as a new, clearly marked revision. The licence is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Each release goes to the <a href="/shelf-price-index/">index page</a>, the public Apify dataset and the CSV and JSON downloads at the same time, and no one has earlier access to the figures. The index page shows the next planned release date. Corrections are listed in the <a href="/notices/#corrections">corrections log</a>.</p>
 <p>Download the full series: <a href="https://api.apify.com/v2/datasets/AvRCWqFinCiNjx3sP/items?format=csv&amp;clean=true&amp;attachment=true">CSV</a> or <a href="https://api.apify.com/v2/datasets/AvRCWqFinCiNjx3sP/items?format=json&amp;clean=true">JSON</a>. Only aggregates are published: no product names, ids, URLs or prices.</p>
 
 <h2 id="w43-note">Methodology note for 2026-W43</h2>
@@ -102,6 +106,7 @@
   <li><strong>12 October 2026:</strong> week 41 skipped; the index restarted with a new base at 2026-W42 (<a href="/notices/w41-skipped/">notice</a>).</li>
   <li><strong>After 2026-W40:</strong> the combined "food and soft drinks" figure, which appeared among the class rows as <code>food-soft-drinks</code> in 2026-W39 and 2026-W40, is published as a subtotal (record types <code>subtotal</code> and <code>retailer_subtotal</code>). The 16 classes and their rules are unchanged, and W39 and W40 stay as published.</li>
 </ul>
+<p>How we apply the Code of Practice for Statistics to this index, voluntarily: our <a href="/tqv/">Trustworthiness, Quality and Value statement</a>.</p>
 <p>Announced changes are posted on the <a href="/notices/">notices page</a> before they ship. Announced changes to UK Supermarket &amp; Grocery Prices, the Actor that collects the snapshots: <a href="/notices/matchkey/">matchKey changes</a> and the <a href="/notices/default-retailers/">default retailers change</a>.</p>
 
 <h2 id="cite">Cite</h2>

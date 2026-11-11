@@ -31,6 +31,7 @@
   "description": "A weekly index of posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi, matched product by product week on week and chained from a base of 100 at ISO week 2026-W42, after the skipped week 41 (week 2026-W41 has no data). An earlier closed series for weeks 39 and 40, with base 100 at 2026-W39, stays published in the files. Intended weekly, normally on Monday, when the week's snapshots pass the method's checks, with headline, retailer and category series. Shelf prices only; it is not CPI and not a measure of prices paid.",
   "url": "https://data.yappman.com/shelf-price-index/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
+  "publishingPrinciples": "https://data.yappman.com/tqv/",
   "isAccessibleForFree": true,
   "creator": {
     "@type": "Organization",
@@ -145,6 +146,9 @@
 
 <p id="status">Loading the latest week…</p>
 <p class="meta" id="published-late-note">Week 2026-W46 was published late, on 23 November 2026. Week 2026-W47 was published on its normal Monday, 23 November 2026, together with the delayed week 2026-W46.</p>
+<!--next-release:start-->
+<p id="next-release" class="meta" data-week="2026-W46">Next release planned for Monday 16 November 2026, with the 2026-W46 figures, if the week's snapshots pass the method's checks.</p>
+<!--next-release:end-->
 
 <section id="latest" hidden>
   <div class="headline">
@@ -185,6 +189,8 @@
   <p><strong>It is not CPI, and it is not a measure of prices paid.</strong> The ONS consumer prices index uses scanner data with transaction quantities and includes discounts actually taken; this index has no quantities and no transactions. Treat it as a fast, product-level indicator of what the four retailers are asking online, published days after the week it describes.</p>
   <p><strong>Known limits.</strong> Online catalogues only, so in-store-only lines are absent; no store is chosen for Tesco and Sainsbury's, and one fixed store or service point is used for Asda and Aldi, so prices may differ in other stores, formats, regions and channels; Aldi publishes no barcodes, so cross-retailer joins there use name and pack size. Category rows can rest on fewer than four retailers where one retailer's cell is too thin. The four-week figure is empty until four weeks exist. There is no year-on-year figure until a year exists. A product whose pack size is missing in one of the two weeks, and whose price per unit cannot be compared, is compared on its shelf price, so a smaller pack at the same price that week is missed. Retailers round the price per unit they show, so a comparison on it carries a small error either way. Suspect moves (a price that rises by 200% or more, or falls to a third or less, in one week) are excluded and listed in the weekly note.</p>
   <p><strong>Coverage.</strong> Over 75,000 products a week in the weekly snapshots (75,835 in the week 43 snapshot of 25 October 2026); matched counts are shown on every row. A week is published only if all four retailers contribute to the headline; a retailer whose snapshot covers far fewer products than the week before is named in the metadata (<code>coverageWarnings</code>). Weeks are never backfilled or interpolated. Planned: Morrisons will be reported separately once its weekly snapshots and series are in place; the index continues on the four-retailer basis until a full year of five-retailer data exists.</p>
+  <p><strong>Release and access.</strong> Each release goes to this page, the public Apify dataset and the CSV and JSON downloads at the same time, and no one has earlier access to the figures. The next planned release date is shown at the top of this page.</p>
+  <p><strong>How the prices are read.</strong> We read public retailer pages logged out, at low request rates, with no personal data fields. We do not claim retailers permit this.</p>
   <p>Methodology and due diligence for the underlying data: <a href="https://data.yappman.com/">data.yappman.com</a>. Weekly "what moved" notes: <a href="https://yappman.substack.com/">UK Grocery Price Moves</a>. The product-level data behind the index is licensed separately (see <a href="/#pricing">Pricing</a>), or can be read on demand with <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=shelf-price-index&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a>, a pay-per-event Actor on the Apify Store.</p>
 </div>
 
@@ -196,6 +202,7 @@
   <li><a href="/shelf-price-index/method/">How it is measured</a>: matching, the Jevons index, the ratio-3 rule, base weeks and the week-42 restart, coverage, cadence and changelog.</li>
   <li><a href="/shelf-price-index/data-dictionary/">Data dictionary</a>: every field, record type and meta field, and the CSV and JSON downloads.</li>
   <li><a href="/basket/">Basket check</a>: pick everyday items and see each shop&rsquo;s total at Aldi, Asda, Sainsbury&rsquo;s and Tesco, with the date the prices were read. A pilot.</li>
+  <li><a href="/tqv/">Trustworthiness, Quality and Value statement</a>: how we apply the Code of Practice for Statistics to this index, voluntarily.</li>
   <li><a href="/guides/uk-supermarket-price-data/">Where to get UK supermarket price data</a>: this index compared with other free and paid sources.</li>
 </ul>
 </main>

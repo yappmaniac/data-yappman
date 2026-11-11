@@ -5,12 +5,12 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const cp = require("child_process");
-const { stamp, commit, check, buildBlock, parseArgs, esc } = require("./stamp-latest.js");
+const { stamp, commit, check, buildBlock, nextRelease, isoMonday, parseArgs, esc } = require("./stamp-latest.js");
 
 const SCRIPT = path.join(__dirname, "stamp-latest.js");
 const TODAY = new Date().toISOString().slice(0, 10);
 const ld = (title, extra = "") => `<script type="application/ld+json">\n{\n  "@type": "Dataset",\n  "name": "${title}"${extra}\n}\n</script>`;
-const page = (vintage, title, ldBlock) => `<html><head>${ldBlock === undefined ? ld(title) : ldBlock}</head><body>\n<p id="status">Loading the latest week…</p>\n<!--static-latest:start-->\n<p id="static-latest" class="meta" data-vintage="${vintage}">placeholder</p>\n<!--static-latest:end-->\n</body></html>\n`;
+const page = (vintage, title, ldBlock) => `<html><head>${ldBlock === undefined ? ld(title) : ldBlock}</head><body>\n<p id="status">Loading the latest week…</p>\n<!--static-latest:start-->\n<p id="static-latest" class="meta" data-vintage="${vintage}">placeholder</p>\n<!--static-latest:end-->\n<!--next-release:start-->\n<p id="next-release" class="meta" data-week="">placeholder</p>\n<!--next-release:end-->\n</body></html>\n`;
 const SM = `<?xml version="1.0"?>\n<urlset>\n  <url>\n    <loc>https://data.yappman.com/shelf-price-index/</loc>\n    <lastmod>2026-10-01</lastmod>\n  </url>\n  <url>\n    <loc>https://data.yappman.com/au-shelf-price-index/</loc>\n    <lastmod>2026-10-01</lastmod>\n  </url>\n  <url>\n    <loc>https://data.yappman.com/press/</loc>\n    <lastmod>2026-10-01</lastmod>\n  </url>\n</urlset>\n`;
 const UK = "UK Online Shelf-Price Index", AU = "AU Online Shelf-Price Index";
 
@@ -243,4 +243,34 @@ test("the script uses only fs and path: no network, eval or child processes", ()
   assert.doesNotMatch(src, /\beval\s*\(|new Function|fetch\s*\(|XMLHttpRequest|process\.binding/);
   const reqs = [...src.matchAll(/require\(["']([^"']+)["']\)/g)].map(m => m[1]).sort();
   assert.deepStrictEqual(reqs, ["fs", "path"]);
+});
+
+test("next release: the following ISO week, released the Monday after it ends, across a 53-week year", () => {
+  assert.strictEqual(isoMonday("2026-W45").toISOString().slice(0, 10), "2026-11-02");
+  assert.deepStrictEqual([nextRelease("2026-W45").week, nextRelease("2026-W45").date], ["2026-W46", "2026-11-16"]);
+  assert.deepStrictEqual([nextRelease("2026-W52").week, nextRelease("2026-W52").date], ["2026-W53", "2027-01-04"]);
+  assert.deepStrictEqual([nextRelease("2026-W53").week, nextRelease("2026-W53").date], ["2027-W01", "2027-01-11"]);
+  assert.throws(() => isoMonday("2027-W53"), /does not exist/);
+  assert.match(nextRelease("2026-W45").html, /Next release planned for Monday 16 November 2026, with the 2026-W46 figures, if the week's snapshots pass the method's checks\./);
+});
+
+test("next release: written on the UK page outside the static-latest block, not on the AU page; markers required", () => {
+  const root = setup(); const f = file(root, "uk.json", ukData("2026-W45"));
+  const html = run(root, { uk: f, "confirm-uk": "2026-W45" }).out.get(path.join(root, "shelf-price-index/index.html"));
+  assert.match(html, /<!--static-latest:end-->\n<!--next-release:start-->\n<p id="next-release" class="meta" data-week="2026-W46">Next release planned for Monday 16 November 2026/);
+  const au = file(root, "au.json", auData("2026-W45"));
+  const auHtml = run(root, { au, "confirm-au": "2026-W45" }).out.get(path.join(root, "au-shelf-price-index/index.html"));
+  assert.match(auHtml, /data-week="">placeholder/);
+  const r2 = setup(); fs.writeFileSync(path.join(r2, "shelf-price-index/index.html"), page("", UK).replace(/<!--next-release:start-->[\s\S]*<!--next-release:end-->\n/, ""));
+  assert.throws(() => run(r2, { uk: file(r2, "uk.json", ukData("2026-W45")), "confirm-uk": "2026-W45" }), /next-release markers not found/);
+});
+
+test("--check fails when the UK next-release line does not follow the stamped week", () => {
+  const root = setup();
+  const r1 = run(root, { uk: file(root, "uk.json", ukData("2026-W45")), "confirm-uk": "2026-W45" }); commit(r1.out, r1.orig);
+  const r2 = run(root, { au: file(root, "au.json", auData("2026-W45")), "confirm-au": "2026-W45" }); commit(r2.out, r2.orig);
+  assert.deepStrictEqual(check(root), []);
+  const p = path.join(root, "shelf-price-index/index.html");
+  fs.writeFileSync(p, read(root, "shelf-price-index/index.html").replace('data-week="2026-W46"', 'data-week="2026-W45"'));
+  assert.match(check(root).join("\n"), /next-release line is not for 2026-W46/);
 });

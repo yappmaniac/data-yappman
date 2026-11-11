@@ -21,17 +21,21 @@
 //    output must carry the new dateModified;
 //  - atomic: everything is checked in memory first; the files are then written to temporary names and renamed, with a
 //    rollback of the renamed ones if a rename fails; no network, no eval, no child processes (only fs and path);
-//  - the wording is "latest published", never "current" or "live".
+//  - the wording is "latest published", never "current" or "live";
+//  - the UK page also gets a next-release line between <!--next-release:start--> and <!--next-release:end-->, OUTSIDE the
+//    static-latest block (the page script removes that block once the live figures load, and the next-release line must stay):
+//    the vintage's following ISO week, released on the Monday after that week ends, "if the week's snapshots pass the method's checks".
 // Two dates are written: dateModified = the vintage's publishedAt date, and the sitemap lastmod = --date (default today).
 const fs = require("fs");
 const path = require("path");
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MARK_RE = /<!--static-latest:start-->\n([\s\S]*?)\n<!--static-latest:end-->/;
+const NEXT_RE = /<!--next-release:start-->\n([\s\S]*?)\n<!--next-release:end-->/;
 const WEEK_RE = /^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/;
 const ISO_RE = /^(\d{4}-\d{2}-\d{2})(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?$/;
 const PAGES = {
-  uk: { file: "shelf-price-index/index.html", sitemap: "shelf-price-index/", title: "UK Online Shelf-Price Index" },
+  uk: { file: "shelf-price-index/index.html", sitemap: "shelf-price-index/", title: "UK Online Shelf-Price Index", nextRelease: true },
   au: { file: "au-shelf-price-index/index.html", sitemap: "au-shelf-price-index/", title: "AU Online Shelf-Price Index" },
 };
 const KNOWN_FLAGS = new Set(["uk", "au", "confirm-uk", "confirm-au", "date", "root", "check"]);
@@ -41,6 +45,31 @@ const realDate = d => { const t = new Date(d + "T00:00:00Z"); return /^\d{4}-\d{
 const longDate = d => { const [y, m, dd] = d.split("-").map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
 const num = (v, name) => { if (typeof v !== "number" || !isFinite(v)) throw new Error(`${name} is not a finite number`); return v; };
 const signed = (v, digits) => { const t = Math.abs(v).toFixed(digits); return (Number(t) === 0 ? "" : v > 0 ? "+" : "-") + t + "%"; };
+
+// ISO week helpers (UTC). isoMonday("2026-W45") is 2026-11-02; a week's figures are released on the Monday after it ends.
+const DAY = 86400000;
+function isoWeekOf(d) {
+  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7)); // the Thursday of the week decides its year
+  const y = t.getUTCFullYear();
+  const w = Math.ceil(((t - Date.UTC(y, 0, 1)) / DAY + 1) / 7);
+  return `${y}-W${String(w).padStart(2, "0")}`;
+}
+function isoMonday(week) {
+  if (!WEEK_RE.test(week)) throw new Error(`"${week}" is not an ISO week (W01-W53)`);
+  const [y, w] = week.split("-W").map(Number);
+  const jan4 = Date.UTC(y, 0, 4);
+  const mon = new Date(jan4 - ((new Date(jan4).getUTCDay() || 7) - 1) * DAY + (w - 1) * 7 * DAY);
+  if (isoWeekOf(mon) !== week) throw new Error(`${week} does not exist (${y} has no week ${w})`);
+  return mon;
+}
+function nextRelease(vintage) {
+  const mon = isoMonday(vintage);
+  const week = isoWeekOf(new Date(mon.getTime() + 7 * DAY));
+  const date = new Date(mon.getTime() + 14 * DAY).toISOString().slice(0, 10);
+  const text = `Next release planned for Monday ${longDate(date)}, with the ${week} figures, if the week's snapshots pass the method's checks.`;
+  return { week, date, html: `<p id="next-release" class="meta" data-week="${week}">${esc(text)}</p>` };
+}
 
 function buildBlock(market, data, vintage, today) {
   const spec = PAGES[market];
@@ -111,6 +140,11 @@ function stamp(opts) {
     if (cur === undefined) throw new Error(`${spec.file}: marker block has no data-vintage`);
     if (cur && confirm < cur) throw new Error(`${market}: ${confirm} is older than the stamped ${cur}`);
     html = html.replace(MARK_RE, () => `<!--static-latest:start-->\n${block.html}\n<!--static-latest:end-->`);
+    if (spec.nextRelease) {
+      if (!NEXT_RE.test(html)) throw new Error(`${spec.file}: next-release markers not found`);
+      const next = nextRelease(confirm);
+      html = html.replace(NEXT_RE, () => `<!--next-release:start-->\n${next.html}\n<!--next-release:end-->`);
+    }
     html = stampJsonLd(html, spec, block.published);
     out.set(p, html);
     changedPages.push(spec.sitemap);
@@ -156,6 +190,12 @@ function check(root) {
     const m = html.match(MARK_RE);
     if (!m) bad.push(`${spec.file}: markers missing`);
     else if (!/data-vintage="\d{4}-W\d{2}"/.test(m[1])) bad.push(`${spec.file}: still the unstamped placeholder`);
+    else if (spec.nextRelease) {
+      const n = html.match(NEXT_RE);
+      const want = nextRelease(m[1].match(/data-vintage="([^"]*)"/)[1]).week;
+      if (!n) bad.push(`${spec.file}: next-release markers missing`);
+      else if (!n[1].includes(`data-week="${want}"`)) bad.push(`${spec.file}: next-release line is not for ${want}`);
+    }
   }
   return bad;
 }
@@ -174,7 +214,7 @@ function parseArgs(args) {
   return o;
 }
 
-module.exports = { stamp, commit, check, buildBlock, parseArgs, esc, MARK_RE, PAGES };
+module.exports = { stamp, commit, check, buildBlock, nextRelease, isoMonday, parseArgs, esc, MARK_RE, NEXT_RE, PAGES };
 
 if (require.main === module) {
   let o;
