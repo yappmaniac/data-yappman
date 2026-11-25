@@ -17,7 +17,9 @@ const LICENCES = new Set(["https://www.nationalarchives.gov.uk/doc/open-governme
   "https://creativecommons.org/publicdomain/zero/1.0/", "https://creativecommons.org/licenses/by/3.0/au/"]);   // CC BY 3.0 AU: AusTender   // CC0: the GLEIF LEI data
 // Eurostat publishes a reuse notice, not a licence: the EU sample page carries exactly the line Russell approved (20 Nov 2026) and that notice.
 const EUROSTAT = { page: "eu-air-sea-traffic-sample/index.html", name: "reuse authorised provided the source is acknowledged", url: "https://ec.europa.eu/eurostat/web/main/help/copyright-notice" };
-const REQUIRED = ["shelf-price-index/index.html", "au-shelf-price-index/index.html", "shelf-price-index/categories/index.html", "data/v1/index.html",
+// The Croatian price lists carry no reuse licence (the Actor README read 19 Nov 2026): the sample page says so, and its block has none.
+const NO_LICENCE = new Set(["croatia-sample/index.html"]);
+const REQUIRED = ["croatia-sample/index.html", "shelf-price-index/index.html", "au-shelf-price-index/index.html", "shelf-price-index/categories/index.html", "data/v1/index.html",
   "sold-prices/index.html", "sold-prices/history/index.html", "rental-yield/index.html", "driving-test-wait-index/index.html", "council-tax/index.html", "christmas-basket/index.html",
   "gender-pay-gap/index.html", "recalls-sample/index.html", "contracts-sample/index.html", "lei-sample/index.html", "fsa-sample/index.html", "sponsor-changes-sample/index.html", "cqc-sample/index.html", "au-contracts-sample/index.html", "eu-air-sea-traffic-sample/index.html", "360giving-grants-sample/index.html"];
 const CATALOGUE = "free-data/index.html";     // when it exists, it must carry a DataCatalog whose datasets and files are real
@@ -70,7 +72,8 @@ function check(root) {
     if (typeof d.name !== "string" || !d.name.trim()) say("no name");
     if (typeof d.description !== "string" || d.description.length < 50) say("no real description");
     if (!canonical || d.url !== canonical) say(`url ${d.url} is not the canonical link ${canonical}`);
-    if (rel === EUROSTAT.page) {
+    if (NO_LICENCE.has(rel)) { if (d.license !== undefined) say("this page names no licence, so its block must carry none"); }
+    else if (rel === EUROSTAT.page) {
       const l = d.license || {};
       if (l["@type"] !== "CreativeWork" || l.name !== EUROSTAT.name || l.url !== EUROSTAT.url || Object.keys(l).length !== 3) say("license is not the approved Eurostat reuse line");
     } else {

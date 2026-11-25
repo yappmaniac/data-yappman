@@ -21,6 +21,7 @@ function site(mutate) {
   for (const rel of C.REQUIRED) {
     const slug = rel.replace(/\/index\.html$/, "");
     let doc = good(slug);
+    if (rel === "croatia-sample/index.html") delete doc.license;
     if (rel === "eu-air-sea-traffic-sample/index.html") doc.license = { "@type": "CreativeWork", name: "reuse authorised provided the source is acknowledged", url: "https://ec.europa.eu/eurostat/web/main/help/copyright-notice" };
     if (mutate) doc = mutate(rel, doc) || doc;
     fs.mkdirSync(path.join(root, slug), { recursive: true });
@@ -59,6 +60,7 @@ test("a required page without a Dataset block, or with invalid JSON, is reported
   assert.match(out, /rental-yield\/index\.html: expected exactly one Dataset block, found 0/); assert.match(out, /not valid JSON/);
   assert.doesNotMatch(first(site()), /eu-air/);
   assert.match(first(site((r, d) => { if (r.startsWith("eu-air")) delete d.license; })), /approved Eurostat reuse line/);
+  assert.match(first(site((r, d) => { if (r.startsWith("croatia")) d.license = "https://creativecommons.org/licenses/by/4.0/"; })), /names no licence/);
   assert.match(first(site((r, d) => { if (r.startsWith("eu-air")) d.license.name = "free to use"; })), /approved Eurostat reuse line/);
   assert.match(first(site((r, d) => { if (r === "recalls-sample/index.html") delete d.license; })), /recalls-sample.*licence/);
 });
