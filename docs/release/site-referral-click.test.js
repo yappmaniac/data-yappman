@@ -39,10 +39,32 @@ test("utm tags and the parameter together are fine, and the query is never sent"
   assert.ok(!JSON.stringify(b.calls).includes("fpr") && !JSON.stringify(b.calls).includes("utm"));
 });
 
-test("other links send nothing: no parameter, another token, another host, a relative link, the menu without the parameter", () => {
+test("other links send nothing: another Apify path, another host, a relative link, a look-alike host or path", () => {
   const b = browser();
-  for (const href of ["https://apify.com/yappman/x", "https://apify.com/yappman/x?fpr=other", "https://example.com/x?fpr=wy5pu7", "/licences/", "https://www.apify.com/yappman/x?fpr=wy5pu7", "not a url ::"]) b.fire("click", b.link(href));
+  for (const href of ["https://apify.com/store", "https://apify.com/other-user/x", "https://apify.com/yappman-x/y", "https://example.com/x?fpr=wy5pu7", "/licences/", "https://www.apify.com/yappman/x?fpr=wy5pu7", "not a url ::"]) b.fire("click", b.link(href));
   assert.deepStrictEqual(b.calls, []);
+});
+
+test("an untagged link to one of our Store pages is counted as a Store click, in the menu apart from in a page", () => {
+  const b = browser({ pathname: "/actors/" });
+  const url = "https://apify.com/yappman/serbia-grocery-prices";
+  const inMenu = { target: { closest: sel => (sel === "a[href]" ? { href: url, closest: s2 => (s2 === "nav" ? {} : null) } : null) } };
+  const inPage = { target: { closest: sel => (sel === "a[href]" ? { href: url, closest: () => null } : null) } };
+  b.fire("click", inMenu);
+  b.fire("click", inPage);
+  b.fire("click", b.link(url + "?fpr=other"));       // a link with no closest(): a page link
+  assert.deepStrictEqual(b.calls, [
+    ["apify-menu-click", { path: "/actors/", target: "/yappman/serbia-grocery-prices" }],
+    ["apify-store-click", { path: "/actors/", target: "/yappman/serbia-grocery-prices" }],
+    ["apify-store-click", { path: "/actors/", target: "/yappman/serbia-grocery-prices" }],
+  ]);
+});
+
+test("a tagged link keeps the original event name even inside the menu, and every event carries only the page and the target", () => {
+  const b = browser();
+  b.fire("click", { target: { closest: sel => (sel === "a[href]" ? { href: AFFIL, closest: () => ({}) } : null) } });
+  assert.deepStrictEqual(b.calls.map(c => c[0]), ["apify-referral-click"]);
+  for (const c of b.calls) assert.deepStrictEqual(Object.keys(c[1]).sort(), ["path", "target"]);
 });
 
 test("a click that is not on a link, or on an element without closest, sends nothing and does not throw", () => {
@@ -74,5 +96,5 @@ test("site.js stays free of cookies, storage writes for tracking, network calls 
 
 test("the token in site.js is the token in affiliate.js, and the event name is fixed", () => {
   assert.ok(SRC.includes(`'${AFF.TOKEN}'`), "site.js must use the same token as docs/release/affiliate.js");
-  assert.ok(SRC.includes("'apify-referral-click'"));
+  for (const n of ["'apify-referral-click'", "'apify-menu-click'", "'apify-store-click'"]) assert.ok(SRC.includes(n), n);
 });

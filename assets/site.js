@@ -111,7 +111,8 @@
     });
   }
 
-  // ---------- Count a click on an affiliate link to one of our Actors as an Umami event. It sends only the page it was on and the
+  // ---------- Count a click on a link to one of our Actors on the Apify Store as an Umami event (apify-referral-click for a tagged link,
+  // apify-menu-click for an untagged link in the menu, apify-store-click for any other untagged link to our Store pages). It sends only the page it was on and the
   // Actor page it led to: no cookie, no identifier. Umami itself skips it when the visitor sends Do Not Track, and nothing runs
   // if its script is blocked. (docs/release/affiliate.js holds the token; check-affiliate-disclosure.test.js keeps the two equal.)
   var trackReferral = function (e) {
@@ -120,8 +121,12 @@
     if (!a) return;
     var u;
     try { u = new URL(a.href, location.href); } catch (err) { return; }
-    if (u.hostname !== 'apify.com' || u.searchParams.get('fpr') !== 'wy5pu7') return;
-    window.umami.track('apify-referral-click', { path: location.pathname, target: u.pathname });
+    if (u.hostname !== 'apify.com') return;
+    var name;
+    if (u.searchParams.get('fpr') === 'wy5pu7') name = 'apify-referral-click';            // tagged link in a page: the original event, unchanged
+    else if (u.pathname.indexOf('/yappman/') === 0 || u.pathname === '/yappman') name = (a.closest && a.closest('nav')) ? 'apify-menu-click' : 'apify-store-click';   // our own Store pages, no tag: the menu and the page apart
+    else return;
+    window.umami.track(name, { path: location.pathname, target: u.pathname });
   };
   document.addEventListener('click', trackReferral);
   document.addEventListener('auxclick', function (e) { if (e.button === 1) trackReferral(e); }); // middle click opens a new tab
