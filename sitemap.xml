@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://data.yappman.com/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/free-data/</loc>
@@ -14,11 +14,11 @@
   </url>
   <url>
     <loc>https://data.yappman.com/shelf-price-index/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/au-shelf-price-index/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/notices/</loc>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/price-alerts/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/shrinkflation-tracker/</loc>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/brand-price-tracker/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/fhrs-rating-alerts/</loc>
@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/split-basket/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/notices/w41-skipped/</loc>
@@ -62,19 +62,19 @@
   </url>
   <url>
     <loc>https://data.yappman.com/notices/sold-prices-0-3/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/data-quality/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/methodology/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/demos/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/rental-yield/</loc>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/sold-prices/history/areas/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/basket/</loc>
@@ -118,7 +118,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/press/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/privacy/</loc>
@@ -202,19 +202,19 @@
   </url>
   <url>
     <loc>https://data.yappman.com/shelf-price-index/method/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/shelf-price-index/data-dictionary/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/au-shelf-price-index/method/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/au-shelf-price-index/data-dictionary/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/guides/uk-supermarket-price-data/</loc>
@@ -226,19 +226,19 @@
   </url>
   <url>
     <loc>https://data.yappman.com/actors/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/council-tax/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/gender-pay-gap/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/recalls-sample/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/eu-air-sea-traffic-sample/</loc>
@@ -274,31 +274,31 @@
   </url>
   <url>
     <loc>https://data.yappman.com/croatia-sample/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/actors/croatia-grocery-prices/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/actors/serbia-grocery-prices/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/actors/lidl-romania-prices/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/actors/uk-gender-pay-gap/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/actors/uk-eu-recalls-feed/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/whats-new/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/notices/ean-cleanup/</loc>
@@ -306,7 +306,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/christmas-basket/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/bot/</loc>
