@@ -97,7 +97,8 @@
 <tr><td>Asda</td><td>&mdash;</td></tr>
 <tr><td>Aldi</td><td>&mdash;</td></tr>
 </tbody></table></div>
-<div id="cb-chart" role="img" aria-label="Weekly total of the items priced at all four retailers, one line per retailer"></div>
+<div id="cb-chart"></div>
+<p class="meta" id="cb-chart-note">In week 2026-W48 the fall in the Asda line is one item: the whole turkey (item 1), which is on Rollback at Asda: its posted price went from &pound;20.00 to &pound;12.86 (same product and 4.6 kg pack, read 29 Nov).</p>
 <h3>All priced items, per retailer (not comparable between retailers)</h3>
 <p>Each total adds every item, other than the optional ones, that the retailer had a price for that week, so the number of items differs and the totals cannot be compared. Pack sizes differ for flagged items.</p>
 <div class="table-wrap"><table id="cb-all"><thead><tr><th>Retailer</th><th>Total of all items priced</th><th>Items priced</th></tr></thead>
@@ -112,7 +113,7 @@
 <p>Week <span id="cb-week2">&mdash;</span> prices in pounds, the shelf price of the pinned pack. An empty cell has no price that week: the retailer has no matching product, the pinned product is held until it is re-picked, the page showed no price, or the page could not be read. The reason is listed under Gaps. A cell marked &ldquo;pack changed&rdquo; shows its price but is left out of the totals until the product is checked.</p>
 <div class="table-wrap"><table><thead><tr><th>#</th><th>Group</th><th>Item</th><th>Size</th><th>Tesco</th><th>Sainsbury's</th><th>Asda</th><th>Aldi</th></tr></thead>
 <tbody id="cb-items">
-<tr><td>1</td><td>Main</td><td>Whole turkey</td><td>3 to 5 kg bird</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td>1</td><td>Main</td><td>Whole turkey</td><td>3 to 5 kg bird, shelf price per bird (the pinned pack; pack weights differ by shop)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
 <tr><td>2</td><td>Main</td><td>Turkey crown, medium</td><td>2 to 2.5 kg</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
 <tr><td>3</td><td>Main</td><td>Beef roasting joint (optional)</td><td>about 1 kg</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
 <tr><td>4</td><td>Main</td><td>Gammon joint (optional)</td><td>about 1 kg</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
@@ -196,11 +197,33 @@ const okCount = v => Number.isInteger(v) && v >= 0 && v <= 27;
 const gbp = v => "\u00a3" + v.toFixed(2);
 const retName = k => { const r = RET.find(x => x[0] === k); return r ? r[1] : null; };
 const flagText = list => Array.isArray(list) ? list.map(f => FLAG_LABELS[f]).filter(Boolean) : [];
+/* The chart plots a fixed set: items (not optional, no pack-changed cell) priced at all four retailers in EVERY week plotted,
+   summed per retailer from each week's own item prices. Weeks are taken in week order. A week that would cut the set below
+   MIN_FIXED items is left out of the chart and named under it, so one bad read cannot empty the chart. The set is rebuilt on
+   every load, so earlier points change when an item drops out. */
+const MIN_FIXED = 8;
+const OPTIONAL_ITEMS = new Set([3, 4, 28]);
+function fixedSeries(weeks) {
+  const has = (i, f) => RET.some(r => i.flags && Array.isArray(i.flags[r[0]]) && i.flags[r[0]].includes(f));
+  const ok = i => i && Number.isInteger(i.n) && !!ITEM_NAMES[i.n] && !OPTIONAL_ITEMS.has(i.n) && !has(i, "optional") && !has(i, "pack-changed") && RET.every(r => okPrice(i[r[0]]) && i[r[0]] > 0);
+  const ws = (Array.isArray(weeks) ? weeks : []).filter(w => w && typeof w.week === "string" && Array.isArray(w.items)).slice().sort((a, b) => a.week < b.week ? -1 : a.week > b.week ? 1 : 0);
+  let keep = null; const used = [], skipped = [];
+  ws.forEach(w => {
+    const s = new Set(w.items.filter(ok).map(i => i.n));
+    const next = keep ? new Set([...keep].filter(n => s.has(n))) : s;
+    if (next.size < MIN_FIXED) { skipped.push(w.week); return; }
+    keep = next; used.push(w);
+  });
+  if (!keep) return { count: 0, pts: [], skipped };
+  const pts = used.map(w => { const t = {}; RET.forEach(r => { t[r[0]] = Math.round(w.items.filter(i => ok(i) && keep.has(i.n)).reduce((a, i) => a + i[r[0]], 0) * 100) / 100; }); return { week: w.week, fixedTotal: t }; });
+  return { count: keep.size, pts, skipped };
+}
 function chartSvg(weeks) {
-  const pts = weeks.filter(w => okCount(w.commonItems) && w.commonItems > 0 && w.commonTotal && RET.every(r => okTotal(w.commonTotal[r[0]])));
-  if (!pts.length) return "";
+  const fx = fixedSeries(weeks), pts = fx.pts;
+  const left = fx.skipped.length ? `<p class="meta">Left out of the chart, because too few items were priced at all four retailers: ${fx.skipped.map(esc).join(", ")}.</p>` : "";
+  if (!pts.length) return left;
   const W = 640, H = 260, L = 56, B = 34, T = 14, Rm = 12;
-  const vals = pts.flatMap(w => RET.map(r => w.commonTotal[r[0]]));
+  const vals = pts.flatMap(w => RET.map(r => w.fixedTotal[r[0]]));
   let lo = Math.min(...vals), hi = Math.max(...vals);
   if (hi - lo < 1) { lo -= 1; hi += 1; }
   const pad = (hi - lo) * 0.1; lo = Math.max(0, lo - pad); hi += pad;
@@ -210,12 +233,14 @@ function chartSvg(weeks) {
   const ticks = [lo, (lo + hi) / 2, hi].map(v => `<line x1="${L}" x2="${W - Rm}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".15"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor">${gbp(v)}</text>`).join("");
   const xl = pts.map((w, i) => (i === 0 || i === pts.length - 1) ? `<text x="${x(i)}" y="${H - 12}" text-anchor="${pts.length === 1 ? "middle" : (i === 0 ? "start" : "end")}" font-size="11" fill="currentColor">${esc(w.week)}</text>` : "").join("");
   const lines = RET.map((r, k) => {
-    const d = pts.map((w, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(w.commonTotal[r[0]]).toFixed(1)).join(" ");
-    const dots = pts.length === 1 ? `<circle cx="${x(0)}" cy="${y(pts[0].commonTotal[r[0]])}" r="4" fill="${col[k]}"/>` : "";
+    const d = pts.map((w, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(w.fixedTotal[r[0]]).toFixed(1)).join(" ");
+    const dots = pts.length === 1 ? `<circle cx="${x(0)}" cy="${y(pts[0].fixedTotal[r[0]])}" r="4" fill="${col[k]}"/>` : "";
     return `<path d="${d}" fill="none" stroke="${col[k]}" stroke-width="2" stroke-dasharray="${dash[k]}"/>${dots}`;
   }).join("");
   const legend = RET.map((r, k) => `<span style="margin-right:14px"><svg width="26" height="8" aria-hidden="true" style="width:26px;height:8px;display:inline-block;vertical-align:middle"><line x1="0" x2="26" y1="4" y2="4" stroke="${col[k]}" stroke-width="2" stroke-dasharray="${dash[k]}"/></svg> ${esc(r[1])}</span>`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" aria-hidden="true">${ticks}${xl}${lines}</svg><p class="meta">${legend}</p><p class="meta">Total of the items priced at all four retailers each week. Source: Yappman Data.</p>`;
+  const last = pts[pts.length - 1];
+  const label = `Line chart: weekly total of the same ${fx.count} items at each retailer, ${pts.length === 1 ? "week " + last.week : "weeks " + pts[0].week + " to " + last.week}. Latest week: ${RET.map(r => r[1] + " " + gbp(last.fixedTotal[r[0]])).join(", ")}.`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(label)}">${ticks}${xl}${lines}</svg><p class="meta">${legend}</p><p class="meta">Total of the ${fx.count} items priced at all four retailers in every week shown; the same items each week. The table above counts the items priced at all four in the latest week only, so its totals can be higher than the chart's latest point. If an item later loses its price at any retailer it leaves the set for every week, so earlier points can change. Source: Yappman Data.</p>${left}`;
 }
 function render(data) {
   if (!data || data.schema !== 1 || !Array.isArray(data.weeks) || !data.weeks.length) return false;
