@@ -208,13 +208,13 @@ function chartSvg(weeks) {
   const y = v => T + (hi - v) * (H - T - B) / (hi - lo);
   const dash = ["", "6 3", "2 3", "10 3 2 3"], col = ["#2f9e6b", "#d97706", "#2563eb", "#9333ea"];
   const ticks = [lo, (lo + hi) / 2, hi].map(v => `<line x1="${L}" x2="${W - Rm}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".15"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor">${gbp(v)}</text>`).join("");
-  const xl = pts.map((w, i) => (i === 0 || i === pts.length - 1) ? `<text x="${x(i)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="currentColor">${esc(w.week)}</text>` : "").join("");
+  const xl = pts.map((w, i) => (i === 0 || i === pts.length - 1) ? `<text x="${x(i)}" y="${H - 12}" text-anchor="${pts.length === 1 ? "middle" : (i === 0 ? "start" : "end")}" font-size="11" fill="currentColor">${esc(w.week)}</text>` : "").join("");
   const lines = RET.map((r, k) => {
     const d = pts.map((w, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(w.commonTotal[r[0]]).toFixed(1)).join(" ");
     const dots = pts.length === 1 ? `<circle cx="${x(0)}" cy="${y(pts[0].commonTotal[r[0]])}" r="4" fill="${col[k]}"/>` : "";
     return `<path d="${d}" fill="none" stroke="${col[k]}" stroke-width="2" stroke-dasharray="${dash[k]}"/>${dots}`;
   }).join("");
-  const legend = RET.map((r, k) => `<span style="margin-right:14px"><svg width="26" height="8" aria-hidden="true"><line x1="0" x2="26" y1="4" y2="4" stroke="${col[k]}" stroke-width="2" stroke-dasharray="${dash[k]}"/></svg> ${esc(r[1])}</span>`).join("");
+  const legend = RET.map((r, k) => `<span style="margin-right:14px"><svg width="26" height="8" aria-hidden="true" style="width:26px;height:8px;display:inline-block;vertical-align:middle"><line x1="0" x2="26" y1="4" y2="4" stroke="${col[k]}" stroke-width="2" stroke-dasharray="${dash[k]}"/></svg> ${esc(r[1])}</span>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" aria-hidden="true">${ticks}${xl}${lines}</svg><p class="meta">${legend}</p><p class="meta">Total of the items priced at all four retailers each week. Source: Yappman Data.</p>`;
 }
 function render(data) {
