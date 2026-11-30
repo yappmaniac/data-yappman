@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Store-Card Price Share — Yappman Data</title>
+<meta name="description" content="Counts and shares of products showing a single-item store-card price at Tesco and Sainsbury's, and the gap under the standard price, by week and class. Posted online prices, not CPI. CC BY 4.0.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yappman Data">
+<meta property="og:title" content="UK Store-Card Price Share — Yappman Data">
+<meta property="og:description" content="Counts and shares of products showing a single-item store-card price at Tesco and Sainsbury's, and the gap under the standard price, by week and class. Posted online prices, not CPI. CC BY 4.0.">
+<meta property="og:url" content="https://data.yappman.com/loyalty-index/">
+<meta property="og:image" content="https://data.yappman.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://data.yappman.com/loyalty-index/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "UK Store-Card Price Share",
+  "description": "Counts and shares, by week, shop and product class, of the products in the online catalogue we collect that show a single-item store-card price (Clubcard, Nectar) at Tesco and Sainsbury's, and how far under the standard price it sits. A lower bound: card-only multibuy offers are not counted. Posted online prices, not CPI and not what any customer pays. Counts and shares only.",
+  "url": "https://data.yappman.com/loyalty-index/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "Yappman Data",
+    "legalName": "Abley-Yapp Consulting Limited",
+    "url": "https://data.yappman.com/",
+    "sameAs": [
+      "https://www.youtube.com/@yappmandata",
+      "https://bsky.app/profile/yappmandata.bsky.social"
+    ]
+  },
+  "keywords": ["UK", "supermarket", "grocery", "store card", "Clubcard", "Nectar", "Tesco", "Sainsbury's"],
+  "spatialCoverage": "United Kingdom",
+  "dateModified": "2026-11-30",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Every published week, JSON (Apify dataset)",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://api.apify.com/v2/datasets/bxAUykD5FJhoerJm9/items?format=json&clean=true"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Every published week, CSV (Apify dataset)",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://api.apify.com/v2/datasets/bxAUykD5FJhoerJm9/items?format=csv&clean=true&attachment=true"
+    }
+  ],
+  "citation": "Yappman Data. UK Store-Card Price Share [data set]. CC BY 4.0. https://data.yappman.com/loyalty-index/"
+}
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c00190ad-2f7f-4304-881a-34c7e1e2b0dc" data-domains="data.yappman.com" data-do-not-track="true"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+<!-- site:nav active=free -->
+<nav aria-label="Main" class="mainnav">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">Y</span>Yappman Data</a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <ul class="nav-list" id="site-menu">
+    <li class="nav-group"><button type="button" class="nav-top active" aria-current="true" aria-expanded="false" aria-controls="panel-free" aria-haspopup="true">Free data<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-free"><ul><li><a class="mi" href="/free-data/"><span class="mi-top"><span class="mi-name">Free data catalogue</span></span></a></li><li><a class="mi" href="/this-week/"><span class="mi-top"><span class="mi-name">This week in our free data</span></span></a></li><li><a class="mi" href="/shelf-price-index/"><span class="mi-top"><span class="mi-name">UK Online Shelf-Price Index</span></span></a></li><li><a class="mi" href="/au-shelf-price-index/"><span class="mi-top"><span class="mi-name">AU Online Shelf-Price Index</span></span></a></li><li><a class="mi" href="/shelf-price-index/vs-cpi/"><span class="mi-top"><span class="mi-name">Our indices and the ONS and ABS price indices</span></span></a></li><li><a class="mi" href="/loyalty-index/"><span class="mi-top"><span class="mi-name">UK Store-Card Price Share</span></span></a></li><li><a class="mi" href="/availability-index/"><span class="mi-top"><span class="mi-name">UK Availability and Delisting Index</span></span></a></li><li><a class="mi" href="/basket/"><span class="mi-top"><span class="mi-name">Basket check: everyday items</span></span></a></li><li><a class="mi" href="/christmas-basket/"><span class="mi-top"><span class="mi-name">UK Christmas dinner basket</span></span></a></li><li><a class="mi" href="/council-tax/"><span class="mi-top"><span class="mi-name">Council tax Band D table</span></span></a></li><li><a class="mi" href="/sold-prices/"><span class="mi-top"><span class="mi-name">Median sold prices by postcode district</span></span></a></li><li><a class="mi" href="/sold-prices/history/"><span class="mi-top"><span class="mi-name">Median sold prices since 1995</span></span></a></li><li><a class="mi" href="/sold-prices/history/areas/"><span class="mi-top"><span class="mi-name">Median sold prices by local authority and region</span></span></a></li><li><a class="mi" href="/rental-yield/"><span class="mi-top"><span class="mi-name">Gross rental yield by local authority</span></span></a></li><li><a class="mi" href="/driving-test-wait-index/"><span class="mi-top"><span class="mi-name">Driving test waits by test centre</span></span></a></li><li><a class="mi" href="/gender-pay-gap/"><span class="mi-top"><span class="mi-name">UK gender pay gap sample</span></span></a></li><li><a class="mi" href="/recalls-sample/"><span class="mi-top"><span class="mi-name">Product recalls sample</span></span></a></li><li><a class="mi" href="/eu-air-sea-traffic-sample/"><span class="mi-top"><span class="mi-name">EU airport and port traffic sample</span></span></a></li><li><a class="mi" href="/360giving-grants-sample/"><span class="mi-top"><span class="mi-name">Charity grants sample (360Giving)</span></span></a></li><li><a class="mi" href="/contracts-sample/"><span class="mi-top"><span class="mi-name">UK public contracts sample</span></span></a></li><li><a class="mi" href="/lei-sample/"><span class="mi-top"><span class="mi-name">LEI sample (GB organisations)</span></span></a></li><li><a class="mi" href="/fsa-sample/"><span class="mi-top"><span class="mi-name">FSA approved food establishments sample</span></span></a></li><li><a class="mi" href="/sponsor-changes-sample/"><span class="mi-top"><span class="mi-name">UK sponsor register changes sample</span></span></a></li><li><a class="mi" href="/cqc-sample/"><span class="mi-top"><span class="mi-name">CQC care locations sample</span></span></a></li><li><a class="mi" href="/au-contracts-sample/"><span class="mi-top"><span class="mi-name">Australian contract notices sample</span></span></a></li><li><a class="mi" href="/croatia-sample/"><span class="mi-top"><span class="mi-name">Croatia supermarket prices sample</span></span></a></li></ul></div></li>
+    <li class="nav-group mega"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-actors" aria-haspopup="true">Actors<span class="caret" aria-hidden="true"></span></button><div class="panel panel-mega" id="panel-actors"><p class="panel-note">Pay-per-use Actors on the Apify Store.</p><div class="panel-cols"><div class="panel-col"><h3 class="panel-h">Price data</h3><ul><li><a class="mi" href="https://apify.com/yappman/uk-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK supermarket prices</span><span class="badge live">Latest</span></span><span class="mi-desc">Weekly catalogue and a daily 212-item basket.</span></a></li><li><a class="mi" href="https://apify.com/yappman/au-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">AU supermarket prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Aldi Australia shelf prices by keyword, category or product page.</span></a></li><li><a class="mi" href="https://apify.com/yappman/nl-de-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Aldi Netherlands and Germany prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Aldi shelf prices in the Netherlands, Germany and five more countries.</span></a></li><li><a class="mi" href="https://apify.com/yappman/serbia-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Serbia grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Serbian grocery prices by barcode, product name or category, from price lists retailers publish on the national Open Data Portal.</span></a></li><li><a class="mi" href="https://apify.com/yappman/croatia-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Croatia supermarket prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Croatian supermarket prices by barcode, product name or category, from price lists chains publish on their own websites.</span></a></li><li><a class="mi" href="https://apify.com/yappman/lidl-romania-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Lidl Romania prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search the daily price list Lidl Romania publishes on its own website.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-property-listings" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK property listings</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Rightmove and OnTheMarket listings, plus Rightmove sold prices.</span></a></li><li><a class="mi" href="https://apify.com/yappman/ireland-rent-index" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Ireland rent index</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Average rents by place, bedrooms and quarter (CSO table RIQ02), and the CSO residential property price index (HPM09).</span></a></li><li><a class="mi" href="https://apify.com/yappman/google-hotels-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Google Hotels rates</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Google Hotels results and per-booking-site rates, by city or hotel.</span></a></li></ul></div><div class="panel-col"><h3 class="panel-h">Open data</h3><ul><li><a class="mi" href="https://apify.com/yappman/contracts-lookup" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Public contracts</span><span class="badge live">Latest</span></span><span class="mi-desc">Search UK public procurement notices. $0.005 a notice ($5.00 per 1,000) plus $0.005 a run.</span></a></li><li><a class="mi" href="https://apify.com/yappman/au-contract-notices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Australian contract notices (AusTender)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Look up, search and monitor Australian Government contract awards, read from the AusTender API.</span></a></li><li><a class="mi" href="https://apify.com/yappman/lei-lookup" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">LEI lookup</span><span class="badge live">Latest</span></span><span class="mi-desc">Legal Entity Identifier records by LEI, name or registration status. $0.002 an entity ($2.00 per 1,000), no start fee.</span></a></li><li><a class="mi" href="https://apify.com/yappman/cricos-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">CRICOS register lookup (Australia)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Australian education providers registered to enrol overseas students: one row each with type, state, postcode, city, capacity and course counts. $0.002 a row ($2.00 per 1,000), no start fee. Not affiliated with the Department of Education.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-importers-exporters" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK importers and exporters</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">HMRC trade lists by month, under the Open Government Licence. $0.005 a run plus $0.002 a trader row. Not affiliated with HMRC.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-sponsor-register-changes" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK sponsor register changes</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Dated changes to the UK register of licensed sponsors, one row per change. $0.003 a change row ($3.00 per 1,000), no start fee. Not affiliated with the Home Office or UK Visas and Immigration.</span></a></li><li><a class="mi" href="https://apify.com/yappman/cqc-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">CQC England care locations</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search and look up care locations in the CQC directory for England, and list what changed between its files. $0.005 a run plus $0.004 a location or $0.003 a change. Not affiliated with the Care Quality Commission.</span></a></li><li><a class="mi" href="https://apify.com/yappman/fsa-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Approved food establishments (FSA)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Approved food establishments in England, Wales and Northern Ireland from the Food Standards Agency daily file: lookup, search and changes. Scotland is not covered. Not affiliated with the Food Standards Agency.</span></a></li><li><a class="mi" href="https://apify.com/yappman/gambling-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">GB gambling business register</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Look up and watch the Gambling Commission register of gambling businesses for Great Britain, with dated changes. Not affiliated with the Gambling Commission.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-eu-recalls-feed" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK and EU product recalls</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search and monitor product recalls and safety alerts from UK OPSS, FSA and MHRA and from EU Safety Gate, in one row schema.</span></a></li><li><a class="mi" href="https://apify.com/yappman/aviation-airport-traffic-eu" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">EU airport passengers by month and port freight (Eurostat)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Eurostat airport passengers, flights and freight, route pairs and port traffic for EU and EFTA countries.</span></a></li></ul></div></div><div class="panel-foot"><a href="/actors/">Our Actors page: every Actor, what it returns and how to try it</a><a href="https://www.kaggle.com/datasets/russellyapp/uk-supermarket-prices-daily-212-item-basket" target="_blank" rel="noopener">Free basket snapshot, monthly (Kaggle)</a><a href="/methodology/#delivery">Delivery &amp; formats</a></div></div></li>
+    <li class="nav-group"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-institutions" aria-haspopup="true">For institutions<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-institutions"><ul><li><a class="mi" href="/contact/#sample"><span class="mi-top"><span class="mi-name">Start with a sample</span></span></a></li><li><a class="mi" href="/methodology/"><span class="mi-top"><span class="mi-name">Methodology</span></span></a></li><li><a class="mi" href="/data-quality/"><span class="mi-top"><span class="mi-name">Data quality</span></span></a></li><li><a class="mi" href="/coverage/"><span class="mi-top"><span class="mi-name">How much history we hold</span></span></a></li><li><a class="mi" href="/licences/"><span class="mi-top"><span class="mi-name">Data licences</span></span></a></li><li><a class="mi" href="/notices/"><span class="mi-top"><span class="mi-name">Notices (change log)</span></span></a></li><li><a class="mi" href="/#trust"><span class="mi-top"><span class="mi-name">Check schedule</span></span></a></li></ul></div></li>
+    <li class="nav-group"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-resources" aria-haspopup="true">Resources<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-resources"><ul><li><a class="mi" href="/using-the-data-in-your-app/"><span class="mi-top"><span class="mi-name">Using the data in your app</span></span></a></li><li><a class="mi" href="/guides/uk-supermarket-price-data/"><span class="mi-top"><span class="mi-name">Where to get UK supermarket price data</span></span></a></li><li><a class="mi" href="/mcp/"><span class="mi-top"><span class="mi-name">Grocery price snapshots MCP server</span></span></a></li><li><a class="mi" href="/demos/"><span class="mi-top"><span class="mi-name">Demos</span></span></a></li><li><a class="mi" href="https://github.com/yappmaniac/yappman-examples" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Examples (GitHub)</span></span></a></li><li><a class="mi" href="https://www.kaggle.com/datasets/russellyapp/uk-supermarket-prices-daily-212-item-basket" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Kaggle dataset</span></span></a></li><li><a class="mi" href="https://yappman.substack.com/" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Newsletter (Substack)</span></span></a></li><li><a class="mi" href="https://dev.to/yappman" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Articles (dev.to)</span></span></a></li><li><a class="mi" href="/press/"><span class="mi-top"><span class="mi-name">Press</span></span></a></li></ul></div></li>
+    <li class="nav-cta"><a class="btn btn-primary" href="/contact/">Contact</a></li>
+  </ul>
+</nav>
+<!-- /site:nav -->
+</div></div>
+<main id="main" tabindex="-1">
+<header>
+  <h1>UK Store-Card Price Share</h1>
+  <p class="sub">How many products in the online catalogue we collect show a single-item store-card price (Clubcard, Nectar) at Tesco and Sainsbury&rsquo;s, and how far under the standard price that card price sits. Counts and shares by week, shop and product class. Posted online prices: not CPI, and not a ranking of shops.</p>
+</header>
+<p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
+
+<div class="box" id="where">
+  <p><strong>The dataset.</strong> <code>uk-loyalty-index</code> on Apify, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cite as &ldquo;Yappman Data, UK Store-Card Price Share, CC BY 4.0, https://data.yappman.com/loyalty-index/&rdquo;.</p>
+  <p>Dataset ID: <code>bxAUykD5FJhoerJm9</code>. Download: <a href="https://api.apify.com/v2/datasets/bxAUykD5FJhoerJm9/items?format=json&amp;clean=true">JSON</a> or <a href="https://api.apify.com/v2/datasets/bxAUykD5FJhoerJm9/items?format=csv&amp;clean=true&amp;attachment=true">CSV</a> (every vintage, readable by anyone with the dataset id). Weeks published: 2026-W43 to 2026-W48.</p>
+</div>
+
+<h2 id="method">What this measures, and what it doesn&rsquo;t</h2>
+<div class="box notice">
+  <p id="method-text"><strong>UK Store-Card Price Share.</strong> For each week we hold a snapshot, we take the online catalogue we collect from product pages on each retailer's website at Tesco and Sainsbury's and count the products that show a single-item store-card price (Clubcard, Nectar) and how far under the standard price that card price sits. Card-only multibuy offers are not counted, so the share is a lower bound for card-linked offers. The collector sends no login, account or loyalty credential. A card row is a product whose card price is a number above zero. The gap is the standard price minus the card price, as a percentage of the standard price; a card price that is not below the standard price is counted but left out of the gap. Our data holds no member price for Asda or Aldi, so they show "not published", not zero; that says nothing about either shop's loyalty scheme. A cell with fewer than 30 products shows "insufficient"; a cell with 1 to 29 card products shows its share but no gap. A shop-week with no snapshot shows "missing". Morrisons is not included in this dataset. These are posted online prices that need a store card: not CPI, not savings advice, and not what any customer pays. They are the first member-price aggregates we publish from this data. We hold no permission from any retailer and are not affiliated with one. The files hold counts and shares only, with no product names. Row-level prices, including the card price field <code>loyaltyPrice</code>, come from the UK Supermarket Price Scraper on the Apify Store (apify.com/yappman/uk-supermarket-price-scraper).</p>
+</div>
+
+<h2 id="published">What is published, and what is not</h2>
+<ul>
+  <li><strong>Published:</strong> counts and shares by week, shop and product class, and the gap under the standard price, for Tesco and Sainsbury&rsquo;s. Asda and Aldi appear as &ldquo;not published&rdquo;, with their product counts only. These are the first member-price aggregates we publish from this data.</li>
+  <li><strong>Not published:</strong> product names, ids, links, or any product&rsquo;s price; Morrisons; any share or gap for a cell with fewer than 30 products (only its product count is shown); card-only multibuy offers, which are not counted. There is no ranking of shops and no chart.</li>
+  <li><strong>Not claimed:</strong> that this is CPI, that it is a price comparison, or what any customer pays. We hold no permission from any retailer and are not affiliated with one. Prices are facts; the retailers&rsquo; own content is not ours and is not in this dataset.</li>
+</ul>
+
+<h2 id="example">A worked week: 2026-W48</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Shop</th><th>Products</th><th>With a single-item card price</th><th>Share</th><th>Median gap under the standard price</th></tr></thead>
+<tbody>
+  <tr><td>Tesco</td><td>24,872</td><td>7,170</td><td>28.8%</td><td>22.7%</td></tr>
+  <tr><td>Sainsbury&rsquo;s</td><td>27,093</td><td>6,161</td><td>22.7%</td><td>24.2%</td></tr>
+  <tr><td>Asda</td><td>21,019</td><td>not published</td><td>not published</td><td>not published</td></tr>
+  <tr><td>Aldi</td><td>4,043</td><td>not published</td><td>not published</td><td>not published</td></tr>
+</tbody>
+</table></div>
+<p class="meta">From the weekly snapshots of 2026-W48, counted once by the retailer&rsquo;s product id. Products that show a store-card offer in their promotion text without a single-item card price are not counted above, which is why the share is a lower bound.</p>
+
+<h2 id="fields">Fields</h2>
+<p>Each vintage holds one <code>meta</code> item and one <code>row</code> item per shop and class (and an <code>all</code> row per shop). Counts and shares only.</p>
+<h3>Meta items</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+  <tr><td><code>vintage</code></td><td>text</td><td>The ISO week the item describes, such as <code>2026-W43</code>.</td></tr>
+  <tr><td><code>publishedAt</code></td><td>text</td><td>When the vintage was published (UTC timestamp).</td></tr>
+  <tr><td><code>revision</code></td><td>number</td><td>1 for every item. A correction would be a new, clearly marked revision, never a rewrite.</td></tr>
+  <tr><td><code>recordType</code></td><td>text</td><td><code>meta</code> (one per vintage) or <code>row</code>.</td></tr>
+  <tr><td><code>title</code>, <code>description</code>, <code>label</code></td><td>text</td><td>The dataset title, the paragraph shown on this page, and a short label. Meta items only.</td></tr>
+  <tr><td><code>textSha256</code></td><td>text</td><td>SHA-256 of the <code>description</code> text (UTF-8, one line, no trailing newline). The description is the paragraph shown on this page. In the dataset the title is wrapped in ** and field names in backticks; this page shows them as bold and code.</td></tr>
+  <tr><td><code>retailers</code></td><td>list</td><td>The four shops the dataset covers. Meta items only.</td></tr>
+  <tr><td><code>license</code></td><td>text</td><td>CC BY 4.0.</td></tr>
+  <tr><td><code>methodologyUrl</code></td><td>text</td><td>The address of this page.</td></tr>
+  <tr><td><code>notCpi</code></td><td>true</td><td>Always true: this is not a consumer price index.</td></tr>
+  <tr><td><code>methodVersion</code>, <code>minCell</code></td><td>text, number</td><td>The version of the method text, and the smallest cell published with a figure (30 products).</td></tr>
+  <tr><td><code>rowCount</code></td><td>number</td><td>How many row items the vintage holds.</td></tr>
+</tbody>
+</table></div>
+<h3>Row items</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+  <tr><td><code>vintage</code>, <code>publishedAt</code>, <code>revision</code>, <code>recordType</code></td><td>as above</td><td>As above; <code>recordType</code> is <code>row</code>.</td></tr>
+  <tr><td><code>retailer</code></td><td>text</td><td><code>tesco</code>, <code>sainsburys</code>, <code>asda</code> or <code>aldi</code>.</td></tr>
+  <tr><td><code>class</code></td><td>text</td><td>Product class id, as in the <a href="/shelf-price-index/data-dictionary/">UK Online Shelf-Price Index data dictionary</a>; <code>all</code> is every product of the shop.</td></tr>
+  <tr><td><code>n</code></td><td>number</td><td>Products of the shop in that class in the week&rsquo;s snapshot.</td></tr>
+  <tr><td><code>cardRows</code></td><td>number</td><td>Products whose card price is a number above zero. Single-item card prices only; card-only multibuy offers are not counted.</td></tr>
+  <tr><td><code>cardShare</code></td><td>number</td><td><code>cardRows</code> divided by <code>n</code>, to 4 decimals (0.2353 is 23.53%). A lower bound for card-linked offers.</td></tr>
+  <tr><td><code>cardNotBelow</code></td><td>number</td><td>Card rows whose card price is not below the standard price. They are counted in <code>cardRows</code> and left out of the gap.</td></tr>
+  <tr><td><code>medianCardGapPct</code>, <code>p25CardGapPct</code>, <code>p75CardGapPct</code></td><td>number or empty</td><td>Median and quartiles of the gap, in percent. The gap is the standard price minus the card price, as a percentage of the standard price. Empty where the status gives no gap.</td></tr>
+  <tr><td><code>promoRows</code></td><td>number</td><td>Products with a card price, a promotion text, or a was-price above the shelf price.</td></tr>
+  <tr><td><code>cardOfPromoShare</code></td><td>number or empty</td><td><code>cardRows</code> divided by <code>promoRows</code>, to 4 decimals.</td></tr>
+  <tr><td><code>status</code></td><td>text</td><td>See the status values below.</td></tr>
+</tbody>
+</table></div>
+<h3 id="status">Status values</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+<tbody>
+  <tr><td><code>ok</code></td><td>A figure and a gap are given.</td></tr>
+  <tr><td><code>insufficient</code></td><td>Fewer than 30 products in the cell: only the product count is given.</td></tr>
+  <tr><td><code>insufficientCard</code></td><td>1 to 29 card products: the share is given, the gap is not.</td></tr>
+  <tr><td><code>notPublished</code></td><td>Asda and Aldi. Their product count <code>n</code> is given; the card fields are empty. Our data holds no member price for either, so they show &ldquo;not published&rdquo;, not zero; that says nothing about either shop&rsquo;s loyalty scheme.</td></tr>
+  <tr><td><code>missing</code></td><td>The shop has no snapshot that week. It is not filled in.</td></tr>
+</tbody>
+</table></div>
+<p>Published vintages are not revised except to correct an error, as a new revision.</p>
+
+<h2 id="more">Product-level data</h2>
+<p>Row-level prices, including the card price field <code>loyaltyPrice</code>, can be read on demand with <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=loyalty-index&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a> on the Apify Store. Related: the <a href="/shelf-price-index/">UK Online Shelf-Price Index</a> and its <a href="/shelf-price-index/data-dictionary/">data dictionary</a>, and <a href="/methodology/">our methodology</a>.</p>
+</main>
+<!-- site:footer -->
+<footer class="site-footer">
+<div class="wrap">
+  <div class="foot-grid">
+    <div><a class="brand" href="/"><span class="mark" aria-hidden="true">Y</span>Yappman Data</a><p>Price data kept as first published.</p></div>
+    <div><h4>Data</h4><a href="/shelf-price-index/">Shelf-Price Index</a><a href="/au-shelf-price-index/">AU Shelf-Price Index</a><a href="/data-quality/">Data quality</a><a href="/methodology/">Methodology</a><a href="/demos/">Demos</a><a href="/actors/">Our Actors</a></div>
+    <div><h4>Notices</h4><a href="/notices/">All notices</a><a href="/whats-new/">What&rsquo;s new</a><a href="/privacy/">Privacy</a><a href="/ideas/">Ideas we are testing</a></div>
+    <div><h4>Contact</h4><a href="mailto:info@yappman.com">info@yappman.com</a><a href="/#pricing">Pricing</a><a href="/press/">Press</a><a href="https://www.youtube.com/@yappmandata" rel="noopener">YouTube</a><a href="https://bsky.app/profile/yappmandata.bsky.social" rel="noopener">Bluesky</a></div>
+  </div>
+  <div class="foot-legal">
+    <p class="co">Yappman Data is a trading name of Abley-Yapp Consulting Limited, registered in England and Wales (company no. 16120444), registered office High Trees Trystings Close, Claygate, Esher, England, KT10 0TF.</p>
+<!-- site:notes -->
+    <p>Retailer names are used only to describe the source of public product information; no affiliation, endorsement or partnership is claimed. The free index and basket datasets listed on this site are released under CC BY 4.0.</p>
+<!-- /site:notes -->
+    <p><a href="#top">Back to top &uarr;</a></p>
+  </div>
+</div>
+</footer>
+<!-- /site:footer -->
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
