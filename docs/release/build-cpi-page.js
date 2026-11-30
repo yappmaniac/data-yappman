@@ -15,6 +15,7 @@
 const PERIOD_MONTH = "2026-09";
 const fs = require("fs");
 const { setActive } = require("./site-template.js");
+const AFF = require("./affiliate.js");
 const path = require("path");
 
 const OUT = "shelf-price-index/vs-cpi/index.html";
@@ -67,8 +68,10 @@ function body(d) {
   <h1>Our shelf-price indices and the ONS and ABS consumer price indices</h1>
   <p class="sub">The latest figures of each kind, side by side, and why they are not the same thing. The figures are only for the months and weeks shown. This page draws no conclusion from them.</p>
 </header>
+${AFF.DISCLOSURE_HTML}
 
 <h2 id="ours">Our indices (weekly, posted online shelf prices)</h2>
+<p>This page shows aggregate figures only. Rows for individual products at the four UK retailers can be read on demand with <a href="${AFF.withParam("https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=shelf-price-index-vs-cpi")}" rel="${AFF.REL}">UK Supermarket &amp; Grocery Prices</a>, a pay-per-event Actor on the Apify Store.</p>
 <div class="table-wrap"><table><thead><tr><th>Index</th><th>Week</th><th class="num">Level</th><th>Change</th><th>Base 100 at</th><th>Published</th></tr></thead><tbody>
 <tr><td><a href="/shelf-price-index/">UK, all four retailers, all categories</a></td><td>${esc(d.uk.week)}</td><td class="num">${d.uk.headline.level.toFixed(1)}</td><td>${wow(d.uk.headline.wow)}</td><td>${esc(d.uk.base)}</td><td>${esc(longDate(d.uk.published))}</td></tr>
 <tr><td>UK, food and soft drinks subtotal</td><td>${esc(d.uk.week)}</td><td class="num">${d.uk.subtotal.level.toFixed(1)}</td><td>${wow(d.uk.subtotal.wow)}</td><td>${esc(d.uk.base)}</td><td>${esc(longDate(d.uk.published))}</td></tr>

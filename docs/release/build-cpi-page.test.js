@@ -41,6 +41,9 @@ test("the page draws no conclusion and makes no accuracy or tracking claim", () 
   assert.match(p, /The ABS figures shown are the original series, not seasonally adjusted\./);
   assert.match(p, /Open Government Licence v3\.0/); assert.match(p, /Australian Bureau of Statistics, <a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/">CC BY 4\.0/);
   assert.doesNotMatch(p, /\b(accurate|accuracy|tracks|predict|leading indicator|ahead of|confirms|matches CPI|nowcast|official)\b/i);
+  // one tagged link to the UK Actor, with the disclosure line under the page header and before the link
+  assert.strictEqual((p.match(/utm_campaign=shelf-price-index-vs-cpi&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices<\/a>/g) || []).length, 1);
+  assert.ok(p.indexOf('id="affiliate-disclosure"') > p.indexOf("</header>") && p.indexOf('id="affiliate-disclosure"') < p.indexOf("fpr=wy5pu7"));
 });
 
 test("a source link outside ons.gov.uk and abs.gov.au, a bad value, a bad date or a missing field stops the build", () => {
@@ -85,5 +88,5 @@ test("the script uses only fs, path and the shared site template: no network, ev
   const src = fs.readFileSync(SCRIPT, "utf8");
   assert.doesNotMatch(src, /require\(["'](https?|net|dgram|dns|tls|child_process|vm|worker_threads)["']\)/);
   assert.doesNotMatch(src, /\beval\s*\(|new Function|fetch\s*\(|process\.env/);
-  assert.deepStrictEqual([...src.matchAll(/require\(["']([^"']+)["']\)/g)].map(m => m[1]).sort(), ["./site-template.js", "fs", "path"]);
+  assert.deepStrictEqual([...src.matchAll(/require\(["']([^"']+)["']\)/g)].map(m => m[1]).sort(), ["./affiliate.js", "./site-template.js", "fs", "path"]);
 });
