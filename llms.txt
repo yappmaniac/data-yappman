@@ -26,6 +26,7 @@
 - [Australian Government contract notices (AusTender, 120 notices of 23 November 2026)](https://data.yappman.com/au-contracts-sample/): Free file of 120 Australian Government contract notices published on 23 November 2026 on AusTender, without supplier names, as CSV. Not a random sample. CC BY 3.0 AU.
 - [Croatia supermarket prices by barcode: 3-row sample](https://data.yappman.com/croatia-sample/): A free 3-row sample (barcode, chain, price, list date) read from Croatian chains' price lists on 24 November 2026, as CSV with a data dictionary. No licence for the price lists was found.
 - [Croatia supermarket prices by barcode](https://data.yappman.com/actors/croatia-grocery-prices/): What the Croatia Supermarket Prices Actor returns, what it costs and what its data does not contain.
+- [Malaysia grocery prices from PriceCatcher](https://data.yappman.com/actors/malaysia-pricecatcher-grocery-prices/): What the Malaysia Grocery Prices Actor returns, what it costs and what its data does not contain.
 - [Serbia grocery prices by barcode](https://data.yappman.com/actors/serbia-grocery-prices/): What the Serbia Grocery Prices Actor returns, what it costs and what its data does not contain.
 - [Lidl Romania prices](https://data.yappman.com/actors/lidl-romania-prices/): What the Lidl Romania Prices Actor returns, what it costs and what its data does not contain.
 - [UK gender pay gap by company number](https://data.yappman.com/actors/uk-gender-pay-gap/): What the UK Gender Pay Gap Actor returns, what it costs and what its data does not contain.
