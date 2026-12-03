@@ -264,3 +264,14 @@ test("the announcement bar on the home page and /notices/ carries a real last-da
   }
   assert.match(fs.readFileSync(path.join(top, "assets/site.js"), "utf8"), /data-until[\s\S]{0,200}toISOString\(\)\.slice\(0, 10\) > until\) strip\.hidden = true/);
 });
+
+test("AU: a vintage of the new series (Coles fields null, base 2026-W47) is accepted; a number in colesStatus is still refused", () => {
+  const root = site();
+  const NEW = { base: "2026-W47", retailers: ["woolworths", "aldi_au"], colesStatus: null, colesProducts: null, colesRangeSharePct: null, colesRequests: null, headlineRetailers: 2 };
+  const rows = v => [row(v, "headline", "", "", 100, {}, false), row(v, "retailer", "woolworths", "", 100, {}, false), row(v, "retailer", "aldi_au", "", 100, {}, false)];
+  run(root, { au: [[auVintage(root, "2026-W47", NEW, rows("2026-W47")), "2026-W47"]], new: true });
+  const items = JSON.parse(read(root, AU_JSON_OUT));
+  const m = items.find(i => i.recordType === "meta");
+  assert.strictEqual(m.base, "2026-W47"); assert.strictEqual(m.colesStatus, null);
+  assert.throws(() => build({ root, au: [[auVintage(root, "2026-W48", { ...NEW, colesStatus: 5 }, rows("2026-W48")), "2026-W48"]] }), /colesStatus is not text/);
+});

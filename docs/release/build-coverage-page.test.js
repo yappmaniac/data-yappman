@@ -210,3 +210,13 @@ test("the supply floor is checked: a missing claim or a week before collection b
   const ref3 = REFDATA(); ref3.uk.supplyFrom = { claim: "supply-floor", week: "2026-W43", date: "2026-10-25" };
   assert.match(page(site(ref3)), /start at week 43 of 2026 \(the collection of 25 October 2026\)/);
 });
+
+test("AU: a second series (Woolworths and Aldi, new base) is shown as 2 series and the closed Coles row stays at its held weeks", () => {
+  const au = auItems();
+  for (const [v, b, p, m] of [["2026-W47", "2026-W47", "2026-12-03", null], ["2026-W48", "2026-W47", "2026-12-03", 17387]]) { au.push(meta(v, b, p, m)); for (const r of ["woolworths", "aldi_au"]) au.push(ret(v, r)); }
+  const ref = REFDATA(); ref.notices["2026-W44"] = "/notices/w41-skipped/"; ref.notices["2026-W45"] = "/notices/w41-skipped/"; ref.notices["2026-W46"] = "/notices/w41-skipped/";
+  const p = page(site(ref, ukItems(), au));
+  assert.match(p, /AU Online Shelf-Price Index<\/a><\/td><td>2026-W41<\/td><td>2026-W48<\/td>/);
+  assert.match(p, /2 series: base 2026-W41 \(2026-W41 to 2026-W43\); base 2026-W47 \(2026-W47 to 2026-W48\)\. Levels in different series cannot be compared\./);
+  assert.match(p, /<tr><td>Coles<\/td><td>2026-W41<\/td><td class="num">3<\/td><\/tr>/);
+});

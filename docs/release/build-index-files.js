@@ -50,7 +50,7 @@ const AU_JSON_OUT = "data/au-shelf-price-index.json";
 const MARKETS = {
   uk: { key: "uk", title: TITLE, csv: CSV_OUT, json: JSON_OUT, headline: HEADLINE_OUT, page: "shelf-price-index/index.html", metaText: [], metaNum: [], metaLists: [], recordTypes: [] },
   au: { key: "au", title: "AU Online Shelf-Price Index", csv: null, json: AU_JSON_OUT, headline: null, page: "au-shelf-price-index/index.html",
-    metaText: ["currency", "headlineDefinition", "colesStatus", "woolworthsStore", "classRulesVersion"], metaNum: ["colesProducts", "colesRangeSharePct", "colesRequests"],
+    metaText: ["currency", "headlineDefinition", "colesStatus", "woolworthsStore", "classRulesVersion"], metaNum: ["colesProducts", "colesRangeSharePct", "colesRequests"], metaTextNull: ["colesStatus"],
     metaLists: ["headlineClasses"], recordTypes: ["retailer_like_for_like"] },
 };
 const CORE = ["vintage", "publishedAt", "revision", "recordType", "retailer", "class", "level", "weekOnWeekPct", "fourWeekPct", "matched", "matchedShare", "status"];
@@ -73,7 +73,7 @@ function checkMeta(meta, vintage, today, spec = MARKETS.uk) {
   if (!meta || meta.recordType !== "meta" || meta.vintage !== vintage) throw new Error(`no meta item for ${vintage}`);
   const own = new Set([...spec.metaText, ...spec.metaNum, ...spec.metaLists]);
   for (const k of Object.keys(meta)) if (!META_KEYS.has(k) && !own.has(k)) throw new Error(`${vintage}: unknown meta key ${k}`);
-  for (const k of ["weighting", "methodologyUrl", "measures", ...spec.metaText]) if (k in meta && typeof meta[k] !== "string") throw new Error(`${vintage}: meta ${k} is not text`);
+  for (const k of ["weighting", "methodologyUrl", "measures", ...spec.metaText]) if (k in meta && typeof meta[k] !== "string" && !(meta[k] === null && (spec.metaTextNull || []).includes(k))) throw new Error(`${vintage}: meta ${k} is not text`);
   for (const k of ["matchedTotal", "headlineRetailers", ...spec.metaNum]) if (k in meta && meta[k] !== null && !isNum(meta[k])) throw new Error(`${vintage}: meta ${k} is not a finite number or null`);
   for (const k of spec.metaLists) if (k in meta && meta[k] !== null && (!Array.isArray(meta[k]) || !meta[k].every(x => typeof x === "string" && SLUG_RE.test(x)))) throw new Error(`${vintage}: meta ${k} is not a list of names or null`);
   if ("notCpi" in meta && meta.notCpi !== true) throw new Error(`${vintage}: meta notCpi is not true`);
