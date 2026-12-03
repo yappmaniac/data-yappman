@@ -322,7 +322,9 @@ async function load() {
   if (meta.headlineDefinition) document.getElementById("headline-def").textContent = meta.headlineDefinition;
   const classes = Array.isArray(meta.headlineClasses) ? meta.headlineClasses : null;
   document.getElementById("headline-classes").textContent = classes ? "Headline classes this week: " + classes.map(pretty).join(", ") + "." : "";
-  document.getElementById("coles-line").innerHTML = meta.colesProducts == null
+  document.getElementById("coles-line").innerHTML = baseOf(latest) !== "2026-W41"
+    ? `<strong>Coverage.</strong> Woolworths is read for store ${esc(meta.woolworthsStore || "1101")}; Aldi Australia at service point G452.`
+    : meta.colesProducts == null
     ? `<strong>Coverage.</strong> Coles is a partial slice. Its coverage figures start with the first change week. Woolworths is read for store ${esc(meta.woolworthsStore || "1101")}.`
     : `<strong>Coverage this week.</strong> Coles is a partial slice: ${num(meta.colesProducts)} products used (${meta.colesRangeSharePct == null ? "—" : Number(meta.colesRangeSharePct).toFixed(1) + "%"} of the Coles lists), ${num(meta.colesRequests)} requests. Woolworths is read for store ${esc(meta.woolworthsStore || "1101")}.`;
 
