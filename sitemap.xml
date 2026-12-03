@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/notices/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/data/v1/</loc>
@@ -47,6 +47,10 @@
   <url>
     <loc>https://data.yappman.com/split-basket/</loc>
     <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://data.yappman.com/notices/au-new-series-w47/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/notices/w41-skipped/</loc>
