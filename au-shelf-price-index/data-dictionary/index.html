@@ -69,8 +69,9 @@
 <h2 id="published">What is published</h2>
 <p>For the headline, each retailer (like-for-like and all matched products), each class, and each retailer within a class: the level, the change on the previous week, and the change over four weeks (this week's level against the level four weeks earlier). The four-week change is empty until 2026-W45, and empty wherever the earlier level is missing. No year-on-year figure is published. Each row also gives the number of matched products and their share of last week's products.</p>
 <p>A combined "food and soft drinks" figure, covering the ten food and soft-drink classes together, is published alongside the classes as a subtotal (record types <code>subtotal</code> and <code>retailer_subtotal</code>). It is not one of the 16 classes.</p>
-<p>The 2026-W41 rows are the base: every level is 100 (status <code>base</code>) and they carry no matched count, because the base week has no earlier week to match against. Matched counts and shares start at 2026-W42.</p>
+<p>The rows of a base week (2026-W41 for the first series, 2026-W47 for the second) have every level at 100 (status <code>base</code>) and no matched count, because a base week has no earlier week to match against. Matched counts and shares start the week after.</p>
 <p>Each row has these fields: <code>vintage</code>, <code>publishedAt</code>, <code>revision</code>, <code>recordType</code>, <code>retailer</code>, <code>class</code>, <code>level</code>, <code>weekOnWeekPct</code>, <code>fourWeekPct</code>, <code>matched</code>, <code>matchedShare</code> and <code>status</code> (<code>ok</code>, <code>insufficient</code>, <code>carried</code> or <code>base</code>). The record types are:</p>
+<p>The CSV has a last column, <code>base</code>, and each meta item has <code>base</code>: rows with the same base week belong to one series. Levels in different series cannot be compared.</p>
 <ul>
   <li><code>headline</code>: the like-for-like headline.</li>
   <li><code>retailer_like_for_like</code>: one retailer over the headline's classes.</li>
@@ -78,18 +79,18 @@
   <li><code>class</code> and <code>retailer_class</code>: a class across retailers, and a retailer within a class.</li>
   <li><code>subtotal</code> and <code>retailer_subtotal</code>: food and soft drinks.</li>
 </ul>
-<p>Each vintage also has one <code>meta</code> item with the title, base week, weighting, retailers, classes, matched total, coverage warnings, number of retailers in the headline, method page URL, licence, and these fields for the AU index: <code>currency</code>, <code>headlineDefinition</code>, <code>headlineClasses</code>, <code>colesStatus</code> (<code>partial</code>), <code>colesProducts</code>, <code>colesRangeSharePct</code>, <code>colesRequests</code>, <code>woolworthsStore</code> and <code>classRulesVersion</code>. The meta of the base vintage has <code>headlineClasses</code> and the Coles figures empty.</p>
+<p>Each vintage also has one <code>meta</code> item with the title, base week, weighting, retailers, classes, matched total, coverage warnings, number of retailers in the headline, method page URL, licence, and these fields for the AU index: <code>currency</code>, <code>headlineDefinition</code>, <code>headlineClasses</code>, <code>colesStatus</code> (<code>partial</code>), <code>colesProducts</code>, <code>colesRangeSharePct</code>, <code>colesRequests</code> (these four are empty from 2026-W47), <code>woolworthsStore</code> and <code>classRulesVersion</code>. The meta of a base vintage has <code>headlineClasses</code> and the Coles figures empty.</p>
 <p>Only aggregates are published: no product names, ids, URLs or prices.</p>
 
 <h2 id="values">Values</h2>
 <ul>
-  <li>Retailers: <code>coles</code>, <code>woolworths</code>, <code>aldi_au</code>.</li>
+  <li>Retailers: <code>woolworths</code>, <code>aldi_au</code> (the series from 2026-W47); <code>coles</code> appears in 2026-W41 to 2026-W46 only.</li>
   <li>Classes (16, the same as the UK index): <code>bread-cereals</code>, <code>meat</code>, <code>fish</code>, <code>dairy-eggs</code>, <code>oils-fats</code>, <code>fruit</code>, <code>vegetables</code>, <code>sugar-confectionery</code>, <code>food-other</code>, <code>soft-drinks</code>, <code>alcohol</code>, <code>household</code>, <code>personal-care</code>, <code>baby</code>, <code>pet</code>, <code>other</code>.</li>
 </ul>
 
 <h2 id="cite">Cite</h2>
 <p>Yappman Data, AU Online Shelf-Price Index, CC BY 4.0, vintage [week], https://data.yappman.com/au-shelf-price-index/.</p>
-<p>Product-level shelf prices from Aldi Australia can be read on demand with the <a href="https://apify.com/yappman/au-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=au-shelf-price-index-data-dictionary&amp;fpr=wy5pu7" rel="sponsored">Australia Supermarket Price Scraper</a>, a pay-per-event Actor on the Apify Store (Coles and Woolworths are read only on runs started by the Actor owner&rsquo;s account).</p>
+<p>Product-level shelf prices from Aldi Australia and Woolworths can be read on demand with the <a href="https://apify.com/yappman/au-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=au-shelf-price-index-data-dictionary&amp;fpr=wy5pu7" rel="sponsored">Australia Supermarket Price Scraper</a>, a pay-per-event Actor on the Apify Store (Woolworths can be added in the run input; Coles is not available at the moment).</p>
 </main>
 <!-- site:footer -->
 <footer class="site-footer">

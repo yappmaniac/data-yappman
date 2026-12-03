@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AU Online Shelf-Price Index: how it is measured — Yappman Data</title>
-<meta name="description" content="How the AU Online Shelf-Price Index is built: matched products at Coles, Woolworths and Aldi Australia, a like-for-like Jevons headline, the ratio-3 rule, Coles coverage, cadence and changelog.">
+<meta name="description" content="How the AU Online Shelf-Price Index is built: matched products at Woolworths and Aldi Australia, a like-for-like Jevons headline, the ratio-3 rule, coverage, cadence and changelog.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yappman Data">
 <meta property="og:title" content="AU Online Shelf-Price Index: how it is measured — Yappman Data">
-<meta property="og:description" content="How the AU Online Shelf-Price Index is built: matched products at Coles, Woolworths and Aldi Australia, a like-for-like Jevons headline, the ratio-3 rule, Coles coverage, cadence and changelog.">
+<meta property="og:description" content="How the AU Online Shelf-Price Index is built: matched products at Woolworths and Aldi Australia, a like-for-like Jevons headline, the ratio-3 rule, coverage, cadence and changelog.">
 <meta property="og:url" content="https://data.yappman.com/au-shelf-price-index/method/">
 <meta property="og:image" content="https://data.yappman.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,47 +45,46 @@
 <p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
 <h2 id="measures">What it measures</h2>
 <div class="box notice">
-  <p>The index follows the posted online shelf prices of the same products at Coles, Woolworths and Aldi Australia from one week to the next. Prices are in Australian dollars (AUD). It is not what shoppers paid, it is not the ABS Consumer Price Index (CPI), it is not weighted by market share, and it is not a forecast. The price used is the shelf price shown to every visitor, including promotions that need no card.</p>
-  <p>Coles is a partial slice, not the whole Coles range. Read <a href="#coverage">Coverage and limits</a> before quoting a figure.</p>
+  <p>The index follows the posted online shelf prices of the same products at Woolworths and Aldi Australia from one week to the next. Prices are in Australian dollars (AUD). It is not what shoppers paid, it is not the ABS Consumer Price Index (CPI), it is not weighted by market share, and it is not a forecast. The price used is the shelf price shown to every visitor, including promotions that need no card.</p>
+  <p>The index covers the products we read at two shops, not their whole range. Read <a href="#coverage">Coverage and limits</a> before quoting a figure.</p>
 </div>
 
 
 <h2 id="method">Method</h2>
 <p>Each week's snapshots are compared with the week before. Snapshots are taken on Wednesdays, and weeks are ISO weeks. A product is matched by the retailer's own product id, and only products present in both weeks with a price in both are used. For each retailer and each broad product class, the weekly change is the geometric mean (a Jevons index) of the products' price ratios: equal weight to each product within a retailer-class cell, equal weight to each retailer, no spending weights.</p>
-<p>The weekly changes are chained from a base of 100 in 2026-W41. A price that multiplies by 3 or more in one week (a rise of 200% or more), or falls to a third or less (a fall of 66.7% or more), is treated as a probable pricing error, or the correction of one, and left out of the index. When a product's pack size changes between the two weeks, the change in its price per unit is used; from 2026-W44 large moves of that kind are counted and reported, but are not yet excluded by the check for probable pricing errors. If the price per unit cannot be worked out, the product is left out that week. A pack size missing in one of the two weeks is treated as unknown, not as a change (from 2026-W43). From 2026-W44, in that case the price per unit is compared when both weeks give one in the same measure, and it goes through the same check for probable pricing errors as the shelf price; otherwise the shelf price is compared, as it is when neither week gives a pack size. 2026-W43 was published under the first rule alone; no product in it was affected by the change. A cell (one retailer and class) with fewer than 20 used products that week keeps last week's level. Its status is <code>carried</code>, or <code>insufficient</code> when it has no used products at all.</p>
+<p>The weekly changes are chained from a base of 100 in 2026-W47 (the earlier series: 2026-W41). A price that multiplies by 3 or more in one week (a rise of 200% or more), or falls to a third or less (a fall of 66.7% or more), is treated as a probable pricing error, or the correction of one, and left out of the index. When a product's pack size changes between the two weeks, the change in its price per unit is used; from 2026-W44 large moves of that kind are counted and reported, but are not yet excluded by the check for probable pricing errors. If the price per unit cannot be worked out, the product is left out that week. A pack size missing in one of the two weeks is treated as unknown, not as a change (from 2026-W43). From 2026-W44, in that case the price per unit is compared when both weeks give one in the same measure, and it goes through the same check for probable pricing errors as the shelf price; otherwise the shelf price is compared, as it is when neither week gives a pack size. 2026-W43 was published under the first rule alone; no product in it was affected by the change. A cell (one retailer and class) with fewer than 20 used products that week keeps last week's level. Its status is <code>carried</code>, or <code>insufficient</code> when it has no used products at all.</p>
 <p>Classes come from keyword rules on the retailer's category names and product names, so they are approximate. There are 16 classes, the same as in the UK index. Products that match no rule fall in the class <code>other</code>, and the share of each retailer's products in <code>other</code> is checked every week. The rules are identified in each vintage's meta by <code>classRulesVersion</code>.</p>
 
 <h3>The headline</h3>
-<p>The headline is like-for-like, so that Coles, which is a partial slice, is compared with Woolworths and Aldi over the same kinds of product.</p>
+<p>The headline is like-for-like, so that Woolworths and Aldi are compared over the same kinds of product.</p>
 <ol>
-  <li>Each week, the headline covers only the classes where Coles has at least 20 used products that week. The class <code>other</code> is never one of them.</li>
+  <li>Each week, the headline covers only the classes where both Woolworths and Aldi Australia have at least 20 used products that week. The class <code>other</code> is never one of them.</li>
   <li>Each retailer gets a like-for-like figure over its own products in those classes.</li>
-  <li>The headline is the equal-weight geometric mean of the three retailers' like-for-like figures.</li>
+  <li>The headline is the equal-weight geometric mean of the two retailers' like-for-like figures.</li>
 </ol>
 <p>The classes used are listed in each vintage's meta (<code>headlineClasses</code>) and can differ from week to week. Each retailer's figure over all its matched products is published beside the like-for-like figure. The all-retailer figure over all products is not published.</p>
-<p>A vintage is published only if Coles, Woolworths and Aldi all have valid snapshots in both weeks, and the headline covers at least 4 classes. A Woolworths or Aldi snapshot part must hold at least 80% of the same part's products the week before. If any of this fails, the vintage is not published. It waits for a rerun or for the next Monday. Nothing is ever imputed.</p>
+<p>A vintage is published only if Woolworths and Aldi both have valid snapshots in both weeks, and the headline covers at least 4 classes. A Woolworths or Aldi snapshot part must hold at least 80% of the same part's products the week before. If any of this fails, the vintage is not published. It waits for a rerun or for the next Monday. Nothing is ever imputed.</p>
 
 
 <h2 id="coverage">Coverage and limits</h2>
 <p>Only what the retailers show online is covered. A product relaunched under a new identifier drops out of the match, so its price change is missed. A product whose pack size is missing in one of the two weeks, and whose price per unit cannot be compared, is compared on its shelf price, so a smaller pack at the same price that week is missed. Retailers round the price per unit they show, so a comparison on it carries a small error either way. When a retailer's snapshot covers far fewer products than the week before, the release says so.</p>
 <ul>
-  <li><strong>Coles is a staples-first partial.</strong> Coles is read from its listing pages only, in priority order (dairy, eggs and fridge; bakery; meat and seafood; fruit and vegetables; pantry; then the rest), until Coles' per-session limit of about 80 requests. In 2026-W41 that was about 21% of the products in the Coles lists. The Coles figure is a figure for those staples, not for Coles overall. A Coles run counts only if it stopped at that limit (60 or more requests) and holds at least 90% of the products its plan expects (3,513 and 3,506 for the two runs). The Coles coverage of each week is in the meta (<code>colesProducts</code>, <code>colesRangeSharePct</code>, <code>colesRequests</code>).</li>
-  <li><strong>The Coles slice is promotion-heavy.</strong> In 2026-W41, 18% of its rows had a was-price and 24% had promotion text. The Coles figure therefore moves with weekly specials.</li>
-  <li><strong>Reference locations.</strong> Coles is read at store 7674, Aldi at service point G452, and Woolworths usually at store 1101; the store read is recorded on every row. Prices in other stores, formats, regions and channels may differ.</li>
+  <li><strong>Coles was a staples-first partial, and is no longer in the index.</strong> The series from 2026-W41 to 2026-W46 included Coles, read from its listing pages in priority order until its per-session limit; in 2026-W41 that was about 21% of the products in the Coles lists. Those vintages stay published as they were, and the Coles figures in them are not continued. The new series, from 2026-W47, covers Woolworths and Aldi Australia only.</li>
+  <li><strong>Reference locations.</strong> Aldi is read at service point G452 and Woolworths at store 1101; the store read is recorded on every row. Prices in other stores, formats, regions and channels may differ.</li>
   <li><strong>Woolworths and Aldi</strong> are measured on their whole collected range.</li>
   <li><strong>Woolworths</strong> is read for store 1101. A part of its snapshot counts only if every row is from that store; otherwise the part, and with it Woolworths for that week, is left out.</li>
   <li><strong>Aldi</strong> is its regular range only. Special Buys are never in the index, and neither are Aldi's promotional and curated groups.</li>
-  <li>In 2026-W42 the share of products in the class <code>other</code> was 0.1% at Coles and 0.0% at Woolworths and Aldi.</li>
-  <li>Class rows can rest on fewer than three retailers, because Coles has cells only in the classes its slice reaches. The row's matched count and status show it.</li>
+  <li>In 2026-W48 the share of products in the class <code>other</code> was 0.0% at Woolworths and at Aldi Australia.</li>
+  <li>A class row carries a figure only when both shops have at least 20 used products in that class that week; otherwise the row is empty, with status <code>insufficient</code>. In 2026-W48, 11 of the 15 classes had a figure.</li>
   <li><strong>Promotions move the index.</strong> The index follows posted shelf prices, so a promotion that starts or ends moves it. In 2026-W42, Personal care rose 5.3% on the shelf, most of it at Woolworths, because a half-price offer on vitamins and sports nutrition in the base week (2026-W41) ended in W42. Measured on regular prices (the was-price where one is shown, in both weeks), the class was about flat.</li>
   <li>The index is not a CPI, not prices paid, not market-share weighted and not a forecast.</li>
   <li>Barcode coverage, completeness and canary run success for the AU scraper are on the <a href="/data-quality/#au-grocery">data quality page</a>; how the data is collected is in the <a href="/methodology/">methodology</a>, and a short recording is on the <a href="/demos/">demos page</a>.</li>
-  <li>Product-level shelf prices from Aldi Australia can be read on demand with the <a href="https://apify.com/yappman/au-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=au-shelf-price-index-method&amp;fpr=wy5pu7" rel="sponsored">Australia Supermarket Price Scraper</a>, a pay-per-event Actor on the Apify Store (Coles and Woolworths are read only on runs started by the Actor owner&rsquo;s account).</li>
+  <li>Product-level shelf prices from Aldi Australia and Woolworths can be read on demand with the <a href="https://apify.com/yappman/au-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=au-shelf-price-index-method&amp;fpr=wy5pu7" rel="sponsored">Australia Supermarket Price Scraper</a>, a pay-per-event Actor on the Apify Store (Woolworths can be added in the run input; Coles is not available at the moment).</li>
 </ul>
 
 
 <h2 id="release">Release and cadence</h2>
-<p>The index is normally published on a Monday, after the Wednesday snapshot and the days in which a failed snapshot part can be rerun. A vintage is held if the checks described in the method fail. The first vintage was published on Thursday 15 October 2026: it added the base vintage 2026-W41 (level 100) and the first change week 2026-W42 together. Each week is added to the public dataset <code>au-shelf-price-index</code> as a vintage. Published index values are not revised except to correct an error. A correction is published as a new, clearly marked revision. The dataset's general access is "Anyone with ID can read". The licence is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>The index is normally published on a Monday, after the Wednesday snapshot and the days in which a failed snapshot part can be rerun. A vintage is held if the checks described in the method fail. The first vintage was published on Thursday 15 October 2026: it added the base vintage 2026-W41 (level 100) and the first change week 2026-W42 together. The new series (2026-W47 base and 2026-W48) was published together on PUBLISH-DATE. Each week is added to the public dataset <code>au-shelf-price-index</code> as a vintage. Published index values are not revised except to correct an error. A correction is published as a new, clearly marked revision. The dataset's general access is "Anyone with ID can read". The licence is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Download the full series: <a href="https://api.apify.com/v2/datasets/FvrQZaMOARuesHgPp/items?format=csv&amp;clean=true&amp;attachment=true">CSV</a> or <a href="https://api.apify.com/v2/datasets/FvrQZaMOARuesHgPp/items?format=json&amp;clean=true">JSON</a>.</p>
 
 <h2 id="changelog">Changelog</h2>
@@ -93,6 +92,7 @@
   <li><strong>15 October 2026:</strong> first vintage: the base 2026-W41 (every level 100, status <code>base</code>) and the first change week 2026-W42, published together.</li>
   <li><strong>2026-W42:</strong> a dated note on Personal care and promotions is on the <a href="/au-shelf-price-index/#note-w42">index page</a>. The published values stay.</li>
   <li><strong>2026-W43:</strong> a dated note on Woolworths Personal care and the promotion cycle is on the <a href="/au-shelf-price-index/#note-w43">index page</a>. The published values stay.</li>
+  <li><strong>PUBLISH-DATE:</strong> new series. From 2026-W47 the index covers Woolworths and Aldi Australia; Coles is no longer collected. The base is 2026-W47 (every level 100) and 2026-W48 is the first change week; the two were published together, later than their normal Mondays. In 2026-W47 Woolworths was read on Thursday 19 November, not Wednesday. The series from 2026-W41 to 2026-W46 stays published and is closed; the two are not comparable. The four-week change is empty until 2026-W51. See the <a href="/notices/">notice</a>.</li>
 </ul>
 <p>Announced changes are posted on the <a href="/notices/">notices page</a> before they ship.</p>
 
