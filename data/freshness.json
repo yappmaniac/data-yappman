@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "note": "The date is the day each weekly index published its latest week. Weekly series, not real time. A published week can rest on incomplete retailer data; see https://data.yappman.com/notices/.",
-  "latestPublishedAt": "2026-12-03",
+  "latestPublishedAt": "2026-12-04",
   "datasets": [
     {
       "dataset": "uk-shelf-price-index",
       "title": "UK Online Shelf-Price Index",
-      "isoWeek": "2026-W47",
-      "publishedAt": "2026-11-23",
+      "isoWeek": "2026-W48",
+      "publishedAt": "2026-12-04",
       "page": "https://data.yappman.com/shelf-price-index/",
       "files": [
         "https://data.yappman.com/data/uk-shelf-price-index.csv",

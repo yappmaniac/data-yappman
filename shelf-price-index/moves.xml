@@ -5,9 +5,17 @@
   <subtitle>The headline change and the largest category rises and falls each published week. Shelf prices only; not CPI.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://data.yappman.com/shelf-price-index/moves.xml"/>
   <link rel="alternate" type="text/html" href="https://data.yappman.com/shelf-price-index/"/>
-  <updated>2026-11-23T11:12:48Z</updated>
+  <updated>2026-12-04T15:30:19Z</updated>
   <author><name>Yappman Data</name><uri>https://data.yappman.com/</uri></author>
   <rights>CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Cite as Yappman Data, UK Online Shelf-Price Index.</rights>
+  <entry>
+    <id>tag:data.yappman.com,2026:uk-shelf-price-index/2026-W48</id>
+    <title>UK shelf prices, 2026-W48: headline -0.10% on the week</title>
+    <link rel="alternate" type="text/html" href="https://data.yappman.com/shelf-price-index/"/>
+    <published>2026-12-04T15:30:19Z</published>
+    <updated>2026-12-04T15:30:19Z</updated>
+    <content type="html">&lt;p&gt;UK Online Shelf-Price Index, week 2026-W48: headline level 99.5 (base 100 at 2026-W42), -0.10% on the week before.&lt;/p&gt;&lt;p&gt;Largest category rises (categories with at least 100 matched products): other +0.73% (2,051 matched products); oils fats +0.25% (318 matched products); bread cereals +0.17% (7,632 matched products).&lt;/p&gt;&lt;p&gt;Largest category falls: pet -0.48% (2,685 matched products); alcohol -0.28% (5,411 matched products); food other -0.24% (15,124 matched products).&lt;/p&gt;&lt;p&gt;Levels from different base weeks are not comparable: the series restarted at week 42, and earlier entries use an earlier base. Shelf prices only; not CPI and not a measure of prices paid. Source: Yappman Data, UK Online Shelf-Price Index, CC BY 4.0, vintage 2026-W48, https://data.yappman.com/shelf-price-index/&lt;/p&gt;</content>
+  </entry>
   <entry>
     <id>tag:data.yappman.com,2026:uk-shelf-price-index/2026-W47</id>
     <title>UK shelf prices, 2026-W47: headline -0.01% on the week</title>

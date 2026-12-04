@@ -5,20 +5,20 @@
   "datasets": [
     {
       "id": "uk-shelf-price-index",
-      "latestVintage": "2026-W47",
-      "publishedAt": "2026-11-23",
-      "vintages": 8,
-      "rows": 720,
+      "latestVintage": "2026-W48",
+      "publishedAt": "2026-12-04",
+      "vintages": 9,
+      "rows": 810,
       "files": [
         {
           "path": "/data/v1/uk-shelf-price-index.csv",
-          "bytes": 72563,
-          "sha256": "77739339fafa839fd91293a94cb4799e988728d4338b1d9f54506c31907710f2"
+          "bytes": 82442,
+          "sha256": "371a6784a635f402c53600d8994ec3d14ac57a5e15d55be7852f7292574a7825"
         },
         {
           "path": "/data/v1/uk-shelf-price-index.json",
-          "bytes": 207472,
-          "sha256": "be4da5d8a6d7702a665a0653daafa21c3e0b4dfcc51c066b67f0fe59998551dd"
+          "bytes": 236628,
+          "sha256": "411b130450a47d0985aea8c68315004ebed042a2503d1b12113a11fc385e6c4b"
         }
       ],
       "page": "https://data.yappman.com/shelf-price-index/"
