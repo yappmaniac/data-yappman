@@ -22,7 +22,8 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const longDate = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new Error(`bad date "${d}"`); const [y, m, dd] = d.split("-").map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
 // Words the page, its script and its styles must never contain (the terms review, section 2.3).
 const BANNED = [/cheapest/i, /\bbest\b/i, /\bsav(e|es|ing|ings)\b/i, /\blive\b/i, /real-time/i, /\bofficial\b/i, /\baccurate\b/i, /guarantee/i, /public data/i, /publicly available/i,
-  /\bpermitted\b/i, /\ballowed\b/i, /\bcompliant\b/i, /\blicensed\b/i, /with permission/i, /robots/i, /\bpartner/i, /coming soon/i, /\bcoming\b/i, /CC BY/i, /creative commons/i];
+  /\bpermitted\b/i, /\ballowed\b/i, /\bcompliant\b/i, /\blicensed\b/i, /with permission/i, /robots/i, /\bpartner/i, /coming soon/i, /\bcoming\b/i, /CC BY/i, /creative commons/i,
+  /beats?/i, /price match/i, /bargain/i, /lowest prices?s+(overall|guaranteed|anywhere)/i];
 
 // The shops shown: the list's shops less any named in removedShops (one line in the list file takes a shop off the page).
 const SHOP_NAMES = { aldi: "Aldi", asda: "Asda", sainsburys: "Sainsbury's", tesco: "Tesco" };
@@ -89,6 +90,7 @@ ${noscriptList(list)}</div></noscript>
 ${list.statements && list.statements.storeSetting ? `<p><strong>Where.</strong> ${where}</p>
 ` : ""}
 <p><strong>When.</strong> ${list.statements && list.statements.dailyRead ? "Prices are read once a day, early morning UK time. Every price shows the date it was read. " : ""}Shops change prices during the day. The shop&rsquo;s own price at the till or checkout is the one that counts.</p>
+<p><strong>Comparing with your usual shop.</strong> Your total covers the items your shop prices. Another shop is compared only on the items both shops price, and the number left out is shown. A shop is named as cheaper only if it prices every item your shop prices, for your list on the date shown. Items may be the same product or each shop&rsquo;s comparable own-label.</p>
 <p><strong>Sizes.</strong> Same-product packs are within 3% in size. Comparable own-label packs are the same stated size; where a size differs the cell says so and is left out of totals unless you choose to include it.</p>
 <p><strong>Changes.</strong> If a product disappears we show &ldquo;no matching product&rdquo; until a person picks a replacement; replacements and corrections are listed with dates below. Corrections so far: none.</p>
 <p><strong>Who we are and how this is paid for.</strong> We are Yappman Data; the company name, number and registered office are in the footer of every page, and our email address is info@yappman.com. The page is free. No shop pays us or supplies us, and there are no shop affiliate links here. We sell data tools and data licences, described on the <a href="/licences/">licences page</a>; one of them, <a href="https://apify.com/yappman/uk-supermarket-price-scraper" target="_blank" rel="noopener">UK Supermarket &amp; Grocery Prices</a> on the Apify Store, prices a shopping list at the same four shops.</p>

@@ -173,6 +173,9 @@ test("the page text, script and styles contain none of the banned words", () => 
   const css = fs.readFileSync(path.join(ROOT, "assets/basket.css"), "utf8");
   for (const [what, text] of [["page", html], ["script strings", js]]) for (const re of pageBuilder.BANNED) assert.doesNotMatch(text, re, `${what} contains ${re}`);
   assert.doesNotMatch(css, /@import|url\(/);
+  // the 17 Nov phrasing must not return in the script strings either, and "cheaper" appears only in the named headline
+  assert.doesNotMatch(js, /the shop shows|from each shop's website|each shop's website|shows everyone/i);
+  assert.doesNotMatch(js.replace(/Cheaper elsewhere:|cheaper-elsewhere line/g, ""), /cheaper/i);
 });
 
 test("the builder refuses text with a banned word, and --check finds a stale page", () => {

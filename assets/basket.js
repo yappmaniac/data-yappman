@@ -256,9 +256,9 @@
     $('bk-head').textContent = 'Pick items from our list of ' + n + ' and see each shop\'s total. Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. Today ' +
       c[k] + ' items are priced at ' + B.allWord(k) + ' shops' + (fewer.length ? ', ' + fewer.join(' and ') : '') + (c[1] ? ' (and ' + c[1] + ' at one shop only, which cannot be compared)' : '') + '. This is ' + W[k] + ' shops and ' + n + ' items, not the whole market and not everything a shop sells.';
     var fr = B.freshness(p, Date.now());
-    if ($('bk-fresh')) $('bk-fresh').textContent = fr.map(function (f) { return f.text; }).join(' ');
+    if ($('bk-fresh')) $('bk-fresh').textContent = p.asOf ? fr.map(function (f) { return f.text; }).join(' ') : 'All shops: prices read ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '.';
     var old = fr.filter(function (f) { return f.stale; });
-    if (old.length) { $('bk-stale').hidden = false; $('bk-stale').textContent = 'Prices at ' + B.joinNames(old.map(function (f) { return N[f.shop]; })) + ' were read more than two days ago and may be out of date. Comparisons that use them are not shown.'; }
+    if (old.length) { $('bk-stale').hidden = false; $('bk-stale').textContent = 'Prices at ' + B.joinNames(old.map(function (f) { return N[f.shop]; })) + ' were read more than two days ago and may be out of date. The cheaper-elsewhere line, the split-shop line and the lowest-total mark are not shown.'; }
     else $('bk-stale').hidden = true;
   }
 
@@ -340,8 +340,8 @@
       box.appendChild(el('p', ms.length === 2 ? r.memberNotUsed.tesco + ' of your items showed a lower Clubcard Price and ' + r.memberNotUsed.sainsburys + ' a lower Nectar Price. They are not in these totals.'
         : r.memberNotUsed[ms[0]] + ' of your items showed a lower ' + B.SCHEME[ms[0]] + '. They are not in these totals.', 'meta'));
     }
-    box.appendChild(el('p', 'These are shelf prices as shown on each shop\'s website without signing in' + (opts.schemes.tesco || opts.schemes.sainsburys ? ', with the member price the shop shows where you have ticked its card box' : '') +
-      '. They may differ in store, by postcode, for delivery or click and collect. Offers and multibuys are not applied. This is not shopping or financial advice. We are not affiliated with, endorsed by or supplied by any of the shops. Corrections or removal: info@yappman.com.', 'meta'));
+    box.appendChild(el('p', 'These are regular shelf prices as read without signing in and without a loyalty card' + (opts.schemes.tesco || opts.schemes.sainsburys ? ', with the member price where one was shown without signing in and you have ticked that card\'s box' : '') +
+      '. Asda and Aldi prices are read for one fixed store or service area. Prices may differ in store, by postcode, and for delivery or click and collect. Offers and multibuys are not applied. This is not shopping or financial advice. We are not affiliated with, endorsed by or supplied by any of the shops, and we do not have their permission. Corrections or removal: info@yappman.com.', 'meta'));
   }
 
   // Change one quantity (0 removes the line). A key means a button was used: the list is redrawn and focus returns to that button if it still exists.
@@ -360,11 +360,12 @@
     if (c.kind !== 'ok') return;
     var mine = N[c.shop], h = c.head;
     box.appendChild(el('p', 'Your shop, ' + mine + ': ' + B.fmt(c.yourTotal) + ' for the ' + c.yourPriced + ' of your ' + c.of + ' items it prices.', 'bk-mark'));
-    var line;
-    if (h.kind === 'cheaper') line = 'Cheaper elsewhere: ' + B.joinNames(h.shops.map(function (s) { return N[s]; })) + ' ' + (h.shops.length > 1 ? 'each price' : 'prices') + ' the same ' + h.items + ' items at ' + B.fmt(h.theirs) + ', ' + B.fmt(h.diff) + ' less than ' + mine + ', for this list on ' + date + '. Basis: ' + basis + '.';
+    var line, sp = { s: 0, o: 0 }; c.lines.forEach(function (l) { if (l.mine) sp[l.item.kind] = (sp[l.item.kind] || 0) + 1; });
+    if (h.kind === 'cheaper') line = 'Cheaper elsewhere: ' + B.joinNames(h.shops.map(function (s) { return N[s]; })) + ' ' + (h.shops.length > 1 ? 'each price' : 'prices') + ' all ' + h.items + ' of those items at ' + B.fmt(h.theirs) + ', ' + B.fmt(h.diff) + ' less than ' + mine + ', for this list on ' + date + '. Basis: ' + basis + '. Your list: ' + sp.s + ' same product, ' + sp.o + ' comparable own-label.';
     else if (h.kind === 'none') line = 'No other shop that prices all of these ' + c.yourPriced + ' items has a lower total than ' + mine + ' on ' + date + '.';
     else if (h.kind === 'stale') line = 'The comparison is not shown because the prices at ' + mine + ' are more than two days old.';
     else if (h.kind === 'noyours') line = mine + ' has no counted price for any item on your list, so there is nothing to compare.';
+    else if (S.some(function (s) { return s !== c.shop && c.others[s].complete && c.others[s].stale; })) line = 'The only shops that price all of these items have prices more than two days old, so no comparison is shown.';
     else line = 'Not enough overlap to compare: no other shop prices every one of the items ' + mine + ' prices.';
     box.appendChild(el('p', line, 'bk-mark'));
     var tb = el('table'), hr = el('tr');
@@ -374,15 +375,16 @@
       var o = c.others[s], tr = el('tr');
       tr.appendChild(el('td', N[s] + (o.stale ? ' (may be out of date)' : '')));
       tr.appendChild(el('td', String(o.overlap))); tr.appendChild(el('td', String(o.notCompared)));
-      tr.appendChild(el('td', o.overlap ? B.fmt(o.ours) : 'none')); tr.appendChild(el('td', o.overlap ? B.fmt(o.theirs) : 'none'));
-      tr.appendChild(el('td', !o.overlap ? 'none' : o.diff > 0 ? N[s] + ' ' + B.fmt(o.diff) + ' less' : o.diff < 0 ? N[s] + ' ' + B.fmt(-o.diff) + ' more' : 'same'));
+      var hide = o.stale || h.kind === 'stale';
+      tr.appendChild(el('td', hide ? 'not shown' : o.overlap ? B.fmt(o.ours) : 'none')); tr.appendChild(el('td', hide ? 'not shown' : o.overlap ? B.fmt(o.theirs) : 'none'));
+      tr.appendChild(el('td', hide ? 'not shown' : !o.overlap ? 'none' : o.diff > 0 ? N[s] + ' ' + B.fmt(o.diff) + ' less' : o.diff < 0 ? N[s] + ' ' + B.fmt(-o.diff) + ' more' : 'same'));
       tb.appendChild(tr);
     });
     var w = el('div', null, 'table-wrap'); w.appendChild(tb); box.appendChild(w);
-    if (c.mix) box.appendChild(el('p', (c.mix.shops.length > 1 ? 'If you split your shop across ' + c.mix.shops.length + ' shops (each item where its price is lowest): ' : 'Buying every item where its price is lowest means only ' + N[c.mix.shops[0]] + ': ') + B.fmt(c.mix.total) + (c.mix.diff > 0 ? ', ' + B.fmt(c.mix.diff) + ' less than ' + mine + ' on the same items' : ', no lower than ' + mine) + '. This is not the headline: it means several trips or orders.', 'meta'));
+    if (c.mix) box.appendChild(el('p', (c.mix.shops.length > 1 ? 'If you split your shop across ' + c.mix.shops.length + ' shops (each item where its price is lowest): ' + B.fmt(c.mix.total) + (c.mix.diff > 0 ? ', ' + B.fmt(c.mix.diff) + ' less than ' + mine + ' on the same items' : ', no lower than ' + mine) + '. This is not the headline: it means more than one trip or order.' : 'Each of these items has its lowest price at ' + N[c.mix.shops[0]] + ': ' + B.fmt(c.mix.total) + (c.mix.diff > 0 ? ', ' + B.fmt(c.mix.diff) + ' less than ' + mine + ' on the same items' : '') + '.'), 'meta'));
     // one row per line: your price, the lowest priced shop, notes
     var lt = el('table'), lh = el('tr');
-    ['Item', 'How many', mine + ' price', 'Lowest price', 'Notes'].forEach(function (t) { lh.appendChild(el('th', t)); }); lt.appendChild(lh);
+    ['Item', 'How many', mine + ' price', 'Lowest price among these shops', 'Notes'].forEach(function (t) { lh.appendChild(el('th', t)); }); lt.appendChild(lh);
     c.lines.forEach(function (l) {
       var tr = el('tr'), ci = l.cells[c.shop];
       tr.appendChild(el('td', l.item.name));
@@ -392,7 +394,7 @@
       var rm = mk('Remove', function () { setQty(l.item.n, 0, 'r' + l.item.n); }, 'r' + l.item.n); rm.setAttribute('aria-label', 'Remove: ' + l.item.name);
       qd.appendChild(minus); qd.appendChild(el('span', ' ' + l.qty + ' ')); qd.appendChild(plus); qd.appendChild(rm); tr.appendChild(qd);
       tr.appendChild(el('td', l.mine ? B.fmt(ci.price) : (ci.state === 'none' ? ci.text : 'Not counted at ' + mine + '.')));
-      tr.appendChild(el('td', l.low ? B.fmt(l.low.price) + ' at ' + B.joinNames(l.low.shops.map(function (s) { return N[s]; })) + (l.mine && l.low.shops.indexOf(c.shop) >= 0 ? ' (your shop is lowest or tied)' : '') : 'no shop has a counted price'));
+      tr.appendChild(el('td', l.low ? B.fmt(l.low.price) + ' at ' + B.joinNames(l.low.shops.map(function (s) { return N[s]; })) + (l.priced.length === 1 ? ' (the only shop with a counted price)' : l.mine && l.low.shops.indexOf(c.shop) >= 0 ? ' (your shop is lowest or tied)' : '') : 'no shop has a counted price'));
       var notes = []; S.forEach(function (s) { var x = l.cells[s]; if (x.state === 'priced' && (s === c.shop || (l.low && l.low.shops.indexOf(s) >= 0))) x.note.forEach(function (t) { notes.push(N[s] + ': ' + t); }); });
       tr.appendChild(el('td', notes.join(' ') || '', 'meta'));
       lt.appendChild(tr);
