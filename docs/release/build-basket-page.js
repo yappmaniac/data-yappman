@@ -38,6 +38,14 @@ function shopsOf(list) {
   return { shown, removed: all.filter(s => removed.includes(s)), names: shown.map(s => SHOP_NAMES[s]), out: ["Morrisons", ...removed.map(s => SHOP_NAMES[s])].sort() };
 }
 
+// The items by group, names only: what a visitor with JavaScript switched off can read. No prices (they change daily and are not in the HTML).
+function noscriptList(list) {
+  return list.groups.map(g => {
+    const items = list.items.filter(it => it.g === g.id);
+    return items.length ? `<h3>${H(g.name)}</h3>\n<ul>${items.map(it => `<li>${H(it.name)}</li>`).join("")}</ul>` : "";
+  }).filter(Boolean).join("\n");
+}
+
 function body(list) {
   const n = list.items.length, checked = longDate(list.checkedOn);
   const sh = shopsOf(list), has = s => sh.shown.includes(s), names = H(join(sh.names)), out = H(join(sh.out)), many = sh.out.length > 1;
@@ -52,9 +60,11 @@ function body(list) {
 </header>
 
 <div id="bk-root">
-<p id="bk-status" role="status">Loading prices&hellip;</p>
-<noscript><p>This page needs JavaScript to show the list and the totals. Nothing is sent anywhere and no cookies are set.</p></noscript>
+<p id="bk-status" role="status"></p>
+<noscript><div class="box notice"><p><strong>This checker needs JavaScript</strong> to show prices and totals. Nothing is sent anywhere and no cookies are set. The daily prices are not part of this page; the items we compare are listed here, and ${H(join(sh.names))} show their own prices on their own websites.</p>
+${noscriptList(list)}</div></noscript>
 <p id="bk-head"></p>
+<p class="meta" id="bk-fresh"></p>
 <div class="box notice" id="bk-stale" hidden></div>
 <p>${names} are listed in alphabetical order; the order is not a ranking. <a href="#how-this-works">How this works</a> explains how we compare and shows every product and size. ${out} ${many ? "are" : "is"} not in this comparison.</p>
 <p class="meta" id="bk-share-note" hidden></p>

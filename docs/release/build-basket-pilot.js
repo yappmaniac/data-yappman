@@ -51,6 +51,7 @@ function build(root, rows, previous) {
   for (const it of list.items) for (const [shop, c] of Object.entries(it.cells)) want.set(`${shop}|${c.id}`, { item: it, shop, cell: c });
   const got = new Map();
   let unknown = 0, from = null, to = null;
+  const shopNewest = {};                                         // newest read time per shop, for the page's per-shop "prices read" label
   for (const r of rows) {
     if (!r || typeof r !== "object" || !SHOPS.includes(r.retailer) || !r.retailerProductId) throw new Error("a row has no valid retailer or product id");
     const t = Date.parse(r.scrapedAt);
@@ -58,6 +59,7 @@ function build(root, rows, previous) {
     if (r.price !== null && r.price !== undefined && !(typeof r.price === "number" && r.price > 0 && r.price < 1000)) throw new Error(`a price is outside 0 to 1000 (${r.retailerProductId})`);
     for (const k of ["loyaltyPrice", "wasPrice"]) if (r[k] !== null && r[k] !== undefined && !(typeof r[k] === "number" && r[k] > 0 && r[k] < 1000)) throw new Error(`${k} is outside 0 to 1000 (${r.retailerProductId})`);
     from = from === null ? t : Math.min(from, t); to = to === null ? t : Math.max(to, t);
+    shopNewest[r.retailer] = Math.max(shopNewest[r.retailer] || 0, t);
     const key = `${r.retailer}|${String(r.retailerProductId)}`;
     if (!want.has(key)) { unknown++; continue; }
     const prev = got.get(key);
@@ -87,7 +89,9 @@ function build(root, rows, previous) {
     if (w.cell.q === "u" && !c.s) c.s = "h";                      // product line unconfirmed: held until a person confirms it
     (cells[w.item.n] = cells[w.item.n] || {})[w.shop] = c;
   }
-  return { schema: 1, listVersion: list.version, readFrom: new Date(from).toISOString().slice(0, 16) + "Z", readTo: new Date(to).toISOString().slice(0, 16) + "Z", rowsRead: rows.length, ignoredOlder, cells };
+  const asOf = {};
+  for (const s of SHOPS) if (shopNewest[s]) asOf[s] = new Date(shopNewest[s]).toISOString().slice(0, 16) + "Z";
+  return { schema: 1, listVersion: list.version, readFrom: new Date(from).toISOString().slice(0, 16) + "Z", readTo: new Date(to).toISOString().slice(0, 16) + "Z", rowsRead: rows.length, ignoredOlder, asOf, cells };
 }
 
 const dump = o => JSON.stringify(o) + "\n";
@@ -101,6 +105,8 @@ function check(root) {
   if (d.schema !== 1) bad.push(`${OUT}: schema must be 1`);
   if (d.listVersion !== list.version) bad.push(`${OUT} was built for list ${d.listVersion}, the list is ${list.version}`);
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(d.readFrom || "") || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(d.readTo || "")) bad.push(`${OUT}: bad read times`);
+  // asOf (per-shop read time) is optional: files built before it existed do not have it and the page falls back to readTo.
+  if (d.asOf !== undefined) for (const [s, t] of Object.entries(d.asOf)) if (!SHOPS.includes(s) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(t) || t > d.readTo || t < d.readFrom) bad.push(`${OUT}: bad asOf for ${s}`);
   const ok = new Set(["x", "h", "n"]);
   for (const it of list.items) for (const shop of Object.keys(it.cells)) {
     const c = d.cells && d.cells[it.n] && d.cells[it.n][shop];

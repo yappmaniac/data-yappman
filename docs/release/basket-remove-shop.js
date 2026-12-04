@@ -61,6 +61,7 @@ function plan(root, shop, restore) {
       if (o[shop]) { delete o[shop]; cells++; }
       if (!Object.keys(o).length) delete d.cells[n];               // as the builder writes it: an item with no cell has no entry
     }
+    if (d.asOf) delete d.asOf[shop];                               // the shop's read time goes with its prices
     files.set(pilot.OUT, pilot.dump(d));
   }
   return { files, before, after, entries, cells, changed: newListText !== listText || (files.has(pilot.OUT) && files.get(pilot.OUT) !== fs.readFileSync(dataPath, "utf8").replace(/\r\n/g, "\n")) };

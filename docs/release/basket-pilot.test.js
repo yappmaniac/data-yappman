@@ -272,10 +272,10 @@ test("the share link round-trips, is 3 characters per item, ignores unknown ids,
   const h = B.encodeShare(picks, o);
   assert.strictEqual(h.length, "#v1.".length + 9 + "~101".length);
   const d = B.decodeShare(h, LIST);
-  assert.deepStrictEqual(d.picks, picks); assert.deepStrictEqual(d.opts, { schemes: { tesco: true, sainsburys: false }, includeDiff: true });
+  assert.deepStrictEqual(d.picks, picks); assert.deepStrictEqual(d.opts, { shop: null, schemes: { tesco: true, sainsburys: false }, includeDiff: true });
   const withUnknown = B.decodeShare("#v1.0010zz1~000".slice(0, 0) + "#v1." + "001" + "0z1" + "091~000", LIST);
   assert.deepStrictEqual(withUnknown.picks, { 0: 1 }); assert.strictEqual(withUnknown.unknown, 1); assert.strictEqual(withUnknown.retired, 1);
-  for (const bad of ["", "#", "#v2.001~000", "#v1.00~000", "#v1.001~00", "#v1.001~002", "#v1.0021~000".slice(0, 12) + "x"]) assert.strictEqual(B.decodeShare(bad, LIST), null, bad);
+  for (const bad of ["", "#", "#v2.001~000", "#v2.9001~000", "#v2.0001~00", "#v1.00~000", "#v1.001~00", "#v1.001~002", "#v1.0021~000".slice(0, 12) + "x"]) assert.strictEqual(B.decodeShare(bad, LIST), null, bad);
   assert.ok(B.encodeShare(Object.fromEntries(Array.from({ length: 100 }, (_, i) => [i, 3])), opts()).length < 320);   // 100 items
 });
 
