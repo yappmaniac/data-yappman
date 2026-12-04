@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
 """One-off: turn the Basket session's pinned list (pinned-list-17nov.json) into the compact data/basket-pilot-list.json the page uses.
 
-  python docs/release/make_basket_pilot_list.py PINNED_LIST.json [--out data/basket-pilot-list.json]
+  python docs/release/make_basket_pilot_list.py PINNED_LIST.json [--out data/basket-pilot-list.json] [--version V] [--checked-on D]
 
 The list changes only when a person re-pins an item (the page's method text says so). Item numbers `n` are permanent: never reused or
 renumbered; a new item takes the next number, a retired item keeps its number (list "retired"). Display names are ours: the pinned
 list has only slot ids. No network.
+
+Stage 2 (growth to about 300 items, EAN audit field):
+  numbering   an item whose slot id is already in the file being replaced keeps its number; a new slot takes the next free number
+              (above every number ever used, including retired ones); a slot that is gone is added to "retired" with its number.
+  name        a slot not in NAMES must carry its own display name in the pinned item ("name"): ours, plain, size included.
+  ean         a cell's "ean" (a list of barcodes from the shop's own data) is kept as an audit field when every value is a valid
+              GTIN-13 after normalisation (8, 12, 13 or 14 digits with a leading 0); invalid values are dropped, never guessed. Never kept
+              for Aldi (its data carries none). The page logic does not use it.
+  version     --version and --checked-on default to the values in the file being replaced (else 2026-11-17).
 
 Two entries are never set here: they are carried over from the file being replaced (--out), because a person set them.
   removedShops  a shop taken off the page (docs/release/basket-remove-shop.js). It stays removed, and its product entries are left
@@ -58,6 +67,34 @@ NAMES = {
 }
 
 
+def _gtin13_ok(v):
+    if len(v) != 13 or not (v.isascii() and v.isdigit()):
+        return False
+    t = sum(int(c) * (3 if i % 2 == 0 else 1) for i, c in enumerate(reversed(v[:-1])))
+    return (10 - t % 10) % 10 == int(v[-1])
+
+
+def norm_ean(value):
+    """One barcode to a valid GTIN-13 string, or None (as GroceryPricesActor src/normalise/ean.py)."""
+    d = ''.join(c for c in str(value).strip() if c in '0123456789')
+    if len(d) == 14:
+        if d[0] != '0':
+            return None
+        d = d[1:]
+    elif len(d) in (8, 12):
+        d = d.zfill(13)
+    return d if _gtin13_ok(d) else None
+
+
+def eans(raw):
+    out = []
+    for v in (raw if isinstance(raw, list) else [raw] if raw else []):
+        e = norm_ean(v)
+        if e and e not in out:
+            out.append(e)
+    return out
+
+
 def label(q):
     """(code, extra) from the Basket session's quality text. s same product, o comparable own-label, v value-range own-label,
     d pack size differs (extra = percent), u product line unconfirmed (held, not counted)."""
@@ -79,14 +116,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('pinned')
     ap.add_argument('--out', default='data/basket-pilot-list.json')
+    ap.add_argument('--version')
+    ap.add_argument('--checked-on')
     a = ap.parse_args()
     src = json.load(open(a.pinned, encoding='utf-8'))
     order = {g: i for i, (g, _) in enumerate(GROUPS)}
-    missing = [i['slot'] for i in src if i['slot'] not in NAMES]
+    slots = [i['slot'] for i in src]
+    if len(set(slots)) != len(slots):
+        raise SystemExit('NOTHING WRITTEN. a slot id appears twice in the pinned list')
+    missing = [i['slot'] for i in src if i['slot'] not in NAMES and not i.get('name')]
     if missing:
         raise SystemExit(f'no display name for: {missing}')
+    unknown_groups = sorted({i['category'] for i in src if i['category'] not in order})
+    if unknown_groups:
+        raise SystemExit(f'NOTHING WRITTEN. unknown group: {unknown_groups}')
     # carried over from the file being replaced: a regenerated list must never put a removed shop back
     removed, statements = [], {'storeSetting': True, 'dailyRead': False}
+    old_n, old_retired, old = {}, [], {}
     if os.path.exists(a.out):
         try:
             old = json.load(open(a.out, encoding='utf-8'))
@@ -98,8 +144,22 @@ def main():
         removed = [s for s in SHOPS if s in removed]
         if isinstance(old.get('statements'), dict):
             statements = old['statements']
+        old_n = {i['id']: i['n'] for i in old.get('items', [])}
+        old_retired = list(old.get('retired', []))
+        if len(set(old_n.values())) != len(old_n) or set(old_n.values()) & set(old_retired):
+            raise SystemExit(f'NOTHING WRITTEN. {a.out}: item numbers are not unique')
+    used = list(old_n.values()) + old_retired
+    next_n = max(used) + 1 if used else 0
+    retired = sorted(set(old_retired) | {n for sid, n in old_n.items() if sid not in slots})
+    if not old_n:                        # first build: numbers follow the pinned order, as before
+        old_n = {sid: n for n, sid in enumerate(slots)}
+        next_n = len(slots)
     items = []
-    for n, it in enumerate(src):
+    for it in src:
+        if it['slot'] in old_n:
+            n = old_n[it['slot']]
+        else:
+            n, next_n = next_n, next_n + 1
         cells = {}
         for c in it['cells']:
             if c['shop'] in removed:
@@ -111,14 +171,19 @@ def main():
             if c.get('size_value') and c.get('size_unit') in ('g', 'ml', 'ea'):
                 cell['sz'] = c['size_value']
                 cell['su'] = c['size_unit']
+            e = eans(c.get('ean')) if c['shop'] != 'aldi' else []
+            if e:
+                cell['ean'] = e
             cells[c['shop']] = cell
-        items.append({'n': n, 'id': it['slot'], 'g': it['category'], 'name': NAMES[it['slot']], 'kind': 's' if it['variant'] == 'same product' else 'o', 'cells': cells})
+        items.append({'n': n, 'id': it['slot'], 'g': it['category'], 'name': NAMES.get(it['slot']) or it['name'], 'kind': 's' if it['variant'] == 'same product' else 'o', 'cells': cells})
     items.sort(key=lambda x: (order[x['g']], x['n']))
-    out = {'schema': 1, 'version': '2026-11-17',
+    version = a.version or old.get('version') or '2026-11-17'
+    checked = a.checked_on or old.get('checkedOn') or '2026-11-17'
+    out = {'schema': 1, 'version': version,
            'groups': [{'id': g, 'name': n} for g, n in GROUPS],
            'shops': SHOPS,
-           'checkedOn': '2026-11-17', 'checkedOnSource': 'Orchestrator message 08:15Z 17 Nov 2026: Russell approved the quality read; the record itself was not seen by the Data Website session',
-           'retired': [], 'items': items,
+           'checkedOn': checked, 'checkedOnSource': old.get('checkedOnSource') or 'Orchestrator message 08:15Z 17 Nov 2026: Russell approved the quality read; the record itself was not seen by the Data Website session',
+           'retired': retired, 'items': items,
            'statements': statements,       # page sentences held back until a person confirms them (see build-basket-page.js)
            'removedShops': removed}        # a shop named here is off the page (docs/release/basket-remove-shop.js sets it)
     with open(a.out, 'w', encoding='utf-8', newline='') as f:

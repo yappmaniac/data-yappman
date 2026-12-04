@@ -5,7 +5,7 @@
 //   node docs/release/build-basket-pilot.js --run ROWS.json [--root DIR]    write data/basket-pilot.json (never replaces newer data with older)
 //   node docs/release/build-basket-pilot.js --check [--root DIR]            fail unless the committed file is well formed and matches the list
 //
-// ROWS.json: the array the daily read returns (limit 340; fields retailerProductId, retailer, name, price, loyaltyPrice, wasPrice,
+// ROWS.json: the array the daily read returns (limit CAP, now 1100; fields retailerProductId, retailer, name, price, loyaltyPrice, wasPrice,
 // promotionText, inStock, scrapedAt). The pinned items and products are in data/basket-pilot-list.json (changed only by a person).
 // Fails closed (writes nothing) if: the read is over the cap, a row is malformed, a price is outside 0 to 1000, the rows span more than
 // one UTC day or 3 hours, more than 5% of rows are not in the list, or fewer than 3 of the 4 shops have any row.
@@ -16,12 +16,19 @@ const path = require("path");
 
 const LIST = "data/basket-pilot-list.json";
 const OUT = "data/basket-pilot.json";
-const CAP = 340;
+// The cap on one read. It must equal the collector's own read cap (reviewed with it): about 300 items at four shops is under 1,100 cells.
+const CAP = 1100;
 const SHOPS = ["aldi", "asda", "sainsburys", "tesco"];
 const MEMBER_SHOPS = new Set(["sainsburys", "tesco"]);
 const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const readJson = (root, f) => { try { return JSON.parse(fs.readFileSync(path.join(root, f), "utf8")); } catch (e) { throw new Error(`${f}: cannot be read as JSON (${e.code || e.message})`); } };
 const pence = v => Math.round(v * 100);
+// A barcode kept on a pinned product is an audit field for the person matching: 13 digits with a valid GS1 check digit. Never at Aldi.
+const gtin13 = v => {
+  if (typeof v !== "string" || !/^\d{13}$/.test(v)) return false;
+  let t = 0; for (let i = 0; i < 12; i++) t += Number(v[i]) * (i % 2 === 0 ? 1 : 3);
+  return (10 - (t % 10)) % 10 === Number(v[12]);
+};
 
 function loadList(root) {
   const l = readJson(root, LIST);
@@ -31,6 +38,7 @@ function loadList(root) {
     if (!Number.isInteger(it.n) || ns.has(it.n)) throw new Error(`${LIST}: item numbers must be unique integers (${it.id})`);
     ns.add(it.n);
     for (const [shop, c] of Object.entries(it.cells)) if (!SHOPS.includes(shop) || !c.id || !c.name || !/^[soduv]$/.test(c.q)) throw new Error(`${LIST}: bad cell ${it.id}/${shop}`);
+    for (const [shop, c] of Object.entries(it.cells)) if (c.ean !== undefined && (shop === "aldi" || !Array.isArray(c.ean) || !c.ean.length || new Set(c.ean).size !== c.ean.length || !c.ean.every(gtin13))) throw new Error(`${LIST}: bad ean ${it.id}/${shop}`);
   }
   return l;
 }

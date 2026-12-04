@@ -74,7 +74,7 @@ test("member prices are kept only at the two shops with a scheme and only when b
 test("the builder fails closed and writes nothing on a bad read", () => {
   const bad = (rows, re, prev) => assert.throws(() => prices(rows, prev), re);
   bad([], /empty/); bad("x", /not a list/);
-  bad(Array.from({ length: 341 }, () => fullRows()[0]), /over the cap of 340/);
+  bad(Array.from({ length: 1101 }, () => fullRows()[0]), /over the cap of 1100/);
   bad([...fullRows(), row("tesco", "zzz", "x", 0)], /outside 0 to 1000/);
   bad([...fullRows(), row("tesco", "zzz", "x", 5000)], /outside 0 to 1000/);
   bad([...fullRows(), { retailer: "lidl", retailerProductId: "1", price: 1, scrapedAt: "2026-11-17T08:10:36Z" }], /no valid retailer/);
