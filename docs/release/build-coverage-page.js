@@ -203,7 +203,7 @@ ${matchRows}
 </tbody></table></div>
 
 <h2 id="before">Why there is nothing earlier</h2>
-<p>We began collecting the weekly UK snapshots on ${esc(start)} and the daily basket on ${esc(daily)} (it has no run on 25 September). Nothing was collected before those dates, and we do not estimate or backfill them. The licensed weekly files and the Actor&rsquo;s price history start at ${esc(sfWeek)} (the collection of ${esc(longDate(sf.date))}) for Tesco, Sainsbury&rsquo;s, Asda and Aldi. The earlier weeks we hold are not supplied: ${whyFiles}. ${outsideSupply}</p>
+<p>We began collecting the weekly UK snapshots on ${esc(start)} and the daily basket on ${esc(daily)} (it has no run on 25 September). Nothing was collected before those dates, and we do not estimate or backfill them. The Actor&rsquo;s price history starts at ${esc(sfWeek)} (the collection of ${esc(longDate(sf.date))}) for Tesco, Sainsbury&rsquo;s, Asda and Aldi. The licensed weekly files start at the same week for Sainsbury&rsquo;s, Asda and Aldi; Tesco is not in them. The earlier weeks we hold are not supplied: ${whyFiles}. ${outsideSupply}</p>
 
 <h2 id="daily">The daily basket</h2>
 <p>The daily 212-item basket is a public dataset under CC BY 4.0, with history from ${esc(daily)}; a monthly snapshot of it is also on Kaggle.</p>
