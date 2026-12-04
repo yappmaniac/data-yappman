@@ -23,7 +23,7 @@ const longDate = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new Error(`bad
 // Words the page, its script and its styles must never contain (the terms review, section 2.3).
 const BANNED = [/cheapest/i, /\bbest\b/i, /\bsav(e|es|ing|ings)\b/i, /\blive\b/i, /real-time/i, /\bofficial\b/i, /\baccurate\b/i, /guarantee/i, /public data/i, /publicly available/i,
   /\bpermitted\b/i, /\ballowed\b/i, /\bcompliant\b/i, /\blicensed\b/i, /with permission/i, /robots/i, /\bpartner/i, /coming soon/i, /\bcoming\b/i, /CC BY/i, /creative commons/i,
-  /beats?/i, /price match/i, /bargain/i, /lowest prices?s+(overall|guaranteed|anywhere)/i];
+  /\bbeats?\b/i, /price match/i, /\bbargain/i, /lowest prices?\s+(overall|guaranteed|anywhere)/i];
 
 // The shops shown: the list's shops less any named in removedShops (one line in the list file takes a shop off the page).
 const SHOP_NAMES = { aldi: "Aldi", asda: "Asda", sainsburys: "Sainsbury's", tesco: "Tesco" };
