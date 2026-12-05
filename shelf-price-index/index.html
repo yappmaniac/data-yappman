@@ -24,7 +24,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "UK Online Shelf-Price Index",
-  "description": "A weekly index of posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi, matched product by product week on week and chained from a base of 100 at ISO week 2026-W39 (the closed series, weeks 39 and 40) and, after the skipped week 41, from a new base of 100 at ISO week 2026-W42; week 2026-W41 has no data. Intended weekly, normally on Monday, when the week's snapshots pass the method's checks, with headline, retailer and category series. Shelf prices only; it is not CPI and not a measure of prices paid.",
+  "description": "A weekly index of posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi, matched product by product week on week and chained from a base of 100 at ISO week 2026-W42, after the skipped week 41 (week 2026-W41 has no data). An earlier closed series for weeks 39 and 40, with base 100 at 2026-W39, stays published in the files. Intended weekly, normally on Monday, when the week's snapshots pass the method's checks, with headline, retailer and category series. Shelf prices only; it is not CPI and not a measure of prices paid.",
   "url": "https://data.yappman.com/shelf-price-index/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isAccessibleForFree": true,
@@ -132,7 +132,7 @@
 <main id="main" tabindex="-1">
 <header>
   <h1>UK Online Shelf-Price Index</h1>
-  <p class="sub">Posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi, matched product by product week on week. The index restarted at week 42 after a skipped week 41 (<a href="/notices/w41-skipped/">see the notice</a>): base 100 at ISO week 2026-W39 for the closed series (weeks 39 and 40), and at 2026-W42 for the new series. Published weekly, on Sunday or Monday, once the week's checks pass. The next figures are for the week after the latest published week shown below; if a week is late or skipped we say so on the <a href="/notices/">notices page</a> the same day.</p>
+  <p class="sub">Posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi, matched product by product week on week. The index is one continuous series from week 42, with base 100 at ISO week 2026-W42, after a skipped week 41 (<a href="/notices/w41-skipped/">see the notice</a>). An earlier series for weeks 39 and 40 (base 100 at 2026-W39) is closed and kept in the <a href="#archive">archive</a> and the downloads. Published weekly, on Sunday or Monday, once the week's checks pass. The next figures are for the week after the latest published week shown below; if a week is late or skipped we say so on the <a href="/notices/">notices page</a> the same day.</p>
 </header>
 <p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
 
@@ -275,12 +275,12 @@ function chart(series) {
   const freshBases = groups.filter(g => !closedSet.has(g.base)).map(g => g.base);
   const closedText = closedBases.length ? closedBases.join(", ") : "none";
   const freshText = freshBases.length ? freshBases.join(", ") : NEW_BASE;
-  const axisTitle = `<text class="axis" x="${pl}" y="${H - 4}">Index level. Closed series: base 100 at ${esc(closedText)}. New series: base 100 at ${esc(freshText)}.</text>`;
+  const axisTitle = hasClosed ? `<text class="axis" x="${pl}" y="${H - 4}">Index level. Closed series: base 100 at ${esc(closedText)}. New series: base 100 at ${esc(freshText)}.</text>` : `<text class="axis" x="${pl}" y="${H - 4}">Index level. Base 100 at ${esc(freshText)}.</text>`;
   const legendItems = [];
   groups.filter(g => closedSet.has(g.base)).forEach(g => legendItems.push(`<span><i class="sw closed"></i>Closed series (${esc(rangeLabel(g.items))}, base 100 at ${esc(g.base)})</span>`));
-  if (hasFresh) groups.filter(g => !closedSet.has(g.base)).forEach(g => legendItems.push(`<span><i class="sw fresh"></i>New series (from ${esc(g.items[0].week)}, base 100 at ${esc(g.base)})</span>`));
+  if (hasFresh) groups.filter(g => !closedSet.has(g.base)).forEach(g => legendItems.push(`<span><i class="sw fresh"></i>${hasClosed ? "New series" : "Series"} (from ${esc(g.items[0].week)}, base 100 at ${esc(g.base)})</span>`));
   else legendItems.push(`<span><i class="sw fresh"></i>New series (from week 42, base 100 at ${NEW_BASE}): not published yet</span>`);
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Index level by week, one line per base: closed series, then the new series; week 41 is skipped">${ticks}${gap}${groups.map(seg).join("")}${labels}${axisTitle}</svg><p class="meta legend">${legendItems.join("")}</p>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${hasClosed ? "Index level by week, one line per base: closed series, then the new series; week 41 is skipped" : "Index level by week, base 100 at " + esc(freshText)}">${ticks}${gap}${groups.map(seg).join("")}${labels}${axisTitle}</svg><p class="meta legend">${legendItems.join("")}</p>`;
 }
 
 function catRow(label, r, maxAbs) {
@@ -328,7 +328,7 @@ async function load() {
   document.getElementById("weekmeta").innerHTML = `Week ${esc(latest)} · ${head.matched ?? "—"} matched products · shelf prices only, not CPI. Base 100 at ${esc(baseOf(latest))}.${warn}`;
 
   const series = weeks.map(wk => ({ week: wk, level: (of("headline", wk)[0] || {}).level, base: baseOf(wk) })).filter(s => s.level !== undefined && s.level !== null);
-  document.getElementById("chart").innerHTML = chart(series);
+  document.getElementById("chart").innerHTML = chart(series.filter(s => !isClosedBase(s.base))); // the closed W39-W40 series is not drawn here; it stays in the archive table and the files
   document.getElementById("latest").hidden = false;
   const staticLatest = document.getElementById("static-latest"); if (staticLatest) staticLatest.remove(); // live figures replace the stamped text
 
