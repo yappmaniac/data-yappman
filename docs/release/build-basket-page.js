@@ -124,7 +124,7 @@ function build(root) {
   set("<link rel=\"canonical\"", `<link rel="canonical" href="${SITE}/basket/">`);
   const hi = lines.findIndex(l => l.startsWith("</head>"));
   if (hi < 0) throw new Error("template has no </head>");
-  const ld = { "@context": "https://schema.org", "@type": "WebApplication", name: title, url: SITE + "/basket/", description: desc, applicationCategory: "UtilitiesApplication", operatingSystem: "Any (web browser)", isAccessibleForFree: true, inLanguage: "en-GB", creator: { "@type": "Organization", name: "Yappman Data", url: SITE + "/" } };
+  const ld = { "@context": "https://schema.org", "@type": "WebApplication", name: title, url: SITE + "/basket/", description: desc, applicationCategory: "UtilitiesApplication", operatingSystem: "Any (web browser)", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" }, inLanguage: "en-GB", creator: { "@type": "Organization", name: "Yappman Data", url: SITE + "/" } };
   lines.splice(hi, 0, `<script type="application/ld+json">
 ${JSON.stringify(ld, null, 2)}
 </script>`);
