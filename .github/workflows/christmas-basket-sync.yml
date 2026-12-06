@@ -39,9 +39,12 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           cp checked.json data/christmas-basket.json
+          # The Data status page shows this file's latest week and date, so rebuild it in the same commit. If the rebuild fails the data
+          # still goes in (the page then stays as it was and the --check in the release gates reports it).
+          node docs/release/build-data-status-page.js || echo "data-status page not rebuilt"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/christmas-basket.json
+          git add data/christmas-basket.json data-status/index.html
           git commit -m "Update the Christmas basket summary"
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
