@@ -6,7 +6,7 @@ The data is in long format: one row per vintage, record type, retailer and class
 Fields, record types, statuses and meta: https://data.yappman.com/shelf-price-index/data-dictionary/
 Shelf prices only; it is not CPI and not a measure of prices paid.
 
-Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. CC BY 4.0 applies to our calculated index values only, not to retailer content.
 
 Cite: Yappman Data, UK Online Shelf-Price Index, CC BY 4.0, vintage [week], https://data.yappman.com/shelf-price-index/.
 

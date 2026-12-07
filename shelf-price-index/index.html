@@ -132,14 +132,14 @@
 <main id="main" tabindex="-1">
 <header>
   <h1>UK Online Shelf-Price Index</h1>
-  <p class="sub">Posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi, matched product by product week on week. The current series runs from week 42, with base 100 at ISO week 2026-W42, after a skipped week 41 (<a href="/notices/w41-skipped/">see the notice</a>). An earlier series for weeks 39 and 40 (base 100 at 2026-W39) is closed and kept in the <a href="#archive">archive</a> and the downloads. Published weekly, on Sunday or Monday, once the week's checks pass. The next figures are for the week after the latest published week shown below; if a week is late or skipped we say so on the <a href="/notices/">notices page</a> the same day.</p>
+  <p class="sub">A weekly index of posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi, matched product by product week on week.</p>
+<!--static-latest:start-->
+<p id="static-latest" class="meta" data-vintage="2026-W48">UK Online Shelf-Price Index: latest published week 2026-W48. Headline level 99.5, -0.10% on the week before, -0.27% over four weeks. Published 4 December 2026.</p>
+<!--static-latest:end-->
 </header>
 <p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
 
 <p id="status">Loading the latest week…</p>
-<!--static-latest:start-->
-<p id="static-latest" class="meta" data-vintage="2026-W48">UK Online Shelf-Price Index: latest published week 2026-W48. Headline level 99.5, -0.10% on the week before, -0.27% over four weeks. Published 4 December 2026.</p>
-<!--static-latest:end-->
 <p class="meta" id="published-late-note">Week 2026-W46 was published late, on 23 November 2026. Week 2026-W47 was published on its normal Monday, 23 November 2026, together with the delayed week 2026-W46.</p>
 
 <section id="latest" hidden>
@@ -169,7 +169,7 @@
 
 <section id="archive" hidden>
   <h2>Every published week</h2>
-  <p>Each week's values are published as a vintage. Published index values are not revised except to correct an error. The full series as <a id="csv-link" href="#">CSV</a> or <a id="json-link" href="#">JSON</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> — cite as "Yappman Data, UK Online Shelf-Price Index".</p>
+  <p>Each week's values are published as a vintage. Published index values are not revised except to correct an error. The full series as <a id="csv-link" href="#">CSV</a> or <a id="json-link" href="#">JSON</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> — cite as "Yappman Data, UK Online Shelf-Price Index". CC BY 4.0 applies to our calculated index values only, not to retailer content.</p>
   <div class="dl-row"><a class="btn btn-solid" id="csv-btn" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Download CSV</a><a class="btn btn-outline" id="json-btn" href="#"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Download JSON</a></div>
   <div class="cite"><div><div class="meta">Cite this (CC BY 4.0)</div><div id="cite-text">Yappman Data, UK Online Shelf-Price Index, CC BY 4.0, https://data.yappman.com/shelf-price-index/</div></div><button type="button" class="btn btn-outline" id="cite-copy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> Copy</button></div>
   <div class="table-wrap"><table><thead><tr><th>Week</th><th class="num">Index</th><th class="num">Week on week</th><th class="num col-w4">Four weeks</th><th class="num">Matched products</th></tr></thead><tbody id="archive-rows"></tbody></table></div>
@@ -183,6 +183,9 @@
   <p><strong>Coverage.</strong> Over 75,000 products a week in the weekly snapshots (75,835 in the week 43 snapshot of 25 October 2026); matched counts are shown on every row. A week is published only if all four retailers contribute to the headline; a retailer whose snapshot covers far fewer products than the week before is named in the metadata (<code>coverageWarnings</code>). Weeks are never backfilled or interpolated. Planned: Morrisons will be reported separately once its weekly snapshots and series are in place; the index continues on the four-retailer basis until a full year of five-retailer data exists.</p>
   <p>Methodology and due diligence for the underlying data: <a href="https://data.yappman.com/">data.yappman.com</a>. Weekly "what moved" notes: <a href="https://yappman.substack.com/">UK Grocery Price Moves</a>. The product-level data behind the index is licensed separately (see <a href="/#pricing">Pricing</a>), or can be read on demand with <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=shelf-price-index&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a>, a pay-per-event Actor on the Apify Store.</p>
 </div>
+
+<h2 id="series">Series and publication</h2>
+<p>The current series runs from week 42, with base 100 at ISO week 2026-W42, after a skipped week 41 (<a href="/notices/w41-skipped/">see the notice</a>). An earlier series for weeks 39 and 40 (base 100 at 2026-W39) is closed and kept in the <a href="#archive">archive</a> and the downloads. Published weekly, on Sunday or Monday, once the week's checks pass. The next figures are for the week after the latest published week shown above; if a week is late or skipped we say so on the <a href="/notices/">notices page</a> the same day.</p>
 
 <h2 id="docs">Method, fields and citation</h2>
 <ul>
