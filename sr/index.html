@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cene u Srbiji: podaci iz cenovnika na Portalu otvorenih podataka — Yappman Data</title>
-<meta name="description" content="Yappman Data čita cenovnike koje trgovci objavljuju na nacionalnom Portalu otvorenih podataka i vraća ih u istom obliku reda, sa izvorom u svakom redu.">
+<title>Cene u Srbiji: podaci iz cenovnika objavljenih na Portalu otvorenih podataka — Yappman Data</title>
+<meta name="description" content="Yappman Data učitava cenovnike koje trgovci objavljuju na nacionalnom Portalu otvorenih podataka i vraća ih u ujednačenom formatu, sa izvorom navedenim u…">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -16,8 +16,8 @@
 <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yappman Data">
-<meta property="og:title" content="Cene u Srbiji: podaci iz cenovnika na Portalu otvorenih podataka — Yappman Data">
-<meta property="og:description" content="Yappman Data čita cenovnike koje trgovci objavljuju na nacionalnom Portalu otvorenih podataka i vraća ih u istom obliku reda, sa izvorom u svakom redu.">
+<meta property="og:title" content="Cene u Srbiji: podaci iz cenovnika objavljenih na Portalu otvorenih podataka — Yappman Data">
+<meta property="og:description" content="Yappman Data učitava cenovnike koje trgovci objavljuju na nacionalnom Portalu otvorenih podataka i vraća ih u ujednačenom formatu, sa izvorom navedenim u…">
 <meta property="og:url" content="https://data.yappman.com/sr/">
 <meta property="og:image" content="https://data.yappman.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -43,20 +43,20 @@
 </div></div>
 <main id="main" tabindex="-1">
 <header>
-  <h1>Cene u Srbiji: podaci iz cenovnika na Portalu otvorenih podataka</h1>
+  <h1>Cene u Srbiji: podaci iz cenovnika objavljenih na Portalu otvorenih podataka</h1>
 </header>
-<p>Yappman Data čita cenovnike koje trgovci objavljuju na nacionalnom Portalu otvorenih podataka i vraća ih u istom obliku reda, sa izvorom u svakom redu.</p>
-<p>Ne poredimo trgovce i ne tvrdimo koji je najjeftiniji: podaci pokazuju samo ono što navodi pojedini cenovnik.</p>
+<p>Yappman Data učitava cenovnike koje trgovci objavljuju na nacionalnom Portalu otvorenih podataka i vraća ih u ujednačenom formatu, sa izvorom navedenim u svakom redu.</p>
+<p>Ne poredimo trgovce niti tvrdimo koji je najjeftiniji: podaci prikazuju samo ono što je navedeno u pojedinačnom cenovniku.</p>
 <h2>Šta postoji danas</h2>
 <ul>
-<li>Apify Actor "Serbia Grocery Prices": pretraga po barkodu, rečima iz naziva (latinicom ili ćirilicom) ili kategoriji.</li>
+<li>Apify Actor "Serbia Grocery Prices": pretraga po bar-kodu, po rečima iz naziva proizvoda (latinicom ili ćirilicom) ili po kategoriji.</li>
 <li>Cena je najviša važeća cena trgovca u svim njegovim prodavnicama, kako navode pravilnik o cenovnicima i opis svakog skupa podataka; pojedina prodavnica može naplaćivati manje.</li>
-<li>Čitaju se samo fajlovi postavljeni na sam portal; trgovci čiji unos vodi na fajl na njihovom serveru nisu uključeni, pa se broj pročitanih trgovaca menja (2 dana 24. novembra 2026, 8 dana 17. novembra 2026).</li>
-<li>Actor ne vraća istoriju cena: svako pokretanje čita cenovnike dostupne na portalu u trenutku pokretanja.</li>
+<li>Čitaju se samo fajlovi postavljeni direktno na portal; trgovci čiji zapis na portalu vodi do fajla na sopstvenom serveru nisu obuhvaćeni, pa se broj pročitanih trgovaca menja: 24. novembra 2026. godine pročitana su 2 trgovca, a 17. novembra 2026. godine 8 trgovaca.</li>
+<li>Actor ne vraća istoriju cena: pri svakom pokretanju učitava cenovnike dostupne na portalu u tom trenutku.</li>
 </ul>
 <h2>Kako doći do podataka</h2>
 <p>Pokrenite Actor na Apify Store-u; opis i link ka Store-u: <a href="https://data.yappman.com/actors/serbia-grocery-prices/">https://data.yappman.com/actors/serbia-grocery-prices/</a>. Pitanja: <a href="mailto:info@yappman.com">info@yappman.com</a>.</p>
-<p>Neki linkovi ka Apify-ju su partnerski: ako se registrujete preko njih, možemo dobiti proviziju.</p>
+<p>Neki linkovi ka Apify-ju su partnerski: ako se registrujete preko njih, možemo ostvariti proviziju.</p>
 <p>Licence (na engleskom): <a href="https://data.yappman.com/licences/">https://data.yappman.com/licences/</a></p>
 <p lang="en">Licence and rights: each retailer's price list as published on the Serbian Open Data Portal, made available via the portal by the Office for IT and eGovernment, under the Serbian Open Data Licence as shown on each dataset. Every row names the source, the download date and the address. The licence was written for data published by public bodies, and these lists are published by retailers. The data is passed on with no warranty of rights. Not affiliated with or endorsed by the Government of Serbia, the portal or any retailer. We hold no agreement with, or permission from, any retailer, the portal or the Government of Serbia.</p>
 <p>Napomena: tekst o licenci i pravnim pitanjima dat je na engleskom i merodavan je engleski tekst.</p>
