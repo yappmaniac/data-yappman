@@ -63,8 +63,8 @@ nav .links{display:flex;flex-wrap:wrap;gap:6px 22px}
 .menu-btn{display:none;align-items:center;background:none;border:1px solid #5f7a99;color:#fff;border-radius:8px;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .menu-btn:hover{background:var(--navy-2)}
 nav a[aria-current="page"]{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--mint)}
-.mark{display:inline-block;width:40px;height:40px;margin:-7px 0;border-radius:6px;background:url(/assets/favicon.svg) center/cover no-repeat;color:transparent;font-size:0;line-height:0;overflow:hidden}
-.site-footer .mark{width:32px;height:32px;margin:-3px 0;border-radius:5px}
+.mark{display:inline-block;width:40px;height:40px;margin:-7px 0;border-radius:0;background:url(/assets/y-mark.svg) center/contain no-repeat;color:transparent;font-size:0;line-height:0;overflow:hidden}
+.site-footer .mark{width:32px;height:32px;margin:-3px 0}
 
 /* hero */
 .hero{background:var(--navy);color:var(--on-navy);padding:44px 0 48px}
