@@ -25,20 +25,20 @@
     },
     {
       "id": "au-shelf-price-index",
-      "latestVintage": "2026-W48",
-      "publishedAt": "2026-12-03",
-      "vintages": 8,
-      "rows": 557,
+      "latestVintage": "2026-W49",
+      "publishedAt": "2026-12-09",
+      "vintages": 9,
+      "rows": 613,
       "files": [
         {
           "path": "/data/v1/au-shelf-price-index.csv",
-          "bytes": 53747,
-          "sha256": "8335f79979473ecc15f8ff20ec72c27ffa2f23810e9b20fae37a74638a9a076e"
+          "bytes": 59179,
+          "sha256": "5b750c05ca186f9bcf82ae701d9e170cecd1e6c5ce63d8a3ce7b7acbdfc8363e"
         },
         {
           "path": "/data/v1/au-shelf-price-index.json",
-          "bytes": 147657,
-          "sha256": "572945007bf82bcf56b4b28f1812cce679ddcaab33ed6f157f16e2613440fbe1"
+          "bytes": 162792,
+          "sha256": "597b66560b2cf77077497ab51b6c95ddd091c4233dd1726c099abec73e7750d2"
         }
       ],
       "page": "https://data.yappman.com/au-shelf-price-index/"
