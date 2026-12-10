@@ -53,13 +53,14 @@
 <p>A chain publishes one list per store. The price is the one in that store&rsquo;s list, and another store of the same chain may show another price.</p>
 
 <h2 id="cost">What it costs</h2>
-<p>Pay per event, as shown on the Apify Store on 29 November 2026. Prices are in US dollars.</p>
+<p>Pay per event, as shown on the Apify Store on 10 December 2026. Prices are in US dollars.</p>
 <div class="table-wrap"><table><thead><tr><th>Event</th><th class="num">Price (US dollars)</th><th>When</th></tr></thead>
 <tbody>
 <tr><td><code>run</code></td><td class="num">0.005</td><td>once per run, with the first store list read</td></tr>
 <tr><td><code>storeFile</code></td><td class="num">0.003</td><td>for each store list read and checked, even if nothing in it matches</td></tr>
 <tr><td><code>row</code></td><td class="num">0.002</td><td>for each row in your dataset</td></tr>
 </tbody></table></div>
+<p>Prices are for the Apify Free plan. Paid plans pay less per row: Bronze $1.80, Silver $1.60, Gold and above $1.40 per 1,000 rows. Other events cost the same on every plan.</p>
 <p>Example from the README: one barcode at all 5 covered chains with the default one store each, 5 rows found, costs $0.005 + 5 &times; $0.003 + 5 &times; $0.002 = $0.030. A list that cannot be read is never charged.</p>
 
 <h2 id="not">What the data does not contain</h2>
@@ -77,7 +78,7 @@
 <h2 id="store">On the Apify Store</h2>
 <p><a href="https://apify.com/yappman/croatia-grocery-prices?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=actor-croatia-grocery-prices&amp;fpr=wy5pu7" rel="sponsored">Croatia Supermarket Prices: Grocery Price Lists by Barcode</a>. The Store page has the input form, the full description, the pricing and the changelog.</p>
 <p>An example Task, with its input already set, is public on the Store: <a href="https://apify.com/yappman/croatia-grocery-prices/examples/croatia-two-barcodes-example?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=actor-croatia-grocery-prices-example&amp;fpr=wy5pu7" rel="sponsored">Two product barcodes in Croatian chain price lists</a>.</p>
-<p>These details were read from the Store page and the Actor&rsquo;s README on 29 November 2026; if the Store page differs, the Store page is right.</p>
+<p>These details were read from the Store page and the Actor&rsquo;s README on 10 December 2026; if the Store page differs, the Store page is right.</p>
 </main>
 <!-- site:footer -->
 <footer class="site-footer">
