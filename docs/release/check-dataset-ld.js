@@ -23,7 +23,7 @@ const REQUIRED = ["loyalty-index/index.html", "availability-index/index.html", "
   "sold-prices/index.html", "sold-prices/history/index.html", "rental-yield/index.html", "driving-test-wait-index/index.html", "council-tax/index.html", "christmas-basket/index.html",
   "gender-pay-gap/index.html", "recalls-sample/index.html", "contracts-sample/index.html", "lei-sample/index.html", "fsa-sample/index.html", "sponsor-changes-sample/index.html", "cqc-sample/index.html", "au-contracts-sample/index.html", "eu-air-sea-traffic-sample/index.html", "360giving-grants-sample/index.html"];
 const CATALOGUE = "free-data/index.html";     // when it exists, it must carry a DataCatalog whose datasets and files are real
-const ALLOWED = new Set(["@context", "@type", "name", "description", "url", "license", "isAccessibleForFree", "dateModified", "creator", "keywords", "spatialCoverage",
+const ALLOWED = new Set(["@context", "@type", "publishingPrinciples", "name", "description", "url", "license", "isAccessibleForFree", "dateModified", "creator", "keywords", "spatialCoverage",
   "temporalCoverage", "distribution", "variableMeasured", "measurementTechnique", "creditText", "sameAs", "isBasedOn", "citation"]);
 const BLOCK = /<script type="application\/ld\+json">\n([\s\S]*?)\n<\/script>/g;
 const SKIP = new Set([".git", ".claude", "_incoming", "_template", "node_modules", "docs"]);
