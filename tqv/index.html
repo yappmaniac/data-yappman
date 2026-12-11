@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
+<!--
+lint-ignore: /tqv/ statement text; the OFFICIAL hits are negations (not an official statistic) in the text reviewed by OSR; ruled false positives by Russell 11 Dec 2026
+-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trustworthiness, Quality and Value statement: UK Online Shelf-Price Index — Yappman Data</title>
@@ -42,6 +45,7 @@
   <h1>Trustworthiness, Quality and Value statement: UK Online Shelf-Price Index</h1>
   <p class="sub">How we apply the Code of Practice for Statistics, voluntarily, to the <a href="/shelf-price-index/">UK Online Shelf-Price Index</a>. Published [DATE ON PUBLICATION].</p>
 </header>
+<p><strong>Figures in this statement are as at 19 November 2026.</strong></p>
 
 <h2 id="what-this-statement-covers">What this statement covers</h2>
 <p>This statement covers one output: the UK Online Shelf-Price Index, a free weekly index of posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi (<a href="https://data.yappman.com/shelf-price-index/">data.yappman.com/shelf-price-index</a>).</p>
@@ -80,7 +84,7 @@
 <p><strong>Release timing.</strong> The index is published weekly, on Sunday or Monday, once the week's snapshots have been collected and the week's data passes the method's checks. Each release is a numbered vintage with a publication date. The first vintage was published on 5 October 2026. The index page says when the next release is due ("Published weekly, on Sunday or Monday, once the week's checks pass") and links the notices page. If a week will be late or skipped, we say so on the notices page the same day.</p>
 <p><strong>Revisions and corrections.</strong> Published values are not revised except to correct an error. A correction is published as a new, clearly marked revision, with a dated notice saying what was wrong and what changed. There have been no corrections so far (every row is revision 1). The skipped week was explained in a dated notice (<a href="https://data.yappman.com/notices/w41-skipped/">data.yappman.com/notices/w41-skipped</a>). The site footer states that price data is kept as first published.</p>
 <p><strong>Equal access.</strong> The dataset, the downloads and the live figures are published together; the static summary on the index page follows the same day. No one, including any customer, has earlier access to the figures.</p>
-<p><strong>Changes to the method.</strong> Changes are announced on the notices page before they take effect (<a href="https://data.yappman.com/notices/">data.yappman.com/notices</a>) and dated in the method note. Changes already made, for example the 2026-W44 pack-size and counting changes, are documented in the method note with the week they start. Parsers fail loudly rather than emit partial rows.</p>
+<p><strong>Changes to the method.</strong> Changes are announced on the notices page before they take effect (<a href="https://data.yappman.com/notices/">data.yappman.com/notices</a>) and dated in the method note. Changes already made, for example the 2026-W44 pack-size and counting changes, are documented in the method note with the week they start. A product row is only published if it has a name and a price; rows that fail this check are rejected and counted in the run log, and optional fields the retailer does not supply are left empty rather than estimated.</p>
 <h3 id="4-manage-data-responsibly">4. Manage data responsibly</h3>
 <p><strong>What we do, and why.</strong> Our rule is to read only what any member of the public can see without signing in, to collect no personal data, and to keep the load on retailers' websites low. In practice: data comes from the public online catalogues of the four retailers, read logged out, with no accounts or baskets. We collect product names, prices, pack sizes, categories and the date; we do not collect customer accounts, personal data or login-only content. Requests run slowly (one request at a time, no more than two a second per retailer), so that the load on the retailers' websites stays small. The index holds product and price fields only, with no reviewer, seller, account, basket or delivery-slot data, and the published index contains aggregates only (no product names, ids, URLs or prices).</p>
 <p><strong>Collection and retailers' terms.</strong> The retailers' website terms restrict automated or commercial use, and we have no retailer's permission; we do not claim that any retailer permits this collection. Our requests look like an ordinary Chrome browser and do not identify us. If a site refuses a request we stop. If a retailer objects in writing we stop collecting from it the same day. A retailer that wants to raise a concern or ask for a correction can write to info@yappman.com and will receive an acknowledgement within two working days. This describes our practice; it is not legal advice or a legal opinion, and we make no claim either way on the legal position.</p>
