@@ -77,3 +77,16 @@ test("the command line: write, then --check passes; unknown argument is refused"
   r = cp.spawnSync("node", [SCRIPT, "--bogus"], { encoding: "utf8" });
   assert.strictEqual(r.status, 2);
 });
+
+test("UK on-time record: one row per published week, planned Monday after the week ends, late counted in days, base weeks folded in", () => {
+  const root = tmpRoot();
+  const html = [...build(root).values()][0];
+  const sec = html.slice(html.indexOf('id="on-time"'), html.indexOf('id="notes"'));
+  const ids = [...sec.matchAll(/<th scope="row">(2026-W\d\d)<\/th>/g)].map(m => m[1]);
+  const metas = JSON.parse(fs.readFileSync(path.join(root, "data/uk-shelf-price-index.json"), "utf8")).filter(r => r.recordType === "meta").map(r => r.vintage);
+  assert.deepStrictEqual(ids, metas.slice().sort());
+  assert.match(sec, /<th scope="row">2026-W46<\/th><td>16 November 2026<\/td><td>23 November 2026, 11:07<\/td><td>Late, 7 days<\/td>/);
+  assert.match(sec, /<th scope="row">2026-W45<\/th><td>9 November 2026<\/td><td>9 November 2026, 12:49<\/td><td>On time<\/td>/);
+  assert.match(sec, /<th scope="row">2026-W42<\/th><td>Base week<\/td>/);
+  assert.ok(!/live|official/i.test(sec), "no 'live' or 'official'");
+});

@@ -97,6 +97,31 @@ function load(root) {
   return rows;
 }
 
+// On-time record for the UK index: one row per published week, from the meta items. The planned day is the rule the method page
+// states: the Monday after the week ends (the week's Monday plus 7 days). A base week is published with the week after it.
+function isoMondayUTC(week) {
+  const [y, w] = week.split("-W").map(Number);
+  const jan4 = Date.UTC(y, 0, 4);
+  return new Date(jan4 - ((new Date(jan4).getUTCDay() || 7) - 1) * 86400000 + (w - 1) * 7 * 86400000);
+}
+function onTimeRecord(root) {
+  const file = "data/uk-shelf-price-index.json";
+  const metas = readJson(root, file).filter(r => r && r.recordType === "meta");
+  metas.sort((a, b) => (a.vintage < b.vintage ? -1 : a.vintage > b.vintage ? 1 : 0));
+  const seen = new Set();
+  return metas.map(m => {
+    if (!WEEK_RE.test(m.vintage || "")) throw new Error(`${file}: a meta item has no valid week`);
+    if (seen.has(m.vintage)) throw new Error(`${file}: two meta items for ${m.vintage}`);
+    seen.add(m.vintage);
+    const d = day(m.publishedAt, file);
+    const t = /T(\d{2}:\d{2})/.exec(String(m.publishedAt));
+    const planned = new Date(isoMondayUTC(m.vintage).getTime() + 7 * 86400000).toISOString().slice(0, 10);
+    const base = m.vintage === m.base;
+    const late = Math.round((new Date(d + "T00:00:00Z") - new Date(planned + "T00:00:00Z")) / 86400000);
+    return { week: m.vintage, planned, published: d, time: t ? t[1] : "", base, late };
+  });
+}
+
 function where(r) {
   const a = [`<a href="/${r.page}/">Free page and download</a>`];
   if (r.page === "shelf-price-index") a.push(`<a href="/data/v1/">Free index files</a>`, `<a href="/licences/">Licensed files</a>`);
@@ -104,7 +129,7 @@ function where(r) {
   return a.join("<br>");
 }
 
-function body(rows) {
+function body(rows, record) {
   const tr = r => `<tr><th scope="row"><a href="/${r.page}/">${esc(r.label)}</a></th><td>${esc(r.latest)}.${r.extra ? " " + esc(r.extra) : ""}</td><td>${esc(r.sources)}</td><td>${esc(r.rhythm)}</td><td>${esc(r.licence)}${r.extraLicence ? ". " + esc(r.extraLicence) : ""}</td><td>${where(r)}</td></tr>`;
   return `<header>
   <h1>Data status</h1>
@@ -115,6 +140,12 @@ function body(rows) {
 <p>Each row is built from the data files on this site, so it moves when the data does. The date is the day the figures were published or read, not a statement that nothing is late. A published week can rest on incomplete retailer data; <a href="/notices/">notices</a> say when it does.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Dataset</th><th scope="col">Latest</th><th scope="col">Covers</th><th scope="col">Updated</th><th scope="col">Licence</th><th scope="col">Where to get it</th></tr></thead><tbody>
 ${rows.map(tr).join("\n")}
+</tbody></table></div>
+
+<h2 id="on-time">UK index: planned and published dates</h2>
+<p>Each row is a week of the UK Online Shelf-Price Index. The planned day is the Monday after the week ends, as the <a href="/shelf-price-index/method/#release">method page</a> describes; no hour of the day is promised. The published date and time (UTC) are the publishedAt value in the data file. A base week is published together with the week after it. When a week is published late, <a href="/notices/">notices</a> may say why.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Week</th><th scope="col">Planned Monday</th><th scope="col">Published (UTC)</th><th scope="col">On time or late</th></tr></thead><tbody>
+${record.map(r => `<tr><th scope="row">${esc(r.week)}</th><td>${r.base ? "Base week" : esc(longDate(r.planned))}</td><td>${esc(longDate(r.published))}${r.time ? ", " + esc(r.time) : ""}</td><td>${r.base ? "With the next week" : r.late <= 0 ? "On time" : `Late, ${r.late} day${r.late === 1 ? "" : "s"}`}</td></tr>`).join("\n")}
 </tbody></table></div>
 
 <h2 id="notes">Reading the table</h2>
@@ -144,7 +175,7 @@ function build(root) {
   set("<meta property=\"og:url\"", `<meta property="og:url" content="${SITE}/data-status/">`);
   set("<link rel=\"canonical\"", `<link rel="canonical" href="${SITE}/data-status/">`);
   const head = setActive(lines.join("\n"), "free");
-  return new Map([[OUT, head + "<main id=\"main\" tabindex=\"-1\">\n" + body(rows) + "</main>\n" + foot]]);
+  return new Map([[OUT, head + "<main id=\"main\" tabindex=\"-1\">\n" + body(rows, onTimeRecord(root)) + "</main>\n" + foot]]);
 }
 
 function check(root) {
