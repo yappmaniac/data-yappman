@@ -24,7 +24,7 @@
 //  - the wording is "latest published", never "current" or "live";
 //  - the UK page also gets a next-release line between <!--next-release:start--> and <!--next-release:end-->, OUTSIDE the
 //    static-latest block (the page script removes that block once the live figures load, and the next-release line must stay):
-//    the vintage's following ISO week, released on the Monday after that week ends, "if the week's snapshots pass the method's checks".
+//    the vintage's following ISO week, with NO release date ("The next update is the <week> figures, published promptly after the week's snapshots pass the method's checks."). nextRelease().date is still computed (the Monday after that week ends) but is not written to the page.
 // Two dates are written: dateModified = the vintage's publishedAt date, and the sitemap lastmod = --date (default today).
 const fs = require("fs");
 const path = require("path");
@@ -67,7 +67,8 @@ function nextRelease(vintage) {
   const mon = isoMonday(vintage);
   const week = isoWeekOf(new Date(mon.getTime() + 7 * DAY));
   const date = new Date(mon.getTime() + 14 * DAY).toISOString().slice(0, 10);
-  const text = `Next release planned for Monday ${longDate(date)}, with the ${week} figures, if the week's snapshots pass the method's checks.`;
+  // No date is promised: a dated sentence became wrong when a week was published late (W49, 14 December 2026).
+  const text = `The next update is the ${week} figures, published promptly after the week's snapshots pass the method's checks.`;
   return { week, date, html: `<p id="next-release" class="meta" data-week="${week}">${esc(text)}</p>` };
 }
 

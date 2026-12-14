@@ -251,13 +251,13 @@ test("next release: the following ISO week, released the Monday after it ends, a
   assert.deepStrictEqual([nextRelease("2026-W52").week, nextRelease("2026-W52").date], ["2026-W53", "2027-01-04"]);
   assert.deepStrictEqual([nextRelease("2026-W53").week, nextRelease("2026-W53").date], ["2027-W01", "2027-01-11"]);
   assert.throws(() => isoMonday("2027-W53"), /does not exist/);
-  assert.match(nextRelease("2026-W45").html, /Next release planned for Monday 16 November 2026, with the 2026-W46 figures, if the week's snapshots pass the method's checks\./);
+  assert.match(nextRelease("2026-W45").html, /The next update is the 2026-W46 figures, published promptly after the week's snapshots pass the method's checks\./);
 });
 
 test("next release: written on the UK page outside the static-latest block, not on the AU page; markers required", () => {
   const root = setup(); const f = file(root, "uk.json", ukData("2026-W45"));
   const html = run(root, { uk: f, "confirm-uk": "2026-W45" }).out.get(path.join(root, "shelf-price-index/index.html"));
-  assert.match(html, /<!--static-latest:end-->\n<!--next-release:start-->\n<p id="next-release" class="meta" data-week="2026-W46">Next release planned for Monday 16 November 2026/);
+  assert.match(html, /<!--static-latest:end-->\n<!--next-release:start-->\n<p id="next-release" class="meta" data-week="2026-W46">The next update is the 2026-W46 figures/);
   const au = file(root, "au.json", auData("2026-W45"));
   const auHtml = run(root, { au, "confirm-au": "2026-W45" }).out.get(path.join(root, "au-shelf-price-index/index.html"));
   assert.match(auHtml, /data-week="">placeholder/);

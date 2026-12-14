@@ -45,9 +45,9 @@ test("the page has no price figure, no product name and no clock", () => {
 test("a new week in the data moves the page; a stale page fails --check", () => {
   const root = tmpRoot();
   write(root, build(root));
-  edit(root, "data/uk-shelf-price-index.json", s => { const a = JSON.parse(s); const m = a.filter(r => r.recordType === "meta").pop(); a.push({ ...m, vintage: "2026-W49", publishedAt: "2026-11-30T11:00:00Z" }); return JSON.stringify(a); });
+  edit(root, "data/uk-shelf-price-index.json", s => { const a = JSON.parse(s); const m = a.filter(r => r.recordType === "meta").pop(); a.push({ ...m, vintage: "2099-W01", publishedAt: "2099-01-05T11:00:00Z" }); return JSON.stringify(a); });
   assert.ok(check(root).length > 0);
-  assert.match([...build(root).values()][0], /Week 2026-W49, published 30 November 2026/);
+  assert.match([...build(root).values()][0], /Week 2099-W01, published 5 January 2099/);
 });
 
 test("the build stops on a malformed file or a missing source statement", () => {
