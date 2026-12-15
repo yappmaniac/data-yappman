@@ -482,7 +482,7 @@
   function renderList() {
     var box = clear($('bk-list')), st = $('bk-results-status'), sections = [], items;
     st.textContent = '';
-    if (ui.query) { items = B.search(data.list, index, ui.query); sections.push({ title: null, items: items, aisle: true }); st.textContent = items.length ? plural(items.length, 'item') + ' match.' : 'No item matches that search.'; }
+    if (ui.query) { items = B.search(data.list, index, ui.query); sections.push({ title: null, items: items, aisle: true }); st.textContent = items.length ? (items.length === 1 ? '1 item matches.' : items.length + ' items match.') : 'No item matches that search.'; }
     else if (ui.aisle) sections.push({ title: groupName(ui.aisle), items: data.list.items.filter(function (it) { return it.g === ui.aisle; }) });
     else if (ui.all) data.list.groups.forEach(function (g) { var xs = data.list.items.filter(function (it) { return it.g === g.id; }); if (xs.length) sections.push({ title: g.name, items: xs }); });
     else {
