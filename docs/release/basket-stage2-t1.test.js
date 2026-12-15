@@ -11,12 +11,12 @@ const list = pilot.loadList(ROOT);
 const cells = [];
 for (const it of list.items) for (const [shop, c] of Object.entries(it.cells)) cells.push({ it, shop, c });
 
-test("159 items, 508 cells, under the read cap, with the per-shop counts the install pack gives", () => {
-  assert.strictEqual(list.items.length, 159);
-  assert.strictEqual(cells.length, 508);
+test("155 items, 500 cells, under the read cap, with the per-shop counts the install pack gives", () => {
+  assert.strictEqual(list.items.length, 155);
+  assert.strictEqual(cells.length, 500);
   assert.ok(cells.length < pilot.CAP);
   const per = {}; for (const x of cells) per[x.shop] = (per[x.shop] || 0) + 1;
-  assert.deepStrictEqual(per, { aldi: 103, asda: 126, sainsburys: 135, tesco: 144 });
+  assert.deepStrictEqual(per, { aldi: 101, asda: 125, sainsburys: 132, tesco: 142 });
 });
 
 test("every item has at least two shops; slot ids and item numbers are unique; numbers 0 to 97 are the original items", () => {
@@ -44,26 +44,26 @@ test("a fully priced day with every offer flag stays under the collector's 60,00
   assert.ok(rows.length <= pilot.CAP);
 });
 
-test("a day that reads 508 rows plus the tail of the day before builds one run and ignores the older rows", () => {
+test("a day that reads 500 rows plus the tail of the day before builds one run and ignores the older rows", () => {
   const mk = (x, at) => ({ retailerProductId: x.c.id, retailer: x.shop, name: x.c.name, price: 1.5, loyaltyPrice: null, wasPrice: null, promotionText: null, inStock: true, scrapedAt: at });
   const rows = cells.slice(0, 150).map(x => mk(x, "2026-12-15T05:50:00.000Z")).concat(cells.map(x => mk(x, "2026-12-16T05:50:00.000Z")));
-  assert.strictEqual(rows.length, 658);
+  assert.strictEqual(rows.length, 650);
   const out = pilot.build(ROOT, rows, null);
-  assert.strictEqual(out.rowsRead, 508);
+  assert.strictEqual(out.rowsRead, 500);
   assert.strictEqual(out.ignoredOlder, 150);
 });
 
 test("coverage: how many items are priced at two, three and four shops (the page wording says two to four, never 'four shops')", () => {
   const cov = {}; for (const it of list.items) { const k = Object.keys(it.cells).length; cov[k] = (cov[k] || 0) + 1; }
-  assert.deepStrictEqual(cov, { 2: 24, 3: 80, 4: 55 });
+  assert.deepStrictEqual(cov, { 2: 20, 3: 80, 4: 55 });
 });
 
 test("the first 98 items are the checked ones and the page says so; no sample-check date is set", () => {
   assert.strictEqual(list.sampleCheckedOn, undefined);
   assert.strictEqual(list.checkedItems, 98);
   const page = fs.readFileSync(path.join(ROOT, "basket/index.html"), "utf8");
-  assert.match(page, /We chose the original 98 items by hand; the other 61 were picked by a script from product types we named by hand\./);
-  assert.match(page, /each priced at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 103, Asda 126, Sainsbury&rsquo;s 135, Tesco 144\)/);
+  assert.match(page, /We chose the original 98 items by hand; the other 57 were picked by a script from product types we named by hand\./);
+  assert.match(page, /each priced at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 101, Asda 125, Sainsbury&rsquo;s 132, Tesco 142\)/);
   assert.doesNotMatch(page, /A person checked every match/);
 });
 
@@ -72,11 +72,11 @@ test("the committed prices file agrees with the list (a bridge or a collector fi
   assert.ok(fs.statSync(path.join(ROOT, pilot.OUT)).size < 60000);
 });
 
-test("the size-differs cells (pepper 50 g vs 48 g, Bramley sauce 270 g vs 280 g) show the 'differs' notice and stay out of totals unless the box is ticked", () => {
+test("the size-differs cells (Bramley sauce 270 g vs 280 g) show the 'differs' notice and stay out of totals unless the box is ticked", () => {
   const B = require("../../assets/basket.js");
   const rows = cells.map(x => ({ retailerProductId: x.c.id, retailer: x.shop, name: x.c.name, price: 1.5, loyaltyPrice: null, wasPrice: null, promotionText: null, inStock: true, scrapedAt: "2026-12-16T05:50:00.000Z" }));
   const prices = pilot.build(ROOT, rows, null), now = Date.parse("2026-12-16T09:00:00Z");
-  for (const [id, shop, here] of [["pepper-black-ground-50g", "sainsburys", "48g"], ["bramley-apple-sauce-270g", "asda", "280g"]]) {
+  for (const [id, shop, here] of [["bramley-apple-sauce-270g", "asda", "280g"]]) {
     const it = list.items.find(i => i.id === id);
     assert.strictEqual(it.cells[shop].q, "d", id);
     const off = B.compute(list, prices, { [it.n]: 1 }, { schemes: {}, includeDiff: false }, now).per[shop];
@@ -93,4 +93,13 @@ test("each item sits in a group that fits it: carrots in water are fruit and veg
   assert.strictEqual(g("sliced-carrots-in-water-300g"), "fruit-veg");
   assert.deepStrictEqual(list.retired, []);
   assert.ok(!list.items.some(i => i.id === "cream-of-tomato-soup-400g"), "near-duplicate of soup-tomato-400g");
+});
+
+test("the Task can hold at most 500 product URLs (Actor input schema): one URL per cell, so the list has at most 500 cells", () => {
+  assert.ok(cells.length <= 500, `${cells.length} cells`);
+  assert.strictEqual(cells.length, 500);
+});
+
+test("dropped on 16 Dec to fit 500 URLs (weakest two-shop items): not in the list", () => {
+  for (const id of ["pepper-black-ground-50g", "yogurt-natural-1000g", "beef-burgers-quarter-pounders-4", "cherry-tomatoes-330g"]) assert.ok(!list.items.some(i => i.id === id), id);
 });
