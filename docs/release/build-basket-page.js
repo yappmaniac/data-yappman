@@ -74,7 +74,7 @@ ${noscriptList(list)}</div></noscript>
 <label for="bk-search"><strong>Search the list</strong> (item, group or brand)</label><br>
 <input id="bk-search" type="search" autocomplete="off">
 <div id="bk-opts"></div>
-<p><label><input type="checkbox" id="bk-remember"> Remember my list and settings on this device (kept in your browser only; nothing is sent anywhere)</label></p>
+<p><label><input type="checkbox" id="bk-remember"> Remember my list and settings on this device (kept in your browser only; your list is not sent anywhere)</label></p>
 <div id="bk-result" aria-live="polite"></div>
 <div id="bk-tools"></div>
 <pre id="bk-printsheet"></pre>

@@ -1,5 +1,5 @@
 /* Basket check: pick items, see each shop's total. Client-side only: no network except two same-site JSON files, no cookies,
-   nothing sent anywhere. Pure functions first (tested in Node), the page code last. All text is set with textContent. */
+   nothing about your list is sent anywhere (page-level Umami button counts only: see track below). Pure functions first (tested in Node), the page code last. All text is set with textContent. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.Basket = factory();
@@ -233,7 +233,16 @@
     return out.join('\n') + '\n';
   }
 
-  return { SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
+  // Page-level Umami events (no cookie, no identifier, nothing about the list): only the event name and the page path are sent, and only if Umami's
+  // script is present (it is not when blocked or when the visitor sends Do Not Track). Names: basket-item-added, basket-shop-switch, basket-copy-list,
+  // basket-print-list, basket-download-csv, basket-copy-link, basket-clear-list.
+  var EVENTS = ['basket-item-added', 'basket-shop-switch', 'basket-copy-list', 'basket-print-list', 'basket-download-csv', 'basket-copy-link', 'basket-clear-list'];
+  function track(win, name, path) {
+    if (EVENTS.indexOf(name) < 0 || !win || !win.umami || typeof win.umami.track !== 'function') return false;
+    try { win.umami.track(name, { path: path }); return true; } catch (e) { return false; }
+  }
+
+  return { track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
 
@@ -244,6 +253,7 @@
   var B = this.Basket || window.Basket, S = B.SHOPS, N = B.NAME;
   var data = null, picks = {}, opts = { shop: null, schemes: { tesco: false, sainsburys: false }, includeDiff: false }, KEY = 'yd-basket-v1';
   var $ = function (id) { return document.getElementById(id); };
+  var ev = function (name) { B.track(window, name, location.pathname); };
   var el = function (tag, text, cls) { var e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; };
   var clear = function (e) { while (e.firstChild) e.removeChild(e.firstChild); return e; };
   var remember = function () { return $('bk-remember') && $('bk-remember').checked; };
@@ -347,6 +357,7 @@
   // Change one quantity (0 removes the line). A key means a button was used: the list is redrawn and focus returns to that button if it still exists.
   function setQty(n, v, key) {
     v = Math.max(0, Math.min(B.MAX_QTY, v));
+    if (v && !picks[n]) ev('basket-item-added');            // an item going from none to some: counted once per item, not per click
     if (v) picks[n] = v; else delete picks[n];
     save(); if (key) renderList();
     renderResult();
@@ -406,13 +417,13 @@
     var t = clear($('bk-tools'));
     var btn = function (label, fn) { var b = el('button', label); b.type = 'button'; b.className = 'btn btn-ghost'; b.addEventListener('click', fn); t.appendChild(b); return b; };
     var msg = el('span', '', 'meta'); msg.setAttribute('role', 'status');
-    btn('Copy my list', function () { var s = B.toText(data.list, data.prices, picks, opts); (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { msg.textContent = ' Copied.'; }, function () { msg.textContent = ' Could not copy: select the text in the print view instead.'; }); });
-    btn('Print my list', function () { window.print(); });
-    btn('Download CSV', function () {
+    btn('Copy my list', function () { ev('basket-copy-list'); var s = B.toText(data.list, data.prices, picks, opts); (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { msg.textContent = ' Copied.'; }, function () { msg.textContent = ' Could not copy: select the text in the print view instead.'; }); });
+    btn('Print my list', function () { ev('basket-print-list'); window.print(); });
+    btn('Download CSV', function () { ev('basket-download-csv');
       var blob = new Blob(['﻿' + B.toCsv(data.list, data.prices, picks, opts)], { type: 'text/csv;charset=utf-8' }), a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'basket-check-' + data.prices.readTo.slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
     });
-    btn('Copy link to my list', function () { var u = location.origin + location.pathname + B.encodeShare(picks, opts); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { msg.textContent = ' Link copied. Anyone with the link sees your list.'; }, function () { msg.textContent = ' Could not copy the link.'; }); });
-    btn('Clear my list', function () { picks = {}; save(); renderAll(); });
+    btn('Copy link to my list', function () { ev('basket-copy-link'); var u = location.origin + location.pathname + B.encodeShare(picks, opts); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { msg.textContent = ' Link copied. Anyone with the link sees your list.'; }, function () { msg.textContent = ' Could not copy the link.'; }); });
+    btn('Clear my list', function () { ev('basket-clear-list'); picks = {}; save(); renderAll(); });
     t.appendChild(msg);
   }
 
@@ -422,7 +433,7 @@
     var fs = el('fieldset'); fs.appendChild(el('legend', 'Where do you usually shop?'));
     S.forEach(function (s) {
       var l = el('label'), i = el('input'); i.type = 'radio'; i.name = 'bk-shop'; i.value = s; i.checked = opts.shop === s;
-      i.addEventListener('change', function () { opts.shop = s; save(); renderAll(); });
+      i.addEventListener('change', function () { ev('basket-shop-switch'); opts.shop = s; save(); renderAll(); });
       l.appendChild(i); l.appendChild(document.createTextNode(' ' + N[s] + '  ')); fs.appendChild(l);
     });
     o.appendChild(fs);

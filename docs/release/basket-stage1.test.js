@@ -203,3 +203,16 @@ test("the page keeps its own wording rules: no third-party script, no cookie or 
   assert.match(js, /Cheaper elsewhere/); assert.match(js, /not shopping or financial advice/); assert.match(js, /not affiliated with/);
   assert.deepStrictEqual([...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m => m[1]).filter(s => !s.startsWith("/") && s !== "https://cloud.umami.is/script.js"), []);
 });
+
+test("page-level Umami events: only a fixed event name and the page path are sent, and nothing if Umami is absent", () => {
+  const calls = [], win = { umami: { track: (n, d) => calls.push([n, JSON.parse(JSON.stringify(d))]) } };
+  assert.strictEqual(B.track(win, "basket-copy-list", "/basket/"), true);
+  assert.deepStrictEqual(calls, [["basket-copy-list", { path: "/basket/" }]]);
+  assert.strictEqual(B.track(win, "basket-something-else", "/basket/"), false, "an unlisted event name is never sent");
+  assert.strictEqual(calls.length, 1);
+  assert.strictEqual(B.track({}, "basket-copy-list", "/basket/"), false);
+  assert.strictEqual(B.track(null, "basket-copy-list", "/basket/"), false);
+  assert.strictEqual(B.track({ umami: { track() { throw new Error("blocked"); } } }, "basket-copy-list", "/basket/"), false);
+  const src = fs.readFileSync(path.join(__dirname, "..", "..", "assets", "basket.js"), "utf8");
+  for (const name of B.EVENTS) assert.ok(src.includes("ev('" + name + "')"), name + " is wired in the page code");
+});
