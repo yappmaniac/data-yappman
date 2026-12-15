@@ -302,7 +302,12 @@ test("the copied list has the date, the basis, the notice and the totals, groupe
 
 test("the script sends nothing: no cookie, no beacon, no network beyond the two same-site files, one storage key, no new scripts", () => {
   const src = fs.readFileSync(path.join(ROOT, "assets/basket.js"), "utf8");
-  assert.doesNotMatch(src, /document\.cookie|sendBeacon|XMLHttpRequest|WebSocket|createElement\(['"]script|innerHTML|insertAdjacentHTML|eval\(|new Function|umami|gtag|analytics/i);
+  assert.doesNotMatch(src, /document\.cookie|sendBeacon|XMLHttpRequest|WebSocket|createElement\(['"]script|innerHTML|insertAdjacentHTML|eval\(|new Function|gtag|analytics/i);
+  // Umami: the one deliberate exception (15 Dec 2026): a fixed list of page-level button events, sent only through Basket.track (name and page path, nothing else).
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  assert.strictEqual((code.match(/umami/gi) || []).length, (code.match(/win\.umami/g) || []).length, "umami appears only as win.umami inside track");
+  assert.strictEqual((code.match(/\.umami\.track\(/g) || []).length, 1);
+  assert.match(code, /win\.umami\.track\(name, \{ path: path \}\)/);
   assert.deepStrictEqual([...src.matchAll(/get\('(\/[^']+)'\)/g)].map(m => m[1]).sort(), ["/data/basket-pilot-list.json", "/data/basket-pilot.json"]);
   assert.strictEqual((src.match(/fetch\(/g) || []).length, 1);
   assert.deepStrictEqual([...new Set([...src.matchAll(/localStorage\.\w+\(([A-Za-z']+)/g)].map(m => m[1]))], ["KEY"]);
