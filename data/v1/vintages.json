@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "version": "v1",
+  "note": "Weekly series, not real time; no delivery hour is promised. Aggregate figures only, nothing at product level. Free files, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+  "canonicalisation": "sha256 over the vintage's lines of /data/v1/uk-shelf-price-index.csv exactly as in that file, header line excluded, each line ended by one LF, in file order. A revision of a week is its own record; latest marks the revision to use.",
+  "vintages": [
+    {
+      "vintage": "2026-W39",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-10-05T06:59:15Z",
+      "base": "2026-W39",
+      "rows": 90,
+      "sha256": "69cfc0874a6d559af53b4de2237d51614d4c7fa2c6643be2e0ca6a22032c419e"
+    },
+    {
+      "vintage": "2026-W40",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-10-05T06:59:15Z",
+      "base": "2026-W39",
+      "rows": 90,
+      "sha256": "b389833c65033499af760ce6061b632b053f9660b67391a7ad1954f3c00ab506"
+    },
+    {
+      "vintage": "2026-W42",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-10-26T09:58:29Z",
+      "base": "2026-W42",
+      "rows": 90,
+      "sha256": "7cbcaa12b7c5b84dd96ae9ea2d6fd7624b65a1f5518e69d1d2a1a1322b9fd09d"
+    },
+    {
+      "vintage": "2026-W43",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-10-26T09:58:29Z",
+      "base": "2026-W42",
+      "rows": 90,
+      "sha256": "dda81291949e1e206908a8a5a1eeaa5138d568a50fcd6487812e35e507468bce"
+    },
+    {
+      "vintage": "2026-W44",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-11-02T08:20:48Z",
+      "base": "2026-W42",
+      "rows": 90,
+      "sha256": "c4ca22fe54d57e2dea2c699ea14da22a7da75fa6896906131cc31650b9748713"
+    },
+    {
+      "vintage": "2026-W45",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-11-09T12:49:02Z",
+      "base": "2026-W42",
+      "rows": 90,
+      "sha256": "afffaf0e123bcb407dc1c821e12a373042ca64a33542416b33c0438a6c283e70"
+    },
+    {
+      "vintage": "2026-W46",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-11-23T11:07:16Z",
+      "base": "2026-W42",
+      "rows": 90,
+      "sha256": "9f4c00cc4f95f04321bfa6d949384f97c120855bc506744a8cacc7b937380051"
+    },
+    {
+      "vintage": "2026-W47",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-11-23T11:12:48Z",
+      "base": "2026-W42",
+      "rows": 90,
+      "sha256": "c387b81aa5aac9b0376d1b4c678bde00231dd95003aec360c214a23bcfdc9c82"
+    },
+    {
+      "vintage": "2026-W48",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-12-04T15:30:19Z",
+      "base": "2026-W42",
+      "rows": 90,
+      "sha256": "c192ea6b3383086dc4ef64d1fa63624d654395b0015c4c0726ae3fb6c77ce2c2"
+    },
+    {
+      "vintage": "2026-W49",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-12-14T15:23:40Z",
+      "base": "2026-W42",
+      "rows": 90,
+      "sha256": "44665ee11edecf406066b5d514c0d52353b6d2e4fd074a19237c02ee454ca092"
+    },
+    {
+      "vintage": "2026-W50",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-12-14T17:36:07Z",
+      "base": "2026-W42",
+      "rows": 90,
+      "sha256": "ef43e0dc654b5175f9e3093861d679189ca17601d37c9ebcaa61a922eddf227d"
+    }
+  ]
+}

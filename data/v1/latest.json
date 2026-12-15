@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "version": "v1",
+  "note": "Weekly series, not real time; no delivery hour is promised. Aggregate figures only, nothing at product level. Free files, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+  "latestVintage": "2026-W50",
+  "revision": 1,
+  "publishedAt": "2026-12-14T17:36:07Z",
+  "base": "2026-W42",
+  "rows": 90,
+  "vintageSha256": "ef43e0dc654b5175f9e3093861d679189ca17601d37c9ebcaa61a922eddf227d",
+  "files": [
+    {
+      "path": "/data/v1/uk-shelf-price-index.csv",
+      "bytes": 102263,
+      "sha256": "01c729f89d5abcea4d796b8dc7dee1771e4878d96d3f3276cb246e241bb0894f"
+    },
+    {
+      "path": "/data/v1/uk-shelf-price-index.json",
+      "bytes": 295003,
+      "sha256": "c1ef44adf3cf8923071d5fa553faaf46050f1976dd9317ecdcc376f105ead3d3"
+    }
+  ],
+  "links": {
+    "vintages": "https://data.yappman.com/data/v1/vintages.json",
+    "changes": "https://data.yappman.com/data/v1/changes.json",
+    "manifest": "https://data.yappman.com/data/v1/manifest.json",
+    "page": "https://data.yappman.com/shelf-price-index/",
+    "dictionary": "https://data.yappman.com/shelf-price-index/data-dictionary/"
+  },
+  "licence": "CC BY 4.0"
+}

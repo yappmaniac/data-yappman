@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "version": "v1",
+  "note": "Weekly series, not real time; no delivery hour is promised. Aggregate figures only, nothing at product level. Free files, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+  "explanation": "One entry per published week, newest last. Each week appends rows to the two index files (filesChanged); no earlier week's rows change unless that week has a later revision, which vintages.json shows. Counts are of retailers and classes whose week-on-week figure rose, fell or was level; the figures themselves are in the index files.",
+  "weeks": [
+    {
+      "vintage": "2026-W39",
+      "revision": 1,
+      "publishedAt": "2026-10-05T06:59:15Z",
+      "previous": null,
+      "weeksSincePrevious": null,
+      "headline": {
+        "level": 100,
+        "weekOnWeekPct": null,
+        "fourWeekPct": null,
+        "matchedShare": null,
+        "status": "base"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 0,
+        "down": 0,
+        "flat": 0,
+        "unavailable": 4
+      },
+      "classes": {
+        "count": 17,
+        "up": 0,
+        "down": 0,
+        "flat": 0,
+        "unavailable": 17
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 17,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 68
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
+    },
+    {
+      "vintage": "2026-W40",
+      "revision": 1,
+      "publishedAt": "2026-10-05T06:59:15Z",
+      "previous": "2026-W39",
+      "weeksSincePrevious": 1,
+      "headline": {
+        "level": 100.0685,
+        "weekOnWeekPct": 0.0685,
+        "fourWeekPct": null,
+        "matchedShare": 0.9856,
+        "status": "ok"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 4,
+        "down": 0,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "classes": {
+        "count": 17,
+        "up": 9,
+        "down": 8,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 17,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 68
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
+    },
+    {
+      "vintage": "2026-W42",
+      "revision": 1,
+      "publishedAt": "2026-10-26T09:58:29Z",
+      "previous": "2026-W40",
+      "weeksSincePrevious": 2,
+      "headline": {
+        "level": 100,
+        "weekOnWeekPct": null,
+        "fourWeekPct": null,
+        "matchedShare": null,
+        "status": "base"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 0,
+        "down": 0,
+        "flat": 0,
+        "unavailable": 4
+      },
+      "classes": {
+        "count": 16,
+        "up": 0,
+        "down": 0,
+        "flat": 0,
+        "unavailable": 16
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 16,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 64,
+        "retailer_subtotal": 4,
+        "subtotal": 1
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
+    },
+    {
+      "vintage": "2026-W43",
+      "revision": 1,
+      "publishedAt": "2026-10-26T09:58:29Z",
+      "previous": "2026-W42",
+      "weeksSincePrevious": 1,
+      "headline": {
+        "level": 99.9645,
+        "weekOnWeekPct": -0.0355,
+        "fourWeekPct": null,
+        "matchedShare": 0.9823,
+        "status": "ok"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 1,
+        "down": 3,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "classes": {
+        "count": 16,
+        "up": 8,
+        "down": 8,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 16,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 64,
+        "retailer_subtotal": 4,
+        "subtotal": 1
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
+    },
+    {
+      "vintage": "2026-W44",
+      "revision": 1,
+      "publishedAt": "2026-11-02T08:20:48Z",
+      "previous": "2026-W43",
+      "weeksSincePrevious": 1,
+      "headline": {
+        "level": 99.7238,
+        "weekOnWeekPct": -0.2409,
+        "fourWeekPct": null,
+        "matchedShare": 0.9802,
+        "status": "ok"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 2,
+        "down": 2,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "classes": {
+        "count": 16,
+        "up": 5,
+        "down": 11,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 16,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 64,
+        "retailer_subtotal": 4,
+        "subtotal": 1
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
+    },
+    {
+      "vintage": "2026-W45",
+      "revision": 1,
+      "publishedAt": "2026-11-09T12:49:02Z",
+      "previous": "2026-W44",
+      "weeksSincePrevious": 1,
+      "headline": {
+        "level": 99.7347,
+        "weekOnWeekPct": 0.0109,
+        "fourWeekPct": null,
+        "matchedShare": 0.9855,
+        "status": "ok"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 2,
+        "down": 2,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "classes": {
+        "count": 16,
+        "up": 8,
+        "down": 8,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 16,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 64,
+        "retailer_subtotal": 4,
+        "subtotal": 1
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
+    },
+    {
+      "vintage": "2026-W46",
+      "revision": 1,
+      "publishedAt": "2026-11-23T11:07:16Z",
+      "previous": "2026-W45",
+      "weeksSincePrevious": 1,
+      "headline": {
+        "level": 99.5641,
+        "weekOnWeekPct": -0.171,
+        "fourWeekPct": -0.4359,
+        "matchedShare": 0.9893,
+        "status": "ok"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 2,
+        "down": 2,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "classes": {
+        "count": 16,
+        "up": 8,
+        "down": 8,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 16,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 64,
+        "retailer_subtotal": 4,
+        "subtotal": 1
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
+    },
+    {
+      "vintage": "2026-W47",
+      "revision": 1,
+      "publishedAt": "2026-11-23T11:12:48Z",
+      "previous": "2026-W46",
+      "weeksSincePrevious": 1,
+      "headline": {
+        "level": 99.5545,
+        "weekOnWeekPct": -0.0096,
+        "fourWeekPct": -0.4102,
+        "matchedShare": 0.9882,
+        "status": "ok"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 2,
+        "down": 2,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "classes": {
+        "count": 16,
+        "up": 11,
+        "down": 5,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 16,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 64,
+        "retailer_subtotal": 4,
+        "subtotal": 1
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
+    },
+    {
+      "vintage": "2026-W48",
+      "revision": 1,
+      "publishedAt": "2026-12-04T15:30:19Z",
+      "previous": "2026-W47",
+      "weeksSincePrevious": 1,
+      "headline": {
+        "level": 99.4584,
+        "weekOnWeekPct": -0.0965,
+        "fourWeekPct": -0.2661,
+        "matchedShare": 0.9906,
+        "status": "ok"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 3,
+        "down": 1,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "classes": {
+        "count": 16,
+        "up": 10,
+        "down": 6,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 16,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 64,
+        "retailer_subtotal": 4,
+        "subtotal": 1
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
+    },
+    {
+      "vintage": "2026-W49",
+      "revision": 1,
+      "publishedAt": "2026-12-14T15:23:40Z",
+      "previous": "2026-W48",
+      "weeksSincePrevious": 1,
+      "headline": {
+        "level": 99.3467,
+        "weekOnWeekPct": -0.1123,
+        "fourWeekPct": -0.389,
+        "matchedShare": 0.9784,
+        "status": "ok"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 2,
+        "down": 2,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "classes": {
+        "count": 16,
+        "up": 7,
+        "down": 9,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 16,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 64,
+        "retailer_subtotal": 4,
+        "subtotal": 1
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
+    },
+    {
+      "vintage": "2026-W50",
+      "revision": 1,
+      "publishedAt": "2026-12-14T17:36:07Z",
+      "previous": "2026-W49",
+      "weeksSincePrevious": 1,
+      "headline": {
+        "level": 99.3548,
+        "weekOnWeekPct": 0.0081,
+        "fourWeekPct": -0.2102,
+        "matchedShare": 0.9858,
+        "status": "ok"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 3,
+        "down": 1,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "classes": {
+        "count": 16,
+        "up": 10,
+        "down": 6,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 16,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 64,
+        "retailer_subtotal": 4,
+        "subtotal": 1
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
+    }
+  ]
+}
