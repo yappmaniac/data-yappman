@@ -196,3 +196,70 @@ test("size: the script, the styles and the page stay small; the two data files a
   const total = ["basket/index.html", "assets/basket.js", "assets/basket.css", "data/basket-pilot-list.json", "data/basket-pilot.json"].reduce((n, f) => n + gz(f), 0);
   assert.ok(total < 120000, `first-load gzip ${total}`);
 });
+
+// ---- sub-aisles (display grouping only) and the claims-review changes --------------------------------------------------------------------
+const subs = require("./basket-subgroups.js");
+
+test("sub-aisles: every cupboard item has exactly one sub-aisle, no sub-aisle holds more than 30, other groups have none, item numbers are untouched", () => {
+  assert.deepStrictEqual(subs.validate(LIVE), []); assert.deepStrictEqual(subs.check(ROOT), []);
+  const cupboard = LIVE.items.filter(i => i.g === "cupboard"), g = LIVE.groups.find(x => x.id === "cupboard");
+  assert.ok(cupboard.length > 30 && g.subs.length >= 5);
+  const per = {}; for (const it of cupboard) per[it.s] = (per[it.s] || 0) + 1;
+  assert.ok(Object.values(per).every(n => n <= subs.MAX_SUB), JSON.stringify(per));
+  assert.strictEqual(Object.values(per).reduce((a, b) => a + b, 0), cupboard.length);
+  assert.ok(LIVE.items.filter(i => i.g !== "cupboard").every(i => i.s === undefined));
+  assert.ok(LIVE.groups.filter(x => x.id !== "cupboard").every(x => x.subs === undefined));
+  const byGroup = {}; for (const it of LIVE.items) if (it.g !== "cupboard") byGroup[it.g] = (byGroup[it.g] || 0) + 1;
+  assert.ok(Object.values(byGroup).every(n => n <= subs.MAX_SUB), "no other aisle is over 30 yet");
+  // numbers and everything else are as the rules leave them: stripping s and subs gives back the same list
+  const strip = l => JSON.stringify({ ...l, groups: l.groups.map(({ subs: _s, ...x }) => x), items: l.items.map(({ s: _s, ...x }) => x) });
+  assert.strictEqual(strip(subs.assign(LIVE)), strip(LIVE));
+});
+
+test("sub-aisles: the assignment is deterministic and idempotent; an unmatched id goes to the fallback; validation catches a missing, unknown or oversized sub-aisle", () => {
+  assert.deepStrictEqual(subs.assign(subs.assign(LIVE)), subs.assign(LIVE));
+  const R = subs.rules(); assert.strictEqual(subs.subOf(R.cupboard, "spaghetti-500g"), "pasta-rice"); assert.strictEqual(subs.subOf(R.cupboard, "something-new-1kg"), "other");
+  const l = JSON.parse(JSON.stringify(subs.assign(LIVE)));
+  delete l.items.find(i => i.g === "cupboard").s; assert.match(subs.validate(l)[0], /needs one sub-aisle/);
+  const l2 = JSON.parse(JSON.stringify(subs.assign(LIVE))); l2.items.find(i => i.g === "cupboard").s = "nope"; assert.match(subs.validate(l2)[0], /needs one sub-aisle/);
+  const l3 = JSON.parse(JSON.stringify(subs.assign(LIVE))); l3.items.find(i => i.g === "bakery").s = "x"; assert.match(subs.validate(l3)[0], /has none/);
+  // growth to 300: 150 new unmatched cupboard items would all land in the fallback and trip the 30 limit; a big unsplit group trips it too
+  const big = JSON.parse(JSON.stringify(LIVE)); for (let k = 0; k < 40; k++) big.items.push({ ...big.items.find(i => i.g === "cupboard"), n: 1000 + k, id: `new-thing-${k}` });
+  assert.ok(subs.validate(subs.assign(big)).some(m => /other holds 40 items, over 30/.test(m)));
+  const bigFruit = JSON.parse(JSON.stringify(LIVE)); for (let k = 0; k < 10; k++) bigFruit.items.push({ ...bigFruit.items.find(i => i.g === "fruit-veg"), n: 2000 + k, id: `fv-${k}` });
+  assert.ok(subs.validate(bigFruit).some(m => /fruit-veg holds 37 items, over 30/.test(m)));
+});
+
+test("sub-aisles do not touch share links or storage: the link and saved list carry item numbers only", () => {
+  const h = B.encodeShare({ 41: 2, 60: 1 }, { shop: null, schemes: {}, includeDiff: false });
+  const d = B.decodeShare(h, LIVE); assert.deepStrictEqual(d.picks, { 41: 2, 60: 1 });
+  assert.ok(!/\bsub\b|\.s\b/.test(read("assets/basket.js").split("function encodeShare")[1].split("function toCsv")[0]));
+});
+
+test("a shop's prices over two days old withdraw the per-item lowest, as the totals do", () => {
+  const old = { ...P, asOf: { ...P.asOf, asda: "2026-12-10T05:45Z" } };
+  assert.deepStrictEqual(B.itemView(LIST.items[0], old, O(), NOW).low, null);
+  assert.strictEqual(B.itemView(LIST.items[0], old, O(), NOW).stale, true);
+  assert.deepStrictEqual(B.itemView(LIST.items[0], P, O(), NOW).low, { price: 250, shops: ["asda"] });
+  assert.strictEqual(B.lines(LIST, old, { 0: 1 }, O(), NOW)[0].low, null);
+});
+
+test("the disclaimer carries what a person has and has not checked, from the list file", () => {
+  const n = B.checkedNote(LIVE);
+  assert.match(n, /A person checked the first 98 matches line by line\. The other \d+ were matched by a script and have not yet all been checked line by line\./);
+  assert.match(B.checkedNote({ ...LIVE, sampleCheckedOn: "2026-12-20" }), /a sample of them was checked by a person\./);
+  assert.strictEqual(B.checkedNote({ items: [1, 2], checkedItems: 2 }), "A person checked every match.");
+  assert.match(read("assets/basket.js"), /Corrections or removal: info@yappman\.com\. ' \+ B\.checkedNote\(data\.list\)/);
+});
+
+test("claims review wording: Totals by shop, qualified lowest, partial totals marked, nothing preselected, no Aldi claim, links named in the privacy notice", () => {
+  const js = read("assets/basket.js"), html = read("basket/index.html"), priv = read("privacy/index.html");
+  assert.match(js, /'Totals by shop'\)\);/); assert.doesNotMatch(js, /Order summary/);
+  assert.match(js, /' of the shops that price it'/); assert.match(js, /lowest: the lowest price among the shops that price that item, on the date shown\./);
+  assert.match(js, /' items; ' \+ B\.fmt\(hh\.total\) \+ ' for those ' \+ hh\.priced \+ ' only'/);
+  assert.match(js, /Choose a shop to see the list for it\./); assert.doesNotMatch(js, /: S\[0\];/);
+  assert.match(js, /Some shops may not take online orders: check on the shop\\'s own site\./); assert.doesNotMatch(js + html, /no online (grocery )?basket|does not take online/i);
+  assert.match(html, /Your trolley is a list: nothing is ordered here\./);
+  assert.strictEqual((priv.match(/buttons and links are used/g) || []).length, 2); assert.doesNotMatch(priv, /which buttons are used/);
+  assert.doesNotMatch(js + html, /WCAG|conform/i);
+});

@@ -1,0 +1,15 @@
+{
+  "note": "Display grouping only. A group with a 'subs' entry splits its items into sub-aisles by the first rule whose pattern matches the item id (a regular expression on the id, written with only ^, |, (, ) and letters so Python and Node agree); an item no rule matches goes to the 'fallback' sub-aisle. Item numbers never change. Names are our own plain words, not any shop's category names.",
+  "cupboard": {
+    "fallback": "other",
+    "subs": [
+      { "id": "pasta-rice", "name": "Pasta and rice", "match": "^(spaghetti|penne|fusilli|macaroni|pasta-farfalle|rice-)" },
+      { "id": "tins-soup", "name": "Tins and soup", "match": "^(baked-beans|tomatoes-chopped|sweetcorn|kidney-beans|chickpeas|soup-|cream-of-chicken-soup|passata)" },
+      { "id": "sauces", "name": "Sauces and condiments", "match": "^(tomato-ketchup|mayonnaise|sauce-|salad-cream|soy-sauce|vinegar|dijon|bolognese|pasta-sauce|bramley)" },
+      { "id": "baking", "name": "Baking, oils and seasoning", "match": "^(flour|sugar-|cocoa|milk-chocolate-chips|seedless-raisins|sunflower-oil|olive-oil|stock-cubes|salt-|ground-)" },
+      { "id": "breakfast", "name": "Breakfast and hot drinks", "match": "^(porridge|cornflakes|bran-flakes|tea-bags|coffee|hot-chocolate)" },
+      { "id": "biscuits-spreads", "name": "Biscuits, chocolate and spreads", "match": "^(digestive|biscuits-|crackers|chocolate-|jam-|honey|peanut-butter|crunchy-peanut)" },
+      { "id": "other", "name": "Other cupboard items", "match": null }
+    ]
+  }
+}

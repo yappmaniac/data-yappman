@@ -194,11 +194,17 @@ def main():
             cells[c['shop']] = cell
         items.append({'n': n, 'id': it['slot'], 'g': it['category'], 'name': NAMES.get(it['slot']) or it['name'], 'kind': 's' if it['variant'] == 'same product' else 'o', 'cells': cells})
     items.sort(key=lambda x: (order[x['g']], x['n']))
+    # sub-aisles (display grouping only; the rules are in basket-subgroups.json, the same ones basket-subgroups.js applies)
+    rules = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'basket-subgroups.json'), encoding='utf-8'))
+    for it in items:
+        r = rules.get(it['g'])
+        if isinstance(r, dict):
+            it['s'] = next((x['id'] for x in r['subs'] if x['match'] and re.search(x['match'], it['id'])), r['fallback'])
     version = a.version or old.get('version') or '2026-11-17'
     checked = a.checked_on or old.get('checkedOn') or '2026-11-17'
     checked_items = a.checked_items or old.get('checkedItems') or (len(old.get('items', [])) or len(items))
     out = {'schema': 1, 'version': version,
-           'groups': [{'id': g, 'name': n} for g, n in GROUPS],
+           'groups': [dict({'id': g, 'name': n}, **({'subs': [{'id': x['id'], 'name': x['name']} for x in rules[g]['subs']]} if isinstance(rules.get(g), dict) else {})) for g, n in GROUPS],
            'shops': SHOPS,
            'checkedOn': checked, 'checkedOnSource': old.get('checkedOnSource') or 'Orchestrator message 08:15Z 17 Nov 2026: Russell approved the quality read; the record itself was not seen by the Data Website session',
            'retired': retired, 'items': items,

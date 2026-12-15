@@ -100,6 +100,7 @@ ${noscriptList(list)}</div></noscript>
 </section>
 <aside id="bk-v-trolley" aria-labelledby="bk-h-trolley">
 <h2 id="bk-h-trolley" tabindex="-1">Your trolley</h2>
+<p class="meta">Your trolley is a list: nothing is ordered here.</p>
 <div id="bk-trolley"></div>
 <p><label><input type="checkbox" id="bk-remember"> Remember my list and settings on this device (kept in your browser only; your list is not sent anywhere)</label></p>
 </aside>

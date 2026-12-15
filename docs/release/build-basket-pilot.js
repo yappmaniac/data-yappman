@@ -40,6 +40,8 @@ function loadList(root) {
     for (const [shop, c] of Object.entries(it.cells)) if (!SHOPS.includes(shop) || !c.id || !c.name || !/^[soduv]$/.test(c.q)) throw new Error(`${LIST}: bad cell ${it.id}/${shop}`);
     for (const [shop, c] of Object.entries(it.cells)) if (c.ean !== undefined && (shop === "aldi" || !Array.isArray(c.ean) || !c.ean.length || new Set(c.ean).size !== c.ean.length || !c.ean.every(gtin13))) throw new Error(`${LIST}: bad ean ${it.id}/${shop}`);
   }
+  const subBad = require("./basket-subgroups.js").validate(l);          // sub-aisles are display only: one known sub-aisle per item in a split group, none elsewhere, none over 30
+  if (subBad.length) throw new Error(`${LIST}: ${subBad.join("; ")}`);
   return l;
 }
 
