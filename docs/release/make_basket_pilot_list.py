@@ -95,6 +95,18 @@ def eans(raw):
     return out
 
 
+def name_defect(name):
+    """None if a display name is clean, else why not: a unit or pack word left dangling before the size (' g,' / ' x ml'), a lone letter, digits in the words."""
+    base = name.rsplit(',', 1)[0]
+    if re.search(r'(^|\s)(g|kg|ml|l|cl|ltr|x|pk|pack|packs|litre|litres|pint|pints)(\s|$)', base, re.I):
+        return 'dangling unit or pack word'
+    if re.search(r'\bx\s*(g|ml)\b', name, re.I):
+        return 'x g / x ml'
+    if re.search(r'\d', base):
+        return 'digits in the words'
+    return None
+
+
 def label(q):
     """(code, extra) from the Basket session's quality text. s same product, o comparable own-label, v value-range own-label,
     d pack size differs (extra = percent), u product line unconfirmed (held, not counted)."""
@@ -118,6 +130,8 @@ def main():
     ap.add_argument('--out', default='data/basket-pilot-list.json')
     ap.add_argument('--version')
     ap.add_argument('--checked-on')
+    ap.add_argument('--checked-items', type=int, help='how many items (in list order of numbers, the first N) a person checked line by line; default: carried over, else the size of the list being replaced')
+    ap.add_argument('--sample-checked-on', help='YYYY-MM-DD: the day a person checked a sample of the items they had not checked line by line')
     a = ap.parse_args()
     src = json.load(open(a.pinned, encoding='utf-8'))
     order = {g: i for i, (g, _) in enumerate(GROUPS)}
@@ -127,6 +141,9 @@ def main():
     missing = [i['slot'] for i in src if i['slot'] not in NAMES and not i.get('name')]
     if missing:
         raise SystemExit(f'no display name for: {missing}')
+    bad_names = [(i['slot'], i['name'], name_defect(i['name'])) for i in src if i['slot'] not in NAMES and i.get('name') and name_defect(i['name'])]
+    if bad_names:
+        raise SystemExit(f'NOTHING WRITTEN. display names that look generated: {bad_names}')
     unknown_groups = sorted({i['category'] for i in src if i['category'] not in order})
     if unknown_groups:
         raise SystemExit(f'NOTHING WRITTEN. unknown group: {unknown_groups}')
@@ -179,6 +196,7 @@ def main():
     items.sort(key=lambda x: (order[x['g']], x['n']))
     version = a.version or old.get('version') or '2026-11-17'
     checked = a.checked_on or old.get('checkedOn') or '2026-11-17'
+    checked_items = a.checked_items or old.get('checkedItems') or (len(old.get('items', [])) or len(items))
     out = {'schema': 1, 'version': version,
            'groups': [{'id': g, 'name': n} for g, n in GROUPS],
            'shops': SHOPS,
@@ -186,6 +204,10 @@ def main():
            'retired': retired, 'items': items,
            'statements': statements,       # page sentences held back until a person confirms them (see build-basket-page.js)
            'removedShops': removed}        # a shop named here is off the page (docs/release/basket-remove-shop.js sets it)
+    out['checkedItems'] = min(checked_items, len(items))      # the first N items by number were checked line by line by a person on checkedOn
+    sample = a.sample_checked_on or old.get('sampleCheckedOn')
+    if sample:
+        out['sampleCheckedOn'] = sample
     with open(a.out, 'w', encoding='utf-8', newline='') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')

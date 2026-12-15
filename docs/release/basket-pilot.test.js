@@ -347,7 +347,7 @@ test("a removed shop is named nowhere on the page except as not included", () =>
   assert.match(p, /<h1>Basket check: everyday items at Aldi, Sainsbury&rsquo;s and Tesco<\/h1>/);
   assert.match(t, /Aldi, Sainsbury&rsquo;s and Tesco are listed in alphabetical order/);
   assert.match(t, /Asda and Morrisons are not in this comparison\./);
-  assert.match(t, /at three shops\./);
+  assert.match(t, /each priced at (two|three) to three of Aldi, Sainsbury(&#39;|&rsquo;|')s and Tesco|at three shops\./);
   assert.match(t, /Tesco and Sainsbury&rsquo;s: prices are read with no store chosen\. Aldi: prices are read for one fixed store or service area/);
   assert.match(t, /Aldi, Sainsbury&rsquo;s and Tesco are named only to say where each price was read\. Asda and Morrisons are named only to say they are not included\./);
   assert.strictEqual((t.match(/Asda/g) || []).length, 2, "Asda appears only in the two not-included sentences");
@@ -368,7 +368,7 @@ test("the list file is refused if removedShops is not a list of its own shops, o
   assert.throws(() => pageBuilder.build(site(LISTR(["lidl"]))), /removedShops must name shops from the list/);
   assert.throws(() => pageBuilder.build(site(LISTR(["asda", "asda"]))), /once each/);
   assert.throws(() => pageBuilder.build(site(LISTR(["aldi", "asda", "tesco"]))), /at least two shops must stay/);
-  assert.match(textOf(pageBuilder.build(site(LISTR(["aldi", "asda"]))).get(pageBuilder.OUT)), /at two shops\./);
+  assert.match(textOf(pageBuilder.build(site(LISTR(["aldi", "asda"]))).get(pageBuilder.OUT)), /at two shops\.|each priced at (one|two) to two of Sainsbury(&#39;|&rsquo;|')s and Tesco/);
 });
 
 test("the page script leaves a removed shop out of totals, the lowest-total mark, the CSV and the copied text", () => {

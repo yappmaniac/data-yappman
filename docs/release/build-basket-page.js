@@ -47,8 +47,23 @@ function noscriptList(list) {
   }).filter(Boolean).join("\n");
 }
 
+// How many shops price each item: the page must not say "four shops" when some items have only two or three.
+function coverage(list) {
+  const stats = sh => {
+    const per = {}, counts = list.items.map(it => Object.keys(it.cells).filter(s => sh.shown.includes(s)).length);
+    for (const it of list.items) for (const s of Object.keys(it.cells)) if (sh.shown.includes(s)) per[s] = (per[s] || 0) + 1;
+    return { per, lo: Math.min(...counts), hi: Math.max(...counts) };
+  };
+  return {
+    where: sh => { const { per, lo, hi } = stats(sh); return lo === hi ? `at ${WORD[hi]} shops` : `each priced at ${WORD[lo]} to ${WORD[hi]} of ${join(sh.names)} (${sh.shown.map(s => `${SHOP_NAMES[s]} ${per[s] || 0}`).join(", ")})`; },
+    short: sh => { const { lo, hi } = stats(sh); return lo === hi ? "" : `, each priced at ${WORD[lo]} to ${WORD[hi]} of the shops`; },
+  };
+}
+
 function body(list) {
   const n = list.items.length, checked = longDate(list.checkedOn);
+  const nChecked = Number.isInteger(list.checkedItems) && list.checkedItems < n ? list.checkedItems : n;      // items a person checked line by line
+  const cov = coverage(list);
   const sh = shopsOf(list), has = s => sh.shown.includes(s), names = H(join(sh.names)), out = H(join(sh.out)), many = sh.out.length > 1;
   const noStore = ["tesco", "sainsburys"].filter(has).map(s => SHOP_NAMES[s]), fixed = ["asda", "aldi"].filter(has).map(s => SHOP_NAMES[s]);
   const where = [noStore.length ? `${H(join(noStore))}: prices are read with no store chosen.` : "",
@@ -84,8 +99,8 @@ ${noscriptList(list)}</div></noscript>
 </div>
 
 <h2 id="how-this-works">How this works</h2>
-<p><strong>What this is.</strong> A like-for-like check of ${n} everyday items that we chose, at ${WORD[sh.shown.length]} shops. It is not a survey of every product and it does not show which shop is lowest overall.</p>
-<p id="matching"><strong>How items were chosen.</strong> We wrote the list by hand: common staples at common sizes. Premium, organic, free-from and flavoured lines are left out. Products were never chosen by price. Each item is either the same branded product at each shop (&ldquo;same product&rdquo;) or each shop&rsquo;s own standard product of the same kind and size (&ldquo;comparable own-label&rdquo;). Comparable own-label is our judgement about the kind of product, not its quality or recipe. A person checked every match on ${esc(checked)}. The full list, with each product&rsquo;s name and pack size at each shop, is above.</p>
+<p><strong>What this is.</strong> A like-for-like check of ${n} everyday items that we chose, ${H(cov.where(sh))}. It is not a survey of every product and it does not show which shop is lowest overall.</p>
+<p id="matching"><strong>How items were chosen.</strong> ${nChecked < n ? `We chose the first ${nChecked} items by hand; the other ${n - nChecked} were picked from common products by a script. All are common staples at common sizes. Premium, organic and free-from lines are left out where we could tell.` : `We wrote the list by hand: common staples at common sizes. Premium, organic, free-from and flavoured lines are left out.`} Products were never chosen by price. Each item is either the same branded product at each shop (&ldquo;same product&rdquo;) or each shop&rsquo;s own standard product of the same kind and size (&ldquo;comparable own-label&rdquo;). Comparable own-label is our judgement about the kind of product, not its quality or recipe. ${nChecked < n ? `A person checked the first ${nChecked} matches on ${esc(checked)}. The other ${n - nChecked} were matched by a script; ${list.sampleCheckedOn ? `a person checked a sample of them on ${esc(longDate(list.sampleCheckedOn))}.` : `they have not yet been checked line by line.`}` : `A person checked every match on ${esc(checked)}.`} The full list, with each product&rsquo;s name and pack size at each shop, is above.</p>
 <p><strong>Prices.</strong> Each price is for one item without a loyalty card, as read without signing in. A temporary price cut is already included. Multi-buy offers, vouchers and personal offers are never applied. Loyalty-card prices are left out unless you switch them on on this page.${has("aldi") ? " An Aldi price may be a cut that is not marked." : ""} Where an offer is listed for an item, the cell says so. Totals are for goods only: no delivery, collection or bag charges and no minimum spend. Unit prices are worked out by us from the price and the pack size shown.</p>
 ${list.statements && list.statements.storeSetting ? `<p><strong>Where.</strong> ${where}</p>
 ` : ""}
@@ -113,7 +128,7 @@ function build(root) {
   const foot = rest.split("</main>\n").slice(1).join("</main>\n");
   const shopNames = join(shopsOf(list).names);
   const title = `Basket check: everyday items at ${shopNames}`;
-  const desc = `A pilot: pick items from a list of ${list.items.length} and see each shop's total at ${shopNames}, with the date the prices were read and how the items were matched.`;
+  const desc = `A pilot: pick items from a list of ${list.items.length}${coverage(list).short(shopsOf(list))} and see each shop's total at ${shopNames}, with the date the prices were read and how the items were matched.`;
   const lines = head0.split("\n");
   const set = (start, v) => { const i = lines.findIndex(l => l.startsWith(start)); if (i < 0) throw new Error("template line missing: " + start); lines[i] = v; };
   set("<title>", `<title>${esc(title)} — Yappman Data</title>`);

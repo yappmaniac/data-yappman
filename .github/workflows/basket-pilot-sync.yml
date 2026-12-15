@@ -1,5 +1,5 @@
 # Daily prices for the basket check page (/basket/): one small capped read of our own pilot dataset, then the page's data file is rebuilt.
-# The read is ONE request a day: limit 340 rows, named fields only. The pilot run writes 315 rows at 05:45 UTC; this job runs at 06:40 UTC.
+# The read is ONE request a day: limit 1100 rows (the builder's cap), named fields only. The pilot run writes one row per pinned product (315 until Stage 2, up to about 900 after) at 05:45 UTC; this job runs at 06:40 UTC. This workflow is OFF unless the variable below is set; the daily job is the local collector, not this file.
 # It does nothing unless the repository variable BASKET_PILOT_SYNC_ENABLED is "true" and BASKET_PILOT_DATASET holds the dataset's
 # id (Settings > Secrets and variables > Actions > Variables). If the dataset is private, a READ-ONLY token for that one dataset goes in the
 # repository secret APIFY_BASKET_READ_TOKEN (created by Russell; never typed into a command or printed). Setting the variable to anything
@@ -34,8 +34,8 @@ jobs:
           FIELDS="retailerProductId,retailer,name,price,loyaltyPrice,wasPrice,promotionText,inStock,scrapedAt"
           AUTH=()
           if [ -n "$APIFY_BASKET_READ_TOKEN" ]; then AUTH=(-H "Authorization: Bearer $APIFY_BASKET_READ_TOKEN"); fi
-          curl -fsS --max-time 60 --max-filesize 400000 -H "Accept: application/json" "${AUTH[@]}" \
-            "https://api.apify.com/v2/datasets/${DATASET}/items?format=json&clean=true&desc=true&limit=340&fields=${FIELDS}" -o rows.json
+          curl -fsS --max-time 60 --max-filesize 1000000 -H "Accept: application/json" "${AUTH[@]}" \
+            "https://api.apify.com/v2/datasets/${DATASET}/items?format=json&clean=true&desc=true&limit=1100&fields=${FIELDS}" -o rows.json
       - name: Rebuild the data file (a failure stops here and leaves the current file in place)
         run: |
           node docs/release/build-basket-pilot.js --run rows.json
