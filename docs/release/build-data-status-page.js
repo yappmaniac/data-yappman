@@ -154,6 +154,7 @@ ${record.map(r => `<tr><th scope="row">${esc(r.week)}</th><td>${r.base ? "Base w
   <li>The free index files have stable addresses on the <a href="/data/v1/">index files page</a>. How much history we hold, by retailer, is on the <a href="/coverage/">coverage page</a>; how the data is checked is on the <a href="/data-quality/">data quality page</a>.</li>
   <li>The <a href="/basket/">Basket check</a> is a free pilot tool, not a dataset, so it has no row above: it lets you pick everyday items and see each shop&rsquo;s total at Aldi, Asda, Sainsbury&rsquo;s and Tesco, with the date the prices were read.</li>
   <li>Other free files and samples are in the <a href="/free-data/">free data catalogue</a>; our Actors on the Apify Store are on the <a href="/actors/">Actors page</a>.</li>
+  <li>Product-level data: <a href="/actors/">Actors at /actors/</a>.</li>
 </ul>
 <p>Retailer names are used only to describe the source of public product information; no affiliation, endorsement or partnership is claimed.</p>
 `;
