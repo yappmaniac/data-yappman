@@ -85,17 +85,37 @@ ${noscriptList(list)}</div></noscript>
 <p>${names} are listed in alphabetical order; the order is not a ranking. <a href="#how-this-works">How this works</a> explains how we compare and shows every product and size. ${out} ${many ? "are" : "is"} not in this comparison.</p>
 <p class="meta" id="bk-share-note" hidden></p>
 
-<h2 id="your-list">Your list</h2>
-<label for="bk-search"><strong>Search the list</strong> (item, group or brand)</label><br>
-<input id="bk-search" type="search" autocomplete="off">
-<div id="bk-opts"></div>
-<p><label><input type="checkbox" id="bk-remember"> Remember my list and settings on this device (kept in your browser only; your list is not sent anywhere)</label></p>
-<div id="bk-result" aria-live="polite"></div>
-<div id="bk-tools"></div>
-<pre id="bk-printsheet"></pre>
-
-<h2 id="items">The list, item by item</h2>
+<div id="bk-app" data-view="shop" hidden>
+<nav aria-label="Shopping steps" id="bk-steps"><ol></ol></nav>
+<div id="bk-shopping" class="bk-shopping">
+<section id="bk-v-shop" aria-labelledby="bk-h-shop">
+<h2 id="bk-h-shop" tabindex="-1">Find items</h2>
+<form id="bk-searchform" role="search">
+<label for="bk-search"><strong>Search the list</strong> (item, group or brand)</label>
+<div class="bk-searchrow"><input id="bk-search" type="search" autocomplete="off"> <button type="submit" class="btn btn-primary">Search</button></div>
+</form>
+<p id="bk-results-status" class="bk-sr" role="status"></p>
+<div id="bk-aisles"></div>
 <div id="bk-list"></div>
+</section>
+<aside id="bk-v-trolley" aria-labelledby="bk-h-trolley">
+<h2 id="bk-h-trolley" tabindex="-1">Your trolley</h2>
+<div id="bk-trolley"></div>
+<p><label><input type="checkbox" id="bk-remember"> Remember my list and settings on this device (kept in your browser only; your list is not sent anywhere)</label></p>
+</aside>
+</div>
+<section id="bk-v-compare" aria-labelledby="bk-h-compare" hidden>
+<h2 id="bk-h-compare" tabindex="-1">Compare shops</h2>
+<div id="bk-compare"></div>
+</section>
+<section id="bk-v-list" aria-labelledby="bk-h-list" hidden>
+<h2 id="bk-h-list" tabindex="-1">Take your list to a shop</h2>
+<div id="bk-handoff"></div>
+</section>
+<div id="bk-bar" hidden></div>
+<p id="bk-announce" class="bk-sr" role="status"></p>
+</div>
+<pre id="bk-printsheet"></pre>
 </div>
 
 <h2 id="how-this-works">How this works</h2>

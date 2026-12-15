@@ -1,18 +1,80 @@
-/* Basket check page. Uses the site's own colours; no external fonts or images. */
-#bk-root .bk-cell { min-width: 11rem; vertical-align: top; }
+/* Basket check page. Uses the site's own colours; no external fonts or images. Mobile first: one column, a bar under the rows, steps one at a time.
+   Wider than 900px the product rows and the trolley sit side by side. No animation anywhere. */
+html { scroll-padding-bottom: 5rem; }
+#bk-root [hidden] { display: none !important; }
+#bk-root .bk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 #bk-root .bk-label { font-size: .8rem; margin-top: .2rem; }
 #bk-root .bk-u, #bk-root .bk-v, #bk-root .bk-d { font-style: italic; }
-#bk-root input[type=number], #bk-root input[type=search] { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 4px; }
-#bk-root input[type=number] { width: 4.5rem; padding: .25rem; }
-#bk-root #bk-search { width: 100%; max-width: 28rem; padding: .5rem; font: inherit; }
-#bk-result { border: 1px solid currentColor; border-radius: 6px; padding: .75rem 1rem; margin: 1rem 0; }
-#bk-result .bk-mark { font-weight: 700; }
-#bk-opts label { display: inline-block; margin: .15rem 0; }
-#bk-tools .btn { margin: .25rem .5rem .25rem 0; }
-#bk-printsheet { display: none; white-space: pre-wrap; font-family: inherit; }
-@media (min-width: 900px) { #bk-result { position: sticky; top: 0; background: var(--bg, Canvas); z-index: 2; } }
-@media print {
-  body * { display: none !important; }
-  #bk-printsheet, #bk-printsheet * { display: block !important; }
-  #bk-printsheet { margin: 0; font-size: 11pt; }
+#bk-root input[type=search] { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 6px; width: 100%; max-width: 28rem; padding: .6rem; font: inherit; min-height: 44px; }
+#bk-root input[type=checkbox], #bk-root input[type=radio] { width: 1.1rem; height: 1.1rem; vertical-align: middle; }
+#bk-root label { display: inline-block; margin: .2rem 0; }
+#bk-root .btn { min-height: 44px; min-width: 44px; margin: .2rem .4rem .2rem 0; }
+#bk-root h2:focus, #bk-root h3:focus { outline: none; }
+#bk-root h2:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#bk-root table { width: 100%; }
+#bk-root .table-wrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* steps */
+#bk-steps ol { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; padding: 0; }
+.bk-step { font: inherit; font-weight: 600; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
+.bk-step[aria-current=step] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.bk-step:disabled { color: var(--muted); cursor: default; }
+
+/* search and aisles */
+.bk-searchrow input { flex: 1 1 12rem; }
+.bk-searchrow { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .3rem; }
+.bk-aislelist { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .5rem 0 1rem; }
+.bk-aisle { font: inherit; min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--brand); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.bk-aisle[aria-pressed=true] { background: var(--brand); color: #fff; font-weight: 700; }
+
+/* product rows */
+.bk-rows, .bk-tlines, .bk-cmp, .bk-hand { list-style: none; padding: 0; margin: .5rem 0; }
+.bk-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: .5rem 1rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+.bk-main { flex: 1 1 18rem; min-width: 0; }
+.bk-name { font-weight: 700; }
+.bk-prices { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; margin: .3rem 0; }
+.bk-prices li { flex: 0 0 calc(50% - .5rem); min-width: 8rem; }
+.bk-prices .meta { display: block; line-height: 1.3; }
+.bk-shop { display: block; font-size: .85rem; color: var(--muted); }
+.bk-low { color: var(--down-ink); }
+.bk-tag { display: inline-block; margin-left: .3rem; padding: 0 .35rem; border: 1px solid currentColor; border-radius: 4px; font-size: .75rem; font-weight: 700; color: var(--down-ink); }
+.bk-more summary { cursor: pointer; font-size: .9rem; min-height: 24px; padding: .2rem 0; }
+.bk-prod { margin: .3rem 0 .5rem; font-size: .9rem; }
+.bk-detailsbox { display: block; margin: .5rem 0; }
+
+/* quantity stepper */
+.bk-qty { display: inline-flex; align-items: center; gap: .25rem; }
+.bk-qty .btn { margin: 0; }
+.bk-sq { padding: 0; width: 44px; font-size: 1.2rem; line-height: 1; text-align: center; }
+.bk-n { min-width: 2rem; text-align: center; font-weight: 700; }
+
+/* trolley */
+#bk-v-trolley { border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem 1rem; margin: 1rem 0; background: var(--card); }
+.bk-tlines li { padding: .6rem 0; border-top: 1px solid var(--line); }
+.bk-tctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .3rem; }
+.bk-tctl .btn { margin: 0; }
+.bk-mark { font-weight: 700; }
+.bk-actions { display: flex; flex-wrap: wrap; gap: .25rem; margin: .75rem 0; }
+.bk-cmp > li, .bk-hand > li { padding: .6rem 0; border-top: 1px solid var(--line); }
+.bk-set { border: 1px solid var(--line); border-radius: 8px; margin: .5rem 0; padding: .5rem .75rem; }
+.bk-pick { display: block; }
+
+/* the bar under the rows, small screens only */
+#bk-bar { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem .75rem; background: var(--card); border-top: 2px solid var(--brand); font-weight: 700; }
+#bk-bar[hidden] { display: none; }
+#bk-app[data-view=shop] #bk-v-trolley, #bk-app[data-view=trolley] #bk-v-shop { display: none; }
+
+@media (min-width: 900px) {
+  #bk-bar { display: none; }
+  .bk-small-only { display: none; }
+  #bk-shopping { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.5rem; align-items: start; }
+  #bk-app[data-view=shop] #bk-v-trolley, #bk-app[data-view=trolley] #bk-v-shop { display: block; }
+  #bk-v-trolley { position: sticky; top: .5rem; max-height: calc(100vh - 1rem); overflow-y: auto; }
 }
+
+#bk-printsheet { display: none; white-space: pre-wrap; font-family: inherit; }
+@media print {
+  body > *:not(main), main > *:not(#bk-root), #bk-root > *:not(#bk-printsheet) { display: none !important; }
+  #bk-printsheet { display: block !important; margin: 0; font-size: 11pt; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
