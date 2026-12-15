@@ -37,15 +37,15 @@ test("items priced at two to four shops: the page says so and gives the per-shop
 
 test("when a person checked only the first items the page says which, and that the rest were matched by a script", () => {
   const p = page(base({ checkedItems: 2 }));
-  assert.match(p, /We chose the first 2 items by hand; the other 2 were picked from common products by a script\./);
-  assert.match(p, /A person checked the first 2 matches on 17 November 2026\. The other 2 were matched by a script; they have not yet been checked line by line\./);
+  assert.match(p, /We chose the original 2 items by hand; the other 2 were picked by a script from product types we named by hand\./);
+  assert.match(p, /A person checked the original 2 matches on 17 November 2026\. The other 2 were matched by a script; a person has not yet checked them line by line\./);
   assert.doesNotMatch(p, /A person checked every match/); assert.doesNotMatch(p, /We wrote the list by hand/); assert.doesNotMatch(p, /flavoured/);
   assert.doesNotMatch(p, /\[|\]|DD |placeholder/i);
 });
 
 test("a sample-check date, once the list carries one, replaces the 'not yet checked' sentence", () => {
   const p = page(base({ checkedItems: 2, sampleCheckedOn: "2026-12-20" }));
-  assert.match(p, /a person checked a sample of them on 20 December 2026\./); assert.doesNotMatch(p, /not yet been checked line by line/);
+  assert.match(p, /a person checked a sample of them on 20 December 2026\./); assert.doesNotMatch(p, /has not yet checked them line by line/);
 });
 
 test("the generator refuses a display name with a dangling unit or ' x ml' and the committed names pass the same rule", () => {
