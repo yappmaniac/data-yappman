@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/notices/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/data/v1/</loc>
@@ -70,11 +70,11 @@
   </url>
   <url>
     <loc>https://data.yappman.com/data-quality/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/methodology/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/demos/</loc>
@@ -126,7 +126,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/press/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/privacy/</loc>
@@ -354,6 +354,6 @@
   </url>
   <url>
     <loc>https://data.yappman.com/tqv/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>
