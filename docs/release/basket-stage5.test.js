@@ -30,7 +30,7 @@ test("no split below £1, none below 5%, none when no single shop prices everyth
   const near = PRICES({ 0: { asda: 500, tesco: 505 }, 1: { asda: 500, tesco: 505 }, 2: { asda: 500, tesco: 505 }, 3: { asda: 500, tesco: 495 } });
   assert.strictEqual(B.splitPlan(LIST, near, ALL, O(), NOW).why, "small");                      // under £1 and under 5%
   const big = PRICES({ 0: { asda: 10000, tesco: 10300 }, 1: { asda: 10000, tesco: 10300 }, 2: { asda: 10300, tesco: 10000 }, 3: { asda: 10000, tesco: 10000 } });
-  const pb = B.splitPlan(LIST, big, ALL, O(), NOW); assert.strictEqual(pb.kind, "none"); assert.strictEqual(pb.why, "small");   // over £1 but about 1.5%
+  const pb = B.splitPlan(LIST, big, ALL, O(), NOW); assert.strictEqual(pb.kind, "none"); assert.strictEqual(pb.why, "small");   // over £1 but only about 0.74%
   const none = PRICES({ 0: { asda: 400 }, 1: { tesco: 400 }, 2: { asda: 400 }, 3: { tesco: 400 } });
   assert.strictEqual(B.splitPlan(LIST, none, ALL, O(), NOW).why, "nowhole");
   const P = PRICES({ 0: { asda: 400, tesco: 900 }, 1: { asda: 400, tesco: 900 }, 2: { asda: 900, tesco: 300 }, 3: { asda: 900, tesco: 300 } });
@@ -52,7 +52,7 @@ test("the split text is in aisle order with tick boxes, one section per shop, an
   assert.match(t, /^Split shopping list, from Basket check, /);
   assert.match(t, /ASDA: 2 items, £8\.00\n {2}First aisle\n {4}\[ \] 1 x Item 0: asda item 0, 1kg, £4\.00 each\n {8}https:\/\/www\.asda\.com\/p\/0\n {2}Second aisle\n {4}\[ \] 1 x Item 1/);
   assert.match(t, /TESCO: 2 items, £6\.00/);
-  assert.match(t, /Together £14.00, £10.00 less than /); assert.match(t, /Delivery, minimum spend and store choice are not included\./);
+  assert.match(t, /Together £14.00, £10.00 less than /); assert.match(t, /Delivery, minimum spend and store choice are not included, and a split means two trips or two orders\./);
   assert.doesNotMatch(t, /\bsave|cheapest|bargain|\bdeal\b|\bbest\b/i);
 });
 
@@ -61,4 +61,38 @@ test("the page code shows the split only through the planner, uses the constants
   assert.match(js, /renderSplit\(box\);/); assert.match(js, /B\.splitPlan\(data\.list, data\.prices, picks, opts, Date\.now\(\)\)/);
   assert.match(js, /T\.minPercent \+ '% and ' \+ B\.fmt\(T\.minSaving\)/);
   assert.strictEqual((js.match(/fetch\(/g) || []).length, 1); assert.strictEqual((js.match(/localStorage/g) || []).length, 4);
+});
+
+test("when every pair would put everything at one shop the planner says so ('nopair'), and the page words are the reviewed ones", () => {
+  const P = PRICES({ 0: { asda: 100, tesco: 900 }, 1: { asda: 100, tesco: 900 }, 2: { asda: 100, tesco: 900 }, 3: { asda: 100, tesco: 900 } });
+  const plan = B.splitPlan(LIST, P, ALL, O(), NOW);
+  assert.strictEqual(plan.kind, "none"); assert.strictEqual(plan.why, "nopair");
+  const fs = require("fs"), js = fs.readFileSync(require("path").join(__dirname, "../../assets/basket.js"), "utf8");
+  assert.match(js, /'No split across two shops comes to less than buying everything at one shop\.'/);
+  assert.doesNotMatch(js, /No pair of shops prices every item|Buy ' \+ B\.itemsWord/);
+  assert.match(js, /'Split: ' \+ B\.itemsWord\(plan\.sides\[a\]\.length\) \+ ' at '/);
+  assert.match(js, /without a price that counts today /);
+});
+
+test("a cell that read as out of stock is never chosen for a line in a split", () => {
+  const P = PRICES({ 0: { asda: 400, tesco: 900 }, 1: { asda: 400, tesco: 900 }, 2: { asda: 900, tesco: 300 }, 3: { asda: 900, tesco: 300 } });
+  const ok = B.splitPlan(LIST, P, ALL, O(), NOW); assert.strictEqual(ok.kind, "split"); assert.deepStrictEqual(ok.sides.asda.map(x => x.item.n), [0, 1]);
+  P.cells[0].asda.o = 2;                                                    // item 0 read as out of stock at asda
+  const plan = B.splitPlan(LIST, P, ALL, O(), NOW);
+  for (const side of Object.values(plan.sides || {})) assert.ok(!side.some(x => x.item.n === 0 && x.p.asda !== undefined && plan.sides.asda && plan.sides.asda.includes(x)), "item 0 is not bought at asda");
+  assert.ok(!(plan.sides && plan.sides.asda && plan.sides.asda.some(x => x.item.n === 0)));
+});
+
+test("member-priced lines carry the Clubcard or Nectar label in the split text, and the split text states the two-trips caveat", () => {
+  const P = PRICES({ 0: { asda: 400, tesco: 900 }, 1: { asda: 400, tesco: 900 }, 2: { asda: 900, tesco: 300 }, 3: { asda: 900, tesco: 300 } });
+  P.cells[2].tesco.m = 250;                                                 // a Clubcard Price on item 2
+  const o = { schemes: { tesco: true, sainsburys: false }, includeDiff: false };
+  const plan = B.splitPlan(LIST, P, ALL, o, NOW), t = B.toSplitText(LIST, P, ALL, o, plan);
+  assert.strictEqual(plan.kind, "split");
+  const x = plan.sides.tesco.find(r => r.item.n === 2); assert.strictEqual(x.p.tesco, 250); assert.strictEqual(x.m.tesco, true);
+  assert.match(t, /\[ \] 1 x Item 2: tesco item 2, 1kg, £2\.50 each \(Clubcard Price\)/);
+  assert.doesNotMatch(t, /Item 3: [^\n]*\(Clubcard Price\)/);
+  assert.match(t, /Delivery, minimum spend and store choice are not included, and a split means two trips or two orders\./);
+  const js = require("fs").readFileSync(require("path").join(__dirname, "../../assets/basket.js"), "utf8");
+  assert.match(js, /' each' \+ \(x\.m && x\.m\[s\] \? ' \(' \+ B\.SCHEME\[s\] \+ '\)' : ''\)/);       // the on-page list shows it too
 });
