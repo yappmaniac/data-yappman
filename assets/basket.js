@@ -490,10 +490,15 @@
   // Product photos (Open Food Facts contributors, CC BY-SA 3.0): small thumbnails we host ourselves under /assets/basket-photos/, listed in /data/basket-photos.json.
   // Nothing is requested from Open Food Facts by the page. An item without a thumbnail shows its aisle icon instead; both sit in one fixed 56 px box, so nothing moves.
   var PHOTO_BOX = 56;
+  // An item can have several photos (one per shop's product, entries { b: barcode, s: [shops] }): the one for the shop the visitor chose as theirs, else the first.
+  // The file name and the Open Food Facts link are built from the barcode alone, so an odd entry cannot point anywhere else.
   function photoOf(it) {
-    var m = data.photos, e = m && m.items && m.items[it.id];
-    if (!e || typeof e.file !== 'string' || !/^[a-z0-9][a-z0-9.-]*\.webp$/.test(e.file) || !/^\d{8,14}$/.test(String(e.barcode)) || e.product_url !== 'https://world.openfoodfacts.org/product/' + e.barcode) return null;
-    return e;
+    var m = data.photos, l = m && m.items && m.items[it.id];
+    if (!Array.isArray(l)) return null;
+    var ok = l.filter(function (e) { return e && typeof e.b === 'string' && /^\d{8,14}$/.test(e.b); });
+    if (!ok.length) return null;
+    var mine = ok.filter(function (e) { return Array.isArray(e.s) && e.s.indexOf(opts.shop) >= 0; })[0] || ok[0];
+    return { file: mine.b + '.webp', barcode: mine.b, product_url: 'https://world.openfoodfacts.org/product/' + mine.b };
   }
   function thumbNode(it) {
     var box = el('div', null, 'bk-thumb'), e = photoOf(it);

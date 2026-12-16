@@ -9,9 +9,11 @@ Rules (all enforced here, none left to the caller):
   * the run STOPS at the first 429 or 403 (exit 3); there is no retry ladder: any other failure is recorded and skipped;
   * each source image is downloaded once: an item already in the manifest with its thumbnail on disk and the right sha256 is skipped;
   * the thumbnail is a WebP, at most 160 px on its long side, with no metadata (EXIF, ICC and the like are not written);
-  * the page never hotlinks: it shows only the thumbnails stored under assets/basket-photos/, listed in data/basket-photos.json.
-The default is photos for items of kind 's' (the same product at the shops) only: for an own-label item ('o') a photo would show one shop's pack
-and read as that shop's product. Pass --kinds s,o to include them.
+  * one thumbnail per product barcode (assets/basket-photos/<barcode>.webp); an item can have several (one per shop's product), and the page shows the one
+    for the shop the visitor chose as theirs, else the first, each with its own Open Food Facts link;
+  * the page never hotlinks: it shows only the thumbnails stored under assets/basket-photos/, listed in the slim page file data/basket-photos.json
+    (item -> barcode and shops); the full record (source URLs, hashes, sizes) is tools/basket-photos/photos-full.json.
+Kinds: 's' (the same product at the shops) by default; --kinds s,o adds own-label items, whose photo shows one shop's pack (the page picks by the visitor's shop).
 Needs Pillow (with WebP). No other dependency.
 """
 import argparse, csv, hashlib, io, json, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -85,15 +87,41 @@ def thumbnail(data):
 def load_manifest(path):
     if path.exists():
         m = json.loads(path.read_text(encoding="utf-8"))
-        if m.get("schema") != 1 or not isinstance(m.get("items"), dict):
+        if m.get("schema") != 2 or not isinstance(m.get("photos"), dict) or not isinstance(m.get("items"), dict):
             raise SystemExit("manifest is not the expected shape")
         return m
-    return {"schema": 1, "source": "Open Food Facts", "license": LICENSE, "items": {}}
+    return {"schema": 2, "source": "Open Food Facts", "license": LICENSE, "photos": {}, "items": {}}
 
 
 def write_manifest(path, m):
-    m["items"] = dict(sorted(m["items"].items()))
+    m["photos"] = dict(sorted(m["photos"].items())); m["items"] = dict(sorted(m["items"].items()))
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="")
+
+
+def gtin(x):
+    return str(x).strip().lstrip("0")
+
+
+def slim(full, list_path):
+    """The page-facing file: item -> [{b: barcode, s: [shops whose product has that barcode in our list]}]. Nothing else the page does not need."""
+    cells = {i["id"]: i["cells"] for i in json.loads(Path(list_path).read_text(encoding="utf-8"))["items"]}
+    items = {}
+    for iid, bcs in sorted(full["items"].items()):
+        out = []
+        for bc in bcs:
+            if bc not in full["photos"] or iid not in cells:
+                continue
+            shops = [sh for sh, c in cells[iid].items() if any(gtin(e) == gtin(bc) for e in (c.get("ean") or []))]
+            out.append({"b": bc, "s": shops})
+        if out:
+            items[iid] = out
+    return {"schema": 1, "license": full["license"], "items": items}
+
+
+def write_slim(path, full, list_path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(slim(full, list_path), indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="")
 
 
 def plan(csv_path, list_path, kinds):
@@ -117,30 +145,37 @@ def run(items, out_dir, manifest_path, opener, delay=MIN_DELAY, sleep=time.sleep
     m = load_manifest(manifest_path)
     done = failed = skipped = 0
     first = True
-    try:
-        for iid, bc, url in items:
-            e = m["items"].get(iid); f = out_dir / f"{iid}.webp"
-            if e and f.exists() and hashlib.sha256(f.read_bytes()).hexdigest() == e.get("sha256") and e.get("source_url") == url:
-                skipped += 1; continue
-            if limit is not None and done >= limit:
-                break
-            if not first:
-                sleep(delay)
-            first = False
-            try:
-                raw = download(url, opener)
-                th, w, h = thumbnail(raw)
-            except Blocked as ex:
-                log(f"STOP: {ex}; nothing more is requested"); write_manifest(manifest_path, m)
-                return EXIT["blocked"], done, failed, skipped
-            except Exception as ex:
-                failed += 1; log(f"skip {iid}: {type(ex).__name__}: {ex}"); continue
-            f.write_bytes(th)
-            m["items"][iid] = {"file": f.name, "barcode": bc, "product_url": PRODUCT + bc, "source_url": url, "source_sha256": hashlib.sha256(raw).hexdigest(),
-                               "sha256": hashlib.sha256(th).hexdigest(), "w": w, "h": h, "bytes": len(th)}
-            done += 1; write_manifest(manifest_path, m)
-    finally:
-        pass
+    seen = set()
+    for iid, bc, url in items:
+        lst = m["items"].setdefault(iid, [])
+        if bc in seen:                                     # the same barcode under another item: one download serves both
+            if bc in m["photos"] and bc not in lst: lst.append(bc)
+            continue
+        seen.add(bc)
+        e = m["photos"].get(bc); f = out_dir / f"{bc}.webp"
+        if e and f.exists() and hashlib.sha256(f.read_bytes()).hexdigest() == e.get("sha256") and e.get("source_url") == url:
+            skipped += 1
+            if bc not in lst: lst.append(bc)
+            continue
+        if limit is not None and done >= limit:
+            break
+        if not first:
+            sleep(delay)
+        first = False
+        try:
+            raw = download(url, opener)
+            th, w, h = thumbnail(raw)
+        except Blocked as ex:
+            log(f"STOP: {ex}; nothing more is requested"); write_manifest(manifest_path, m)
+            return EXIT["blocked"], done, failed, skipped
+        except Exception as ex:
+            failed += 1; log(f"skip {iid}/{bc}: {type(ex).__name__}: {ex}"); continue
+        f.write_bytes(th)
+        m["photos"][bc] = {"file": f.name, "barcode": bc, "product_url": PRODUCT + bc, "source_url": url, "source_sha256": hashlib.sha256(raw).hexdigest(),
+                           "sha256": hashlib.sha256(th).hexdigest(), "w": w, "h": h, "bytes": len(th)}
+        if bc not in lst: lst.append(bc)
+        done += 1; write_manifest(manifest_path, m)
+    m["items"] = {k: v for k, v in m["items"].items() if v}
     write_manifest(manifest_path, m)
     return EXIT["ok"], done, failed, skipped
 
@@ -150,7 +185,8 @@ def main(argv=None):
     ap.add_argument("--csv", required=True)
     ap.add_argument("--list", default="data/basket-pilot-list.json")
     ap.add_argument("--out-dir", default="assets/basket-photos")
-    ap.add_argument("--manifest", default="data/basket-photos.json")
+    ap.add_argument("--manifest", default="tools/basket-photos/photos-full.json")
+    ap.add_argument("--slim", default="data/basket-photos.json")
     ap.add_argument("--kinds", default="s")
     ap.add_argument("--delay", type=float, default=MIN_DELAY)
     ap.add_argument("--limit", type=int)
@@ -163,6 +199,7 @@ def main(argv=None):
     if a.dry_run:
         print(f"{len(items)} images would be requested from {HOST}, one every {a.delay:g} s (no request is made)"); return 0
     code, done, failed, skipped = run(items, Path(a.out_dir), Path(a.manifest), make_opener(), a.delay, limit=a.limit)
+    write_slim(Path(a.slim), load_manifest(Path(a.manifest)), a.list)
     print(f"downloaded {done}, failed {failed}, already held {skipped}, exit {code}")
     return code
 
