@@ -207,7 +207,7 @@ test("sub-aisles: every item in a split group (cupboard; from tranche 2 also dai
   const per = {}; for (const it of cupboard) per[it.s] = (per[it.s] || 0) + 1;
   assert.ok(Object.values(per).every(n => n <= subs.MAX_SUB), JSON.stringify(per));
   assert.strictEqual(Object.values(per).reduce((a, b) => a + b, 0), cupboard.length);
-  const SPLIT = ["cupboard", "dairy-eggs", "fruit-veg"];       // tranche 2 (224 items) took dairy and eggs to 33 and fruit and vegetables to 36, so they are split too
+  const SPLIT = ["cupboard", "dairy-eggs", "fruit-veg", "meat"];       // tranche 2 (224 items) took dairy and eggs to 33 and fruit and vegetables to 36, so they are split too
   assert.deepStrictEqual(Object.keys(subs.rules()).filter(k => k !== "note").sort(), SPLIT.slice().sort());
   assert.ok(LIVE.items.filter(i => !SPLIT.includes(i.g)).every(i => i.s === undefined));
   assert.ok(LIVE.groups.filter(x => !SPLIT.includes(x.id)).every(x => x.subs === undefined));
@@ -230,9 +230,9 @@ test("sub-aisles: the assignment is deterministic and idempotent; an unmatched i
   const big = JSON.parse(JSON.stringify(LIVE)); for (let k = 0; k < 40; k++) big.items.push({ ...big.items.find(i => i.g === "cupboard"), n: 1000 + k, id: `new-thing-${k}` });
   const nOther = subs.assign(LIVE).items.filter(i => i.g === "cupboard" && i.s === "other").length;
   assert.ok(subs.validate(subs.assign(big)).some(m => new RegExp(`other holds ${nOther + 40} items, over 30`).test(m)));
-  const nMeat = LIVE.items.filter(i => i.g === "meat").length;
-  const bigMeat = JSON.parse(JSON.stringify(LIVE)); for (let k = 0; k < 10; k++) bigMeat.items.push({ ...bigMeat.items.find(i => i.g === "meat"), n: 2000 + k, id: `meat-${k}` });
-  assert.ok(subs.validate(bigMeat).some(m => new RegExp(`meat holds ${nMeat + 10} items, over 30`).test(m)));   // an unsplit group over 30 still trips it
+  const nMeat = LIVE.items.filter(i => i.g === "bakery").length;
+  const bigMeat = JSON.parse(JSON.stringify(LIVE)); for (let k = 0; k < 20; k++) bigMeat.items.push({ ...bigMeat.items.find(i => i.g === "bakery"), n: 2000 + k, id: `bread-${k}` });
+  assert.ok(subs.validate(bigMeat).some(m => new RegExp(`bakery holds ${nMeat + 20} items, over 30`).test(m)));   // an unsplit group over 30 still trips it
 });
 
 test("sub-aisles do not touch share links or storage: the link and saved list carry item numbers only", () => {

@@ -1,30 +1,113 @@
 {
-  "note": "Display grouping only. A group with a 'subs' entry splits its items into sub-aisles by the first rule whose pattern matches the item id (a regular expression on the id, written with only ^, |, (, ), letters, digits and hyphens so Python and Node agree); an item no rule matches goes to the 'fallback' sub-aisle. Item numbers never change. Names are our own plain words, not any shop's category names.",
-  "cupboard": {
-    "fallback": "other",
-    "subs": [
-      { "id": "pasta-rice", "name": "Pasta and rice", "match": "^(spaghetti-5|penne|fusilli|macaroni|pasta-farfalle|rice-|lasagne|noodles-|basmati-rice|tagliatelle)" },
-      { "id": "tins-soup", "name": "Tins and soup", "match": "^(baked-beans|tomatoes-chopped|sweetcorn|kidney-beans|chickpeas|soup-|cream-of-chicken-soup|passata|beans-|spaghetti-hoops|evaporated-milk|cream-of-mushroom|tuna-|carrot-coriander)" },
-      { "id": "sauces", "name": "Sauces and condiments", "match": "^(tomato-ketchup|mayonnaise|sauce-|salad-cream|soy-sauce|vinegar|dijon|bolognese|pasta-sauce|bramley|dark-soy|english-mustard)" },
-      { "id": "baking", "name": "Baking, oils and seasoning", "match": "^(flour|sugar-|cocoa|milk-chocolate-chips|seedless-raisins|sunflower-oil|olive-oil|stock-cubes|salt-|ground-|pepper-|white-chocolate-chips)" },
-      { "id": "breakfast", "name": "Breakfast and hot drinks", "match": "^(porridge|cornflakes|bran-flakes|tea-bags|coffee|hot-chocolate|cereal-|multigrain-hoops|frosted-flakes)" },
-      { "id": "biscuits-spreads", "name": "Biscuits, chocolate and spreads", "match": "^(digestive|biscuits-|crackers|chocolate-|jam-|honey|peanut-butter|crunchy-peanut|marmalade|malted-milk|nice-biscuits|apricot-jam)" },
-      { "id": "other", "name": "Other cupboard items", "match": null }
-    ]
-  },
-  "dairy-eggs": {
-    "fallback": "eggs-butter-yogurt",
-    "subs": [
-      { "id": "milk-cream", "name": "Milk and cream", "match": "^(milk|filtered|semi-skimmed-milk|whole-milk|skimmed-milk|cream|extra-thick)" },
-      { "id": "cheese", "name": "Cheese", "match": "^(cheddar|cheese|macaroni-cheese|grated-mozzarella)" },
-      { "id": "eggs-butter-yogurt", "name": "Eggs, butter, yogurt and spreads", "match": null }
-    ]
-  },
-  "fruit-veg": {
-    "fallback": "veg",
-    "subs": [
-      { "id": "fruit", "name": "Fruit", "match": "^(bananas|apples|easy-peelers|lemons|grapes|blueberries|pears|avocado|pineapple|mango|black-seedless-grapes)" },
-      { "id": "veg", "name": "Vegetables and salad", "match": null }
-    ]
-  }
+ "note": "Display grouping only. A group with a 'subs' entry splits its items into sub-aisles by the first rule whose pattern matches the item id (a regular expression on the id, written with only ^, |, (, ), letters, digits and hyphens so Python and Node agree); an item no rule matches goes to the 'fallback' sub-aisle. Item numbers never change. Names are our own plain words, not any shop's category names.",
+ "cupboard": {
+  "fallback": "other",
+  "subs": [
+   {
+    "id": "pasta-rice",
+    "name": "Pasta and rice",
+    "match": "^(spaghetti-5|penne|fusilli|macaroni|pasta-farfalle|rice-|lasagne|noodles-|basmati-rice|tagliatelle)"
+   },
+   {
+    "id": "tins-soup",
+    "name": "Tins and soup",
+    "match": "^(baked-beans|tomatoes-chopped|sweetcorn|kidney-beans|chickpeas|soup-|cream-of-chicken-soup|passata|beans-|spaghetti-hoops|evaporated-milk|cream-of-mushroom|tuna-|carrot-coriander)"
+   },
+   {
+    "id": "sauces",
+    "name": "Sauces and condiments",
+    "match": "^(tomato-ketchup|mayonnaise|sauce-|salad-cream|soy-sauce|vinegar|dijon|bolognese|pasta-sauce|bramley|dark-soy|english-mustard)"
+   },
+   {
+    "id": "baking",
+    "name": "Baking, oils and seasoning",
+    "match": "^(flour|sugar-|cocoa|milk-chocolate-chips|seedless-raisins|sunflower-oil|olive-oil|stock-cubes|salt-|ground-|pepper-|white-chocolate-chips)"
+   },
+   {
+    "id": "breakfast",
+    "name": "Breakfast and hot drinks",
+    "match": "^(porridge|cornflakes|bran-flakes|tea-bags|coffee|hot-chocolate|cereal-|multigrain-hoops|frosted-flakes)"
+   },
+   {
+    "id": "biscuits-spreads",
+    "name": "Biscuits, chocolate and spreads",
+    "match": "^(digestive|biscuits-|crackers|chocolate-|jam-|honey|peanut-butter|crunchy-peanut|marmalade|malted-milk|nice-biscuits|apricot-jam)"
+   },
+   {
+    "id": "other",
+    "name": "Other cupboard items",
+    "match": null
+   }
+  ]
+ },
+ "dairy-eggs": {
+  "fallback": "eggs-butter-yogurt",
+  "subs": [
+   {
+    "id": "milk-cream",
+    "name": "Milk and cream",
+    "match": "^(milk|filtered|semi-skimmed-milk|whole-milk|skimmed-milk|cream|extra-thick)"
+   },
+   {
+    "id": "cheese",
+    "name": "Cheese",
+    "match": "^(cheddar|cheese|macaroni-cheese|grated-mozzarella)"
+   },
+   {
+    "id": "eggs-butter-yogurt",
+    "name": "Eggs, butter, yogurt and spreads",
+    "match": null
+   }
+  ]
+ },
+ "fruit-veg": {
+  "fallback": "veg",
+  "subs": [
+   {
+    "id": "fruit",
+    "name": "Fruit",
+    "match": "^(bananas|apples|easy-peelers|lemons|grapes|blueberries|pears|avocado|pineapple|mango|black-seedless-grapes)"
+   },
+   {
+    "id": "salad",
+    "name": "Salad, tomatoes and mushrooms",
+    "match": "^(cucumber|tomatoes|cherry-tomatoes|peppers|lettuce|spinach|celery|coleslaw|mushrooms)"
+   },
+   {
+    "id": "roots",
+    "name": "Potatoes, carrots and onions",
+    "match": "^(potatoes|roast-potatoes|carrots|carrot-|sliced-carrots|chantenay|parsnips|onions|sweet-potatoes|garlic|leeks|butternut)"
+   },
+   {
+    "id": "veg",
+    "name": "Green and other vegetables",
+    "match": null
+   }
+  ]
+ },
+ "meat": {
+  "fallback": "ready",
+  "subs": [
+   {
+    "id": "chicken-turkey",
+    "name": "Chicken and turkey",
+    "match": "^(chicken|whole-chicken|roast-chicken|mince-turkey|turkey)"
+   },
+   {
+    "id": "beef-pork-lamb",
+    "name": "Beef, pork and lamb",
+    "match": "^(mince-beef|mince-lamb|beef-|pork-|corned-beef)"
+   },
+   {
+    "id": "bacon-ham-sausages",
+    "name": "Bacon, ham and sausages",
+    "match": "^(bacon|ham-wafer|sausage)"
+   },
+   {
+    "id": "ready",
+    "name": "Ready meals and chips",
+    "match": null
+   }
+  ]
+ }
 }

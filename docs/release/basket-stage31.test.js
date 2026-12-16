@@ -186,7 +186,7 @@ test("tranche 3 list: 297 items, number 163 retired and absent, aisle counts add
   assert.strictEqual(new Set(LIVE.items.map(i => i.n)).size, 297);
   assert.strictEqual(B.aisles(LIVE).reduce((t, a) => t + a.count, 0), 297);
   for (const g of LIVE.groups.filter(g => g.subs)) { const its = LIVE.items.filter(i => i.g === g.id); assert.ok(its.every(i => g.subs.some(s => s.id === i.s)), g.name); }
-  assert.deepStrictEqual(LIVE.groups.filter(g => g.subs).map(g => g.id).sort(), ["cupboard", "dairy-eggs", "fruit-veg"].sort().filter(id => LIVE.groups.some(g => g.id === id && g.subs)));
+  assert.deepStrictEqual(LIVE.groups.filter(g => g.subs).map(g => g.id).sort(), ["cupboard", "dairy-eggs", "fruit-veg", "meat"].sort().filter(id => LIVE.groups.some(g => g.id === id && g.subs)));
   for (const id of ["dairy-eggs", "fruit-veg"]) assert.ok(LIVE.groups.find(g => g.id === id).subs.length >= 2, id);
 });
 
