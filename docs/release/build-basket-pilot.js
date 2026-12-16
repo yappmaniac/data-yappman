@@ -45,6 +45,32 @@ function loadList(root) {
   return l;
 }
 
+// ---- last-week memory (design basket-stage31-last-week, 16 Dec 2026) -----------------------------------------------------------------------
+// The dataset read holds only the newest run, so a rolling memory of the earlier days' REGULAR prices is carried in this one file (schema stays 1; the
+// page ignores the fields until its flag is on). Top level  hd: UTC dates of the earlier days kept, newest first, one entry per calendar day (a day with
+// no read is still listed and is all gaps), at most HIST_DAYS. Per cell  h: that day's regular price in pence aligned to hd (0 = no price that day),
+// left out when every entry is 0. Today's price is never in h (it is p). Derived each run for the page: top level lastWeek {shop: read time} and per
+// cell l (pence), only where the price a week ago is higher than today's p. Member prices never enter h or l.
+const HIST_DAYS = 8, MAX_BYTES = 55000, DAY = 86400000;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/, TIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/;
+const dayMs = d => Date.parse(d + "T00:00:00Z");
+const dayStr = ms => new Date(ms).toISOString().slice(0, 10);
+const validHd = hd => Array.isArray(hd) && hd.length >= 1 && hd.length <= HIST_DAYS && hd.every(d => DATE_RE.test(d) && dayStr(dayMs(d)) === d) && hd.every((d, i) => i === 0 || dayMs(hd[i - 1]) - dayMs(d) === DAY);
+const WEEK_SLOTS = [7, 6, 8];                                    // days back, in the order tried: exactly a week, else a day nearer, else a day further; never older
+
+// history for today's cells from the previous published file: returns { hd, hOf(item n, shop) -> array } or null when there is none to carry
+function carryHistory(list, previous, toDay) {
+  if (!previous || previous.listVersion !== list.version || !/^\d{4}-\d{2}-\d{2}T/.test(previous.readTo || "")) return null;   // another list: no history (a new pin has no last week)
+  const prevDay = previous.readTo.slice(0, 10), pHd = validHd(previous.hd) ? previous.hd : [];
+  const pcell = (n, s) => (previous.cells && previous.cells[n] && previous.cells[n][s]) || null;
+  const padded = c => { const h = c && Array.isArray(c.h) && c.h.length === pHd.length ? c.h : new Array(pHd.length).fill(0); return h; };
+  if (prevDay === toDay) return pHd.length ? { hd: pHd, hOf: (n, s) => padded(pcell(n, s)) } : null;   // a re-run on the same day replaces today, never appends
+  const gaps = [];                                                // calendar days between the previous read and today have no read: all-gap slots
+  for (let d = dayMs(toDay) - DAY; d > dayMs(prevDay); d -= DAY) gaps.push(dayStr(d));
+  const hd = gaps.concat([prevDay], pHd).slice(0, HIST_DAYS);
+  return { hd, hOf: (n, s) => { const c = pcell(n, s), prevP = c && c.s === undefined && Number.isInteger(c.p) ? c.p : 0; return new Array(gaps.length).fill(0).concat([prevP], padded(c)).slice(0, HIST_DAYS); } };
+}
+
 function build(root, rows, previous) {
   const list = loadList(root);
   if (!Array.isArray(rows)) throw new Error("the read is not a list");
@@ -101,7 +127,30 @@ function build(root, rows, previous) {
   }
   const asOf = {};
   for (const s of SHOPS) if (shopNewest[s]) asOf[s] = new Date(shopNewest[s]).toISOString().slice(0, 16) + "Z";
-  return { schema: 1, listVersion: list.version, readFrom: new Date(from).toISOString().slice(0, 16) + "Z", readTo: new Date(to).toISOString().slice(0, 16) + "Z", rowsRead: rows.length, ignoredOlder, asOf, cells };
+  const out = { schema: 1, listVersion: list.version, readFrom: new Date(from).toISOString().slice(0, 16) + "Z", readTo: toMin, rowsRead: rows.length, ignoredOlder, asOf };
+  const hist = carryHistory(list, previous, toMin.slice(0, 10));
+  if (hist) {
+    out.hd = hist.hd;
+    const lastWeek = {};
+    for (const s of SHOPS) {                                      // one slot per shop: a week back if that shop has any price there, else 6, else 8 days back
+      if (!asOf[s]) continue;
+      const slot = WEEK_SLOTS.map(k => hist.hd.indexOf(dayStr(dayMs(toMin.slice(0, 10)) - k * DAY))).find(i => i >= 0 && list.items.some(it => it.cells[s] && (hist.hOf(it.n, s)[i] || 0) > 0));
+      if (slot === undefined) continue;
+      lastWeek[s] = hist.hd[slot] + asOf[s].slice(10);            // that day, at the time of day of today's read at this shop (the file keeps dates, not times)
+      for (const it of list.items) {
+        const c = cells[it.n] && cells[it.n][s]; if (!c) continue;
+        const was = hist.hOf(it.n, s)[slot] || 0;
+        if (c.s === undefined && was > c.p) c.l = was;
+      }
+    }
+    if (Object.keys(lastWeek).length) out.lastWeek = lastWeek;
+    for (const it of list.items) for (const s of Object.keys(it.cells)) {
+      const c = cells[it.n][s], h = hist.hOf(it.n, s);
+      if (c.s !== "h" && h.some(v => v > 0)) c.h = h;             // a held cell (the match is being checked) carries no history
+    }
+  }
+  out.cells = cells;
+  return out;
 }
 
 const dump = o => JSON.stringify(o) + "\n";
@@ -117,6 +166,16 @@ function check(root) {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(d.readFrom || "") || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(d.readTo || "")) bad.push(`${OUT}: bad read times`);
   // asOf (per-shop read time) is optional: files built before it existed do not have it and the page falls back to readTo.
   if (d.asOf !== undefined) for (const [s, t] of Object.entries(d.asOf)) if (!SHOPS.includes(s) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(t) || t > d.readTo || t < d.readFrom) bad.push(`${OUT}: bad asOf for ${s}`);
+  const hdOk = d.hd === undefined ? null : validHd(d.hd);
+  if (d.hd !== undefined && !hdOk) bad.push(`${OUT}: hd must be 1 to ${HIST_DAYS} consecutive UTC dates, newest first`);
+  if (hdOk && d.hd[0] >= (d.readTo || "").slice(0, 10)) bad.push(`${OUT}: hd must be days before the read`);
+  if (d.lastWeek !== undefined) {
+    if (!hdOk) bad.push(`${OUT}: lastWeek without hd`);
+    else for (const [s, t] of Object.entries(d.lastWeek)) {
+      const read = (d.asOf && d.asOf[s]) || d.readTo, days = (Date.parse(read) - Date.parse(t)) / DAY;
+      if (!SHOPS.includes(s) || !TIME_RE.test(t) || !d.hd.includes(t.slice(0, 10)) || !(days >= 5 && days <= 9)) bad.push(`${OUT}: bad lastWeek for ${s}`);
+    }
+  }
   const ok = new Set(["x", "h", "n"]);
   for (const it of list.items) for (const shop of Object.keys(it.cells)) {
     const c = d.cells && d.cells[it.n] && d.cells[it.n][shop];
@@ -126,14 +185,25 @@ function check(root) {
     if (c.m !== undefined && !(Number.isInteger(c.m) && c.m > 0 && c.m < c.p)) bad.push(`${OUT}: ${it.id}/${shop} member price is not below the regular price`);
     if (c.m !== undefined && !MEMBER_SHOPS.has(shop)) bad.push(`${OUT}: member price at a shop with no scheme (${shop})`);
     if (c.f !== undefined && c.f !== 1) bad.push(`${OUT}: bad offer flag for ${it.id}/${shop}`);
+    if (c.h !== undefined) {
+      if (!hdOk || !Array.isArray(c.h) || c.h.length !== d.hd.length || !c.h.every(v => Number.isInteger(v) && v >= 0 && v < 100000) || !c.h.some(v => v > 0)) bad.push(`${OUT}: ${it.id}/${shop} history is not aligned to hd`);
+      if (c.s === "h") bad.push(`${OUT}: ${it.id}/${shop} is held but carries history`);
+    }
+    if (c.l !== undefined) {
+      const lw = d.lastWeek && d.lastWeek[shop], i = lw && hdOk ? d.hd.indexOf(lw.slice(0, 10)) : -1;
+      if (c.s !== undefined || !Number.isInteger(c.l) || !(c.l > c.p)) bad.push(`${OUT}: ${it.id}/${shop} last-week price is not above today's price`);
+      else if (i < 0 || !Array.isArray(c.h) || c.h[i] !== c.l) bad.push(`${OUT}: ${it.id}/${shop} last-week price is not the one in its history`);
+    }
   }
+  const bytes = Buffer.byteLength(dump(d));
+  if (bytes > MAX_BYTES) bad.push(`${OUT} is ${bytes} bytes, over ${MAX_BYTES} (the collector's limit is 60000)`);
   const have = Object.values(d.cells || {}).reduce((n, o) => n + Object.keys(o).length, 0);
   const want = list.items.reduce((n, it) => n + Object.keys(it.cells).length, 0);
   if (have !== want) bad.push(`${OUT} has ${have} cells, the list has ${want}`);
   return bad;
 }
 
-module.exports = { build, check, dump, loadList, LIST, OUT, CAP, SHOPS };
+module.exports = { build, check, dump, loadList, LIST, OUT, CAP, SHOPS, HIST_DAYS, MAX_BYTES };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
