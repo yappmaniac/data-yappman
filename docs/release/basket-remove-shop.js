@@ -62,6 +62,8 @@ function plan(root, shop, restore) {
       if (!Object.keys(o).length) delete d.cells[n];               // as the builder writes it: an item with no cell has no entry
     }
     if (d.asOf) delete d.asOf[shop];                               // the shop's read time goes with its prices
+    if (d.ids) delete d.ids[shop];                                 // the product ids, and the last-week read time, are the shop's too
+    if (d.lastWeek) { delete d.lastWeek[shop]; if (!Object.keys(d.lastWeek).length) delete d.lastWeek; }
     files.set(pilot.OUT, pilot.dump(d));
   }
   return { files, before, after, entries, cells, changed: newListText !== listText || (files.has(pilot.OUT) && files.get(pilot.OUT) !== fs.readFileSync(dataPath, "utf8").replace(/\r\n/g, "\n")) };

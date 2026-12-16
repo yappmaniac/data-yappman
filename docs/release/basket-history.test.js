@@ -159,7 +159,7 @@ test("SIZE: a full eight-day file at every cell (688 cells) stays under the 55,0
   const worst = sizeOf((x, n) => 1500 + ((x.it.n * 37 + n * 113) % 7000), { member: true, offer: true });
   console.log(`# size (worst case, all four-digit prices moving daily): ${worst.n} cells x ${worst.out.hd.length} days: ${worst.bytes} bytes, ${worst.gz} gzip, ${worst.l} cells with l; at 693 cells about ${Math.round(worst.bytes / worst.n * 693)}`);
   assert.ok(worst.bytes / worst.n * 693 < 60000, "even 693 cells at the worst case stay under the collector's 60,000");
-  assert.ok(worst.bytes < pilot.MAX_BYTES + 3000);
+  assert.ok(worst.bytes < 59000, "the worst case keeps 1,000 bytes under the collector's 60,000");
   assert.ok(Buffer.byteLength(fs.readFileSync(path.join(ROOT, "data/basket-pilot.json"), "utf8")) < realistic.bytes, "today's file (no history) is much smaller");
 });
 
@@ -190,7 +190,7 @@ test("check(): accepts a built file and rejects every malformed memory field", (
 test("the collector's constraints: only the designed fields, schema 1, one file written, canonical layout, the page still reads it and ignores the history", () => {
   let prev = null, out; for (let n = 0; n <= 8; n++) { out = run(n, (x, d) => (x === some ? 900 - d * 10 : flat(x, d)), prev, { member: true, offer: true }); prev = out; }
   assert.strictEqual(out.schema, 1);
-  const top = new Set(["schema", "listVersion", "readFrom", "readTo", "rowsRead", "ignoredOlder", "asOf", "hd", "lastWeek", "cells"]);
+  const top = new Set(["schema", "listVersion", "readFrom", "readTo", "rowsRead", "ignoredOlder", "asOf", "ids", "hd", "lastWeek", "cells"]);
   assert.ok(Object.keys(out).every(k => top.has(k)), Object.keys(out).join());
   const cell = new Set(["s", "p", "m", "o", "f", "l", "h"]);
   assert.ok(Object.values(out.cells).every(o => Object.values(o).every(c => Object.keys(c).every(k => cell.has(k)))));
@@ -218,4 +218,76 @@ test("the collector's constraints: only the designed fields, schema 1, one file 
   const now = Date.parse(out.readTo) + 3600e3, o = { schemes: {}, includeDiff: false };
   const a = B.compute(list, out, picks, o, now), b = B.compute(list, strip, picks, o, now);
   assert.deepStrictEqual(a, b);
+});
+
+// ---- the same item number pointing at another product (same listVersion): that cell's history is dropped, nothing else ---------------------------------------
+// The builder reads the list from a root, so a second root with one cell's product id changed stands for "the list changed without a version bump".
+function rootWithIdChanged(x, newId) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bk-id-"));
+  for (const f of ["data", "docs/release"]) fs.mkdirSync(path.join(tmp, f), { recursive: true });
+  for (const f of ["docs/release/build-basket-pilot.js", "docs/release/basket-subgroups.js", "docs/release/basket-subgroups.json"]) fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f));
+  const l = JSON.parse(fs.readFileSync(path.join(ROOT, pilot.LIST), "utf8"));
+  l.items.find(i => i.n === x.it.n).cells[x.shop].id = newId;
+  fs.writeFileSync(path.join(tmp, pilot.LIST), JSON.stringify(l) + "\n");
+  return tmp;
+}
+
+test("ids: written on every build; three characters per item number per shop; a first run records them and check() recomputes them from the list", () => {
+  const a = run(0, flat, null);
+  assert.ok(a.ids && Object.keys(a.ids).every(s => SHOPS.includes(s)));
+  const top = Math.max(...list.items.map(i => i.n));
+  for (const s of Object.keys(a.ids)) assert.strictEqual(a.ids[s].length, 3 * (top + 1));
+  assert.strictEqual(run(0, flat, null).ids.tesco, a.ids.tesco, "deterministic");
+  assert.ok(a.ids.tesco.slice(3 * some.it.n, 3 * some.it.n + 3) !== "---");
+});
+
+test("the same item number with another product id at one shop (same listVersion): that cell's history and l are dropped; other cells and shops keep theirs", () => {
+  const price = (x, n) => (x.it.n === some.it.n && x.shop === "tesco" ? 1000 - n * 10 : flat(x, n));
+  let prev = null; for (let n = 0; n <= 8; n++) prev = run(n, price, prev);
+  assert.ok(cellOf(prev, some.it, "tesco").h.length === 8);
+  const other = cells.find(x => x.it.n === some.it.n && x.shop !== "tesco");              // the same item at another shop
+  const tmp = rootWithIdChanged(some, "999999999");
+  const rows = rowsFor(9, price).map(r => (r.retailer === "tesco" && r.retailerProductId === some.c.id ? Object.assign({}, r, { retailerProductId: "999999999" }) : r));
+  const out = pilot.build(tmp, rows, prev);
+  const c = cellOf(out, some.it, "tesco");
+  assert.ok(c.p && !("l" in c), "a new product has no last week");
+  assert.ok(!c.h || c.h.every(v => v === 0), "nothing carried at all");
+  assert.strictEqual(cellOf(out, other.it, other.shop).h.length, 8, "the same item at another shop keeps its history");
+  const third = cells.find(x => x.shop === "tesco" && x.it.n !== some.it.n);
+  assert.strictEqual(cellOf(out, third.it, "tesco").h.length, 8, "another item at the same shop keeps its history");
+  assert.strictEqual(cellOf(out, third.it, "tesco").h[0], flat(third, 8));
+  // same re-run on the same day also drops it
+  const rerun = pilot.build(tmp, rowsFor(8, price).map(r => (r.retailer === "tesco" && r.retailerProductId === some.c.id ? Object.assign({}, r, { retailerProductId: "999999999" }) : r)), prev);
+  assert.ok(!cellOf(rerun, some.it, "tesco").h);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test("the same product id keeps its history; a listVersion change still starts everything again; a previous file with history but no ids is not trusted; one with no history and no ids is carried for its one price", () => {
+  let prev = null; for (let n = 0; n <= 8; n++) prev = run(n, flat, prev);
+  const same = run(9, flat, prev);
+  assert.strictEqual(cellOf(same, some.it, "tesco").h.length, 8);
+  assert.ok(!("hd" in run(9, flat, Object.assign({}, prev, { listVersion: "older" }))));
+  const noIds = JSON.parse(JSON.stringify(prev)); delete noIds.ids;
+  const dropped = run(9, flat, noIds);
+  assert.ok(!Object.values(dropped.cells).some(o => Object.values(o).some(c => c.l !== undefined)) && !("lastWeek" in dropped), "history without ids is not trusted");
+  assert.ok(!cellOf(dropped, some.it, "tesco").h || cellOf(dropped, some.it, "tesco").h.every(v => v === 0), "nothing carried for a cell whose previous file cannot say which product it was");
+  const bridge = run(0, flat, null); delete bridge.ids;                                    // a bridge file: prices, no history, no ids
+  const next = run(1, flat, bridge);
+  assert.deepStrictEqual(cellOf(next, some.it, "tesco").h, [flat(some, 0)], "its one earlier price is carried");
+});
+
+test("check() validates ids: wrong, extra or missing ids are rejected, history without ids is rejected", () => {
+  let prev = null, out; for (let n = 0; n <= 8; n++) { out = run(n, flat, prev); prev = out; }
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bk-ids-"));
+  fs.mkdirSync(path.join(tmp, "data")); fs.copyFileSync(path.join(ROOT, pilot.LIST), path.join(tmp, pilot.LIST));
+  const bad = f => { const d = JSON.parse(JSON.stringify(out)); f(d); fs.writeFileSync(path.join(tmp, pilot.OUT), pilot.dump(d)); return pilot.check(tmp).join("\n"); };
+  assert.strictEqual(bad(() => {}), "");
+  assert.match(bad(d => { d.ids.tesco = "abc" + d.ids.tesco.slice(3); }), /ids do not match/);
+  assert.match(bad(d => { d.ids.nope = d.ids.tesco; }), /ids do not match/);
+  assert.match(bad(d => { delete d.ids.aldi; }), /ids do not match/);
+  assert.match(bad(d => { delete d.ids; }), /history without ids/);
+  const first = run(0, flat, null);                                                       // no history: ids optional (the shipped bridge has none) but must be right if present
+  fs.writeFileSync(path.join(tmp, pilot.OUT), pilot.dump(first)); assert.deepStrictEqual(pilot.check(tmp), []);
+  delete first.ids; fs.writeFileSync(path.join(tmp, pilot.OUT), pilot.dump(first)); assert.deepStrictEqual(pilot.check(tmp), []);
+  fs.rmSync(tmp, { recursive: true, force: true });
 });

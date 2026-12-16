@@ -58,11 +58,30 @@ const dayStr = ms => new Date(ms).toISOString().slice(0, 10);
 const validHd = hd => Array.isArray(hd) && hd.length >= 1 && hd.length <= HIST_DAYS && hd.every(d => DATE_RE.test(d) && dayStr(dayMs(d)) === d) && hd.every((d, i) => i === 0 || dayMs(hd[i - 1]) - dayMs(d) === DAY);
 const WEEK_SLOTS = [7, 6, 8];                                    // days back, in the order tried: exactly a week, else a day nearer, else a day further; never older
 
+// Product identity for the memory: top-level ids {shop: string}, three base-36 characters per item number (position 3n), "---" where the item has no cell at that
+// shop. Each is a short hash of shop and the list cell's product id, so a published file records which product every cell was, and the next run can tell that an
+// item number now points at another product (same list version) and drop that cell's history. Always written; check() recomputes it from the list.
+const crypto = require("crypto");
+function idHash(shop, id) { return (parseInt(crypto.createHash("sha1").update(`${shop}|${id}`).digest("hex").slice(0, 8), 16) % 46656).toString(36).padStart(3, "0"); }
+function cellIds(list) {
+  const top = Math.max(...list.items.map(i => i.n)), ids = {};
+  for (const s of SHOPS) {
+    const a = new Array(top + 1).fill("---");
+    for (const it of list.items) if (it.cells[s]) a[it.n] = idHash(s, it.cells[s].id);
+    if (a.some(x => x !== "---")) ids[s] = a.join("");
+  }
+  return ids;
+}
+
 // history for today's cells from the previous published file: returns { hd, hOf(item n, shop) -> array } or null when there is none to carry
 function carryHistory(list, previous, toDay) {
   if (!previous || previous.listVersion !== list.version || !/^\d{4}-\d{2}-\d{2}T/.test(previous.readTo || "")) return null;   // another list: no history (a new pin has no last week)
   const prevDay = previous.readTo.slice(0, 10), pHd = validHd(previous.hd) ? previous.hd : [];
-  const pcell = (n, s) => (previous.cells && previous.cells[n] && previous.cells[n][s]) || null;
+  const now = cellIds(list), pIds = previous.ids && typeof previous.ids === "object" ? previous.ids : null;
+  // the previous cell is the same product as today's pin: its recorded id equals today's. No ids in the previous file: only a file with no history (a bridge or
+  // an older build) is carried, for its one earlier price; a file that has history but cannot say which products it was for is not trusted (fails closed).
+  const same = (n, s) => { const w = now[s] && now[s].slice(3 * n, 3 * n + 3); if (!pIds) return !pHd.length; return !!w && w !== "---" && typeof pIds[s] === "string" && pIds[s].slice(3 * n, 3 * n + 3) === w; };
+  const pcell = (n, s) => (same(n, s) && previous.cells && previous.cells[n] && previous.cells[n][s]) || null;
   const padded = c => { const h = c && Array.isArray(c.h) && c.h.length === pHd.length ? c.h : new Array(pHd.length).fill(0); return h; };
   if (prevDay === toDay) return pHd.length ? { hd: pHd, hOf: (n, s) => padded(pcell(n, s)) } : null;   // a re-run on the same day replaces today, never appends
   const gaps = [];                                                // calendar days between the previous read and today have no read: all-gap slots
@@ -127,7 +146,7 @@ function build(root, rows, previous) {
   }
   const asOf = {};
   for (const s of SHOPS) if (shopNewest[s]) asOf[s] = new Date(shopNewest[s]).toISOString().slice(0, 16) + "Z";
-  const out = { schema: 1, listVersion: list.version, readFrom: new Date(from).toISOString().slice(0, 16) + "Z", readTo: toMin, rowsRead: rows.length, ignoredOlder, asOf };
+  const out = { schema: 1, listVersion: list.version, readFrom: new Date(from).toISOString().slice(0, 16) + "Z", readTo: toMin, rowsRead: rows.length, ignoredOlder, asOf, ids: cellIds(list) };
   const hist = carryHistory(list, previous, toMin.slice(0, 10));
   if (hist) {
     out.hd = hist.hd;
@@ -166,6 +185,8 @@ function check(root) {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(d.readFrom || "") || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(d.readTo || "")) bad.push(`${OUT}: bad read times`);
   // asOf (per-shop read time) is optional: files built before it existed do not have it and the page falls back to readTo.
   if (d.asOf !== undefined) for (const [s, t] of Object.entries(d.asOf)) if (!SHOPS.includes(s) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(t) || t > d.readTo || t < d.readFrom) bad.push(`${OUT}: bad asOf for ${s}`);
+  if (d.ids !== undefined && JSON.stringify(d.ids) !== JSON.stringify(cellIds(list))) bad.push(`${OUT}: ids do not match the list's products`);
+  if (d.ids === undefined && (d.hd !== undefined || Object.values(d.cells || {}).some(o => Object.values(o).some(c => c.h !== undefined || c.l !== undefined)))) bad.push(`${OUT}: history without ids`);
   const hdOk = d.hd === undefined ? null : validHd(d.hd);
   if (d.hd !== undefined && !hdOk) bad.push(`${OUT}: hd must be 1 to ${HIST_DAYS} consecutive UTC dates, newest first`);
   if (hdOk && d.hd[0] >= (d.readTo || "").slice(0, 10)) bad.push(`${OUT}: hd must be days before the read`);
