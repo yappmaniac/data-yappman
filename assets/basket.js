@@ -261,7 +261,7 @@
   // The trolley's quiet comparison: this list at the chosen shop, then each other shop's total on its own terms. No shop is ranked here.
   function quietTotals(r, mine, nowMs, prices) {
     var m = r.per[mine], n = r.chosen.length;
-    var head = 'This list: ' + fmt(m.total) + ' at ' + NAME[mine] + (m.complete ? '' : ', for the ' + m.priced + ' of your ' + n + ' items it prices');
+    var head = m.priced ? 'This list: ' + fmt(m.total) + ' at ' + NAME[mine] + (m.complete ? '' : ', for the ' + m.priced + ' of your ' + n + ' items it prices') : 'This list at ' + NAME[mine] + ': not priced (' + NAME[mine] + ' prices none of these items).';
     var others = SHOPS.filter(function (s) { return s !== mine; }).map(function (s) {
       var p = r.per[s], stale = shopStale(prices, s, nowMs), t;
       if (!p.priced) t = NAME[s] + ' prices none of these items.';
@@ -300,7 +300,7 @@
       else out.push('     ' + (r.pin ? r.pin.name + ': ' : '') + (r.ci.state === 'priced' ? 'not counted in the total (' + r.ci.note.join(' ') + ')' : r.ci.text));
       if (r.href) out.push('     ' + r.href);
     });
-    out.push('', 'Total at ' + NAME[shop] + ' (' + basisText(opts) + '): ' + fmt(h.total) + ', ' + h.priced + ' of ' + h.of + ' items priced');
+    out.push('', 'Total at ' + NAME[shop] + ' (' + basisText(opts) + '): ' + (h.priced ? fmt(h.total) + ', ' + h.priced + ' of ' + h.of + ' items priced' : 'not priced (0 of ' + h.of + ' items priced)'));
     return out.join('\n') + '\n';
   }
 
@@ -368,7 +368,7 @@
       rows.forEach(function (x) { out.push('  ' + x.qty + ' x ' + x.item.name); });
     });
     out.push('', 'Totals (' + basisText(opts) + ')');
-    SHOPS.forEach(function (s) { out.push('  ' + NAME[s] + ': ' + fmt(r.per[s].total) + ', ' + r.per[s].priced + ' of ' + r.per[s].of + ' items priced'); });
+    SHOPS.forEach(function (s) { out.push('  ' + NAME[s] + ': ' + (r.per[s].priced ? fmt(r.per[s].total) + ', ' + r.per[s].priced + ' of ' + r.per[s].of + ' items priced' : 'not priced (0 of ' + r.per[s].of + ' items priced)')); });
     return out.join('\n') + '\n';
   }
 
@@ -452,7 +452,7 @@
     var n = Object.keys(picks).filter(function (k) { return picks[k] > 0; }).length;
     if (!n) return 'Trolley: empty';
     var t = 'Trolley: ' + plural(n, 'item');
-    if (shopMode()) { var p = r.per[opts.shop]; t += ', ' + B.fmt(p.total) + ' at ' + N[opts.shop] + (p.complete ? '' : ' for ' + p.priced + ' of ' + p.of + ' only'); }
+    if (shopMode()) { var p = r.per[opts.shop]; t += p.priced ? ', ' + B.fmt(p.total) + ' at ' + N[opts.shop] + (p.complete ? '' : ' for ' + p.priced + ' of ' + p.of + ' only') : ', not priced at ' + N[opts.shop]; }
     return t;
   }
   function renderShopBar() {
@@ -483,7 +483,7 @@
     bar.hidden = !(ui.view === 'shop' && n > 0 && !chooseNow());
     if (bar.hidden) return;
     var rr = shopMode() ? B.compute(data.list, data.prices, picks, opts, Date.now()).per[opts.shop] : null;
-    bar.appendChild(el('span', plural(n, 'item') + ' in your trolley' + (rr ? ': ' + B.fmt(rr.total) + ' at ' + N[opts.shop] + (rr.complete ? '' : ' for ' + rr.priced + ' of ' + rr.of + ' only') : '') + '.'));
+    bar.appendChild(el('span', plural(n, 'item') + ' in your trolley' + (rr ? (rr.priced ? ': ' + B.fmt(rr.total) + ' at ' + N[opts.shop] + (rr.complete ? '' : ' for ' + rr.priced + ' of ' + rr.of + ' only') : ': not priced at ' + N[opts.shop]) : '') + '.'));
     bar.appendChild(btn('View trolley', 'btn-primary', function () { go('trolley'); }));
   }
   function go(v, noPush) {
@@ -705,7 +705,7 @@
     ['Shop', 'Total', 'Items priced'].concat(withMissing ? ['Not priced'] : []).forEach(function (h) { th.appendChild(el('th', h)); }); tb.appendChild(th);
     S.forEach(function (s) {
       var p = r.per[s], tr = el('tr'), low = !r.stale && r.mark.kind === 'lowest' && r.mark.shops.indexOf(s) >= 0, c = el('td');
-      tr.appendChild(el('td', N[s])); c.appendChild(el('strong', B.fmt(p.total))); if (low) c.appendChild(el('span', ' lowest', 'bk-tag')); tr.appendChild(c);
+      tr.appendChild(el('td', N[s])); c.appendChild(el('strong', p.priced ? B.fmt(p.total) : 'not priced')); if (low) c.appendChild(el('span', ' lowest', 'bk-tag')); tr.appendChild(c);
       tr.appendChild(el('td', p.priced + ' of ' + p.of));
       if (withMissing) tr.appendChild(el('td', p.missing.length ? p.missing.map(function (m) { return m.item.name; }).join('; ') : 'none'));
       tb.appendChild(tr);
@@ -838,9 +838,14 @@
   // ---- take your list to a shop: nothing is sent; the visitor copies, prints or opens each product on the shop's own site ----
   function defaultHand(r) {
     if (ui.hand && S.indexOf(ui.hand) >= 0) return ui.hand;
-    if (S.indexOf(opts.shop) >= 0) return opts.shop;                         // the shop the visitor chose leads
-    if (!r.stale && r.mark.kind === 'lowest') return r.mark.shops[0];
-    return null;                                                             // Compare all four and no lowest-total mark: nothing is preselected
+    return null;                                                             // no shop is preselected: the visitor chooses one first
+  }
+  function common(t, msg) {   // buttons that do not depend on a shop
+    var put = function (x, ok, bad) { (navigator.clipboard ? navigator.clipboard.writeText(x) : Promise.reject()).then(function () { msg.textContent = ok; }, function () { msg.textContent = bad; }); };
+    t.appendChild(btn('Download CSV', 'btn-outline', function () { ev('basket-download-csv');
+      var blob = new Blob(['﻿' + B.toCsv(data.list, data.prices, picks, opts)], { type: 'text/csv;charset=utf-8' }), a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'basket-check-' + data.prices.readTo.slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }));
+    t.appendChild(btn('Copy link to my list', 'btn-outline', function () { ev('basket-copy-link'); put(location.origin + location.pathname + B.encodeShare(picks, opts), 'Link copied. Anyone with the link sees your list.', 'Could not copy the link.'); }));
   }
   function renderHandoff() {
     var box = clear($('bk-handoff'));
@@ -851,11 +856,12 @@
     S.forEach(function (s) {
       var hh = B.handoff(data.list, data.prices, picks, opts, s), l = el('label', null, 'bk-pick'), i = el('input'); i.type = 'radio'; i.name = 'bk-hand'; i.id = 'bk-hand-' + s; i.checked = s === shop;
       i.addEventListener('change', function () { ui.hand = s; renderHandoff(); $('bk-hand-' + s).focus(); });
-      l.appendChild(i); l.appendChild(document.createTextNode(' ' + N[s] + ': ' + (hh.complete ? 'prices all ' + hh.of + ' items, ' + B.fmt(hh.total) : 'prices ' + hh.priced + ' of ' + hh.of + ' items; ' + B.fmt(hh.total) + ' for those ' + hh.priced + ' only'))); fs.appendChild(l);
+      l.appendChild(i); l.appendChild(document.createTextNode(' ' + N[s] + ': ' + (hh.complete ? 'prices all ' + hh.of + ' items, ' + B.fmt(hh.total) : hh.priced ? 'prices ' + hh.priced + ' of ' + hh.of + ' items; ' + B.fmt(hh.total) + ' for those ' + hh.priced + ' only' : 'not priced (prices none of these items)'))); fs.appendChild(l);
     });
     box.appendChild(fs);
     if (!shop) {
-      box.appendChild(el('p', 'Choose a shop to see the list for it.'));
+      box.appendChild(el('p', 'Choose a shop to see the list for it. Copy list, Print and the product links appear once you have.'));
+      var t0 = el('div', null, 'bk-actions'), m0 = el('p', '', 'meta'); m0.setAttribute('role', 'status'); common(t0, m0); box.appendChild(t0); box.appendChild(m0);
       var back0 = el('div', null, 'bk-actions'); back0.appendChild(btn('Back to compare shops', 'btn-outline', function () { go('compare'); })); box.appendChild(back0);
       return;
     }
@@ -871,15 +877,12 @@
       li.appendChild(d); ul.appendChild(li);
     });
     box.appendChild(ul);
-    box.appendChild(el('p', 'Total at ' + N[shop] + ' for the ' + h.priced + ' of ' + h.of + ' items it prices: ' + B.fmt(h.total) + '. Basis: ' + B.basisText(opts) + '. Prices read ' + B.shortDate(data.prices.readTo) + '.', 'bk-mark'));
+    box.appendChild(el('p', (h.priced ? 'Total at ' + N[shop] + ' for the ' + h.priced + ' of ' + h.of + ' items it prices: ' + B.fmt(h.total) : N[shop] + ' prices none of these items: not priced') + '. Basis: ' + B.basisText(opts) + '. Prices read ' + B.shortDate(data.prices.readTo) + '.', 'bk-mark'));
     var t = el('div', null, 'bk-actions'), msg = el('p', '', 'meta'); msg.setAttribute('role', 'status');
     var put = function (s, ok, bad) { (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { msg.textContent = ok; }, function () { msg.textContent = bad; }); };
     t.appendChild(btn('Copy list for ' + N[shop], 'btn-primary', function () { ev('basket-copy-list'); put(B.toShopText(data.list, data.prices, picks, opts, shop), 'Copied.', 'Could not copy: use Print my list instead.'); }));
     t.appendChild(btn('Print my list', 'btn-outline', function () { ev('basket-print-list'); $('bk-printsheet').textContent = B.toShopText(data.list, data.prices, picks, opts, shop); window.print(); }));
-    t.appendChild(btn('Download CSV', 'btn-outline', function () { ev('basket-download-csv');
-      var blob = new Blob(['﻿' + B.toCsv(data.list, data.prices, picks, opts)], { type: 'text/csv;charset=utf-8' }), a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'basket-check-' + data.prices.readTo.slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    }));
-    t.appendChild(btn('Copy link to my list', 'btn-outline', function () { ev('basket-copy-link'); put(location.origin + location.pathname + B.encodeShare(picks, opts), 'Link copied. Anyone with the link sees your list.', 'Could not copy the link.'); }));
+    common(t, msg);
     t.appendChild(btn('Clear my list', 'btn-outline', function () { ev('basket-clear-list'); picks = {}; save(); ui.view = 'shop'; renderAll(); }));
     box.appendChild(t); box.appendChild(msg);
     box.appendChild(disclaimer());

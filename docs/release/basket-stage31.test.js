@@ -145,7 +145,7 @@ test("the shelves: a front-page shelf for the chosen shop (six shown, the rest o
   assert.doesNotMatch(js, /createElement\('img'\)|el\('img'|<img/); assert.doesNotMatch(css, /url\(|background-image/);
   assert.match(js, /B\.lastWeekItems\(data\.list, p, shop, B\.FLAGS, Date\.now\(\)\)/);
   assert.match(js, /'Show all ' \+ items\.length \+ ' on offer'/);
-  assert.match(js, /if \(S\.indexOf\(opts\.shop\) >= 0\) return opts\.shop;/, "the hand-off list starts with the shop the visitor chose");
+  assert.doesNotMatch(js, /if \(S\.indexOf\(opts\.shop\) >= 0\) return opts\.shop;/, "the hand-off list does not start with a shop"); assert.match(js, /function defaultHand\(r\) \{\r?\n    if \(ui\.hand && S\.indexOf\(ui\.hand\) >= 0\) return ui\.hand;\r?\n    return null;/, "no shop is preselected in the hand-off");
 });
 
 test("accessibility of the new parts: the choice is a labelled section with buttons, the shop bar and trolley button have names, targets are 44px, no horizontal scroll rule is broken, contrast uses the existing pairs", () => {
@@ -213,7 +213,7 @@ test("unread cells (status x) never break the shop-first parts: not on a shelf, 
   const [it, s] = unread.find(([i, sh]) => B.SHOPS.some(x => x !== sh && B.cellInfo(i, x, PRICES, O(), "16 Dec 2026").state === "priced")), picks = { [it.n]: 2 }, r = B.compute(LIVE, PRICES, picks, O(), NOW);
   assert.strictEqual(r.per[s].total, 0); assert.strictEqual(r.per[s].priced, 0); assert.ok(!r.per[s].complete);
   assert.match(B.quietTotals(r, B.SHOPS.find(x => x !== s && r.per[x].priced), NOW, PRICES).others.find(o => o.shop === s).text, /prices none of these items\./);
-  assert.match(B.quietTotals(r, s, NOW, PRICES).head, /^This list: £0\.00 at .*, for the 0 of your 1 items it prices$/);
+  assert.match(B.quietTotals(r, s, NOW, PRICES).head, /^This list at .*: not priced \(.* prices none of these items\)\.$/);
 });
 
 test("the prices file may carry the last-week fields (hd, h, l, lastWeek): every read the page makes is unchanged, and the shelf stays off with the flag off", () => {

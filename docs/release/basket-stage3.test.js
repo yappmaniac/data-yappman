@@ -140,7 +140,7 @@ test("toShopText: date, basis and notice, the list by aisle with product, price 
   assert.match(t, /Total at Tesco \(regular prices\): £8\.30, 2 of 3 items priced\n$/);
   const a = B.toShopText(LIST, P, { 1: 1 }, O(), "asda");
   assert.match(a, /1 x Free-range eggs, 12\n {5}No matching product at this shop\./);
-  assert.doesNotMatch(a.split("\n\n").slice(1).join("\n"), /https:/); assert.match(a, /£0\.00, 0 of 1 items priced/);       // "£0.00" here is the sum of no counted lines; the line itself says no price
+  assert.doesNotMatch(a.split("\n\n").slice(1).join("\n"), /https:/); assert.match(a, /: not priced \(0 of 1 items priced\)/); assert.doesNotMatch(a, /£0\.00/);       // a shop that prices none shows no £ figure
 });
 
 test("the new Umami events are fixed names, all wired as ev('name') in the page code and sent only through Basket.track with the page path", () => {
@@ -189,7 +189,7 @@ test("the new page text and script strings contain no banned word and no promise
 
 test("size: the script, the styles and the page stay small; the two data files are unchanged in shape and under the existing limits", () => {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length, raw = f => fs.statSync(path.join(ROOT, f)).size;
-  assert.ok(raw("assets/basket.js") < 80000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 24000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged)
+  assert.ok(raw("assets/basket.js") < 84000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 24000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged)
   assert.ok(raw("assets/basket.css") < 12000); assert.ok(raw("basket/index.html") < 60000);
   assert.ok(raw("data/basket-pilot-list.json") < 400000); assert.ok(raw("data/basket-pilot.json") < 60000);
   // first paint needs the page, the script, the styles and the two files: gzip total in KB, kept visible here
