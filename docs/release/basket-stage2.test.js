@@ -191,9 +191,9 @@ test("generator: EAN normalised and checked, Aldi never keeps one, a bad value i
   assert.ok(/no display name/.test(r3.stderr));
 });
 
-test("the committed list has numbers 0 to 97 with no gaps and nothing retired yet", { skip: !python }, () => {
+test("the committed list has no gaps in its numbers except the retired one (163, dropped in the 16 Dec name pass)", { skip: !python }, () => {
   const live = JSON.parse(fs.readFileSync(path.join(ROOT, pilot.LIST), "utf8"));
   const nums = live.items.map(i => i.n).sort((a, b) => a - b);
-  assert.deepStrictEqual(nums, nums.map((_, i) => i));                // numbers 0..97 so far, with no gaps
-  assert.deepStrictEqual(live.retired, []);
+  assert.deepStrictEqual(live.retired, [163]);
+  assert.deepStrictEqual(nums.concat(live.retired).sort((a, b) => a - b), nums.concat(live.retired).map((_, i) => i));   // every number is either in the list or retired: no other gaps
 });
