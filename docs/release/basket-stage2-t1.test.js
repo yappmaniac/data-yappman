@@ -1,5 +1,5 @@
 "use strict";
-// Stage 2 smallest safe first tranche (160 items): properties of the committed list and prices file that the daily collector and the page rely on.
+// Stage 2 full set after tranche 2 (224 items; tranche 1 was the first 155): properties of the committed list and prices file that the daily collector and the page rely on.
 // Invented prices only (rows are built from the committed list's own product ids). No network.
 const test = require("node:test");
 const assert = require("node:assert");
@@ -11,12 +11,12 @@ const list = pilot.loadList(ROOT);
 const cells = [];
 for (const it of list.items) for (const [shop, c] of Object.entries(it.cells)) cells.push({ it, shop, c });
 
-test("155 items, 500 cells, under the read cap, with the per-shop counts the install pack gives", () => {
-  assert.strictEqual(list.items.length, 155);
-  assert.strictEqual(cells.length, 500);
+test("224 items, 693 cells, under the read cap, with the per-shop counts the tranche 2 pack gives", () => {
+  assert.strictEqual(list.items.length, 224);
+  assert.strictEqual(cells.length, 693);
   assert.ok(cells.length < pilot.CAP);
   const per = {}; for (const x of cells) per[x.shop] = (per[x.shop] || 0) + 1;
-  assert.deepStrictEqual(per, { aldi: 101, asda: 125, sainsburys: 132, tesco: 142 });
+  assert.deepStrictEqual(per, { aldi: 138, asda: 166, sainsburys: 187, tesco: 202 });
 });
 
 test("every item has at least two shops; slot ids and item numbers are unique; numbers 0 to 97 are the original items", () => {
@@ -44,26 +44,26 @@ test("a fully priced day with every offer flag stays under the collector's 60,00
   assert.ok(rows.length <= pilot.CAP);
 });
 
-test("a day that reads 500 rows plus the tail of the day before builds one run and ignores the older rows", () => {
+test("a day that reads 693 rows plus the tail of the day before builds one run and ignores the older rows", () => {
   const mk = (x, at) => ({ retailerProductId: x.c.id, retailer: x.shop, name: x.c.name, price: 1.5, loyaltyPrice: null, wasPrice: null, promotionText: null, inStock: true, scrapedAt: at });
   const rows = cells.slice(0, 150).map(x => mk(x, "2026-12-15T05:50:00.000Z")).concat(cells.map(x => mk(x, "2026-12-16T05:50:00.000Z")));
-  assert.strictEqual(rows.length, 650);
+  assert.strictEqual(rows.length, 843);
   const out = pilot.build(ROOT, rows, null);
-  assert.strictEqual(out.rowsRead, 500);
+  assert.strictEqual(out.rowsRead, 693);
   assert.strictEqual(out.ignoredOlder, 150);
 });
 
 test("coverage: how many items are priced at two, three and four shops (the page wording says two to four, never 'four shops')", () => {
   const cov = {}; for (const it of list.items) { const k = Object.keys(it.cells).length; cov[k] = (cov[k] || 0) + 1; }
-  assert.deepStrictEqual(cov, { 2: 20, 3: 80, 4: 55 });
+  assert.deepStrictEqual(cov, { 2: 47, 3: 109, 4: 68 });
 });
 
 test("the first 98 items are the checked ones and the page says so; no sample-check date is set", () => {
   assert.strictEqual(list.sampleCheckedOn, undefined);
   assert.strictEqual(list.checkedItems, 98);
   const page = fs.readFileSync(path.join(ROOT, "basket/index.html"), "utf8");
-  assert.match(page, /We chose the original 98 items by hand; the other 57 were picked by a script from product types we named by hand\./);
-  assert.match(page, /each priced at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 101, Asda 125, Sainsbury&rsquo;s 132, Tesco 142\)/);
+  assert.match(page, /We chose the original 98 items by hand; the other 126 were picked by a script from product types we named by hand\./);
+  assert.match(page, /each priced at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 138, Asda 166, Sainsbury&rsquo;s 187, Tesco 202\)/);
   assert.doesNotMatch(page, /A person checked every match/);
 });
 
@@ -95,11 +95,23 @@ test("each item sits in a group that fits it: carrots in water are fruit and veg
   assert.ok(!list.items.some(i => i.id === "cream-of-tomato-soup-400g"), "near-duplicate of soup-tomato-400g");
 });
 
-test("the Task can hold at most 500 product URLs (Actor input schema): one URL per cell, so the list has at most 500 cells", () => {
-  assert.ok(cells.length <= 500, `${cells.length} cells`);
-  assert.strictEqual(cells.length, 500);
+test("two Tasks, each at most 500 product URLs (Actor input schema): Task A is the 155 tranche 1 items (500 cells), Task B the 69 later items (193 cells), no URL in both", () => {
+  const a = cells.filter(x => x.it.n < 155), b = cells.filter(x => x.it.n >= 155);
+  assert.strictEqual(a.length, 500);
+  assert.strictEqual(b.length, 193);
+  assert.ok(a.length <= 500 && b.length <= 500);
+  assert.strictEqual(a.length + b.length, cells.length);
+  const ua = new Set(a.map(x => x.c.url));
+  assert.ok(b.every(x => !ua.has(x.c.url)));
+  assert.strictEqual(list.items.filter(it => it.n >= 155).length, 69);
+  const per = x => { const o = {}; for (const c of x) o[c.shop] = (o[c.shop] || 0) + 1; return o; };
+  assert.deepStrictEqual(per(a), { aldi: 101, asda: 125, sainsburys: 132, tesco: 142 });
+  assert.deepStrictEqual(per(b), { aldi: 37, asda: 41, sainsburys: 55, tesco: 60 });
 });
 
-test("dropped on 16 Dec to fit 500 URLs (weakest two-shop items): not in the list", () => {
-  for (const id of ["pepper-black-ground-50g", "yogurt-natural-1000g", "beef-burgers-quarter-pounders-4", "cherry-tomatoes-330g"]) assert.ok(!list.items.some(i => i.id === id), id);
+test("the four two-shop items dropped from tranche 1 on 16 Dec are back as tranche 2 items (numbers 155 or more)", () => {
+  for (const id of ["pepper-black-ground-50g", "yogurt-natural-1000g", "beef-burgers-quarter-pounders-4", "cherry-tomatoes-330g"]) {
+    const it = list.items.find(i => i.id === id);
+    assert.ok(it && it.n >= 155, id);
+  }
 });

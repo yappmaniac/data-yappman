@@ -1,15 +1,30 @@
 {
-  "note": "Display grouping only. A group with a 'subs' entry splits its items into sub-aisles by the first rule whose pattern matches the item id (a regular expression on the id, written with only ^, |, (, ) and letters so Python and Node agree); an item no rule matches goes to the 'fallback' sub-aisle. Item numbers never change. Names are our own plain words, not any shop's category names.",
+  "note": "Display grouping only. A group with a 'subs' entry splits its items into sub-aisles by the first rule whose pattern matches the item id (a regular expression on the id, written with only ^, |, (, ), letters, digits and hyphens so Python and Node agree); an item no rule matches goes to the 'fallback' sub-aisle. Item numbers never change. Names are our own plain words, not any shop's category names.",
   "cupboard": {
     "fallback": "other",
     "subs": [
-      { "id": "pasta-rice", "name": "Pasta and rice", "match": "^(spaghetti|penne|fusilli|macaroni|pasta-farfalle|rice-)" },
-      { "id": "tins-soup", "name": "Tins and soup", "match": "^(baked-beans|tomatoes-chopped|sweetcorn|kidney-beans|chickpeas|soup-|cream-of-chicken-soup|passata)" },
-      { "id": "sauces", "name": "Sauces and condiments", "match": "^(tomato-ketchup|mayonnaise|sauce-|salad-cream|soy-sauce|vinegar|dijon|bolognese|pasta-sauce|bramley)" },
-      { "id": "baking", "name": "Baking, oils and seasoning", "match": "^(flour|sugar-|cocoa|milk-chocolate-chips|seedless-raisins|sunflower-oil|olive-oil|stock-cubes|salt-|ground-)" },
-      { "id": "breakfast", "name": "Breakfast and hot drinks", "match": "^(porridge|cornflakes|bran-flakes|tea-bags|coffee|hot-chocolate)" },
-      { "id": "biscuits-spreads", "name": "Biscuits, chocolate and spreads", "match": "^(digestive|biscuits-|crackers|chocolate-|jam-|honey|peanut-butter|crunchy-peanut)" },
+      { "id": "pasta-rice", "name": "Pasta and rice", "match": "^(spaghetti-5|penne|fusilli|macaroni|pasta-farfalle|rice-|lasagne|noodles-|basmati-rice|tagliatelle)" },
+      { "id": "tins-soup", "name": "Tins and soup", "match": "^(baked-beans|tomatoes-chopped|sweetcorn|kidney-beans|chickpeas|soup-|cream-of-chicken-soup|passata|beans-|spaghetti-hoops|evaporated-milk|cream-of-mushroom|tuna-|carrot-coriander)" },
+      { "id": "sauces", "name": "Sauces and condiments", "match": "^(tomato-ketchup|mayonnaise|sauce-|salad-cream|soy-sauce|vinegar|dijon|bolognese|pasta-sauce|bramley|dark-soy|english-mustard)" },
+      { "id": "baking", "name": "Baking, oils and seasoning", "match": "^(flour|sugar-|cocoa|milk-chocolate-chips|seedless-raisins|sunflower-oil|olive-oil|stock-cubes|salt-|ground-|pepper-|white-chocolate-chips)" },
+      { "id": "breakfast", "name": "Breakfast and hot drinks", "match": "^(porridge|cornflakes|bran-flakes|tea-bags|coffee|hot-chocolate|cereal-|multigrain-hoops|frosted-flakes)" },
+      { "id": "biscuits-spreads", "name": "Biscuits, chocolate and spreads", "match": "^(digestive|biscuits-|crackers|chocolate-|jam-|honey|peanut-butter|crunchy-peanut|marmalade|malted-milk|nice-biscuits|apricot-jam)" },
       { "id": "other", "name": "Other cupboard items", "match": null }
+    ]
+  },
+  "dairy-eggs": {
+    "fallback": "eggs-butter-yogurt",
+    "subs": [
+      { "id": "milk-cream", "name": "Milk and cream", "match": "^(milk|filtered|semi-skimmed-milk|whole-milk|skimmed-milk|cream|extra-thick)" },
+      { "id": "cheese", "name": "Cheese", "match": "^(cheddar|cheese|macaroni-cheese|grated-mozzarella)" },
+      { "id": "eggs-butter-yogurt", "name": "Eggs, butter, yogurt and spreads", "match": null }
+    ]
+  },
+  "fruit-veg": {
+    "fallback": "veg",
+    "subs": [
+      { "id": "fruit", "name": "Fruit", "match": "^(bananas|apples|easy-peelers|lemons|grapes|blueberries|pears|avocado|pineapple|mango|black-seedless-grapes)" },
+      { "id": "veg", "name": "Vegetables and salad", "match": null }
     ]
   }
 }
