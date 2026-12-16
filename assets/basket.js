@@ -276,7 +276,8 @@
   function checkedNote(list) {
     var n = list.items.length, k = Number.isInteger(list.checkedItems) && list.checkedItems < n ? list.checkedItems : n;
     if (k >= n) return 'A person checked every match.';
-    return 'A person checked the first ' + k + ' matches line by line. The other ' + (n - k) + ' were matched by a script' + (list.sampleCheckedOn ? ', and a sample of them was checked by a person.' : ' and have not yet all been checked line by line.');
+    var d = new Date(list.checkedOn);
+    return 'A person checked the original ' + k + ' matches on ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + '. The other ' + (n - k) + ' were matched by a script' + (list.sampleCheckedOn ? ', and a sample of them was checked by a person.' : '; a person has not yet checked them line by line.');
   }
   function units(picks) { return Object.keys(picks).reduce(function (t, n) { return t + (picks[n] > 0 ? picks[n] : 0); }, 0); }
   // The list for one chosen shop: each line with that shop's product, its price and its link (a link only if it is on that shop's own site), and the total over the counted lines.
@@ -415,11 +416,12 @@
   function renderHeader() {
     var p = data.prices, c = B.coverage(data.list, p), n = data.list.items.length, k = S.length, W = B.WORD, fewer = [];
     for (var j = k - 1; j >= 2; j--) fewer.push(c[j] + ' at ' + W[j]);
+    var none = n - c[4] - c[3] - c[2] - c[1];
     var head = clear($('bk-head')), a = el('a', 'About these prices'); a.href = '#about-these-prices';
     head.appendChild(document.createTextNode('Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. ' + k + ' shops, ' + n + ' items. '));
     head.appendChild(a);
     $('bk-about-head').textContent = 'Pick items from our list of ' + n + ' and see each shop\'s total. Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. Today ' +
-      c[k] + ' items are priced at ' + B.allWord(k) + ' shops' + (fewer.length ? ', ' + fewer.join(' and ') : '') + (c[1] ? ' (and ' + c[1] + ' at one shop only, which cannot be compared)' : '') + '. This is ' + W[k] + ' shops and ' + n + ' items, not the whole market and not everything a shop sells.';
+      c[k] + ' items are priced at ' + B.allWord(k) + ' shops' + (fewer.length ? ', ' + fewer.join(' and ') : '') + (c[1] ? ' (and ' + c[1] + ' at one shop only, which cannot be compared)' : '') + '. ' + (none === 1 ? 'One has no price read today. ' : none > 1 ? none + ' have no price read today. ' : '') + 'This is ' + W[k] + ' shops and ' + n + ' items, not the whole market and not everything a shop sells.';
     var fr = B.freshness(p, Date.now());
     $('bk-fresh').textContent = p.asOf ? fr.map(function (f) { return f.text; }).join(' ') : 'All shops: prices read ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '.';
     $('bk-about-disclaimer').textContent = disclaimerText();

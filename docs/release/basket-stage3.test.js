@@ -251,7 +251,8 @@ test("a shop's prices over two days old withdraw the per-item lowest, as the tot
 
 test("the disclaimer carries what a person has and has not checked, from the list file", () => {
   const n = B.checkedNote(LIVE);
-  assert.match(n, /A person checked the first 98 matches line by line\. The other \d+ were matched by a script and have not yet all been checked line by line\./);
+  assert.strictEqual(n, `A person checked the original 98 matches on 17 November 2026. The other ${LIVE.items.length - 98} were matched by a script; a person has not yet checked them line by line.`);
+  assert.strictEqual(LIVE.items.length - 98, 125);
   assert.match(B.checkedNote({ ...LIVE, sampleCheckedOn: "2026-12-20" }), /a sample of them was checked by a person\./);
   assert.strictEqual(B.checkedNote({ items: [1, 2], checkedItems: 2 }), "A person checked every match.");
   assert.match(read("assets/basket.js"), /Corrections or removal: info@yappman\.com\. ' \+ B\.checkedNote\(data\.list\)/);

@@ -235,3 +235,14 @@ test("unread-cell wording: 'No price read on <date>.' in the detail and 'No pric
   assert.strictEqual(ci.text, "No price read on 16 Dec 2026."); assert.strictEqual(ci.short, "No price read");
   assert.doesNotMatch(read("assets/basket.js") + read("basket/index.html"), /could not read a price/);
 });
+
+test("claims review fixes: 'matched to a product at', the no-price-read count is computed, the offer/member sentence and the size sentence are in the About text", () => {
+  const html = read("basket/index.html"), js = read("assets/basket.js"), c = B.coverage(LIVE, PRICES);
+  assert.doesNotMatch(html, /each priced at/); assert.match(html, /each matched to a product at two to four of Aldi, Asda/);
+  const none = LIVE.items.length - c[4] - c[3] - c[2] - c[1];
+  assert.strictEqual(none, LIVE.items.filter(it => !B.SHOPS.some(s => B.cellInfo(it, s, PRICES, {}, "x").state === "priced" && B.cellInfo(it, s, PRICES, {}, "x").counts)).length);
+  assert.strictEqual(none, 68);
+  assert.match(js, /none === 1 \? 'One has no price read today\. ' : none > 1 \? none \+ ' have no price read today\. ' : ''/);
+  assert.match(html, /we can&rsquo;t tell whether the offer needs a loyalty card, so the item says &lsquo;may need Clubcard&rsquo; or &lsquo;may need Nectar&rsquo;\./);
+  assert.match(html, /Comparable own-label pack sizes can differ a little between shops; each row shows the pack size\./); assert.doesNotMatch(html, /same stated size/);
+});

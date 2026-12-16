@@ -30,9 +30,9 @@ test("a list where every item has the same shops keeps the old sentences", () =>
 
 test("items priced at two to four shops: the page says so and gives the per-shop counts, never 'at four shops'", () => {
   const p = page(base());
-  assert.match(p, /each priced at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 2, Asda 4, Sainsbury&rsquo;s 3, Tesco 4\)/);
+  assert.match(p, /each matched to a product at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 2, Asda 4, Sainsbury&rsquo;s 3, Tesco 4\)/);
   assert.doesNotMatch(p, /everyday items that we chose, at four shops/);
-  assert.match(p, /each priced at two to four of the shops and see/);      // meta description, JSON-LD and og text share it
+  assert.match(p, /each matched to a product at two to four of the shops and see/);      // meta description, JSON-LD and og text share it
 });
 
 test("when a person checked only the first items the page says which, and that the rest were matched by a script", () => {

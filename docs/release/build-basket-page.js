@@ -55,8 +55,8 @@ function coverage(list) {
     return { per, lo: Math.min(...counts), hi: Math.max(...counts) };
   };
   return {
-    where: sh => { const { per, lo, hi } = stats(sh); return lo === hi ? `at ${WORD[hi]} shops` : `each priced at ${WORD[lo]} to ${WORD[hi]} of ${join(sh.names)} (${sh.shown.map(s => `${SHOP_NAMES[s]} ${per[s] || 0}`).join(", ")})`; },
-    short: sh => { const { lo, hi } = stats(sh); return lo === hi ? "" : `, each priced at ${WORD[lo]} to ${WORD[hi]} of the shops`; },
+    where: sh => { const { per, lo, hi } = stats(sh); return lo === hi ? `at ${WORD[hi]} shops` : `each matched to a product at ${WORD[lo]} to ${WORD[hi]} of ${join(sh.names)} (${sh.shown.map(s => `${SHOP_NAMES[s]} ${per[s] || 0}`).join(", ")})`; },
+    short: sh => { const { lo, hi } = stats(sh); return lo === hi ? "" : `, each matched to a product at ${WORD[lo]} to ${WORD[hi]} of the shops`; },
   };
 }
 
@@ -130,7 +130,7 @@ ${noscriptList(list)}</div></noscript>
 <p id="bk-about-head"></p>
 <p class="meta" id="bk-fresh"></p>
 <p>${names} are listed in alphabetical order; the order is not a ranking. <a href="#how-this-works">How this works</a> explains how we compare and shows every product and size. ${out} ${many ? "are" : "is"} not in this comparison.</p>
-<p>Your trolley is a list: nothing is ordered here. Where a shop lists an offer for an item we say &ldquo;On offer&rdquo;. The price shown is for one item; multibuy and card terms are not applied.${schemes.length ? ` A member price (${schemes.join(" or ")}) is labelled as a member price.` : ""}</p>
+<p>Your trolley is a list: nothing is ordered here. Where a shop lists an offer for an item we say &ldquo;On offer&rdquo;. The price shown is for one item; multibuy and card terms are not applied.${schemes.length ? ` Where a shop shows both an offer and a member price, we can&rsquo;t tell whether the offer needs a loyalty card, so the item says ${[has("tesco") ? "&lsquo;may need Clubcard&rsquo;" : "", has("sainsburys") ? "&lsquo;may need Nectar&rsquo;" : ""].filter(Boolean).join(" or ")}.` : ""}${schemes.length ? ` A member price (${schemes.join(" or ")}) is labelled as a member price.` : ""}</p>
 <p id="bk-about-disclaimer" class="meta"></p>
 
 <h2 id="how-this-works">How this works</h2>
@@ -141,7 +141,7 @@ ${list.statements && list.statements.storeSetting ? `<p><strong>Where.</strong> 
 ` : ""}
 <p><strong>When.</strong> ${list.statements && list.statements.dailyRead ? "Prices are read once a day, early morning UK time. Every price shows the date it was read. " : ""}Shops change prices during the day. The shop&rsquo;s own price at the till or checkout is the one that counts.</p>
 <p><strong>Comparing with your usual shop.</strong> Your total covers the items your shop prices. Another shop is compared only on the items both shops price, and the number left out is shown. A shop is named as cheaper only if it prices every item your shop prices, for your list on the date shown. Items may be the same product or each shop&rsquo;s comparable own-label.</p>
-<p><strong>Sizes.</strong> Same-product packs are within 3% in size. Comparable own-label packs are the same stated size; where a size differs the cell says so and is left out of totals unless you choose to include it.</p>
+<p><strong>Sizes.</strong> Same-product packs are within 3% in size. Comparable own-label pack sizes can differ a little between shops; each row shows the pack size. Where we mark a size as differing, the cell says so and is left out of totals unless you choose to include it.</p>
 <p><strong>Changes.</strong> If a product disappears we show &ldquo;no matching product&rdquo; until a person picks a replacement; replacements and corrections are listed with dates below. Corrections so far: none.</p>
 <p><strong>Who we are and how this is paid for.</strong> We are Yappman Data; the company name, number and registered office are in the footer of every page, and our email address is info@yappman.com. The page is free. No shop pays us or supplies us, and there are no shop affiliate links here. We sell data tools and data licences, described on the <a href="/licences/">licences page</a>; one of them, <a href="https://apify.com/yappman/uk-supermarket-price-scraper" target="_blank" rel="noopener">UK Supermarket &amp; Grocery Prices</a> on the Apify Store, prices a shopping list at the same four shops.</p>
 <p>Not advice, not a government statistic, not a measure of what people paid.</p>
