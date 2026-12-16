@@ -45,7 +45,7 @@
     if (!pin) return { state: 'none', text: 'No matching product at this shop.', short: 'No matching product', counts: false };
     var c = (prices.cells[item.n] || {})[shop] || { s: 'x' };
     var base = { pin: pin, label: pin.q };
-    if (c.s === 'x') return Object.assign(base, { state: 'none', text: 'We could not read a price for this product on ' + readDate + '.', short: 'No price read', counts: false });
+    if (c.s === 'x') return Object.assign(base, { state: 'none', text: 'No price read on ' + readDate + '.', short: 'No price read', counts: false });
     if (c.s === 'n') return Object.assign(base, { state: 'none', text: 'No price was shown for this product on ' + readDate + '.', short: 'No price shown', counts: false });
     if (c.s === 'h') return Object.assign(base, { state: 'none', text: 'Held while we check the match.', short: 'Match being checked', counts: false });
     var useMember = !!(opts.schemes && opts.schemes[shop] && c.m);

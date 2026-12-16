@@ -229,3 +229,9 @@ test("the prices file may carry the last-week fields (hd, h, l, lastWeek): every
   assert.ok(B.lastWeekItems(LIVE, P2, "tesco", { lastWeekShelf: true }, NOW).length > 0, "with the flag on and a fresh read, the same file feeds the shelf");
   assert.strictEqual(B.FLAGS.lastWeekShelf, false);
 });
+
+test("unread-cell wording: 'No price read on <date>.' in the detail and 'No price read' on the row; the old 'could not read' sentence is gone from the script and the page", () => {
+  const ci = B.cellInfo(LIST.items[0], "asda", { cells: { 0: { asda: { s: "x" } } } }, O(), "16 Dec 2026");
+  assert.strictEqual(ci.text, "No price read on 16 Dec 2026."); assert.strictEqual(ci.short, "No price read");
+  assert.doesNotMatch(read("assets/basket.js") + read("basket/index.html"), /could not read a price/);
+});

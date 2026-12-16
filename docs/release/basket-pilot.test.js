@@ -233,7 +233,7 @@ test("a missing cell always says why, in the fixed words, never blank or zero", 
   const rows = fullRows().filter(r => r.retailerProductId !== "a2"); rows.find(r => r.retailerProductId === "a1").price = null;
   const p = prices(rows), rd = "17 Nov 2026";
   assert.strictEqual(B.cellInfo(LIST.items[1], "aldi", p, opts(), rd).text, "No matching product at this shop.");
-  assert.strictEqual(B.cellInfo(LIST.items[0], "asda", p, opts(), rd).text, "We could not read a price for this product on 17 Nov 2026.");
+  assert.strictEqual(B.cellInfo(LIST.items[0], "asda", p, opts(), rd).text, "No price read on 17 Nov 2026.");
   assert.strictEqual(B.cellInfo(LIST.items[0], "aldi", p, opts(), rd).text, "No price was shown for this product on 17 Nov 2026.");
   assert.strictEqual(B.cellInfo(LIST.items[3], "tesco", p, opts(), rd).text, "Held while we check the match.");
 });
