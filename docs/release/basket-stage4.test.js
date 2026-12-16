@@ -60,3 +60,22 @@ test("(b) return visit: opens on the trolley, one line, only the totals are kept
   assert.doesNotMatch(seen, /\.name|\.id\b|url/);
   assert.doesNotMatch(js, /'[^'\n]*\b(saved)\b[^'\n]*'/);          // no "saved" wording in strings
 });
+
+test("(b) security read notes: stored totals are validated on load (a malformed value is dropped, never thrown on), and Forget shows for a remembered list even when no line survives", () => {
+  const js = read("assets/basket.js");
+  assert.match(js, /ui\.back = validSeen\(s\.seen\);/);
+  const src = js.match(/function validSeen\(x\) \{[\s\S]*?\n  \}\r?\n/)[0];
+  const validSeen = new Function("S", src + "; return validSeen;")(["aldi", "asda", "sainsburys", "tesco"]);
+  const good = { at: "2026-12-16T05:45Z", t: { aldi: [0, 0, 1], asda: [250, 1, 1], sainsburys: [285, 1, 1], tesco: [265, 1, 1] } };
+  assert.strictEqual(validSeen(good), good);
+  for (const bad of [null, undefined, "x", 5, {}, { at: "garbage", t: good.t }, { at: "2026-13-45T99:99Z", t: good.t }, { at: good.at }, { at: good.at, t: "x" },
+    { at: good.at, t: { aldi: [0, 0, 1] } }, { at: good.at, t: { ...good.t, asda: [1, 2] } }, { at: good.at, t: { ...good.t, asda: ["1", 1, 1] } }, { at: good.at, t: { ...good.t, asda: [-1, 1, 1] } },
+    { at: good.at, t: { ...good.t, asda: [NaN, 1, 1] } }, { at: good.at, t: { ...good.t, asda: [1e999, 1, 1] } }]) assert.strictEqual(validSeen(bad), null, JSON.stringify(bad));
+  assert.match(js, /if \(!L\.length\) \{[\s\S]{0,400}remember\(\) && Object\.keys\(picks\)\.length[\s\S]{0,200}'Forget my list on this device'/);
+});
+
+test("the privacy line on the same branch names the date of the prices that are stored", () => {
+  const p = read("privacy/index.html");
+  assert.match(p, /the total of your list at each shop and the date of those prices \(amounts, counts and a date only, no product names\)/);
+  assert.match(p, /list totals and their date from your last visit/);
+});

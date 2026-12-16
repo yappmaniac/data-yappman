@@ -416,9 +416,15 @@
   var el = function (tag, text, cls) { var e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; };
   var clear = function (e) { while (e.firstChild) e.removeChild(e.firstChild); return e; };
   var remember = function () { return $('bk-remember') && $('bk-remember').checked; };
+  // The totals kept from the last visit are read back only if every part has the expected shape; anything else is dropped (a hand-edited or old value must not break the page).
+  function validSeen(x) {
+    if (!x || typeof x !== 'object' || typeof x.at !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(x.at) || isNaN(Date.parse(x.at)) || !x.t || typeof x.t !== 'object') return null;
+    var ok = S.every(function (s) { var v = x.t[s]; return Array.isArray(v) && v.length === 3 && v.every(function (n) { return typeof n === 'number' && isFinite(n) && n >= 0; }); });
+    return ok ? x : null;
+  }
   function seenNow() { if (!data || !B.units(picks)) return null; var r = B.compute(data.list, data.prices, picks, opts, Date.now()), t = {}; S.forEach(function (s) { var p = r.per[s]; t[s] = [p.total, p.priced, p.of]; }); return { at: data.prices.readTo, t: t }; }
   function save(keep) { if (keep !== true) ui.returned = false; try { if (remember()) localStorage.setItem(KEY, JSON.stringify({ picks: picks, opts: opts, seen: seenNow() })); else localStorage.removeItem(KEY); } catch (e) { /* storage blocked: it still works for this visit */ } }
-  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.picks) { picks = s.picks; ui.back = s.seen && s.seen.t ? s.seen : null; opts = Object.assign({ shop: null }, s.opts || opts); if ($('bk-remember')) $('bk-remember').checked = true; } } catch (e) { /* ignore */ } }
+  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.picks) { picks = s.picks; ui.back = validSeen(s.seen); opts = Object.assign({ shop: null }, s.opts || opts); if ($('bk-remember')) $('bk-remember').checked = true; } } catch (e) { /* ignore */ } }
   var btn = function (label, cls, fn) { var b = el('button', label, 'btn ' + cls); b.type = 'button'; b.addEventListener('click', fn); return b; };
   var announce = function (t) { var a = $('bk-announce'); a.textContent = ''; setTimeout(function () { a.textContent = t; }, 30); };
   var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
@@ -741,7 +747,11 @@
   function forget() { try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ } picks = {}; ui.back = null; ui.returned = false; ui.view = 'shop'; if ($('bk-remember')) $('bk-remember').checked = false; renderAll(); announce('Your list was removed from this device.'); }
   function renderTrolley() {
     var box = clear($('bk-trolley')), L = B.lines(data.list, data.prices, picks, opts, Date.now());
-    if (!L.length) { box.appendChild(el('p', 'Your trolley is empty. Search for an item or choose an aisle to start.')); return; }
+    if (!L.length) {
+      box.appendChild(el('p', 'Your trolley is empty. Search for an item or choose an aisle to start.'));
+      if (remember() && Object.keys(picks).length) { var r0 = el('div', null, 'bk-actions'); r0.appendChild(btn('Forget my list on this device', 'btn-outline', forget)); box.appendChild(r0); }   // a remembered list of items no longer on the list can still be removed
+      return;
+    }
     var u = B.units(picks), r = B.compute(data.list, data.prices, picks, opts, Date.now()), date = B.shortDate(data.prices.readTo);
     if (ui.returned) box.appendChild(el('p', returnLine(L.length, r, date), 'meta'));
     box.appendChild(el('p', plural(L.length, 'item') + (u !== L.length ? ', ' + u + ' in all' : '') + '.', 'bk-count'));
