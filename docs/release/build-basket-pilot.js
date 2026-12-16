@@ -6,7 +6,7 @@
 //   node docs/release/build-basket-pilot.js --check [--root DIR]            fail unless the committed file is well formed and matches the list
 //   node docs/release/build-basket-pilot.js --migrate [--root DIR]          cut the aisle files (data/basket-pilot/) from the single file already published
 //
-// ROWS.json: the array the daily read returns (limit CAP, now 1100; fields retailerProductId, retailer, name, price, loyaltyPrice, wasPrice,
+// ROWS.json: the array the daily read returns (limit CAP, now 2200; fields retailerProductId, retailer, name, price, loyaltyPrice, wasPrice,
 // promotionText, inStock, scrapedAt). The pinned items and products are in data/basket-pilot-list.json (changed only by a person).
 // Fails closed (writes nothing) if: the read is over the cap, a row is malformed, a price is outside 0 to 1000, the rows span more than
 // one UTC day or 3 hours, more than 5% of rows are not in the list, or fewer than 3 of the 4 shops have any row.
@@ -23,7 +23,7 @@ const OUT = "data/basket-pilot.json";
 const OUT_DIR = "data/basket-pilot", INDEX = OUT_DIR + "/index.json";
 const LEGACY_MAX_N = 297;
 const MAX_FILE = 56000, MAX_INDEX = 16000, MAX_SET = 160000;
-// The cap on one read. It must equal the collector's own read cap (reviewed with it): about 300 items at four shops is under 1,100 cells.
+// The cap on one read. It must equal the collector's own read cap (reviewed with it): the tranche 4 list is 543 items and 1,610 cells, and a read also holds the tail of the day before, so 2,200.
 const CAP = 2200;
 const SHOPS = ["aldi", "asda", "sainsburys", "tesco"];
 const MEMBER_SHOPS = new Set(["sainsburys", "tesco"]);
@@ -49,7 +49,7 @@ function loadList(root) {
   }
   // an aisle id becomes a file name under data/basket-pilot/: plain lower-case words only (never a path), and every item names a known aisle
   if (!Array.isArray(l.groups) || !l.groups.length) throw new Error(`${LIST}: no aisles`);
-  for (const g of l.groups) if (!g || typeof g.id !== "string" || !AISLE_ID.test(g.id)) throw new Error(`${LIST}: bad aisle id ${JSON.stringify(g && g.id)}`);
+  for (const g of l.groups) if (!g || typeof g.id !== "string" || !AISLE_ID.test(g.id) || g.id === RESERVED_AISLE) throw new Error(`${LIST}: bad aisle id ${JSON.stringify(g && g.id)}`);
   if (new Set(l.groups.map(g => g.id)).size !== l.groups.length) throw new Error(`${LIST}: an aisle id repeats`);
   for (const it of l.items) if (!l.groups.some(g => g.id === it.g)) throw new Error(`${LIST}: ${it.id} is in an unknown aisle`);
   const subBad = require("./basket-subgroups.js").validate(l);          // sub-aisles are display only: one known sub-aisle per item in a split group, none elsewhere, none over 30
@@ -188,7 +188,7 @@ const dump = o => JSON.stringify(o) + "\n";
 
 // The list restricted to the items the old single file still carries.
 const legacyList = list => Object.assign({}, list, { items: list.items.filter(it => it.n <= LEGACY_MAX_N) });
-const AISLE_ID = /^[a-z][a-z-]*$/;
+const AISLE_ID = /^[a-z][a-z-]*$/, RESERVED_AISLE = "index";      // "index" is the name of the index file: no aisle may take it
 const sha = t => crypto.createHash("sha256").update(t).digest("hex");
 
 // ---- the aisle split ----
@@ -217,7 +217,7 @@ function readSplit(root) {
   const out = {}; for (const k of Object.keys(idx)) if (k !== "files" && k !== "schema") out[k] = idx[k];
   out.schema = 1; out.cells = {};
   for (const [id, e] of Object.entries(idx.files)) {
-    if (!/^[a-z][a-z-]*$/.test(id) || e.file !== `${id}.json`) throw new Error(`${INDEX}: bad entry for ${id}`);
+    if (!/^[a-z][a-z-]*$/.test(id) || id === RESERVED_AISLE || e.file !== `${id}.json`) throw new Error(`${INDEX}: bad entry for ${id}`);
     const text = fs.readFileSync(path.join(root, OUT_DIR, e.file), "utf8").replace(/\r\n/g, "\n");
     if (sha(text) !== e.sha256) throw new Error(`${OUT_DIR}/${e.file} does not match its sha256 in the index`);
     const f = JSON.parse(text); if (f.schema !== 2 || f.aisle !== id || !f.cells) throw new Error(`${OUT_DIR}/${e.file}: not the expected shape`);
@@ -238,7 +238,7 @@ function writeSplit(root, out, list) {
   const { index, files } = splitOut(out, list), dir = path.join(root, OUT_DIR);
   const base = path.resolve(dir) + path.sep;
   for (const id of Object.keys(files)) {                    // belt and braces after loadList: each aisle file stays inside data/basket-pilot/
-    if (!AISLE_ID.test(id) || !path.resolve(dir, `${id}.json`).startsWith(base)) throw new Error(`bad aisle id ${JSON.stringify(id)}: nothing written`);
+    if (!AISLE_ID.test(id) || id === RESERVED_AISLE || !path.resolve(dir, `${id}.json`).startsWith(base)) throw new Error(`bad aisle id ${JSON.stringify(id)}: nothing written`);
   }
   fs.mkdirSync(dir, { recursive: true });
   const put = (f, o) => { const t = path.join(root, f); fs.writeFileSync(t + ".tmp", dump(o)); fs.renameSync(t + ".tmp", t); };

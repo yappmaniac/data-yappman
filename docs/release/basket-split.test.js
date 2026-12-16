@@ -119,7 +119,7 @@ test("an aisle id that is not a plain lower-case word is refused by loadList and
   fs.mkdirSync(path.join(tmp, "data"), { recursive: true });
   const base = JSON.parse(fs.readFileSync(path.join(__dirname, "../..", pilot.LIST), "utf8"));
   const put = l => fs.writeFileSync(path.join(tmp, pilot.LIST), JSON.stringify(l) + "\n");
-  for (const bad of ["../../../config", "..", "a/b", "a\\b", "A", "x.json", "", "1a", "a_b", "a b"]) {
+  for (const bad of ["../../../config", "..", "a/b", "a\\b", "A", "x.json", "", "1a", "a_b", "a b", "index"]) {
     const l = JSON.parse(JSON.stringify(base)); l.groups[0].id = bad; for (const it of l.items) if (it.g === base.groups[0].id) it.g = bad;
     put(l); assert.throws(() => pilot.loadList(tmp), /bad aisle id|aisle/, JSON.stringify(bad));
   }
@@ -129,6 +129,7 @@ test("an aisle id that is not a plain lower-case word is refused by loadList and
   const out = { cells: { 0: { tesco: { s: "x" } } } };
   const evil = { groups: [{ id: "../../escape" }], items: [{ n: 0, g: "../../escape", cells: { tesco: {} } }] };
   assert.throws(() => pilot.writeSplit(tmp, out, evil), /bad aisle id/);
+  assert.throws(() => pilot.writeSplit(tmp, out, { groups: [{ id: "index" }], items: [{ n: 0, g: "index", cells: { tesco: {} } }] }), /bad aisle id/);
   assert.deepStrictEqual(fs.readdirSync(tmp).sort(), ["data"]);
   assert.ok(!fs.existsSync(path.join(tmp, "..", "escape.json")) && !fs.existsSync(path.join(tmp, "data", "basket-pilot")));
   fs.rmSync(tmp, { recursive: true, force: true });
