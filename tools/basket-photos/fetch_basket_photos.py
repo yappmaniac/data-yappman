@@ -14,6 +14,14 @@ Rules (all enforced here, none left to the caller):
   * the page never hotlinks: it shows only the thumbnails stored under assets/basket-photos/, listed in the slim page file data/basket-photos.json
     (item -> barcode and shops); the full record (source URLs, hashes, sizes) is tools/basket-photos/photos-full.json.
 Kinds: 's' (the same product at the shops) by default; --kinds s,o adds own-label items, whose photo shows one shop's pack (the page picks by the visitor's shop).
+Incremental mode (the step to run with every list change and on the 24th; see README):
+    python tools/basket-photos/fetch_basket_photos.py --list-change [--dry-run]     # after a tranche or a pin edit
+    python tools/basket-photos/fetch_basket_photos.py --top-up [--dry-run]          # monthly: also re-ask for barcodes recorded as not found or without an image
+  1. look up, in the Open Food Facts product API (https://world.openfoodfacts.org/api/v2/product/<barcode>.json, one request every 5 s, same rules), each barcode in the current
+     list that the full record has never seen (--top-up: also those recorded as not found or without a front image) and record found / image URL;
+  2. fetch (as above) only the new image URLs;
+  3. drop thumbnails, photo entries and lookups of barcodes that are no longer in the list;
+  4. rewrite the slim page file. --dry-run prints counts only and makes no request.
 Needs Pillow (with WebP). No other dependency.
 """
 import argparse, csv, hashlib, io, json, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -28,6 +36,9 @@ LICENSE = {"name": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/
 PRODUCT = "https://world.openfoodfacts.org/product/"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
 EXIT = {"ok": 0, "usage": 2, "blocked": 3}
+API_HOST = "world.openfoodfacts.org"
+LOOKUP_DELAY = 5.0
+API_PATH = "/api/v2/product/"
 
 
 class Blocked(Exception):
@@ -49,6 +60,42 @@ def check_url(url):
     if u.scheme != "https" or u.hostname != HOST or u.username or u.password or (u.port not in (None, 443)):
         raise ValueError(f"not an https://{HOST}/ URL: {url}")
     return url
+
+
+def check_api_url(url):
+    u = urllib.parse.urlparse(url)
+    if u.scheme != "https" or u.hostname != API_HOST or u.username or u.password or (u.port not in (None, 443)) or not u.path.startswith(API_PATH):
+        raise ValueError(f"not an https://{API_HOST}{API_PATH} URL: {url}")
+    return url
+
+
+def lookup(bc, opener):
+    """One product-API request. Returns {"found": bool, "image_url": str or None}. 403 and 429 raise Blocked; no retry."""
+    if not re.fullmatch(r"\d{8,14}", bc):
+        raise ValueError("bad barcode")
+    url = check_api_url(f"https://{API_HOST}{API_PATH}{bc}.json?fields=code,image_front_url")
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"}, method="GET")
+    try:
+        with opener.open(req, timeout=30) as r:
+            data = r.read(1_000_000 + 1)
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429):
+            raise Blocked(f"HTTP {e.code} from {API_HOST}")
+        if e.code == 404:
+            return {"found": False, "image_url": None}
+        raise
+    if len(data) > 1_000_000:
+        raise ValueError("response too large")
+    j = json.loads(data.decode("utf-8"))
+    prod = j.get("product") if isinstance(j, dict) else None
+    if not isinstance(prod, dict) or j.get("status") == 0:
+        return {"found": False, "image_url": None}
+    img = prod.get("image_front_url")
+    try:
+        img = check_url(img) if isinstance(img, str) and img else None
+    except ValueError:
+        img = None
+    return {"found": True, "image_url": img}
 
 
 def download(url, opener):
@@ -89,12 +136,13 @@ def load_manifest(path):
         m = json.loads(path.read_text(encoding="utf-8"))
         if m.get("schema") != 2 or not isinstance(m.get("photos"), dict) or not isinstance(m.get("items"), dict):
             raise SystemExit("manifest is not the expected shape")
+        m.setdefault("lookups", {})
         return m
-    return {"schema": 2, "source": "Open Food Facts", "license": LICENSE, "photos": {}, "items": {}}
+    return {"schema": 2, "source": "Open Food Facts", "license": LICENSE, "photos": {}, "items": {}, "lookups": {}}
 
 
 def write_manifest(path, m):
-    m["photos"] = dict(sorted(m["photos"].items())); m["items"] = dict(sorted(m["items"].items()))
+    m["photos"] = dict(sorted(m["photos"].items())); m["items"] = dict(sorted(m["items"].items())); m["lookups"] = dict(sorted(m.get("lookups", {}).items()))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="")
 
@@ -180,20 +228,123 @@ def run(items, out_dir, manifest_path, opener, delay=MIN_DELAY, sleep=time.sleep
     return EXIT["ok"], done, failed, skipped
 
 
+def seed_lookups(csv_path, manifest_path, today):
+    """No network: record what an earlier coverage CSV already says (found, image URL) as lookups, so the first --list-change does not ask again."""
+    m = load_manifest(manifest_path); n = 0
+    for r in csv.DictReader(open(csv_path, encoding="utf-8", newline="")):
+        bc = r["barcode"].strip()
+        if not re.fullmatch(r"\d{8,14}", bc) or bc in m["lookups"]:
+            continue
+        url = (r["image_front_url"] or "").strip()
+        try:
+            url = check_url(url) if url and r["has_front_image"] == "y" else None
+        except ValueError:
+            url = None
+        m["lookups"][bc] = {"found": r["found"] == "y", "image_url": url, "checked": today}; n += 1
+    write_manifest(manifest_path, m)
+    return n
+
+
+def list_barcodes(list_path, kinds):
+    """item id -> barcodes of its cells (our list's EANs), in the list's shop order; own-label and same-product items per kinds. Aldi carries none."""
+    out = {}
+    for i in json.loads(Path(list_path).read_text(encoding="utf-8"))["items"]:
+        if i["kind"] not in kinds or not ID_RE.match(i["id"]):
+            continue
+        seen = []
+        for sh in ("tesco", "sainsburys", "asda", "aldi"):
+            for e in (i["cells"].get(sh) or {}).get("ean") or []:
+                e = str(e).strip()
+                if re.fullmatch(r"\d{8,14}", e) and gtin(e) not in [gtin(x) for x in seen]:
+                    seen.append(e)
+        if seen:
+            out[i["id"]] = seen
+    return out
+
+
+def sync(list_path, kinds, out_dir, manifest_path, slim_path, opener, top_up=False, dry_run=False, sleep=time.sleep, log=print, today=None):
+    """The step to run with every list change (and monthly with top_up): prune, look up what is new, fetch what is new, rewrite the page file."""
+    today = today or time.strftime("%Y-%m-%d")
+    m = load_manifest(manifest_path)
+    want = list_barcodes(list_path, kinds)
+    want_norm = {gtin(b) for bs in want.values() for b in bs}
+    held = {gtin(b): b for b in m["photos"]}
+    drop = [b for b in m["photos"] if gtin(b) not in want_norm]
+    lk_drop = [b for b in m["lookups"] if gtin(b) not in want_norm]
+    need = []
+    for bs in want.values():
+        for b in bs:
+            n = gtin(b)
+            if n in held or any(gtin(x) == n for x in need):
+                continue
+            e = next((v for k, v in m["lookups"].items() if gtin(k) == n), None)
+            if e is None or (top_up and not e.get("image_url")):
+                need.append(b)
+    have_url = [(i, b, next(v for k, v in m["lookups"].items() if gtin(k) == gtin(b))["image_url"]) for i, bs in want.items() for b in bs
+                if gtin(b) not in held and any(gtin(k) == gtin(b) and v.get("image_url") for k, v in m["lookups"].items())]
+    log(f"list: {sum(len(v) for v in want.values())} barcodes over {len(want)} items; photos held {len(m['photos'])}; to drop {len(drop)}; to look up {len(need)}; image URLs already known and not yet fetched {len({b for _, b, _ in have_url})}")
+    if dry_run:
+        return EXIT["ok"], {"drop": len(drop), "lookup": len(need), "fetch_known": len({b for _, b, _ in have_url})}
+    for b in drop:
+        f = out_dir / m["photos"][b]["file"]
+        if f.exists(): f.unlink()
+        del m["photos"][b]
+    for b in lk_drop: m["lookups"].pop(b, None)
+    code = EXIT["ok"]
+    for k, b in enumerate(need):
+        if k: sleep(LOOKUP_DELAY)
+        try:
+            res = lookup(b, opener)
+        except Blocked as ex:
+            log(f"STOP: {ex}; nothing more is requested"); code = EXIT["blocked"]; break
+        except Exception as ex:
+            log(f"skip lookup {b}: {type(ex).__name__}: {ex}"); continue
+        m["lookups"][b] = {"found": res["found"], "image_url": res["image_url"], "checked": today}
+        write_manifest(manifest_path, m)
+    write_manifest(manifest_path, m)
+    if code == EXIT["ok"]:
+        held = {gtin(b) for b in m["photos"]}
+        rows, seen = [], set()
+        for i, bs in want.items():
+            for b in bs:
+                e = next((v for kk, v in m["lookups"].items() if gtin(kk) == gtin(b)), None)
+                if gtin(b) not in held and e and e.get("image_url") and gtin(b) not in seen:
+                    seen.add(gtin(b)); rows.append((i, b, e["image_url"]))
+        code, done, failed, skipped = run(rows, out_dir, manifest_path, opener, MIN_DELAY, sleep=sleep, log=log)
+        log(f"fetched {done}, failed {failed}")
+    m = load_manifest(manifest_path)
+    held = {gtin(b): b for b in m["photos"]}
+    m["items"] = {i: [held[gtin(b)] for b in bs if gtin(b) in held] for i, bs in want.items()}
+    m["items"] = {i: v for i, v in m["items"].items() if v}
+    write_manifest(manifest_path, m)
+    write_slim(slim_path, m, list_path)
+    return code, {"photos": len(m["photos"]), "items": len(m["items"])}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", required=True)
+    ap.add_argument("--csv")
     ap.add_argument("--list", default="data/basket-pilot-list.json")
     ap.add_argument("--out-dir", default="assets/basket-photos")
     ap.add_argument("--manifest", default="tools/basket-photos/photos-full.json")
     ap.add_argument("--slim", default="data/basket-photos.json")
-    ap.add_argument("--kinds", default="s")
+    ap.add_argument("--kinds", default="s,o")
     ap.add_argument("--delay", type=float, default=MIN_DELAY)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--list-change", action="store_true", help="incremental: prune, look up new barcodes (1 per 5 s), fetch new images, rewrite the page file")
+    ap.add_argument("--seed-from-csv", metavar="CSV", help="no network: record the found/image results of an earlier coverage CSV as lookups")
+    ap.add_argument("--top-up", action="store_true", help="like --list-change, and also ask again about barcodes recorded as not found or without an image")
     a = ap.parse_args(argv)
     kinds = set(a.kinds.split(","))
     if not kinds <= {"s", "o"}:
+        return EXIT["usage"]
+    if a.seed_from_csv:
+        print(seed_lookups(a.seed_from_csv, Path(a.manifest), time.strftime("%Y-%m-%d")), "lookups recorded from the CSV; no request made"); return 0
+    if a.list_change or a.top_up:
+        code, info = sync(a.list, kinds, Path(a.out_dir), Path(a.manifest), Path(a.slim), make_opener(), top_up=a.top_up, dry_run=a.dry_run)
+        print(json.dumps(info), f"exit {code}"); return code
+    if not a.csv:
         return EXIT["usage"]
     items = plan(a.csv, a.list, kinds)
     if a.dry_run:

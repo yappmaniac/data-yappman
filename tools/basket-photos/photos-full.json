@@ -7640,5 +7640,3902 @@
    "0000001547146",
    "5051413861455"
   ]
+ },
+ "lookups": {
+  "0000000000758": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000008433": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/000/8433/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000008945": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/000/8945/front_fr.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000009126": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/000/9126/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000012119": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/001/2119/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000012362": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/001/2362/front_fr.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000032056": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/003/2056/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000033312": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/003/3312/front_fr.35.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000036856": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/003/6856/front_en.31.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000037730": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/003/7730/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000040617": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/004/0617/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000045766": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/004/5766/front_fr.9.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000047593": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000049597": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000051675": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000053099": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000053327": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/005/3327/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000053433": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/005/3433/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000055079": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000056663": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000074711": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000074995": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000084260": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/008/4260/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000084727": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000088879": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/008/8879/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000100847": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/010/0847/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000100861": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/010/0861/front_fr.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000101813": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/010/1813/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000114936": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/011/4936/front_fr.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000115292": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/011/5292/front_en.12.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000117975": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/011/7975/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000135337": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/013/5337/front_en.33.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000146098": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/014/6098/front_en.21.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000150644": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000152235": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000170512": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/017/0512/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000175494": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000178396": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/017/8396/front_en.21.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000180269": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/018/0269/front_en.23.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000180283": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/018/0283/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000181402": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/018/1402/front_en.23.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000181907": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/018/1907/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000187312": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/018/7312/front_fr.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000192125": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/019/2125/front_en.49.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000223362": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/022/3362/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000223713": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000224512": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000233873": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/023/3873/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000234931": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/023/4931/front_en.82.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000259538": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000259545": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/025/9545/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000259552": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000259569": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000259576": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000280259": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000280457": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/028/0457/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000280563": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000284493": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/028/4493/front_en.32.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000285513": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/028/5513/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000285582": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/028/5582/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000297240": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/029/7240/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000299756": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/029/9756/front_en.13.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000300742": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/030/0742/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000304702": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000307956": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000307963": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000308168": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/030/8168/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000308465": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/030/8465/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000308496": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/030/8496/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000309332": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/030/9332/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000309929": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000311946": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/031/1946/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000313384": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/031/3384/front_en.12.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000314374": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000318365": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/031/8365/front_en.63.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000321549": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/032/1549/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000321587": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/032/1587/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000323628": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/032/3628/front_en.26.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000327893": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/032/7893/front_en.31.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000328180": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000328197": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000328586": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/032/8586/front_en.41.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000332286": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/033/2286/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000332965": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/033/2965/front_en.32.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000348256": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/034/8256/front_es.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000351546": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/035/1546/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000352857": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/035/2857/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000357166": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000357500": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/035/7500/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000357937": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/035/7937/front_en.87.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000358156": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/035/8156/front_en.77.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000358484": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/035/8484/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000358682": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/035/8682/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000358729": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000358767": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/035/8767/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000358774": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000359047": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/035/9047/front_en.40.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000361712": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000366304": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000366670": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/036/6670/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000370646": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/037/0646/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000373012": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000373449": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000381611": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/038/1611/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000381895": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000387095": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000391986": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000392679": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/039/2679/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000408950": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/040/8950/front_en.33.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000413695": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000415613": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/041/5613/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000415729": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/041/5729/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000418379": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/041/8379/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000418423": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000423922": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000423946": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/042/3946/front_en.49.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000429856": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/042/9856/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000438506": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/043/8506/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000440127": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/044/0127/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000440295": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000440318": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000442756": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/044/2756/front_en.26.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000446334": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/044/6334/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000453950": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000455732": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/045/5732/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000456814": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/045/6814/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000457910": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/045/7910/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000472630": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000473248": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/047/3248/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000473255": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/047/3255/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000476225": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/047/6225/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000482387": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/048/2387/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000485807": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000487429": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000487641": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/048/7641/front_en.38.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000492263": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/049/2263/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000492300": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000497657": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/049/7657/front_en.21.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000512701": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000514002": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/051/4002/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000518352": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000519847": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000522496": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000559102": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000579063": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000596213": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/059/6213/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000606516": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/060/6516/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000632195": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000636162": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/063/6162/front_en.13.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000659048": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/065/9048/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000671682": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/067/1682/front_en.66.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000000714310": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000000805353": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001002782": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/100/2782/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001006285": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001007770": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/100/7770/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001010138": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/101/0138/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001016093": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/101/6093/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001035643": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/103/5643/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001040494": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001040562": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001041859": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/104/1859/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001049602": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001049657": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001066289": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001081275": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/108/1275/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001097719": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/109/7719/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001111323": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/111/1323/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001133585": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/113/3585/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001135459": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/113/5459/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001137613": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/113/7613/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001137637": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/113/7637/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001139563": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/113/9563/front_en.12.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001160222": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/116/0222/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001167061": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001169447": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/116/9447/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001178395": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/117/8395/front_en.12.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001179095": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/117/9095/front_en.34.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001179101": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/117/9101/front_en.23.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001188905": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/118/8905/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001190502": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/119/0502/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001192605": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001192926": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/119/2926/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001201512": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001206111": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/120/6111/front_en.26.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001217117": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/121/7117/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001220919": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/122/0919/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001225990": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/122/5990/front_en.22.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001246384": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001253245": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001257090": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/125/7090/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001269468": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001270105": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/127/0105/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001277708": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001292855": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/129/2855/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001294576": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001304343": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001308198": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/130/8198/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001321777": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/132/1777/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001326239": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/132/6239/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001327229": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/132/7229/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001353785": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/135/3785/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001368420": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/136/8420/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001374476": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/137/4476/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001387988": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001408713": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/140/8713/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001438130": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/143/8130/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001454437": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/145/4437/front_en.21.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001510256": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/151/0256/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001510294": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/151/0294/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001510355": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/151/0355/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001510409": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/151/0409/front_en.9.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001520132": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001547146": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/154/7146/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001620627": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/162/0627/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001622386": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001637021": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001637168": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001669756": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/166/9756/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001672787": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/167/2787/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001673791": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/167/3791/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001681642": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/168/1642/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001687842": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/168/7842/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001690972": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/169/0972/front_en.21.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001696738": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/169/6738/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001696844": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/169/6844/front_en.12.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001697056": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/169/7056/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001697063": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/169/7063/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001697827": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001704914": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/170/4914/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001723403": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/172/3403/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001729313": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/172/9313/front_en.51.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001731521": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001736014": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001748000": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/174/8000/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001751475": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001752731": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001753165": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/175/3165/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001758702": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/175/8702/front_en.21.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001768558": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/176/8558/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001774207": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/177/4207/front_en.44.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001793635": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/179/3635/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001793710": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/179/3710/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001795257": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/179/5257/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001808414": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/180/8414/front_en.47.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001810295": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/181/0295/front_en.114.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001835151": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/183/5151/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001837933": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/183/7933/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001850420": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/185/0420/front_en.22.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001850765": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/185/0765/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001850932": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000001853315": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/185/3315/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001888560": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/188/8560/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001888584": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/188/8584/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000001992601": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/199/2601/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003011119": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/301/1119/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003011393": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/301/1393/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003023594": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/302/3594/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003200445": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000003243169": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/324/3169/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003249550": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/324/9550/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003257005": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/325/7005/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003257586": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/325/7586/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003264768": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/326/4768/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003301234": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/330/1234/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003314463": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/331/4463/front_en.30.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003314500": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/331/4500/front_en.52.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003316238": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/331/6238/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003318003": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/331/8003/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003323045": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/332/3045/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003323861": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/332/3861/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003326336": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/332/6336/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003328613": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/332/8613/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003331705": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/333/1705/front_en.9.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003335062": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/333/5062/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003335215": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/333/5215/front_en.32.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003337172": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/333/7172/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003431719": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/343/1719/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003471364": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/347/1364/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000003488805": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/000/348/8805/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000004005766": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000010001875": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/001/000/1875/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000010002230": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/001/000/2230/front_en.49.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000010008126": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/001/000/8126/front_en.9.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000010010488": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/001/001/0488/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000010015599": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/001/001/5599/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000010023082": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/001/002/3082/front_en.22.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000010051405": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/001/005/1405/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000010057049": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/001/005/7049/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000010066140": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/001/006/6140/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000010076149": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/001/007/6149/front_en.35.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000020332167": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/033/2167/front_es.62.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000020334352": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/033/4352/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000020336929": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/033/6929/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000020337087": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/033/7087/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000020341459": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/034/1459/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000020406103": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/040/6103/front_en.37.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000020406127": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/040/6127/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000020411985": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/041/1985/front_en.31.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000020411992": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/041/1992/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021002885": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/100/2885/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021004278": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/100/4278/front_en.13.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021009372": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/100/9372/front_en.22.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021043062": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/104/3062/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021045622": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/104/5622/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021060175": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/106/0175/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021062513": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/106/2513/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021069703": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/106/9703/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021084027": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/108/4027/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021084034": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/108/4034/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021085437": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/108/5437/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021105593": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/110/5593/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000021148064": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/114/8064/front_en.44.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000023003460": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/300/3460/front_fr.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000023003774": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000023008892": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/300/8892/front_en.30.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000023026339": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/302/6339/front_en.34.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000023029781": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/302/9781/front_fr.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000027304389": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/730/4389/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000027347652": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/734/7652/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000027348048": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/734/8048/front_en.62.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000027462126": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000027563557": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/756/3557/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000027563571": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/756/3571/front_en.36.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000027595466": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/759/5466/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000027640074": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/002/764/0074/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000050107827": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/005/010/7827/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000050181100": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000050181117": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000050187058": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/005/018/7058/front_fr.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000080042556": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/008/004/2556/front_en.449.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000090162541": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000090162602": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/009/016/2602/front_en.151.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000090376337": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "0000090376368": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/009/037/6368/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0000090454615": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/000/009/045/4615/front_en.30.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "0070177231323": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/007/017/723/1323/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "2618850000002": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "2661560000008": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "4008666214232": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "4060800103307": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/406/080/010/3307/front_en.53.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "4060800105295": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/406/080/010/5295/front_es.27.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "4062139017324": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/406/213/901/7324/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000111046244": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/104/6244/front_en.21.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000112549737": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/254/9737/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000112571479": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000118077982": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000119002501": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/900/2501/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119002945": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/900/2945/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119003843": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/900/3843/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119003867": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/900/3867/front_en.21.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119004000": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/900/4000/front_en.31.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119004048": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/900/4048/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119004536": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/900/4536/front_en.42.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119010643": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/901/0643/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119010674": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/901/0674/front_en.12.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119014436": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/901/4436/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119017116": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/901/7116/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119095282": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/909/5282/front_en.51.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119096753": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/909/6753/front_fr.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119103376": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/910/3376/front_fr.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119117182": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/911/7182/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119118615": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/911/8615/front_en.27.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119122681": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/912/2681/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119123831": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/912/3831/front_en.23.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119146472": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/914/6472/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119164599": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/916/4599/front_en.34.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119300102": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/930/0102/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119309235": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/930/9235/front_en.37.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119392206": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/939/2206/front_en.34.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119421210": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/942/1210/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119454249": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000119511027": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/951/1027/front_en.26.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119560445": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/956/0445/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000119648174": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000119809902": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/011/980/9902/front_en.35.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000127040014": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000127041097": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000127049307": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/012/704/9307/front_en.74.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000127061095": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/012/706/1095/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000157006899": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/015/700/6899/front_en.26.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000157024664": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/015/702/4664/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000157025494": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000157062673": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/015/706/2673/front_en.70.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000157062741": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/015/706/2741/front_en.55.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000157075154": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/015/707/5154/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000175411118": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/017/541/1118/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000181013535": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000181013559": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000181013566": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000181024043": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/018/102/4043/front_en.30.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000181024050": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/018/102/4050/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000181024692": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/018/102/4692/front_en.35.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000184321064": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/018/432/1064/front_en.60.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000184322122": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000184592402": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/018/459/2402/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000193900861": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/019/390/0861/front_en.22.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000201463685": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000201475671": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000201488763": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000208030699": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/020/803/0699/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000232024428": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/023/202/4428/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000232041241": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/023/204/1241/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000232414700": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/023/241/4700/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000232808400": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000232818942": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/023/281/8942/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000232844217": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/023/284/4217/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000232844231": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/023/284/4231/front_en.26.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000295142893": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/029/514/2893/front_en.45.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000358218152": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/035/821/8152/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000358397659": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/035/839/7659/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000358397956": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/035/839/7956/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000358462043": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/035/846/2043/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000358480856": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/035/848/0856/front_en.9.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000436101949": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/043/610/1949/front_en.21.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000436338826": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/043/633/8826/front_en.73.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000436338840": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/043/633/8840/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000436510826": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/043/651/0826/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000436589341": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/043/658/9341/front_en.94.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000436589419": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/043/658/9419/front_en.53.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000436589457": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/043/658/9457/front_en.94.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000436777533": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/043/677/7533/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000436777588": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5000436960195": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/043/696/0195/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000436960218": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/043/696/0218/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000462162617": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/046/216/2617/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000462416772": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/046/241/6772/front_en.27.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000462690424": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/046/269/0424/front_en.13.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5000462979826": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/500/046/297/9826/front_en.51.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5010003000131": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/000/300/0131/front_en.95.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5010044000251": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/004/400/0251/front_en.64.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5010044000701": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/004/400/0701/front_en.74.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5010044004174": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5010044007427": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5010044900704": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5010067301502": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/006/730/1502/front_en.39.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5010204372204": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/020/437/2204/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5010204765167": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5010357112061": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/035/711/2061/front_en.27.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5010357112078": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5011026005592": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/102/600/5592/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5011026505597": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5011157030913": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5011157630113": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/115/763/0113/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5011157888101": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/115/788/8101/front_en.94.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5011182002855": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5011273040605": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/127/304/0605/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5011273040698": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/127/304/0698/front_en.43.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5011273047116": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/127/304/7116/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5015672006903": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/567/200/6903/front_en.50.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5018374041319": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/837/404/1319/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5018374181121": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/837/418/1121/front_en.37.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5018374207944": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/837/420/7944/front_en.31.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5018374766960": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/837/476/6960/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5018374888303": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/501/837/488/8303/front_en.22.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5024530003602": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5024530005293": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/502/453/000/5293/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5029053571508": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5031021695543": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/503/102/169/5543/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5031021810458": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/503/102/181/0458/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050083174605": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/008/317/4605/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050083511332": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5050179079791": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/017/907/9791/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050179325836": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/017/932/5836/front_en.23.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050179876512": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/017/987/6512/front_en.26.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050179965940": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/017/996/5940/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854209970": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/420/9970/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854213380": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/421/3380/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854264375": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/426/4375/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854264429": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/426/4429/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854264498": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/426/4498/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854264511": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/426/4511/front_fr.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854474910": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/447/4910/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854476051": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/447/6051/front_en.33.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854514906": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/451/4906/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854584183": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/458/4183/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854584787": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/458/4787/front_en.12.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854830693": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/483/0693/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854830723": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/483/0723/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854830747": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/483/0747/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854830785": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/483/0785/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5050854976087": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/085/497/6087/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051140150457": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/114/015/0457/front_en.27.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051140150471": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/114/015/0471/front_en.49.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051140350352": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/114/035/0352/front_en.36.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051140455736": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/114/045/5736/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051140474201": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/114/047/4201/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051277937471": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/127/793/7471/front_en.12.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051399183589": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/139/918/3589/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051399183664": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/139/918/3664/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051399456652": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/139/945/6652/front_en.22.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051399456928": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/139/945/6928/front_en.21.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051399457208": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/139/945/7208/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051399457772": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5051413288269": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/141/328/8269/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051413578223": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/141/357/8223/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051413679968": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/141/367/9968/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051413679975": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/141/367/9975/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051413861455": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/141/386/1455/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051413894651": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/141/389/4651/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051413975930": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/141/397/5930/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051622056130": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/162/205/6130/front_en.27.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051790298110": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/179/029/8110/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051790674334": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/179/067/4334/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051898302276": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/189/830/2276/front_en.22.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051898302887": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/189/830/2887/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051898381325": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/189/838/1325/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051898427870": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/189/842/7870/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5051898557782": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5052003444355": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/200/344/4355/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052004706292": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/200/470/6292/front_en.42.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052319993325": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/231/999/3325/front_en.30.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052319996036": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/231/999/6036/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052320859733": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/232/085/9733/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052449342000": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/244/934/2000/front_fr.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052449437362": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/244/943/7362/front_en.31.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052449483161": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/244/948/3161/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052449493030": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/244/949/3030/front_en.12.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052449513431": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/244/951/3431/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052449518429": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/244/951/8429/front_en.12.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052449668650": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/244/966/8650/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052449668704": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/244/966/8704/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052449668940": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/244/966/8940/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052449844689": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/244/984/4689/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052909539339": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/290/953/9339/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052910433244": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/291/043/3244/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052910759214": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/291/075/9214/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052910760050": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/291/076/0050/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052910791283": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/291/079/1283/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5052910959317": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5053526420093": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/352/642/0093/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5053526690977": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/352/669/0977/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5053526753160": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/352/675/3160/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5053526799427": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/352/679/9427/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5053526799779": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/352/679/9779/front_en.36.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5053526969691": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/352/696/9691/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5053827193368": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/382/719/3368/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5053827209175": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/382/720/9175/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5053947312137": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/394/731/2137/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5053947312281": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/394/731/2281/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5053947930836": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/394/793/0836/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070046449": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/004/6449/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070150351": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/015/0351/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070275603": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/027/5603/front_fr.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070275641": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/027/5641/front_en.36.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070282069": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/028/2069/front_fr.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070393383": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5054070629970": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/062/9970/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070637104": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/063/7104/front_en.13.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070650219": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/065/0219/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070716434": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/071/6434/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070716472": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/071/6472/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070874875": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/087/4875/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070875247": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/087/5247/front_en.40.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070901229": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/090/1229/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054070910016": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/407/091/0016/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054268934688": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/426/893/4688/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054268934725": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/426/893/4725/front_en.30.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054269197938": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/426/919/7938/front_fr.9.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054269362978": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/426/936/2978/front_en.33.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054269765687": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/426/976/5687/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054269866902": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/426/986/6902/front_en.22.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054402150851": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/440/215/0851/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054775188321": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/477/518/8321/front_en.34.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781024811": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/102/4811/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781024835": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/102/4835/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781025276": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/102/5276/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781025337": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/102/5337/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781246534": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/124/6534/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781248712": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/124/8712/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781401100": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/140/1100/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781401261": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/140/1261/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781401285": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/140/1285/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781511915": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/151/1915/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781579571": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/157/9571/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781580096": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/158/0096/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781580843": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/158/0843/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781593683": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/159/3683/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781624691": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/162/4691/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781719489": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/171/9489/front_en.32.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781764533": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5054781873556": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5054781874355": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/187/4355/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781874836": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/187/4836/front_en.9.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781874843": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/187/4843/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781874850": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/187/4850/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5054781971801": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/478/197/1801/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057008059573": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/700/805/9573/front_en.9.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057008391376": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/700/839/1376/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057008760776": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5057008763104": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/700/876/3104/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057008763128": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/700/876/3128/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172014866": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/201/4866/front_en.34.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172080953": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/208/0953/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172101719": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/210/1719/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172102655": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5057172111459": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/211/1459/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172117222": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5057172169016": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/216/9016/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172263639": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/226/3639/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172263646": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/226/3646/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172263660": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/226/3660/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172286041": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/228/6041/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172338696": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/233/8696/front_en.13.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172384013": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/238/4013/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172384020": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/238/4020/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172384044": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/238/4044/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172404636": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/240/4636/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172404711": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/240/4711/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172404735": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/240/4735/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172404759": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/240/4759/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172404773": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/240/4773/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172405169": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/240/5169/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172483754": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/248/3754/front_en.44.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172515424": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/251/5424/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172515431": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/251/5431/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172618392": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5057172620395": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/262/0395/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172726707": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/272/6707/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172845866": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/284/5866/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172863419": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/286/3419/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172877317": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/287/7317/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172977581": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/717/297/7581/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057172977642": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5057373027627": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/737/302/7627/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057373126719": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/737/312/6719/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057373224538": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/737/322/4538/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057373982889": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/737/398/2889/front_en.32.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057545619520": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/754/561/9520/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057545713419": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/754/571/3419/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057545713495": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/754/571/3495/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057545755716": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/754/575/5716/front_fr.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057545916049": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/754/591/6049/front_en.54.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753899417": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/389/9417/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753902384": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/390/2384/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753908997": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/390/8997/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753909383": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/390/9383/front_en.16.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753909536": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/390/9536/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753911577": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/391/1577/front_en.40.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753912604": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/391/2604/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753914745": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/391/4745/front_en.11.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753919252": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/391/9252/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753926748": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/392/6748/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753932664": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/393/2664/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753932916": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/393/2916/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753934453": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/393/4453/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057753936655": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/775/393/6655/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057967253708": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/796/725/3708/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057967342044": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/796/734/2044/front_en.48.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057967342082": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/796/734/2082/front_en.37.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057967574810": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/796/757/4810/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057967621033": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/796/762/1033/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057967621057": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/796/762/1057/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5057967621071": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/796/762/1071/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059319014814": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/931/901/4814/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059319021218": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/931/902/1218/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059319029016": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/931/902/9016/front_en.25.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059319030517": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/931/903/0517/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059319032931": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/931/903/2931/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059512736681": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/951/273/6681/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697271137": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/727/1137/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697685156": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/768/5156/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697685729": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5059697687150": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/768/7150/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697706653": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/770/6653/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697715976": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5059697717796": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/771/7796/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697728150": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/772/8150/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697733185": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/773/3185/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697744303": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/774/4303/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697744440": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/774/4440/front_en.18.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697751066": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/775/1066/front_en.28.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697753107": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5059697756955": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/775/6955/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697775628": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/505/969/777/5628/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5059697777264": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063089009550": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063089015780": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/901/5780/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089019900": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063089019924": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/901/9924/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089172865": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/917/2865/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089172872": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/917/2872/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089266311": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/926/6311/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089267943": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/926/7943/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089281802": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/928/1802/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089281840": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063089281871": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/928/1871/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089282885": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/928/2885/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089314906": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/931/4906/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089472170": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/947/2170/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089481479": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063089708910": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/970/8910/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089708927": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/970/8927/front_en.7.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089708934": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/970/8934/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089708972": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/970/8972/front_en.14.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089709139": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/970/9139/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089765616": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063089777138": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063089820391": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/982/0391/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089820537": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/982/0537/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089866306": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/308/986/6306/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063089868560": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063089875599": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063250530890": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063250532467": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063250535123": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063250542831": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063250546006": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/325/054/6006/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063334003876": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334007669": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334008000": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334010621": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/333/401/0621/front_en.17.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063334012298": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/333/401/2298/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063334012311": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/333/401/2311/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063334012656": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/333/401/2656/front_en.26.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063334012717": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334013011": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334013301": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/333/401/3301/front_en.4.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063334020842": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/333/402/0842/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063334025175": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/333/402/5175/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063334027100": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334028947": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334033248": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/333/403/3248/front_en.6.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063334035501": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334036300": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334042981": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/333/404/2981/front_en.5.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063334043186": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/333/404/3186/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063334044381": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334046415": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334047214": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334050467": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334057626": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334057725": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063334058869": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063446480503": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063637674469": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063637677385": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/506/363/767/7385/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5063717214059": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063942005545": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5063942006337": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5410673003713": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/541/067/300/3713/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5412533424768": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5449000004840": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/544/900/000/4840/front_en.172.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5449000004864": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/544/900/000/4864/front_en.53.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5449000052995": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "5449000086877": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/544/900/008/6877/front_en.8.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5449000131843": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/544/900/013/1843/front_en.215.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5449000239662": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/544/900/023/9662/front_en.20.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5449000669902": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/544/900/066/9902/front_en.13.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "5740900805309": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/574/090/080/5309/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "7622201148782": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/762/220/114/8782/front_en.27.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "7622201695521": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/762/220/169/5521/front_en.3.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "7622201783365": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/762/220/178/3365/front_en.23.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "7622300735838": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/762/230/073/5838/front_en.12.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "7622300736224": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/762/230/073/6224/front_en.23.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "8001090290984": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8002210500204": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/800/221/050/0204/front_en.19.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "8003520013040": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8004260013758": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8006530116558": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8006540994269": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8700216787284": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8710447250259": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8710755105302": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8710755246265": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8711000519325": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/871/100/051/9325/front_en.10.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "8711000605943": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8714789023779": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8717644016572": {
+   "found": true,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8719200007116": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/871/920/000/7116/front_en.29.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "8719200186262": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/871/920/018/6262/front_en.24.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "8719200237872": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/871/920/023/7872/front_en.15.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "8719200269828": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/871/920/026/9828/front_en.51.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "8720181192050": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8720181638541": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8720181638558": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8720181638671": {
+   "found": false,
+   "image_url": null,
+   "checked": "2026-12-16"
+  },
+  "8722700479475": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/872/270/047/9475/front_en.80.400.jpg",
+   "checked": "2026-12-16"
+  },
+  "9002490100070": {
+   "found": true,
+   "image_url": "https://images.openfoodfacts.org/images/products/900/249/010/0070/front_en.245.400.jpg",
+   "checked": "2026-12-16"
+  }
  }
 }

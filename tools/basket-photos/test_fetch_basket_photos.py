@@ -126,3 +126,106 @@ def test_the_slim_page_file_maps_each_photo_to_the_shops_whose_product_has_that_
     sl = F.slim(full, lst)
     assert sl == {"schema": 1, "license": F.LICENSE, "items": {"a-1": [{"b": "5000181024050", "s": ["sainsburys"]}, {"b": "5000181024043", "s": ["tesco", "asda"]}]}}   # unknown barcode and unknown item are left out
     assert set(sl["items"]["a-1"][0]) == {"b", "s"}                       # nothing the page does not need
+
+
+# ---------- incremental mode: --list-change and --top-up ----------
+
+API = "https://world.openfoodfacts.org/api/v2/product/"
+
+
+def list_file(tmp_path, items):
+    p = tmp_path / "list.json"
+    p.write_text(json.dumps({"items": [{"id": i, "kind": k, "cells": {sh: {"ean": [e]} for sh, e in cells.items()}} for i, k, cells in items]}))
+    return p
+
+
+def api_opener(table, calls=None):
+    """table: barcode -> (status, image_url or None) for the API; any images.openfoodfacts.org URL returns a jpeg."""
+    def fn(req):
+        u = req.full_url
+        if calls is not None: calls.append(u)
+        if u.startswith(API):
+            bc = u[len(API):].split(".json")[0]
+            st = table.get(bc, (404, None))
+            if st[0] in (403, 429): raise urllib.error.HTTPError(u, st[0], "x", {}, None)
+            if st[0] == 404: raise urllib.error.HTTPError(u, 404, "nf", {}, None)
+            return Resp(json.dumps({"status": 1, "product": {"code": bc, "image_front_url": st[1]}}).encode(), "application/json")
+        return Resp(jpeg())
+    return Opener(fn)
+
+
+def img(bc): return f"https://images.openfoodfacts.org/images/products/{bc}/front_en.1.400.jpg"
+
+
+def test_lookup_uses_only_the_product_api_host_and_path_and_checks_the_image_url():
+    for bad in ["http://world.openfoodfacts.org/api/v2/product/1.json", "https://images.openfoodfacts.org/api/v2/product/1.json", "https://world.openfoodfacts.org/other/1.json", "https://evil.example/api/v2/product/1.json"]:
+        with pytest.raises(ValueError): F.check_api_url(bad)
+    op = api_opener({"5000181024043": (200, "https://evil.example/x.jpg")})
+    assert F.lookup("5000181024043", op) == {"found": True, "image_url": None}                  # an image URL on another host is dropped
+    assert F.lookup("5000181024999", api_opener({})) == {"found": False, "image_url": None}      # 404 is 'not found', not an error
+    with pytest.raises(ValueError): F.lookup("abc", op)
+
+
+def test_list_change_looks_up_new_barcodes_at_one_per_five_seconds_fetches_new_images_and_prunes(tmp_path):
+    lst = list_file(tmp_path, [("a-1", "s", {"tesco": "5000181024043"}), ("b-2", "o", {"tesco": "5000181024050", "asda": "5000181024692"})])
+    out, man, slim = tmp_path / "p", tmp_path / "full.json", tmp_path / "slim.json"
+    calls, sleeps = [], []
+    op = api_opener({"5000181024043": (200, img("5000181024043")), "5000181024050": (200, None), "5000181024692": (200, img("5000181024692"))}, calls)
+    code, info = F.sync(lst, {"s", "o"}, out, man, slim, op, sleep=sleeps.append, log=lambda *_: None, today="2026-12-17")
+    assert code == 0 and info == {"photos": 2, "items": 2}
+    assert sleeps.count(5.0) == 2 and sleeps.count(2.0) == 1                                     # 3 lookups (two waits of 5 s), 2 fetches (one wait of 2 s)
+    assert [c for c in calls if c.startswith(API)] == [API + b + ".json?fields=code,image_front_url" for b in ("5000181024043", "5000181024050", "5000181024692")]
+    m = json.loads(man.read_text())
+    assert m["lookups"]["5000181024050"] == {"found": True, "image_url": None, "checked": "2026-12-17"} and sorted(m["photos"]) == ["5000181024043", "5000181024692"]
+    assert json.loads(slim.read_text())["items"] == {"a-1": [{"b": "5000181024043", "s": ["tesco"]}], "b-2": [{"b": "5000181024692", "s": ["asda"]}]}
+    # second run: nothing new, no request
+    calls.clear(); op2 = api_opener({}, calls)
+    assert F.sync(lst, {"s", "o"}, out, man, slim, op2, sleep=lambda s: None, log=lambda *_: None)[0] == 0 and calls == []
+    # a barcode leaves the list: its thumbnail, photo entry, lookup and slim entry go; a new item arrives and is looked up
+    lst2 = list_file(tmp_path, [("b-2", "o", {"tesco": "5000181024050", "asda": "5000181024692"}), ("c-3", "s", {"tesco": "5000181024999"})])
+    op3 = api_opener({"5000181024999": (200, img("5000181024999"))}, calls)
+    code, info = F.sync(lst2, {"s", "o"}, out, man, slim, op3, sleep=lambda s: None, log=lambda *_: None)
+    m = json.loads(man.read_text())
+    assert code == 0 and not (out / "5000181024043.webp").exists() and "5000181024043" not in m["photos"] and "5000181024043" not in m["lookups"] and "a-1" not in m["items"]
+    assert sorted(p.name for p in out.iterdir()) == ["5000181024692.webp", "5000181024999.webp"]
+    assert set(json.loads(slim.read_text())["items"]) == {"b-2", "c-3"}
+
+
+def test_top_up_asks_again_about_not_found_and_no_image_barcodes_only_in_top_up_mode(tmp_path):
+    lst = list_file(tmp_path, [("a-1", "s", {"tesco": "5000181024043"}), ("b-2", "s", {"tesco": "5000181024050"})])
+    out, man, slim = tmp_path / "p", tmp_path / "full.json", tmp_path / "slim.json"
+    F.sync(lst, {"s"}, out, man, slim, api_opener({"5000181024043": (404, None), "5000181024050": (200, None)}), sleep=lambda s: None, log=lambda *_: None)
+    calls = []
+    F.sync(lst, {"s"}, out, man, slim, api_opener({}, calls), sleep=lambda s: None, log=lambda *_: None)
+    assert calls == []                                                                           # list change: recorded as no image, not asked again
+    op = api_opener({"5000181024043": (200, img("5000181024043")), "5000181024050": (200, None)}, calls)
+    code, info = F.sync(lst, {"s"}, out, man, slim, op, top_up=True, sleep=lambda s: None, log=lambda *_: None)
+    assert code == 0 and len([c for c in calls if c.startswith(API)]) == 2 and info["photos"] == 1
+
+
+def test_dry_run_prints_counts_only_and_makes_no_request_and_a_429_stops_the_lookups(tmp_path):
+    lst = list_file(tmp_path, [("a-1", "s", {"tesco": "5000181024043"}), ("b-2", "s", {"tesco": "5000181024050"}), ("c-3", "s", {"tesco": "5000181024692"})])
+    out, man, slim = tmp_path / "p", tmp_path / "full.json", tmp_path / "slim.json"
+    calls, logs = [], []
+    code, info = F.sync(lst, {"s"}, out, man, slim, api_opener({}, calls), dry_run=True, log=logs.append)
+    assert code == 0 and info == {"drop": 0, "lookup": 3, "fetch_known": 0} and calls == [] and not man.exists() and not out.exists()
+    assert all("5000181024043" not in l for l in logs)                                           # counts, no barcodes
+    n = {"k": 0}
+    def fn(req):
+        n["k"] += 1; calls.append(req.full_url)
+        if n["k"] == 2: raise urllib.error.HTTPError(req.full_url, 429, "x", {}, None)
+        return Resp(json.dumps({"status": 1, "product": {"image_front_url": None}}).encode(), "application/json")
+    code, info = F.sync(lst, {"s"}, out, man, slim, Opener(fn), sleep=lambda s: None, log=lambda *_: None)
+    assert code == 3 and len(calls) == 2                                                          # the third lookup is never made, the second is not retried
+
+
+def test_seeding_lookups_from_a_coverage_csv_makes_no_request_and_stops_the_first_list_change_asking_again(tmp_path):
+    c, l = setup(tmp_path, [("a-1", "x", "5000181024043", "y", "y", URL), ("a-1", "x", "5000181024050", "y", "n", ""), ("a-1", "x", "5000181024692", "n", "n", ""), ("a-1", "x", "5000181024999", "y", "y", "https://evil.example/a.jpg")])
+    man = tmp_path / "m.json"
+    assert F.seed_lookups(c, man, "2026-12-16") == 4
+    lk = json.loads(man.read_text())["lookups"]
+    assert lk["5000181024043"] == {"found": True, "image_url": URL, "checked": "2026-12-16"} and lk["5000181024050"]["image_url"] is None and lk["5000181024692"]["found"] is False and lk["5000181024999"]["image_url"] is None
+    lst = list_file(tmp_path, [("a-1", "o", {"tesco": "5000181024050", "asda": "5000181024692"})])
+    calls = []
+    code, info = F.sync(lst, {"s", "o"}, tmp_path / "p", man, tmp_path / "slim.json", api_opener({}, calls), dry_run=True, log=lambda *_: None)
+    assert info["lookup"] == 0 and calls == []
