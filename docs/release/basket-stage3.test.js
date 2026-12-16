@@ -140,7 +140,7 @@ test("toShopText: date, basis and notice, the list by aisle with product, price 
   assert.match(t, /Total at Tesco \(regular prices\): £8\.30, 2 of 3 items priced\n$/);
   const a = B.toShopText(LIST, P, { 1: 1 }, O(), "asda");
   assert.match(a, /1 x Free-range eggs, 12\n {5}No matching product at this shop\./);
-  assert.doesNotMatch(a.split("\n\n").slice(1).join("\n"), /https:/); assert.match(a, /: not priced \(0 of 1 items priced\)/); assert.doesNotMatch(a, /£0\.00/);       // a shop that prices none shows no £ figure
+  assert.doesNotMatch(a.split("\n\n").slice(1).join("\n"), /https:/); assert.match(a, /: not priced \(0 of 1 item priced\)/); assert.doesNotMatch(a, /£0\.00/);       // a shop that prices none shows no £ figure
 });
 
 test("the new Umami events are fixed names, all wired as ev('name') in the page code and sent only through Basket.track with the page path", () => {

@@ -254,3 +254,17 @@ test("the home page, the free-data catalogue, the shelf-price index and the supe
   const per = LIVE.items.map(i => Object.keys(i.cells).length);
   assert.ok(Math.min(...per) >= 2 && Math.max(...per) <= 4, "the wording 'two to four' is true for every item in the list");
 });
+
+test("one item reads '1 item', never '1 items': the hand-off radios, totals sentences and text outputs", () => {
+  assert.strictEqual(B.itemsWord(1), "1 item"); assert.strictEqual(B.itemsWord(2), "2 items"); assert.strictEqual(B.itemsWord(0), "0 items");
+  const js = read("assets/basket.js");
+  assert.match(js, /hh\.of === 1 \? 'prices the 1 item, ' : 'prices all ' \+ hh\.of \+ ' items, '/);
+  assert.doesNotMatch(js, /' items priced'/);                                   // every "N of M items priced" goes through itemsWord
+  const it = LIVE.items.find(i => Object.keys(i.cells).length === 4), picks = { [it.n]: 1 };
+  const r = B.compute(LIVE, PRICES, picks, O(), NOW), s = B.SHOPS.find(x => r.per[x].complete);
+  const t = B.toShopText(LIVE, PRICES, picks, O(), s);
+  assert.doesNotMatch(t, /\b1 items\b/); assert.match(t, /1 of 1 item priced/);
+  assert.doesNotMatch(B.toCompareText ? B.toCompareText(LIVE, PRICES, picks, O()) : "", /\b1 items\b/);
+  const other = B.SHOPS.find(x => x !== s && r.per[x].complete);
+  if (other) assert.match(B.quietTotals(r, s, NOW, PRICES).others.find(o => o.shop === other).text, /would be £|for all 1 item\./);
+});

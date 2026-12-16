@@ -28,6 +28,7 @@
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
   function fmt(p) { return '£' + (p / 100).toFixed(2); }
+  function itemsWord(n) { return n === 1 ? '1 item' : n + ' items'; }   // '1 item', never '1 items'
   function dateText(iso) { var d = new Date(iso); return DAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
   function shortDate(iso) { var d = new Date(iso); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()].slice(0, 3) + ' ' + d.getUTCFullYear(); }
   function timeWindow(from, to) { var a = from.slice(11, 16), b = to.slice(11, 16); return (a === b ? 'at ' + a : a + ' to ' + b) + ' UTC'; }
@@ -266,7 +267,7 @@
       var p = r.per[s], stale = shopStale(prices, s, nowMs), t;
       if (!p.priced) t = NAME[s] + ' prices none of these items.';
       else if (p.complete && m.complete) t = NAME[s] + ' would be ' + fmt(p.total) + '.';
-      else if (p.complete) t = NAME[s] + ': ' + fmt(p.total) + ' for all ' + n + ' items.';
+      else if (p.complete) t = NAME[s] + ': ' + fmt(p.total) + ' for all ' + itemsWord(n) + '.';
       else t = NAME[s] + ': ' + fmt(p.total) + ' for those ' + p.priced + ' of ' + n + ' items only.';
       return { shop: s, text: t + (stale && p.priced ? ' Prices may be out of date.' : '') };
     });
@@ -300,7 +301,7 @@
       else out.push('     ' + (r.pin ? r.pin.name + ': ' : '') + (r.ci.state === 'priced' ? 'not counted in the total (' + r.ci.note.join(' ') + ')' : r.ci.text));
       if (r.href) out.push('     ' + r.href);
     });
-    out.push('', 'Total at ' + NAME[shop] + ' (' + basisText(opts) + '): ' + (h.priced ? fmt(h.total) + ', ' + h.priced + ' of ' + h.of + ' items priced' : 'not priced (0 of ' + h.of + ' items priced)'));
+    out.push('', 'Total at ' + NAME[shop] + ' (' + basisText(opts) + '): ' + (h.priced ? fmt(h.total) + ', ' + h.priced + ' of ' + itemsWord(h.of) + ' priced' : 'not priced (0 of ' + itemsWord(h.of) + ' priced)'));
     return out.join('\n') + '\n';
   }
 
@@ -355,7 +356,7 @@
       });
     });
     var r = compute(list, prices, picks, opts, 0);
-    SHOPS.forEach(function (s) { rows.push(['Total at ' + NAME[s], '', '', NAME[s], '', '', '', (r.per[s].total / 100).toFixed(2), '', '', r.per[s].priced + ' of ' + r.per[s].of + ' items priced', '']); });
+    SHOPS.forEach(function (s) { rows.push(['Total at ' + NAME[s], '', '', NAME[s], '', '', '', (r.per[s].total / 100).toFixed(2), '', '', r.per[s].priced + ' of ' + itemsWord(r.per[s].of) + ' priced', '']); });
     return rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n') + '\r\n';
   }
   function toText(list, prices, picks, opts) {
@@ -368,7 +369,7 @@
       rows.forEach(function (x) { out.push('  ' + x.qty + ' x ' + x.item.name); });
     });
     out.push('', 'Totals (' + basisText(opts) + ')');
-    SHOPS.forEach(function (s) { out.push('  ' + NAME[s] + ': ' + (r.per[s].priced ? fmt(r.per[s].total) + ', ' + r.per[s].priced + ' of ' + r.per[s].of + ' items priced' : 'not priced (0 of ' + r.per[s].of + ' items priced)')); });
+    SHOPS.forEach(function (s) { out.push('  ' + NAME[s] + ': ' + (r.per[s].priced ? fmt(r.per[s].total) + ', ' + r.per[s].priced + ' of ' + itemsWord(r.per[s].of) + ' priced' : 'not priced (0 of ' + itemsWord(r.per[s].of) + ' priced)')); });
     return out.join('\n') + '\n';
   }
 
@@ -383,7 +384,7 @@
   }
 
   return { offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, quietTotals: quietTotals,
-    track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
+    itemsWord: itemsWord, track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
 
@@ -782,7 +783,7 @@
     box.appendChild(el('p', 'Your shop, ' + mine + ': ' + B.fmt(c.yourTotal) + ' for the ' + c.yourPriced + ' of your ' + c.of + ' items it prices.', 'bk-mark'));
     var line, sp = { s: 0, o: 0 }; c.lines.forEach(function (l) { if (l.mine) sp[l.item.kind] = (sp[l.item.kind] || 0) + 1; });
     if (h.kind === 'cheaper') line = 'Cheaper elsewhere: ' + B.joinNames(h.shops.map(function (s) { return N[s]; })) + ' ' + (h.shops.length > 1 ? 'each price' : 'prices') + ' all ' + h.items + ' of those items at ' + B.fmt(h.theirs) + ', ' + B.fmt(h.diff) + ' less than ' + mine + ', for this list on ' + date + '. Basis: ' + basis + '. Your list: ' + sp.s + ' same product, ' + sp.o + ' comparable own-label.';
-    else if (h.kind === 'none') line = 'No other shop that prices all of these ' + c.yourPriced + ' items has a lower total than ' + mine + ' on ' + date + '.';
+    else if (h.kind === 'none') line = 'No other shop that prices ' + (c.yourPriced === 1 ? 'this 1 item' : 'all of these ' + c.yourPriced + ' items') + ' has a lower total than ' + mine + ' on ' + date + '.';
     else if (h.kind === 'stale') line = 'The comparison is not shown because the prices at ' + mine + ' are more than two days old.';
     else if (h.kind === 'noyours') line = mine + ' has no counted price for any item on your list, so there is nothing to compare.';
     else if (S.some(function (s) { return s !== c.shop && c.others[s].complete && c.others[s].stale; })) line = 'The only shops that price all of these items have prices more than two days old, so no comparison is shown.';
@@ -811,7 +812,7 @@
     box.appendChild(el('h3', 'Totals by shop'));
     box.appendChild(markLine(r, date, basis));
     box.appendChild(totalsTable(r, true));
-    if (r.common.length && r.common.length !== r.chosen.length) box.appendChild(el('p', 'Over the ' + r.common.length + ' items ' + B.allWord(S.length) + ' shops priced on ' + date + ', ' + basis + ': ' + S.map(function (s) { return N[s] + ' ' + B.fmt(r.commonTotals[s]); }).join(', ') + '.'));
+    if (r.common.length && r.common.length !== r.chosen.length) box.appendChild(el('p', 'Over the ' + B.itemsWord(r.common.length) + ' ' + B.allWord(S.length) + ' shops priced on ' + date + ', ' + basis + ': ' + S.map(function (s) { return N[s] + ' ' + B.fmt(r.commonTotals[s]); }).join(', ') + '.'));
     if (!(opts.schemes.tesco || opts.schemes.sainsburys) && (r.memberNotUsed.tesco || r.memberNotUsed.sainsburys)) {
       var ms = ['tesco', 'sainsburys'].filter(function (s) { return S.indexOf(s) >= 0; });
       box.appendChild(el('p', ms.length === 2 ? r.memberNotUsed.tesco + ' of your items showed a lower Clubcard Price and ' + r.memberNotUsed.sainsburys + ' a lower Nectar Price. They are not in these totals.'
@@ -856,7 +857,7 @@
     S.forEach(function (s) {
       var hh = B.handoff(data.list, data.prices, picks, opts, s), l = el('label', null, 'bk-pick'), i = el('input'); i.type = 'radio'; i.name = 'bk-hand'; i.id = 'bk-hand-' + s; i.checked = s === shop;
       i.addEventListener('change', function () { ui.hand = s; renderHandoff(); $('bk-hand-' + s).focus(); });
-      l.appendChild(i); l.appendChild(document.createTextNode(' ' + N[s] + ': ' + (hh.complete ? 'prices all ' + hh.of + ' items, ' + B.fmt(hh.total) : hh.priced ? 'prices ' + hh.priced + ' of ' + hh.of + ' items; ' + B.fmt(hh.total) + ' for those ' + hh.priced + ' only' : 'not priced (prices none of these items)'))); fs.appendChild(l);
+      l.appendChild(i); l.appendChild(document.createTextNode(' ' + N[s] + ': ' + (hh.complete ? (hh.of === 1 ? 'prices the 1 item, ' : 'prices all ' + hh.of + ' items, ') + B.fmt(hh.total) : hh.priced ? 'prices ' + hh.priced + ' of ' + hh.of + ' items; ' + B.fmt(hh.total) + ' for those ' + hh.priced + ' only' : 'not priced (prices none of these items)'))); fs.appendChild(l);
     });
     box.appendChild(fs);
     if (!shop) {
@@ -877,7 +878,7 @@
       li.appendChild(d); ul.appendChild(li);
     });
     box.appendChild(ul);
-    box.appendChild(el('p', (h.priced ? 'Total at ' + N[shop] + ' for the ' + h.priced + ' of ' + h.of + ' items it prices: ' + B.fmt(h.total) : N[shop] + ' prices none of these items: not priced') + '. Basis: ' + B.basisText(opts) + '. Prices read ' + B.shortDate(data.prices.readTo) + '.', 'bk-mark'));
+    box.appendChild(el('p', (h.priced ? 'Total at ' + N[shop] + ' for ' + (h.of === 1 ? 'the 1 item' : 'the ' + h.priced + ' of ' + h.of + ' items') + ' it prices: ' + B.fmt(h.total) : N[shop] + ' prices none of these items: not priced') + '. Basis: ' + B.basisText(opts) + '. Prices read ' + B.shortDate(data.prices.readTo) + '.', 'bk-mark'));
     var t = el('div', null, 'bk-actions'), msg = el('p', '', 'meta'); msg.setAttribute('role', 'status');
     var put = function (s, ok, bad) { (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { msg.textContent = ok; }, function () { msg.textContent = bad; }); };
     t.appendChild(btn('Copy list for ' + N[shop], 'btn-primary', function () { ev('basket-copy-list'); put(B.toShopText(data.list, data.prices, picks, opts, shop), 'Copied.', 'Could not copy: use Print my list instead.'); }));
