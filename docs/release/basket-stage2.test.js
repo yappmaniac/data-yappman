@@ -50,14 +50,14 @@ function writeRoot(list) {
 }
 
 test("the builder's read cap holds one read of about 300 items at four shops, and still refuses more", () => {
-  assert.strictEqual(pilot.CAP, 1100);
+  assert.strictEqual(pilot.CAP, 2200);
   const list = bigList(), rows = rowsFor(list);
   assert.ok(rows.length > 900 && rows.length <= pilot.CAP, `rows ${rows.length}`);
   const r = writeRoot(list);
   const out = pilot.build(r, rows, null);
   assert.strictEqual(Object.keys(out.cells).length, 300);
   assert.strictEqual(out.ignoredOlder, 0);
-  assert.throws(() => pilot.build(r, Array.from({ length: pilot.CAP + 1 }, () => rows[0]), null), /over the cap of 1100/);
+  assert.throws(() => pilot.build(r, Array.from({ length: pilot.CAP + 1 }, () => rows[0]), null), /over the cap of 2200/);
 });
 
 test("per-shop asOf: the newest read time of each shop, inside the read window; the file passes --check", () => {

@@ -4,6 +4,7 @@
 //
 //   node docs/release/build-basket-pilot.js --run ROWS.json [--root DIR]    write data/basket-pilot.json (never replaces newer data with older)
 //   node docs/release/build-basket-pilot.js --check [--root DIR]            fail unless the committed file is well formed and matches the list
+//   node docs/release/build-basket-pilot.js --migrate [--root DIR]          cut the aisle files (data/basket-pilot/) from the single file already published
 //
 // ROWS.json: the array the daily read returns (limit CAP, now 1100; fields retailerProductId, retailer, name, price, loyaltyPrice, wasPrice,
 // promotionText, inStock, scrapedAt). The pinned items and products are in data/basket-pilot-list.json (changed only by a person).
@@ -16,8 +17,14 @@ const path = require("path");
 
 const LIST = "data/basket-pilot-list.json";
 const OUT = "data/basket-pilot.json";
+// The aisle split (tranche 4 design): data/basket-pilot/index.json (read times, asOf, ids, history dates, last-week times and, per aisle, its file, cell count and
+// sha256) and data/basket-pilot/<aisle>.json (that aisle's cells). The old single file is still written alongside, frozen to the items numbered up to LEGACY_MAX_N
+// (the 297 live items), until every reader of it has moved; it is then dropped in its own commit.
+const OUT_DIR = "data/basket-pilot", INDEX = OUT_DIR + "/index.json";
+const LEGACY_MAX_N = 297;
+const MAX_FILE = 56000, MAX_INDEX = 16000, MAX_SET = 160000;
 // The cap on one read. It must equal the collector's own read cap (reviewed with it): about 300 items at four shops is under 1,100 cells.
-const CAP = 1100;
+const CAP = 2200;
 const SHOPS = ["aldi", "asda", "sainsburys", "tesco"];
 const MEMBER_SHOPS = new Set(["sainsburys", "tesco"]);
 const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -90,8 +97,8 @@ function carryHistory(list, previous, toDay) {
   return { hd, hOf: (n, s) => { const c = pcell(n, s), prevP = c && c.s === undefined && Number.isInteger(c.p) ? c.p : 0; return new Array(gaps.length).fill(0).concat([prevP], padded(c)).slice(0, HIST_DAYS); } };
 }
 
-function build(root, rows, previous) {
-  const list = loadList(root);
+function build(root, rows, previous, listOverride) {
+  const list = listOverride || loadList(root);
   if (!Array.isArray(rows)) throw new Error("the read is not a list");
   if (rows.length === 0) throw new Error("the read is empty");
   if (rows.length > CAP) throw new Error(`the read has ${rows.length} rows, over the cap of ${CAP}`);
@@ -174,12 +181,95 @@ function build(root, rows, previous) {
 
 const dump = o => JSON.stringify(o) + "\n";
 
-function check(root) {
+// The list restricted to the items the old single file still carries.
+const legacyList = list => Object.assign({}, list, { items: list.items.filter(it => it.n <= LEGACY_MAX_N) });
+const sha = t => crypto.createHash("sha256").update(t).digest("hex");
+
+// ---- the aisle split ----
+// splitOut(out, list): the index object and { aisleId: fileObject } for a combined data object built from the whole list.
+function splitOut(out, list) {
+  const files = {}, byAisle = {};
+  for (const g of list.groups) byAisle[g.id] = {};
+  for (const it of list.items) if (out.cells[it.n]) (byAisle[it.g] = byAisle[it.g] || {})[it.n] = out.cells[it.n];
+  const idx = {}; for (const k of Object.keys(out)) if (k !== "cells") idx[k] = out[k];
+  idx.schema = 2;
+  idx.files = {};
+  for (const g of list.groups) {
+    const cells = byAisle[g.id]; if (!cells || !Object.keys(cells).length) continue;
+    const f = { schema: 2, aisle: g.id, cells }, text = dump(f);
+    files[g.id] = f;
+    idx.files[g.id] = { file: `${g.id}.json`, cells: Object.values(cells).reduce((n, o) => n + Object.keys(o).length, 0), sha256: sha(text) };
+  }
+  const order = ["schema", "listVersion", "readFrom", "readTo", "rowsRead", "ignoredOlder", "asOf", "ids", "hd", "lastWeek", "files"];
+  const o = {}; for (const k of order) if (idx[k] !== undefined) o[k] = idx[k];
+  return { index: o, files };
+}
+// readSplit(root): the combined object put back together from the index and the aisle files, or null if there is no index; throws on a missing or altered file.
+function readSplit(root) {
+  if (!fs.existsSync(path.join(root, INDEX))) return null;
+  const idx = readJson(root, INDEX); if (idx.schema !== 2 || !idx.files || typeof idx.files !== "object") throw new Error(`${INDEX}: not the expected shape`);
+  const out = {}; for (const k of Object.keys(idx)) if (k !== "files" && k !== "schema") out[k] = idx[k];
+  out.schema = 1; out.cells = {};
+  for (const [id, e] of Object.entries(idx.files)) {
+    if (!/^[a-z][a-z-]*$/.test(id) || e.file !== `${id}.json`) throw new Error(`${INDEX}: bad entry for ${id}`);
+    const text = fs.readFileSync(path.join(root, OUT_DIR, e.file), "utf8").replace(/\r\n/g, "\n");
+    if (sha(text) !== e.sha256) throw new Error(`${OUT_DIR}/${e.file} does not match its sha256 in the index`);
+    const f = JSON.parse(text); if (f.schema !== 2 || f.aisle !== id || !f.cells) throw new Error(`${OUT_DIR}/${e.file}: not the expected shape`);
+    for (const [n, c] of Object.entries(f.cells)) { if (out.cells[n]) throw new Error(`${OUT_DIR}/${e.file}: item ${n} is in two aisle files`); out.cells[n] = c; }
+  }
+  return out;
+}
+// The old single file as a view of the combined object: the cells of the items up to LEGACY_MAX_N, ids recomputed for that part of the list.
+function legacyView(out, list) {
+  const sub = legacyList(list), keep = new Set(sub.items.map(i => i.n)), v = {};
+  for (const k of Object.keys(out)) if (k !== "cells" && k !== "ids") v[k] = out[k];
+  v.ids = cellIds(sub); v.cells = {};
+  for (const [n, c] of Object.entries(out.cells)) if (keep.has(Number(n))) v.cells[n] = c;
+  const order = ["schema", "listVersion", "readFrom", "readTo", "rowsRead", "ignoredOlder", "asOf", "ids", "hd", "lastWeek", "cells"];
+  const o = {}; for (const k of order) if (v[k] !== undefined) o[k] = v[k]; return o;
+}
+function writeSplit(root, out, list) {
+  const { index, files } = splitOut(out, list), dir = path.join(root, OUT_DIR);
+  fs.mkdirSync(dir, { recursive: true });
+  const put = (f, o) => { const t = path.join(root, f); fs.writeFileSync(t + ".tmp", dump(o)); fs.renameSync(t + ".tmp", t); };
+  for (const [id, f] of Object.entries(files)) put(`${OUT_DIR}/${id}.json`, f);
+  put(INDEX, index);
+  for (const e of fs.readdirSync(dir)) if (e.endsWith(".json") && e !== "index.json" && !files[e.slice(0, -5)]) fs.unlinkSync(path.join(dir, e));   // an aisle that no longer has cells
+  if (fs.existsSync(path.join(root, OUT))) put(OUT, legacyView(out, list));
+}
+// checkSplit(root, list): problems with the aisle files (empty = fine). The combined object is put back together and given every check the single file has.
+function checkSplit(root, list) {
+  const bad = []; let d;
+  try { d = readSplit(root); } catch (e) { return [e.message]; }
+  if (!d) return [];
+  const idx = readJson(root, INDEX), dir = path.join(root, OUT_DIR);
+  if (fs.readFileSync(path.join(root, INDEX), "utf8").replace(/\r\n/g, "\n") !== dump(idx)) bad.push(`${INDEX} is not in the canonical layout`);
+  if (Buffer.byteLength(dump(idx)) > MAX_INDEX) bad.push(`${INDEX} is over ${MAX_INDEX} bytes`);
+  let total = Buffer.byteLength(dump(idx));
+  for (const e of fs.readdirSync(dir)) {
+    if (e === "index.json") continue;
+    if (!e.endsWith(".json") || !idx.files[e.slice(0, -5)]) { bad.push(`${OUT_DIR}/${e} is not listed in the index`); continue; }
+    const t = fs.readFileSync(path.join(dir, e), "utf8").replace(/\r\n/g, "\n"), n = Buffer.byteLength(t); total += n;
+    if (t !== dump(JSON.parse(t))) bad.push(`${OUT_DIR}/${e} is not in the canonical layout`);
+    if (n > MAX_FILE) bad.push(`${OUT_DIR}/${e} is ${n} bytes, over ${MAX_FILE}`);
+  }
+  if (total > MAX_SET) bad.push(`${OUT_DIR} is ${total} bytes in all, over ${MAX_SET}`);
+  const want = {}; for (const it of list.items) (want[it.g] = want[it.g] || []).push(it);
+  for (const [g, its] of Object.entries(want)) {
+    const e = idx.files[g], have = e ? Object.values(d.cells).length : 0;
+    if (!e) { bad.push(`${INDEX}: no file for the aisle ${g}`); continue; }
+    const cells = its.reduce((n, it) => n + Object.keys(it.cells).length, 0);
+    if (e.cells !== cells) bad.push(`${INDEX}: ${g} says ${e.cells} cells, the list has ${cells}`);
+    for (const it of its) if (!d.cells[it.n]) bad.push(`${OUT_DIR}/${g}.json: no cells for item ${it.id}`);
+  }
+  for (const g of Object.keys(idx.files)) if (!want[g]) bad.push(`${INDEX}: a file for the aisle ${g}, which has no items`);
+  bad.push(...checkData(d, list, OUT_DIR));
+  return bad;
+}
+
+// The checks on the content of a combined data object (the same for the old single file and for the aisle files put back together).
+function checkData(d, list, OUT) {
   const bad = [];
-  let d, list;
-  try { list = loadList(root); } catch (e) { return [e.message]; }
-  try { d = readJson(root, OUT); } catch (e) { return [e.message]; }
-  if (fs.readFileSync(path.join(root, OUT), "utf8").replace(/\r\n/g, "\n") !== dump(d)) bad.push(`${OUT} is not in the canonical layout`);
   if (d.schema !== 1) bad.push(`${OUT}: schema must be 1`);
   if (d.listVersion !== list.version) bad.push(`${OUT} was built for list ${d.listVersion}, the list is ${list.version}`);
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(d.readFrom || "") || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(d.readTo || "")) bad.push(`${OUT}: bad read times`);
@@ -216,34 +306,60 @@ function check(root) {
       else if (i < 0 || !Array.isArray(c.h) || c.h[i] !== c.l) bad.push(`${OUT}: ${it.id}/${shop} last-week price is not the one in its history`);
     }
   }
-  const bytes = Buffer.byteLength(dump(d));
-  if (bytes > MAX_BYTES) bad.push(`${OUT} is ${bytes} bytes, over ${MAX_BYTES} (the collector's limit is 80000)`);
   const have = Object.values(d.cells || {}).reduce((n, o) => n + Object.keys(o).length, 0);
   const want = list.items.reduce((n, it) => n + Object.keys(it.cells).length, 0);
   if (have !== want) bad.push(`${OUT} has ${have} cells, the list has ${want}`);
   return bad;
 }
 
-module.exports = { build, check, dump, loadList, LIST, OUT, CAP, SHOPS, HIST_DAYS, MAX_BYTES };
+function check(root) {
+  const bad = [];
+  let d, list;
+  try { const l = loadList(root); if (fs.existsSync(path.join(root, INDEX))) bad.push(...checkSplit(root, l)); } catch (e) { return [e.message]; }
+  if (!fs.existsSync(path.join(root, OUT)) && fs.existsSync(path.join(root, INDEX))) return bad;      // the old single file has been dropped
+  try { list = loadList(root); if (fs.existsSync(path.join(root, INDEX))) list = legacyList(list); } catch (e) { return [e.message]; }      // with aisle files, the single file is the frozen part
+  try { d = readJson(root, OUT); } catch (e) { return [e.message]; }
+  if (fs.readFileSync(path.join(root, OUT), "utf8").replace(/\r\n/g, "\n") !== dump(d)) bad.push(`${OUT} is not in the canonical layout`);
+  bad.push(...checkData(d, list, OUT));
+  const bytes = Buffer.byteLength(dump(d));
+  if (bytes > MAX_BYTES) bad.push(`${OUT} is ${bytes} bytes, over ${MAX_BYTES} (the collector's limit is 80000)`);
+  return bad;
+}
+
+module.exports = { build, check, checkData, checkSplit, splitOut, readSplit, writeSplit, legacyView, legacyList, dump, loadList, LIST, OUT, OUT_DIR, INDEX, CAP, SHOPS, HIST_DAYS, MAX_BYTES, MAX_FILE, MAX_INDEX, MAX_SET, LEGACY_MAX_N };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
-  let root = ".", run = null, doCheck = false;
+  let root = ".", run = null, doCheck = false, migrate = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--check") doCheck = true;
     else if (args[i] === "--run" && args[i + 1] && !args[i + 1].startsWith("--")) run = args[++i];
     else if (args[i] === "--root" && args[i + 1] && !args[i + 1].startsWith("--")) root = args[++i];
+    else if (args[i] === "--migrate") migrate = true;
     else { console.error("usage error: unknown or incomplete argument " + args[i]); process.exit(2); }
   }
   try {
     if (doCheck) { const bad = check(root); if (bad.length) { console.error(bad.join("\n")); process.exit(1); } console.log("the basket pilot file agrees with the list"); }
     else if (run) {
       const rows = JSON.parse(fs.readFileSync(run, "utf8"));
-      let previous = null; try { previous = readJson(root, OUT); } catch { /* first run */ }
-      const out = build(root, rows, previous);
-      const tmp = path.join(root, OUT + ".tmp"); fs.mkdirSync(path.dirname(tmp), { recursive: true });
-      fs.writeFileSync(tmp, dump(out)); fs.renameSync(tmp, path.join(root, OUT));
-      console.log(`wrote ${OUT}: ${Object.values(out.cells).reduce((n, o) => n + Object.keys(o).length, 0)} cells, read ${out.readFrom} to ${out.readTo}`);
-    } else { console.error("usage: --run ROWS.json | --check"); process.exit(2); }
+      if (fs.existsSync(path.join(root, INDEX))) {          // the aisle files exist (after --migrate): write them, and the frozen single file if it is still there
+        const previous = readSplit(root), list = loadList(root), out = build(root, rows, previous);
+        writeSplit(root, out, list);
+        console.log(`wrote ${OUT_DIR}/ (${Object.keys(splitOut(out, list).files).length} aisle files and the index): ${Object.values(out.cells).reduce((n, o) => n + Object.keys(o).length, 0)} cells, read ${out.readFrom} to ${out.readTo}`);
+      } else {
+        let previous = null; try { previous = readJson(root, OUT); } catch { /* first run */ }
+        const out = build(root, rows, previous);
+        const tmp = path.join(root, OUT + ".tmp"); fs.mkdirSync(path.dirname(tmp), { recursive: true });
+        fs.writeFileSync(tmp, dump(out)); fs.renameSync(tmp, path.join(root, OUT));
+        console.log(`wrote ${OUT}: ${Object.values(out.cells).reduce((n, o) => n + Object.keys(o).length, 0)} cells, read ${out.readFrom} to ${out.readTo}`);
+      }
+    } else if (migrate) {
+      // no read, no new data: the aisle files are cut from the single file already published (the bridge for the switch); the single file stays
+      const list = loadList(root), d = readJson(root, OUT);
+      if (d.listVersion !== list.version) throw new Error("the single file is for another list version");
+      if (fs.existsSync(path.join(root, INDEX))) throw new Error("the aisle files already exist");
+      writeSplit(root, d, list);
+      console.log(`wrote ${OUT_DIR}/ from ${OUT}`);
+    } else { console.error("usage: --run ROWS.json | --check | --migrate"); process.exit(2); }
   } catch (e) { console.error("NOTHING WRITTEN. " + e.message); process.exit(1); }
 }
