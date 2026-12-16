@@ -180,11 +180,11 @@ test("member-price rule: an offer cell that carries a member price reads 'Offer:
   assert.match(js, /may need Clubcard\\' or \\'may need Nectar\\' also shows a member price/);   // filter note
 });
 
-// ---- on tranche 2: 223 items, retired number 163, unread cells, last-week fields ----
-test("tranche 2 list: 223 items, number 163 retired and absent, aisle counts add up, sub-aisles on Dairy, Fruit and veg and Cupboard each cover their aisle", () => {
-  assert.strictEqual(LIVE.items.length, 223); assert.ok(LIVE.retired.includes(163)); assert.ok(!LIVE.items.some(i => i.n === 163));
-  assert.strictEqual(new Set(LIVE.items.map(i => i.n)).size, 223);
-  assert.strictEqual(B.aisles(LIVE).reduce((t, a) => t + a.count, 0), 223);
+// ---- on tranche 3: 297 items, retired number 163, unread cells, last-week fields ----
+test("tranche 3 list: 297 items, number 163 retired and absent, aisle counts add up, sub-aisles on Dairy, Fruit and veg and Cupboard each cover their aisle", () => {
+  assert.strictEqual(LIVE.items.length, 297); assert.ok(LIVE.retired.includes(163)); assert.ok(!LIVE.items.some(i => i.n === 163));
+  assert.strictEqual(new Set(LIVE.items.map(i => i.n)).size, 297);
+  assert.strictEqual(B.aisles(LIVE).reduce((t, a) => t + a.count, 0), 297);
   for (const g of LIVE.groups.filter(g => g.subs)) { const its = LIVE.items.filter(i => i.g === g.id); assert.ok(its.every(i => g.subs.some(s => s.id === i.s)), g.name); }
   assert.deepStrictEqual(LIVE.groups.filter(g => g.subs).map(g => g.id).sort(), ["cupboard", "dairy-eggs", "fruit-veg"].sort().filter(id => LIVE.groups.some(g => g.id === id && g.subs)));
   for (const id of ["dairy-eggs", "fruit-veg"]) assert.ok(LIVE.groups.find(g => g.id === id).subs.length >= 2, id);
@@ -241,7 +241,7 @@ test("claims review fixes: 'matched to a product at', the no-price-read count is
   assert.doesNotMatch(html, /each priced at/); assert.match(html, /each matched to a product at two to four of Aldi, Asda/);
   const none = LIVE.items.length - c[4] - c[3] - c[2] - c[1];
   assert.strictEqual(none, LIVE.items.filter(it => !B.SHOPS.some(s => B.cellInfo(it, s, PRICES, {}, "x").state === "priced" && B.cellInfo(it, s, PRICES, {}, "x").counts)).length);
-  assert.strictEqual(none, 68);
+  assert.strictEqual(none, 142);
   assert.match(js, /none === 1 \? 'One has no price read today\. ' : none > 1 \? none \+ ' have no price read today\. ' : ''/);
   assert.match(html, /we can&rsquo;t tell whether the offer needs a loyalty card, so the item says &lsquo;may need Clubcard&rsquo; or &lsquo;may need Nectar&rsquo;\./);
   assert.match(html, /Comparable own-label pack sizes can differ a little between shops; each row shows the pack size\./); assert.doesNotMatch(html, /same stated size/);

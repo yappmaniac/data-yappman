@@ -146,20 +146,20 @@ const sizeOf = (price, o) => {
     l: Object.values(out.cells).reduce((k, c) => k + Object.values(c).filter(x => "l" in x).length, 0) };
 };
 
-test("SIZE: a full eight-day file at every cell (688 cells) stays under the 55,000 check with real-shaped prices, and under the collector's 60,000 limit even if every price is four digits and moves every day", () => {
+test("SIZE: a full eight-day file at every cell (896 cells) stays under the 72,000 check with real-shaped prices, and under the collector's 80,000 limit even if every price is four digits and moves every day", () => {
   // real-shaped: today's real shelf prices (the shipped file) with a small move most days; a cell the shipped file has not read gets a typical price
   const shipped = JSON.parse(fs.readFileSync(path.join(ROOT, "data/basket-pilot.json"), "utf8"));
   const real = x => { const c = shipped.cells[x.it.n] && shipped.cells[x.it.n][x.shop]; return c && c.p ? c.p : 100 + (x.it.n * 29) % 500; };
   const realistic = sizeOf((x, n) => real(x) + ((x.it.n * 7 + n * 3) % 5 === 0 ? 10 : 0), { member: true, offer: true });
   console.log(`# size (real-shaped prices): ${realistic.n} cells x ${realistic.out.hd.length} days: ${realistic.bytes} bytes, ${realistic.gz} gzip, ${realistic.l} cells with l`);
   assert.strictEqual(realistic.out.hd.length, 8);
-  assert.strictEqual(realistic.n, 688);
+  assert.strictEqual(realistic.n, 896);
   assert.ok(realistic.bytes < pilot.MAX_BYTES, `${realistic.bytes} bytes`);
   // worst case: four-digit prices that move every day, every cell offered, members at two shops
   const worst = sizeOf((x, n) => 1500 + ((x.it.n * 37 + n * 113) % 7000), { member: true, offer: true });
-  console.log(`# size (worst case, all four-digit prices moving daily): ${worst.n} cells x ${worst.out.hd.length} days: ${worst.bytes} bytes, ${worst.gz} gzip, ${worst.l} cells with l; at 693 cells about ${Math.round(worst.bytes / worst.n * 693)}`);
-  assert.ok(worst.bytes / worst.n * 693 < 60000, "even 693 cells at the worst case stay under the collector's 60,000");
-  assert.ok(worst.bytes < 59000, "the worst case keeps 1,000 bytes under the collector's 60,000");
+  console.log(`# size (worst case, all four-digit prices moving daily): ${worst.n} cells x ${worst.out.hd.length} days: ${worst.bytes} bytes, ${worst.gz} gzip, ${worst.l} cells with l; at 900 cells about ${Math.round(worst.bytes / worst.n * 900)}`);
+  assert.ok(worst.bytes / worst.n * 900 < 80000, "even 900 cells at the worst case stay under the collector's 80,000");
+  assert.ok(worst.bytes < 79000, "the worst case keeps 1,000 bytes under the collector's 80,000");
   assert.ok(Buffer.byteLength(fs.readFileSync(path.join(ROOT, "data/basket-pilot.json"), "utf8")) < realistic.bytes, "today's file (no history) is much smaller");
 });
 
@@ -195,7 +195,7 @@ test("the collector's constraints: only the designed fields, schema 1, one file 
   const cell = new Set(["s", "p", "m", "o", "f", "l", "h"]);
   assert.ok(Object.values(out.cells).every(o => Object.values(o).every(c => Object.keys(c).every(k => cell.has(k)))));
   assert.ok(Object.values(out.cells).every(o => Object.values(o).every(c => c.m === undefined || c.m < c.p)), "member prices never enter h or l");
-  assert.ok(JSON.stringify(out).length < 60000);
+  assert.ok(JSON.stringify(out).length < 80000);
   // the CLI: one file changes (data/basket-pilot.json), no temp file is left, the second run on the same rows changes nothing
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bk-cli-"));
   fs.mkdirSync(path.join(tmp, "data")); fs.mkdirSync(path.join(tmp, "docs/release"), { recursive: true });
