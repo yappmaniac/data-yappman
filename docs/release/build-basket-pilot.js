@@ -51,7 +51,7 @@ function loadList(root) {
 // no read is still listed and is all gaps), at most HIST_DAYS. Per cell  h: that day's regular price in pence aligned to hd (0 = no price that day),
 // left out when every entry is 0. Today's price is never in h (it is p). Derived each run for the page: top level lastWeek {shop: read time} and per
 // cell l (pence), only where the price a week ago is higher than today's p. Member prices never enter h or l.
-const HIST_DAYS = 8, MAX_BYTES = 72000, DAY = 86400000;
+const HIST_DAYS = 8, MAX_BYTES = 78000, DAY = 86400000;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/, TIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/;
 const dayMs = d => Date.parse(d + "T00:00:00Z");
 const dayStr = ms => new Date(ms).toISOString().slice(0, 10);

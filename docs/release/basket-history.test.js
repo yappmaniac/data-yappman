@@ -146,7 +146,7 @@ const sizeOf = (price, o) => {
     l: Object.values(out.cells).reduce((k, c) => k + Object.values(c).filter(x => "l" in x).length, 0) };
 };
 
-test("SIZE: a full eight-day file at every cell (896 cells) stays under the 72,000 check with real-shaped prices, and under the collector's 80,000 limit even if every price is four digits and moves every day", () => {
+test("SIZE: a full eight-day file at every cell (896 cells) stays under the 78,000 check with real-shaped prices, and under the collector's 80,000 limit even if every price is four digits and moves every day", () => {
   // real-shaped: today's real shelf prices (the shipped file) with a small move most days; a cell the shipped file has not read gets a typical price
   const shipped = JSON.parse(fs.readFileSync(path.join(ROOT, "data/basket-pilot.json"), "utf8"));
   const real = x => { const c = shipped.cells[x.it.n] && shipped.cells[x.it.n][x.shop]; return c && c.p ? c.p : 100 + (x.it.n * 29) % 500; };
@@ -159,7 +159,7 @@ test("SIZE: a full eight-day file at every cell (896 cells) stays under the 72,0
   const worst = sizeOf((x, n) => 1500 + ((x.it.n * 37 + n * 113) % 7000), { member: true, offer: true });
   console.log(`# size (worst case, all four-digit prices moving daily): ${worst.n} cells x ${worst.out.hd.length} days: ${worst.bytes} bytes, ${worst.gz} gzip, ${worst.l} cells with l; at 900 cells about ${Math.round(worst.bytes / worst.n * 900)}`);
   assert.ok(worst.bytes / worst.n * 900 < 80000, "even 900 cells at the worst case stay under the collector's 80,000");
-  assert.ok(worst.bytes < 79000, "the worst case keeps 1,000 bytes under the collector's 80,000");
+  assert.ok(worst.bytes < pilot.MAX_BYTES, "the worst case is under the builder's own check, so a worst-case day is never refused"); assert.ok(worst.bytes < 79000, "the worst case keeps 1,000 bytes under the collector's 80,000");
   assert.ok(Buffer.byteLength(fs.readFileSync(path.join(ROOT, "data/basket-pilot.json"), "utf8")) < realistic.bytes, "today's file (no history) is much smaller");
 });
 
