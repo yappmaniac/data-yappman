@@ -112,3 +112,24 @@ test("the checks catch a tampered aisle file, a missing or an extra file, an ove
 test("the size caps and the row cap are the proposed ones", () => {
   assert.strictEqual(pilot.CAP, 2200); assert.strictEqual(pilot.MAX_FILE, 56000); assert.strictEqual(pilot.MAX_INDEX, 16000); assert.strictEqual(pilot.MAX_SET, 160000); assert.strictEqual(pilot.LEGACY_MAX_N, 297);
 });
+
+test("an aisle id that is not a plain lower-case word is refused by loadList and by writeSplit: no file can be written outside data/basket-pilot/", () => {
+  const os = require("os"), pilot = require("./build-basket-pilot.js");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bk-evil-"));
+  fs.mkdirSync(path.join(tmp, "data"), { recursive: true });
+  const base = JSON.parse(fs.readFileSync(path.join(__dirname, "../..", pilot.LIST), "utf8"));
+  const put = l => fs.writeFileSync(path.join(tmp, pilot.LIST), JSON.stringify(l) + "\n");
+  for (const bad of ["../../../config", "..", "a/b", "a\\b", "A", "x.json", "", "1a", "a_b", "a b"]) {
+    const l = JSON.parse(JSON.stringify(base)); l.groups[0].id = bad; for (const it of l.items) if (it.g === base.groups[0].id) it.g = bad;
+    put(l); assert.throws(() => pilot.loadList(tmp), /bad aisle id|aisle/, JSON.stringify(bad));
+  }
+  const dup = JSON.parse(JSON.stringify(base)); dup.groups[1].id = dup.groups[0].id; put(dup); assert.throws(() => pilot.loadList(tmp), /repeats|unknown aisle|sub-aisle/);
+  const unk = JSON.parse(JSON.stringify(base)); unk.items[0].g = "nowhere"; put(unk); assert.throws(() => pilot.loadList(tmp), /unknown aisle/);
+  // writeSplit on its own (called with a hand-made list): refuses before writing anything
+  const out = { cells: { 0: { tesco: { s: "x" } } } };
+  const evil = { groups: [{ id: "../../escape" }], items: [{ n: 0, g: "../../escape", cells: { tesco: {} } }] };
+  assert.throws(() => pilot.writeSplit(tmp, out, evil), /bad aisle id/);
+  assert.deepStrictEqual(fs.readdirSync(tmp).sort(), ["data"]);
+  assert.ok(!fs.existsSync(path.join(tmp, "..", "escape.json")) && !fs.existsSync(path.join(tmp, "data", "basket-pilot")));
+  fs.rmSync(tmp, { recursive: true, force: true });
+});

@@ -11,9 +11,9 @@ const pageBuilder = require("./build-basket-page.js");
 
 const ROOT = path.join(__dirname, "..", "..");
 const cell = (id, q = "o", extra = {}) => ({ id, name: "P" + id, pack: "1kg", url: "https://example.com/" + id, q, sz: 1000, su: "g", ...extra });
-const mk = (n, kind, cells) => ({ n, id: "i" + n, g: "g1", name: "Item " + n, kind, cells });
+const mk = (n, kind, cells) => ({ n, id: "i" + n, g: "gone", name: "Item " + n, kind, cells });
 const LIST = {
-  schema: 1, version: "t", retired: [9], groups: [{ id: "g1", name: "Group" }], shops: ["aldi", "asda", "sainsburys", "tesco"],
+  schema: 1, version: "t", retired: [9], groups: [{ id: "gone", name: "Group" }], shops: ["aldi", "asda", "sainsburys", "tesco"],
   items: [
     mk(0, "o", { aldi: cell("a0"), asda: cell("b0"), sainsburys: cell("c0"), tesco: cell("d0") }),
     mk(1, "o", { aldi: cell("a1"), asda: cell("b1"), sainsburys: cell("c1"), tesco: cell("d1") }),

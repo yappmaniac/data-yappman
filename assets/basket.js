@@ -1105,7 +1105,15 @@
     $('bk-status').textContent = '';
   }
   function fail() { $('bk-status').textContent = 'The prices could not be loaded just now. Please try again later.'; }
-  var get = function (u) { return fetch(u, { credentials: 'omit', cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }); };
+  var getText = function (u) { return fetch(u, { credentials: 'omit', cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }); };
+  var get = function (u) { return getText(u).then(function (t) { return JSON.parse(t); }); };
+  // the hex SHA-256 of a text, or a rejection when the browser cannot compute it (then the aisle counts as not loaded: nothing unchecked is shown)
+  function sha256hex(t) {
+    if (!(window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined')) return Promise.reject();
+    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join('');
+    });
+  }
   $('bk-status').textContent = 'Loading prices…';      // set here, not in the page, so a visitor without JavaScript never sees a loading message
   // The prices come as an index plus one file per aisle (data/basket-pilot/). The aisle files are fetched in parallel; one that cannot be loaded marks its aisle as not loaded
   // (its items say so, and never show a price or a zero). Without an index the single file is read, as before.
@@ -1114,7 +1122,13 @@
       if (!idx || idx.schema !== 2 || !idx.files || typeof idx.files !== 'object') return Promise.reject();
       var ids = Object.keys(idx.files).filter(function (id) { return /^[a-z][a-z-]*$/.test(id) && idx.files[id] && idx.files[id].file === id + '.json' && list.groups.some(function (g) { return g.id === id; }); });
       return Promise.all(ids.map(function (id) {
-        return get('/data/basket-pilot/' + id + '.json').then(function (f) { return f && f.schema === 2 && f.aisle === id && f.cells && typeof f.cells === 'object' ? f : null; }, function () { return null; });
+        // each aisle file is checked against the sha256 the index gives for it (index and file come from separate requests, so a stale or mixed copy is caught); a mismatch is a lost aisle
+        return getText('/data/basket-pilot/' + id + '.json').then(function (t) {
+          return sha256hex(t.replace(/\r\n/g, '\n')).then(function (h) {
+            if (h !== idx.files[id].sha256) return null;
+            var f = JSON.parse(t); return f && f.schema === 2 && f.aisle === id && f.cells && typeof f.cells === 'object' ? f : null;
+          });
+        }).catch(function () { return null; });
       })).then(function (fs_) {
         var prices = {}, missing = {}, any = false;
         Object.keys(idx).forEach(function (k) { if (k !== 'files' && k !== 'schema') prices[k] = idx[k]; });
@@ -1128,7 +1142,15 @@
         if (Object.keys(missing).length) prices.missing = missing;
         return prices;
       });
-    }, function () { return get('/data/basket-pilot.json'); });
+    }, function () {
+      // No usable index. The single file is only the first 297 items once the aisle files exist: an aisle with an item it has no cell for is shown as not loaded, never as 'no price'.
+      return get('/data/basket-pilot.json').then(function (p) {
+        var missing = {}, cells = (p && p.cells) || {}, retired = {}; (list.retired || []).forEach(function (n) { retired[n] = true; });
+        list.items.forEach(function (it) { if (!cells[it.n] && !retired[it.n]) missing[it.g] = true; });
+        if (Object.keys(missing).length) p.missing = missing;
+        return p;
+      });
+    });
   }
   get('/data/basket-pilot-list.json').then(function (list) {
     return Promise.all([list, loadPrices(list), get('/data/basket-photos.json').catch(function () { return null; })]);

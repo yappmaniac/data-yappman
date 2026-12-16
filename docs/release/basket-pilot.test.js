@@ -16,13 +16,13 @@ const TPL = '<!DOCTYPE html>\n<html>\n<head>\n<title>x</title>\n<meta name="desc
 const cell = (id, name, q, extra = {}) => ({ id, name, pack: "1kg", url: "https://example.com/" + id, q, sz: 1000, su: "g", ...extra });
 const LIST = {
   schema: 1, version: "t1", checkedOn: "2026-11-17", retired: [9],
-  groups: [{ id: "g1", name: "Group one" }, { id: "g2", name: "Group two" }],
+  groups: [{ id: "gone", name: "Group one" }, { id: "gtwo", name: "Group two" }],
   shops: ["aldi", "asda", "sainsburys", "tesco"],
   items: [
-    { n: 0, id: "a", g: "g1", name: "Item A, 1 kg", kind: "o", cells: { aldi: cell("a1", "Aldi A", "o"), asda: cell("a2", "Asda A", "o"), sainsburys: cell("a3", "Sains A", "o"), tesco: cell("a4", "Tesco A", "o") } },
-    { n: 1, id: "b", g: "g1", name: "Item B, 1 kg", kind: "s", cells: { asda: cell("b2", "Brand B", "s"), sainsburys: cell("b3", "Brand B", "s"), tesco: cell("b4", "Brand B", "s") } },
-    { n: 2, id: "c", g: "g2", name: "Item C, 1 kg", kind: "o", cells: { aldi: cell("c1", "Aldi C", "d", { d: 14 }), asda: cell("c2", "Asda C", "o"), sainsburys: cell("c3", "Sains C", "v"), tesco: cell("c4", "Tesco C", "o") } },
-    { n: 3, id: "d", g: "g2", name: "Item D, 1 kg", kind: "o", cells: { aldi: cell("d1", "Aldi D", "o"), asda: cell("d2", "Asda D", "o"), tesco: cell("d4", "Tesco D", "u") } },
+    { n: 0, id: "a", g: "gone", name: "Item A, 1 kg", kind: "o", cells: { aldi: cell("a1", "Aldi A", "o"), asda: cell("a2", "Asda A", "o"), sainsburys: cell("a3", "Sains A", "o"), tesco: cell("a4", "Tesco A", "o") } },
+    { n: 1, id: "b", g: "gone", name: "Item B, 1 kg", kind: "s", cells: { asda: cell("b2", "Brand B", "s"), sainsburys: cell("b3", "Brand B", "s"), tesco: cell("b4", "Brand B", "s") } },
+    { n: 2, id: "c", g: "gtwo", name: "Item C, 1 kg", kind: "o", cells: { aldi: cell("c1", "Aldi C", "d", { d: 14 }), asda: cell("c2", "Asda C", "o"), sainsburys: cell("c3", "Sains C", "v"), tesco: cell("c4", "Tesco C", "o") } },
+    { n: 3, id: "d", g: "gtwo", name: "Item D, 1 kg", kind: "o", cells: { aldi: cell("d1", "Aldi D", "o"), asda: cell("d2", "Asda D", "o"), tesco: cell("d4", "Tesco D", "u") } },
   ],
 };
 const row = (retailer, id, name, price, extra = {}) => ({ retailer, retailerProductId: id, name, price, loyaltyPrice: null, wasPrice: null, promotionText: null, inStock: true, scrapedAt: "2026-11-17T08:10:36Z", ...extra });

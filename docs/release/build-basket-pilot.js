@@ -47,6 +47,11 @@ function loadList(root) {
     for (const [shop, c] of Object.entries(it.cells)) if (!SHOPS.includes(shop) || !c.id || !c.name || !/^[soduv]$/.test(c.q)) throw new Error(`${LIST}: bad cell ${it.id}/${shop}`);
     for (const [shop, c] of Object.entries(it.cells)) if (c.ean !== undefined && (shop === "aldi" || !Array.isArray(c.ean) || !c.ean.length || new Set(c.ean).size !== c.ean.length || !c.ean.every(gtin13))) throw new Error(`${LIST}: bad ean ${it.id}/${shop}`);
   }
+  // an aisle id becomes a file name under data/basket-pilot/: plain lower-case words only (never a path), and every item names a known aisle
+  if (!Array.isArray(l.groups) || !l.groups.length) throw new Error(`${LIST}: no aisles`);
+  for (const g of l.groups) if (!g || typeof g.id !== "string" || !AISLE_ID.test(g.id)) throw new Error(`${LIST}: bad aisle id ${JSON.stringify(g && g.id)}`);
+  if (new Set(l.groups.map(g => g.id)).size !== l.groups.length) throw new Error(`${LIST}: an aisle id repeats`);
+  for (const it of l.items) if (!l.groups.some(g => g.id === it.g)) throw new Error(`${LIST}: ${it.id} is in an unknown aisle`);
   const subBad = require("./basket-subgroups.js").validate(l);          // sub-aisles are display only: one known sub-aisle per item in a split group, none elsewhere, none over 30
   if (subBad.length) throw new Error(`${LIST}: ${subBad.join("; ")}`);
   return l;
@@ -183,6 +188,7 @@ const dump = o => JSON.stringify(o) + "\n";
 
 // The list restricted to the items the old single file still carries.
 const legacyList = list => Object.assign({}, list, { items: list.items.filter(it => it.n <= LEGACY_MAX_N) });
+const AISLE_ID = /^[a-z][a-z-]*$/;
 const sha = t => crypto.createHash("sha256").update(t).digest("hex");
 
 // ---- the aisle split ----
@@ -230,6 +236,10 @@ function legacyView(out, list) {
 }
 function writeSplit(root, out, list) {
   const { index, files } = splitOut(out, list), dir = path.join(root, OUT_DIR);
+  const base = path.resolve(dir) + path.sep;
+  for (const id of Object.keys(files)) {                    // belt and braces after loadList: each aisle file stays inside data/basket-pilot/
+    if (!AISLE_ID.test(id) || !path.resolve(dir, `${id}.json`).startsWith(base)) throw new Error(`bad aisle id ${JSON.stringify(id)}: nothing written`);
+  }
   fs.mkdirSync(dir, { recursive: true });
   const put = (f, o) => { const t = path.join(root, f); fs.writeFileSync(t + ".tmp", dump(o)); fs.renameSync(t + ".tmp", t); };
   for (const [id, f] of Object.entries(files)) put(`${OUT_DIR}/${id}.json`, f);
