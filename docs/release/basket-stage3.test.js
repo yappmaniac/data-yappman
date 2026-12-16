@@ -193,10 +193,12 @@ test("size: the script, the styles and the page stay small; the two data files a
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length, raw = f => fs.statSync(path.join(ROOT, f)).size;
   assert.ok(raw("assets/basket.js") < 108000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 30000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged)
   assert.ok(raw("assets/basket.css") < 12000); assert.ok(raw("basket/index.html") < 60000);
-  assert.ok(raw("data/basket-pilot-list.json") < 400000); assert.ok(raw("data/basket-pilot.json") < 60000);
+  assert.ok(raw("data/basket-pilot-list.json") < 600000); assert.ok(raw("data/basket-pilot.json") < 60000);
   // first paint needs the page, the script, the styles and the two files: gzip total in KB, kept visible here
-  const total = ["basket/index.html", "assets/basket.js", "assets/basket.css", "data/basket-pilot-list.json", "data/basket-pilot.json"].reduce((n, f) => n + gz(f), 0);
-  assert.ok(total < 120000, `first-load gzip ${total}`);
+  // (after the aisle split the page reads the index and the aisle files, not the single file)
+  const aisles = fs.readdirSync(path.join(ROOT, "data/basket-pilot")).map(f => "data/basket-pilot/" + f);
+  const total = ["basket/index.html", "assets/basket.js", "assets/basket.css", "data/basket-pilot-list.json"].concat(aisles).reduce((n, f) => n + gz(f), 0);
+  assert.ok(total < 160000, `first-load gzip ${total}`);
 });
 
 // ---- sub-aisles (display grouping only) and the claims-review changes --------------------------------------------------------------------
@@ -209,7 +211,7 @@ test("sub-aisles: every item in a split group (cupboard; from tranche 2 also dai
   const per = {}; for (const it of cupboard) per[it.s] = (per[it.s] || 0) + 1;
   assert.ok(Object.values(per).every(n => n <= subs.MAX_SUB), JSON.stringify(per));
   assert.strictEqual(Object.values(per).reduce((a, b) => a + b, 0), cupboard.length);
-  const SPLIT = ["cupboard", "dairy-eggs", "fruit-veg", "meat"];       // tranche 2 (224 items) took dairy and eggs to 33 and fruit and vegetables to 36, so they are split too
+  const SPLIT = ["cupboard", "dairy-eggs", "drinks", "fruit-veg", "household", "meat", "personal-care"];       // tranche 2 split dairy and eggs and fruit and vegetables; tranche 4 (543 items) took drinks, household and personal care over 30 as well
   assert.deepStrictEqual(Object.keys(subs.rules()).filter(k => k !== "note").sort(), SPLIT.slice().sort());
   assert.ok(LIVE.items.filter(i => !SPLIT.includes(i.g)).every(i => i.s === undefined));
   assert.ok(LIVE.groups.filter(x => !SPLIT.includes(x.id)).every(x => x.subs === undefined));
@@ -254,7 +256,7 @@ test("a shop's prices over two days old withdraw the per-item lowest, as the tot
 test("the disclaimer carries what a person has and has not checked, from the list file", () => {
   const n = B.checkedNote(LIVE);
   assert.strictEqual(n, `A person checked the original 98 matches on 17 November 2026. The other ${LIVE.items.length - 98} were matched by a script; a person has not yet checked them line by line.`);
-  assert.strictEqual(LIVE.items.length - 98, 199);
+  assert.strictEqual(LIVE.items.length - 98, 445);
   assert.match(B.checkedNote({ ...LIVE, sampleCheckedOn: "2026-12-20" }), /a sample of them was checked by a person\./);
   assert.strictEqual(B.checkedNote({ items: [1, 2], checkedItems: 2 }), "A person checked every match.");
   assert.match(read("assets/basket.js"), /Corrections or removal: info@yappman\.com\. ' \+ B\.checkedNote\(data\.list\)/);

@@ -6,32 +6,57 @@
    {
     "id": "pasta-rice",
     "name": "Pasta and rice",
-    "match": "^(spaghetti-5|penne|fusilli|macaroni|pasta-farfalle|rice-|lasagne|noodles-|basmati-rice|tagliatelle)"
+    "match": "^(spaghetti-5|penne|fusilli|macaroni|pasta-farfalle|rice-|lasagne|noodles-|basmati-rice|tagliatelle|gnocchi|bens-original|mug-shot|batchelors-super|nissin)"
+   },
+   {
+    "id": "soup",
+    "name": "Soup",
+    "match": "^(soup-|cream-of-|tomato-basil|minestrone|heinz-minestrone|heinz-big-soup|cully|batchelors-cup|carrot-coriander)"
    },
    {
     "id": "tins-soup",
-    "name": "Tins and soup",
-    "match": "^(baked-beans|tomatoes-chopped|sweetcorn|kidney-beans|chickpeas|soup-|cream-of-chicken-soup|passata|beans-|spaghetti-hoops|evaporated-milk|cream-of-mushroom|tuna-|carrot-coriander)"
+    "name": "Tins and ready meals",
+    "match": "^(baked-beans|tomatoes-chopped|sweetcorn|kidney-beans|chickpeas|soup-|cream-of-chicken-soup|passata|beans-|spaghetti-hoops|evaporated-milk|cream-of-mushroom|tuna-|carrot-coriander|heinz-spaghetti|branston-baked|mutti-|napolina|fray-bentos|john-west|salmon-paste|chopped-pork|pearl-barley)"
+   },
+   {
+    "id": "stock-gravy",
+    "name": "Stock, gravy and seasoning",
+    "match": "^(stock-|knorr|oxo|bisto|maggi)"
+   },
+   {
+    "id": "cooking-sauces",
+    "name": "Pasta and cooking sauces",
+    "match": "^(dolmio|loyd|bolognese|pasta-sauce|schwartz|bramley|sauce-)"
    },
    {
     "id": "sauces",
-    "name": "Sauces and condiments",
-    "match": "^(tomato-ketchup|mayonnaise|sauce-|salad-cream|soy-sauce|vinegar|dijon|bolognese|pasta-sauce|bramley|dark-soy|english-mustard)"
+    "name": "Table sauces and condiments",
+    "match": "^(tomato-ketchup|mayonnaise|sauce-|salad-cream|soy-sauce|vinegar|dijon|bolognese|pasta-sauce|bramley|dark-soy|english-mustard|hellmanns|heinz-seriously|dolmio|daddies|hp-brown|branston-small|branston-pickle|nandos|loyd|cranberry|worcester|caesar|schwartz|mutti-double)"
+   },
+   {
+    "id": "puddings",
+    "name": "Custard, puddings and icing",
+    "match": "^(ambrosia|angel-delight|carnation|betty-crocker|evaporated-milk)"
    },
    {
     "id": "baking",
     "name": "Baking, oils and seasoning",
-    "match": "^(flour|sugar-|cocoa|milk-chocolate-chips|seedless-raisins|sunflower-oil|olive-oil|stock-cubes|salt-|ground-|pepper-|white-chocolate-chips)"
+    "match": "^(flour|sugar-|cocoa|milk-chocolate-chips|seedless-raisins|sunflower-oil|olive-oil|stock-cubes|salt-|ground-|pepper-|white-chocolate-chips|mcdougalls|atora)"
    },
    {
     "id": "breakfast",
     "name": "Breakfast and hot drinks",
-    "match": "^(porridge|cornflakes|bran-flakes|tea-bags|coffee|hot-chocolate|cereal-|multigrain-hoops|frosted-flakes)"
+    "match": "^(porridge|cornflakes|bran-flakes|tea-bags|coffee|hot-chocolate|cereal-|multigrain-hoops|frosted-flakes|kelloggs|quaker)"
+   },
+   {
+    "id": "snacks",
+    "name": "Crisps, nuts and crackers",
+    "match": "^(nuts-|jacobs|walkers|carrs|mccoys|butterkist|kp-original|hula|nik-naks|popchips|sea-salt|ryvita|crackers)"
    },
    {
     "id": "biscuits-spreads",
     "name": "Biscuits, chocolate and spreads",
-    "match": "^(digestive|biscuits-|crackers|chocolate-|jam-|honey|peanut-butter|crunchy-peanut|marmalade|malted-milk|nice-biscuits|apricot-jam)"
+    "match": "^(digestive|biscuits-|crackers|chocolate-|jam-|honey|peanut-butter|crunchy-peanut|marmalade|malted-milk|nice-biscuits|apricot-jam|mcvities|lu-le|marmite|pip-nut)"
    },
    {
     "id": "other",
@@ -46,16 +71,21 @@
    {
     "id": "milk-cream",
     "name": "Milk and cream",
-    "match": "^(milk|filtered|semi-skimmed-milk|whole-milk|skimmed-milk|cream|extra-thick)"
+    "match": "^(milk|filtered|semi-skimmed-milk|whole-milk|skimmed-milk|cream|extra-thick|cravendale|arla-bob|alpro|elmlea)"
    },
    {
     "id": "cheese",
     "name": "Cheese",
-    "match": "^(cheddar|cheese|macaroni-cheese|grated-mozzarella)"
+    "match": "^(cheddar|cheese|macaroni-cheese|grated-mozzarella|cathedral-city|castello|philadelphia|the-laughing-cow|dairylea)"
+   },
+   {
+    "id": "yogurt",
+    "name": "Yogurt and kefir",
+    "match": "^(yogurt|actimel|biotiful|fage)"
    },
    {
     "id": "eggs-butter-yogurt",
-    "name": "Eggs, butter, yogurt and spreads",
+    "name": "Eggs, butter and spreads",
     "match": null
    }
   ]
@@ -66,17 +96,17 @@
    {
     "id": "fruit",
     "name": "Fruit",
-    "match": "^(bananas|apples|easy-peelers|lemons|grapes|blueberries|pears|avocado|pineapple|mango|black-seedless-grapes)"
+    "match": "^(bananas|apples|easy-peelers|lemons|grapes|blueberries|pears|avocado|pineapple|mango|black-seedless-grapes|blackberries|sultanas)"
    },
    {
     "id": "salad",
     "name": "Salad, tomatoes and mushrooms",
-    "match": "^(cucumber|tomatoes|cherry-tomatoes|peppers|lettuce|spinach|celery|coleslaw|mushrooms)"
+    "match": "^(cucumber|tomatoes|cherry-tomatoes|peppers|lettuce|spinach|celery|coleslaw|mushrooms|wild-rocket|radish|shredded-iceberg|holy-moly|ramonas)"
    },
    {
     "id": "roots",
     "name": "Potatoes, carrots and onions",
-    "match": "^(potatoes|roast-potatoes|carrots|carrot-|sliced-carrots|chantenay|parsnips|onions|sweet-potatoes|garlic|leeks|butternut)"
+    "match": "^(potatoes|roast-potatoes|carrots|carrot-|sliced-carrots|chantenay|parsnips|onions|sweet-potatoes|garlic|leeks|butternut|mccain|strong-roots)"
    },
    {
     "id": "veg",
@@ -91,21 +121,91 @@
    {
     "id": "chicken-turkey",
     "name": "Chicken and turkey",
-    "match": "^(chicken|whole-chicken|roast-chicken|mince-turkey|turkey)"
+    "match": "^(chicken|whole-chicken|roast-chicken|mince-turkey|turkey|british-fresh-medium-whole|british-chicken|roast-cooked-chicken|gressingham)"
    },
    {
     "id": "beef-pork-lamb",
     "name": "Beef, pork and lamb",
-    "match": "^(mince-beef|mince-lamb|beef-|pork-|corned-beef)"
+    "match": "^(mince-beef|mince-lamb|beef-|pork-|corned-beef|lamb-|lean-beef|quarter-pounder|mr-brains)"
    },
    {
     "id": "bacon-ham-sausages",
     "name": "Bacon, ham and sausages",
-    "match": "^(bacon|ham-wafer|sausage)"
+    "match": "^(bacon|ham-wafer|sausage|richmond|finne|wafer-thin-cooked-ham)"
    },
    {
     "id": "ready",
     "name": "Ready meals and chips",
+    "match": null
+   }
+  ]
+ },
+ "household": {
+  "fallback": "cleaning",
+  "subs": [
+   {
+    "id": "laundry",
+    "name": "Laundry",
+    "match": "^(laundry|fabric|fairy-non-bio|fairy-fabric|bold|ariel|surf|daz|persil|lenor|comfort|vanish)"
+   },
+   {
+    "id": "dishes",
+    "name": "Washing-up and dishwasher",
+    "match": "^(washing-up|dishwasher|original-washing-up|fairy|finish)"
+   },
+   {
+    "id": "paper-bags",
+    "name": "Paper, tissues and bin bags",
+    "match": "^(toilet-roll|kitchen-roll|bin-bags|andrex|kleenex|plenty|regina)"
+   },
+   {
+    "id": "cleaning",
+    "name": "Cleaning",
+    "match": null
+   }
+  ]
+ },
+ "drinks": {
+  "fallback": "hot-drinks",
+  "subs": [
+   {
+    "id": "soft-drinks",
+    "name": "Fizzy and energy drinks",
+    "match": "^(cola|lemonade|fanta|irn-bru|dr-pepper|pepsi|coca-cola|indian-tonic|lucozade|energy)"
+   },
+   {
+    "id": "juice-water",
+    "name": "Juice, squash and water",
+    "match": "^(orange-juice|apple-juice|juice-|squash|ribena|tomato-juice|tropicana|water-|evian|highland)"
+   },
+   {
+    "id": "hot-drinks",
+    "name": "Coffee and tea",
+    "match": null
+   }
+  ]
+ },
+ "personal-care": {
+  "fallback": "skin-bath",
+  "subs": [
+   {
+    "id": "hair",
+    "name": "Hair care",
+    "match": "^(shampoo|batiste|ogx|aussie|herbal|alberto)"
+   },
+   {
+    "id": "deodorant-shaving",
+    "name": "Deodorant and shaving",
+    "match": "^(deodorant|sure-|razors|gillette)"
+   },
+   {
+    "id": "period-baby",
+    "name": "Period care and baby wipes",
+    "match": "^(always|tampax|bodyform|baby-wipes)"
+   },
+   {
+    "id": "skin-bath",
+    "name": "Skin, bath and teeth",
     "match": null
    }
   ]

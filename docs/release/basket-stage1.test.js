@@ -181,7 +181,7 @@ test("size gate: the shipped JSON stays under budget (gzip and raw)", () => {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
   const files = [pilot.LIST, pilot.OUT], total = files.reduce((n, f) => n + gz(f), 0);
   assert.ok(total < 1500000, `gzip total ${total}`);
-  assert.ok(fs.statSync(path.join(ROOT, pilot.LIST)).size < 400000); assert.ok(fs.statSync(path.join(ROOT, pilot.OUT)).size < 60000);
+  assert.ok(fs.statSync(path.join(ROOT, pilot.LIST)).size < 600000); assert.ok(fs.statSync(path.join(ROOT, pilot.OUT)).size < 60000);
 });
 
 test("no JavaScript: the page says so, lists every item name and shows no loading message and no prices", () => {

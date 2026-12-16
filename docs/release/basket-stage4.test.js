@@ -25,11 +25,13 @@ test("(c) an item added after the last read says 'New: first price after the nex
   assert.strictEqual(B.isNewItem(old, before), false);
 });
 
-test("(c) never-read items are counted apart: the live list's 74 tranche 3 items are 'new' until a read dated 17 Dec, and 'no price read today' does not count them", () => {
+test("(c) never-read items are counted apart: the live list's 320 never-read items (74 of tranche 3 dated 17 Dec, 246 of tranche 4 dated 19 Dec, the day of their first read) are 'new' until a read of that date, and 'no price read today' does not count them", () => {
   const before = Object.assign({}, PRICES, { readTo: "2026-12-16T05:50Z" });
   const f = B.newItems(LIVE, before);
-  assert.strictEqual(f.n, LIVE.items.filter(i => i.a).length); assert.strictEqual(f.n, 74); assert.strictEqual(f.a, "2026-12-17");
-  const after = Object.assign({}, PRICES, { readTo: "2026-12-17T05:50Z" });
+  assert.strictEqual(f.n, LIVE.items.filter(i => i.a).length); assert.strictEqual(f.n, 320); assert.strictEqual(f.a, "2026-12-19");
+  const mid = Object.assign({}, PRICES, { readTo: "2026-12-17T05:50Z" });
+  assert.strictEqual(B.newItems(LIVE, mid).n, 246);
+  const after = Object.assign({}, PRICES, { readTo: "2026-12-19T05:50Z" });
   assert.strictEqual(B.newItems(LIVE, after).n, 0);
   const js = read("assets/basket.js");
   assert.match(js, /var fresh = B\.newItems\(data\.list, p\), lost = [^;]*; none = |var fresh = B\.newItems\(data\.list, p\), lost = [\s\S]*?none = n - c\[4\] - c\[3\] - c\[2\] - c\[1\] - fresh\.n - lost;/);

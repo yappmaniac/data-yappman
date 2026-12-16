@@ -11,7 +11,8 @@ const cp = require("child_process");
 const pilot = require("./build-basket-pilot.js");
 const B = require("../../assets/basket.js");
 const ROOT = path.resolve(__dirname, "../..");
-const list = pilot.loadList(ROOT);
+// the single file is frozen to the items numbered up to 297 once the aisle files exist (the aisle split): these tests are about that file
+const FULL = pilot.loadList(ROOT), list = pilot.legacyList(FULL), LISTJSON = JSON.stringify(list) + "\n";
 const cells = [];
 for (const it of list.items) for (const [shop, c] of Object.entries(it.cells)) cells.push({ it, shop, c });
 const SHOPS = pilot.SHOPS;
@@ -27,7 +28,7 @@ function rowsFor(n, price, o = {}) {
   });
 }
 const flat = (x, n) => 100 + (x.it.n % 50) * 10;                                         // a steady price
-const run = (n, price, previous, o) => pilot.build(ROOT, rowsFor(n, price, o), previous);
+const run = (n, price, previous, o) => pilot.build(ROOT, rowsFor(n, price, o), previous, list);
 const cellOf = (out, item, shop) => out.cells[item.n][shop];
 const some = cells.find(x => x.shop === "tesco");                                         // one product to look at
 
@@ -167,7 +168,7 @@ test("check(): accepts a built file and rejects every malformed memory field", (
   let prev = null, out; for (let n = 0; n <= 8; n++) { out = run(n, (x, d) => (x === some ? 900 - d * 10 : flat(x, d)), prev); prev = out; }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bk-hist-"));
   fs.mkdirSync(path.join(tmp, "data"));
-  fs.copyFileSync(path.join(ROOT, pilot.LIST), path.join(tmp, pilot.LIST));
+  fs.writeFileSync(path.join(tmp, pilot.LIST), LISTJSON);
   const bad = f => { const d = JSON.parse(JSON.stringify(out)); f(d); fs.writeFileSync(path.join(tmp, pilot.OUT), pilot.dump(d)); return pilot.check(tmp).join("\n"); };
   assert.strictEqual(bad(() => {}), "");
   const c = d => d.cells[some.it.n].tesco;
@@ -199,7 +200,8 @@ test("the collector's constraints: only the designed fields, schema 1, one file 
   // the CLI: one file changes (data/basket-pilot.json), no temp file is left, the second run on the same rows changes nothing
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bk-cli-"));
   fs.mkdirSync(path.join(tmp, "data")); fs.mkdirSync(path.join(tmp, "docs/release"), { recursive: true });
-  for (const f of ["docs/release/build-basket-pilot.js", "docs/release/basket-subgroups.js", "docs/release/basket-subgroups.json", pilot.LIST]) fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f));
+  for (const f of ["docs/release/build-basket-pilot.js", "docs/release/basket-subgroups.js", "docs/release/basket-subgroups.json"]) fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f));
+  fs.writeFileSync(path.join(tmp, pilot.LIST), LISTJSON);
   fs.writeFileSync(path.join(tmp, pilot.OUT), pilot.dump(prev));
   const rows = path.join(tmp, "rows.json"); fs.writeFileSync(rows, JSON.stringify(rowsFor(9, flat)));
   const before = fs.readdirSync(path.join(tmp, "data")).sort();
@@ -226,7 +228,7 @@ function rootWithIdChanged(x, newId) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bk-id-"));
   for (const f of ["data", "docs/release"]) fs.mkdirSync(path.join(tmp, f), { recursive: true });
   for (const f of ["docs/release/build-basket-pilot.js", "docs/release/basket-subgroups.js", "docs/release/basket-subgroups.json"]) fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f));
-  const l = JSON.parse(fs.readFileSync(path.join(ROOT, pilot.LIST), "utf8"));
+  const l = JSON.parse(LISTJSON);
   l.items.find(i => i.n === x.it.n).cells[x.shop].id = newId;
   fs.writeFileSync(path.join(tmp, pilot.LIST), JSON.stringify(l) + "\n");
   return tmp;
@@ -279,7 +281,7 @@ test("the same product id keeps its history; a listVersion change still starts e
 test("check() validates ids: wrong, extra or missing ids are rejected, history without ids is rejected", () => {
   let prev = null, out; for (let n = 0; n <= 8; n++) { out = run(n, flat, prev); prev = out; }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bk-ids-"));
-  fs.mkdirSync(path.join(tmp, "data")); fs.copyFileSync(path.join(ROOT, pilot.LIST), path.join(tmp, pilot.LIST));
+  fs.mkdirSync(path.join(tmp, "data")); fs.writeFileSync(path.join(tmp, pilot.LIST), LISTJSON);
   const bad = f => { const d = JSON.parse(JSON.stringify(out)); f(d); fs.writeFileSync(path.join(tmp, pilot.OUT), pilot.dump(d)); return pilot.check(tmp).join("\n"); };
   assert.strictEqual(bad(() => {}), "");
   assert.match(bad(d => { d.ids.tesco = "abc" + d.ids.tesco.slice(3); }), /ids do not match/);

@@ -11,6 +11,23 @@ const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, "data/basket-pilot-list.
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 // sha256 of each file as delivered in basket-aisle-icons-filled-28.zip (zip sha256 29b7c7ee...), checked against filled-set-sha256.txt on 16 Dec 2026
 const SHA = {
+  "soup": "1c24082a2f9c29809b7ae8dfa11a75ed0c2e1365bedaa581f278d10634457bb8",
+  "stock-gravy": "f59dcee3a3183dfab388fb13c49005d7facb2e7a937ab1ca05b8666fcec2db15",
+  "puddings": "edecd360ab4c39ee86882a480779277dc1672486f190eaebb18f5691ba385d96",
+  "snacks": "e124d478cd8bd26f6e5190857a37075687ce78ecba7f88cf7c1093065941aa38",
+  "cooking-sauces": "26929b7b224943eae1bbf54484a25a5eae7df6b5f1537ca9e80d8e8d2f4d35e0",
+  "yogurt": "33f32221dd0b3cfae5e77810b8f27513510daa1e82560ac1b9cf8c9f192874ca",
+  "laundry": "b78679c51a366752cb853f7ddf54033bb2c2a8dafdf400a7143443cc92b064a1",
+  "dishes": "4a8d17b4cad6db0042d6755455848416c41508c9738e1cb8dea59d856d6f89e5",
+  "paper-bags": "1eb0e662a27b674df36892031a34b929e3a8952160e935e3ad2170cf3201a238",
+  "cleaning": "6cc72e617fbcbee95c7e632eea924263f2afdeb74642db0c19d7ba5ffd658e22",
+  "soft-drinks": "d2728428e68da59e802004912bf96f6241a9bef27839b72d0914d59be797bb1b",
+  "juice-water": "a11c0f32f2fc5d6a47cc24ebee8a7685875cc5a81acad1c65ebce7c172194b90",
+  "hot-drinks": "165e13ee6d19d4d86d544ee5589dac5eeeb3bbf3214f2c0d8b42fc45a9edb873",
+  "hair": "7de9e63f820db5cb2f8c2a9f1bd0a03d866bc53cc32470dfd2c44c99599ce43b",
+  "deodorant-shaving": "837d8b0ed77b76b3413a112d89e34456d98c2ab8916afee55a4d080c858a059f",
+  "period-baby": "48794e7d8112cbebebe1a43c128978ba5eba3a693c8032ccc4046bd49bcf7b33",
+  "skin-bath": "7b6d509a947e7b029c95165412cf1e1aeb6500da1469c8547fd51490675213c8",
   "bacon-ham-sausages": "c9ddcdf942acf78fceb01aea225e3d39c353e55388d6dbe0a934a457f45ee185",
   "bakery": "44104bee0193240fba29112ea0087d8007a8bd8160263f9874e7d5b02a798b13",
   "baking": "6f2f3bf78e4772eb5197eebb23ed81b16d8be3d3bd69f78b67e5251dc1519e30",
@@ -45,7 +62,7 @@ test("every aisle and sub-aisle id in the list has an icon, and no other file is
   const ids = new Set(); for (const g of LIST.groups) { ids.add(g.id); for (const s of g.subs || []) ids.add(s.id); }
   const files = fs.readdirSync(DIR).sort();
   assert.deepStrictEqual(files, [...ids].map(i => i + ".svg").sort());
-  assert.strictEqual(files.length, 28);
+  assert.strictEqual(files.length, 45);
   assert.deepStrictEqual(Object.keys(SHA).sort(), [...ids].sort());
 });
 
@@ -59,7 +76,7 @@ test("each icon is byte-identical to the chosen set (sha256), small, 24 by 24, a
     assert.doesNotMatch(t, /<script|<style|href|xlink|https?:|\bon\w+=|<image|<foreignObject|javascript:|<use|<!ENTITY|<!DOCTYPE/i, id);
     for (const tag of t.match(/<[a-zA-Z]+/g)) assert.ok(["<svg", "<circle", "<ellipse", "<polygon", "<polyline", "<rect"].includes(tag), id + " " + tag);
   }
-  assert.ok(total < 20000, "total icon weight " + total);
+  assert.ok(total < 32000, "total icon weight " + total);
 });
 
 test("the page shows the icon beside each aisle and sub-aisle heading: decorative img from the site's own assets, alt empty and aria-hidden, width and height set, id checked against the list, no innerHTML", () => {
