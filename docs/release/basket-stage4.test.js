@@ -1,0 +1,62 @@
+"use strict";
+// Stage 4 (b) return visit and (c) new items: node --test docs/release/basket-stage4.test.js
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs");
+const path = require("path");
+const B = require("../../assets/basket.js");
+const ROOT = path.resolve(__dirname, "../..");
+const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const LIVE = JSON.parse(read("data/basket-pilot-list.json")), PRICES = JSON.parse(read("data/basket-pilot.json"));
+B.setRemoved([]);
+
+test("(c) an item added after the last read says 'New: first price after the next daily read', not 'No price read'; after a read on or after its date it is an ordinary unread cell", () => {
+  const it = LIVE.items.find(i => i.a), shop = Object.keys(it.cells)[0];
+  const before = Object.assign({}, PRICES, { readTo: "2026-12-16T05:50Z", cells: Object.assign({}, PRICES.cells, { [it.n]: { [shop]: { s: "x" } } }) });
+  const ci = B.cellInfo(it, shop, before, {}, "16 Dec 2026");
+  assert.strictEqual(ci.state, "none"); assert.strictEqual(ci.isNew, true); assert.strictEqual(ci.counts, false);
+  assert.strictEqual(ci.text, "New: first price after the next daily read.");
+  const after = Object.assign({}, before, { readTo: it.a + "T05:50Z" });
+  const c2 = B.cellInfo(it, shop, after, {}, "17 Dec 2026");
+  assert.strictEqual(c2.isNew, undefined); assert.strictEqual(c2.text, "No price read on 17 Dec 2026.");
+  const priced = Object.assign({}, before, { cells: Object.assign({}, before.cells, { [it.n]: { [shop]: { p: 150 } } }) });
+  assert.strictEqual(B.cellInfo(it, shop, priced, {}, "x").state, "priced");     // a price always wins
+  const old = LIVE.items.find(i => !i.a);
+  assert.strictEqual(B.isNewItem(old, before), false);
+});
+
+test("(c) never-read items are counted apart: the live list's 74 tranche 3 items are 'new' until a read dated 17 Dec, and 'no price read today' does not count them", () => {
+  const before = Object.assign({}, PRICES, { readTo: "2026-12-16T05:50Z" });
+  const f = B.newItems(LIVE, before);
+  assert.strictEqual(f.n, LIVE.items.filter(i => i.a).length); assert.strictEqual(f.n, 74); assert.strictEqual(f.a, "2026-12-17");
+  const after = Object.assign({}, PRICES, { readTo: "2026-12-17T05:50Z" });
+  assert.strictEqual(B.newItems(LIVE, after).n, 0);
+  const js = read("assets/basket.js");
+  assert.match(js, /var fresh = B\.newItems\(data\.list, p\), none = n - c\[4\] - c\[3\] - c\[2\] - c\[1\] - fresh\.n;/);
+  assert.match(js, /after the next daily read\. '/);
+});
+
+test("(c) a trolley holding only new items shows 'not priced', never £0.00, and the new cells are not on any shelf or 'lowest'", () => {
+  const before = Object.assign({}, PRICES, { readTo: "2026-12-16T05:50Z" });
+  const it = LIVE.items.find(i => i.a), r = B.compute(LIVE, before, { [it.n]: 1 }, { schemes: {}, includeDiff: false }, Date.parse("2026-12-16T09:00Z"));
+  for (const s of Object.keys(it.cells)) assert.strictEqual(r.per[s].priced, 0);
+  assert.notStrictEqual(r.mark.kind, "lowest");
+  const v = B.itemView(it, before, { schemes: {}, includeDiff: false }, Date.parse("2026-12-16T09:00Z"));
+  assert.strictEqual(v.low, null);
+});
+
+test("(b) return visit: opens on the trolley, one line, only the totals are kept, the same single storage key, a Forget button, no network", () => {
+  const js = read("assets/basket.js");
+  assert.match(js, /remember\(\) && B\.isChoice\(opts\.shop\)\) \{ ui\.view = 'trolley'; ui\.returned = true; \}/);
+  assert.match(js, /'Your list from your last visit: '/);
+  assert.match(js, /seen: seenNow\(\)/);
+  assert.match(js, /function seenNow\(\) \{ if \(!data \|\| !B\.units\(picks\)\) return null;/);
+  assert.match(js, /btn\('Forget my list on this device', 'btn-outline', forget\)/);
+  assert.match(js, /function forget\(\) \{ try \{ localStorage\.removeItem\(KEY\); \}/);
+  assert.strictEqual((js.match(/KEY = 'yd-basket-v1'/g) || []).length, 1);          // still the one key
+  assert.strictEqual((js.match(/fetch\(/g) || []).length, 1);                        // and no new network call
+  // only counts and pence are kept in `seen`: no product names, no ids
+  const seen = js.match(/function seenNow\(\)[^\n]*/)[0];
+  assert.doesNotMatch(seen, /\.name|\.id\b|url/);
+  assert.doesNotMatch(js, /'[^'\n]*\b(saved)\b[^'\n]*'/);          // no "saved" wording in strings
+});

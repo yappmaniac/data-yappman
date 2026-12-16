@@ -197,7 +197,7 @@ test("no JavaScript: the page says so, lists every item name and shows no loadin
 test("the page keeps its own wording rules: no third-party script, no cookie or storage call outside the opt-in, plain member line", () => {
   const js = fs.readFileSync(path.join(ROOT, "assets/basket.js"), "utf8"), html = fs.readFileSync(path.join(ROOT, pageBuilder.OUT), "utf8");
   assert.doesNotMatch(js, /document\.cookie|sessionStorage|XMLHttpRequest|sendBeacon|https?:\/\/(?!data\.yappman\.com)/);
-  assert.strictEqual((js.match(/localStorage/g) || []).length, 3);      // setItem, removeItem, getItem: the opt-in only
+  assert.strictEqual((js.match(/localStorage/g) || []).length, 4);      // setItem, removeItem (save and the Forget button), getItem: the opt-in only
   assert.strictEqual((js.match(/fetch\(/g) || []).length, 1);
   assert.match(js, /no member price in our data\./);
   assert.match(js, /Cheaper elsewhere/); assert.match(js, /not shopping or financial advice/); assert.match(js, /not affiliated with/);

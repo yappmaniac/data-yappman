@@ -163,7 +163,7 @@ test("the page skeleton: steps, search form, trolley, compare, hand-off, a live 
   for (const h of ["bk-h-shop", "bk-h-trolley", "bk-h-compare", "bk-h-list"]) assert.match(html, new RegExp(`<h2 id="${h}" tabindex="-1">`), h);
   assert.deepStrictEqual(pageBuilder.check(ROOT), []);
   const js = read("assets/basket.js");
-  assert.strictEqual((js.match(/fetch\(/g) || []).length, 1); assert.strictEqual((js.match(/localStorage/g) || []).length, 3);
+  assert.strictEqual((js.match(/fetch\(/g) || []).length, 1); assert.strictEqual((js.match(/localStorage/g) || []).length, 4);
   assert.doesNotMatch(js, /history\.(pushState|replaceState)\([^)]*,[^)]*,\s*[^)]/, "the history entries carry no address, so the share link and the list never leave the hash");
 });
 
@@ -189,7 +189,7 @@ test("the new page text and script strings contain no banned word and no promise
 
 test("size: the script, the styles and the page stay small; the two data files are unchanged in shape and under the existing limits", () => {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length, raw = f => fs.statSync(path.join(ROOT, f)).size;
-  assert.ok(raw("assets/basket.js") < 84000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 24000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged)
+  assert.ok(raw("assets/basket.js") < 90000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 24000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged)
   assert.ok(raw("assets/basket.css") < 12000); assert.ok(raw("basket/index.html") < 60000);
   assert.ok(raw("data/basket-pilot-list.json") < 400000); assert.ok(raw("data/basket-pilot.json") < 60000);
   // first paint needs the page, the script, the styles and the two files: gzip total in KB, kept visible here

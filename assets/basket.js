@@ -40,12 +40,25 @@
     return '';
   }
 
+  // An item added to the list (item.a, a date) after the last daily read has never had a read: its cells say so, instead of 'no price read'.
+  function isNewItem(item, prices) { return !!(item.a && prices.readTo && String(prices.readTo).slice(0, 10) < item.a); }
+  // Items with no priced cell whose every cell is new: counted apart from 'no price read today'. Returns { n: how many, a: the date they were added }.
+  function newItems(list, prices) {
+    var n = 0, a = '';
+    list.items.forEach(function (it) {
+      var cells = SHOPS.filter(function (s) { return !!it.cells[s]; }).map(function (s) { return cellInfo(it, s, prices, {}, ''); });
+      if (cells.length && cells.every(function (c) { return c.isNew; })) { n++; if (it.a > a) a = it.a; }
+    });
+    return { n: n, a: a };
+  }
+
   // One cell of the list as it stands today: what to show and whether it counts in totals.
   function cellInfo(item, shop, prices, opts, readDate) {
     var pin = item.cells[shop];
     if (!pin) return { state: 'none', text: 'No matching product at this shop.', short: 'No matching product', counts: false };
     var c = (prices.cells[item.n] || {})[shop] || { s: 'x' };
     var base = { pin: pin, label: pin.q };
+    if (c.s === 'x' && isNewItem(item, prices)) return Object.assign(base, { state: 'none', isNew: true, text: 'New: first price after the next daily read.', short: 'New: first price after the next daily read', counts: false });
     if (c.s === 'x') return Object.assign(base, { state: 'none', text: 'No price read on ' + readDate + '.', short: 'No price read', counts: false });
     if (c.s === 'n') return Object.assign(base, { state: 'none', text: 'No price was shown for this product on ' + readDate + '.', short: 'No price shown', counts: false });
     if (c.s === 'h') return Object.assign(base, { state: 'none', text: 'Held while we check the match.', short: 'Match being checked', counts: false });
@@ -384,7 +397,7 @@
   }
 
   return { offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, quietTotals: quietTotals,
-    itemsWord: itemsWord, track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
+    itemsWord: itemsWord, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
 
@@ -396,15 +409,16 @@
   if (typeof document === 'undefined' || !document.getElementById('bk-root')) return;
   var B = this.Basket || window.Basket, S = B.SHOPS, N = B.NAME;
   var data = null, index = null, picks = {}, opts = { shop: null, schemes: { tesco: false, sainsburys: false }, includeDiff: false }, KEY = 'yd-basket-v1';
-  var ui = { view: 'shop', aisle: null, sub: null, query: '', all: false, details: false, hand: null, choosing: false, offerAll: false, offerShop: null };
+  var ui = { back: null, returned: false, view: 'shop', aisle: null, sub: null, query: '', all: false, details: false, hand: null, choosing: false, offerAll: false, offerShop: null };
   var MEMBER_LABEL2 = { tesco: 'Clubcard', sainsburys: 'Nectar' }, SHELF = 6, CARD = { tesco: 'Clubcard', sainsburys: 'Nectar card' };
   var $ = function (id) { return document.getElementById(id); };
   var ev = function (name) { B.track(window, name, location.pathname); };
   var el = function (tag, text, cls) { var e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; };
   var clear = function (e) { while (e.firstChild) e.removeChild(e.firstChild); return e; };
   var remember = function () { return $('bk-remember') && $('bk-remember').checked; };
-  function save() { try { if (remember()) localStorage.setItem(KEY, JSON.stringify({ picks: picks, opts: opts })); else localStorage.removeItem(KEY); } catch (e) { /* storage blocked: it still works for this visit */ } }
-  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.picks) { picks = s.picks; opts = Object.assign({ shop: null }, s.opts || opts); if ($('bk-remember')) $('bk-remember').checked = true; } } catch (e) { /* ignore */ } }
+  function seenNow() { if (!data || !B.units(picks)) return null; var r = B.compute(data.list, data.prices, picks, opts, Date.now()), t = {}; S.forEach(function (s) { var p = r.per[s]; t[s] = [p.total, p.priced, p.of]; }); return { at: data.prices.readTo, t: t }; }
+  function save(keep) { if (keep !== true) ui.returned = false; try { if (remember()) localStorage.setItem(KEY, JSON.stringify({ picks: picks, opts: opts, seen: seenNow() })); else localStorage.removeItem(KEY); } catch (e) { /* storage blocked: it still works for this visit */ } }
+  function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.picks) { picks = s.picks; ui.back = s.seen && s.seen.t ? s.seen : null; opts = Object.assign({ shop: null }, s.opts || opts); if ($('bk-remember')) $('bk-remember').checked = true; } } catch (e) { /* ignore */ } }
   var btn = function (label, cls, fn) { var b = el('button', label, 'btn ' + cls); b.type = 'button'; b.addEventListener('click', fn); return b; };
   var announce = function (t) { var a = $('bk-announce'); a.textContent = ''; setTimeout(function () { a.textContent = t; }, 30); };
   var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
@@ -417,12 +431,12 @@
   function renderHeader() {
     var p = data.prices, c = B.coverage(data.list, p), n = data.list.items.length, k = S.length, W = B.WORD, fewer = [];
     for (var j = k - 1; j >= 2; j--) fewer.push(c[j] + ' at ' + W[j]);
-    var none = n - c[4] - c[3] - c[2] - c[1];
+    var fresh = B.newItems(data.list, p), none = n - c[4] - c[3] - c[2] - c[1] - fresh.n;
     var head = clear($('bk-head')), a = el('a', 'About these prices'); a.href = '#about-these-prices';
     head.appendChild(document.createTextNode('Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. ' + k + ' shops, ' + n + ' items. '));
     head.appendChild(a);
     $('bk-about-head').textContent = 'Pick items from our list of ' + n + ' and see each shop\'s total. Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. Today ' +
-      c[k] + ' items are priced at ' + B.allWord(k) + ' shops' + (fewer.length ? ', ' + fewer.join(' and ') : '') + (c[1] ? ' (and ' + c[1] + ' at one shop only, which cannot be compared)' : '') + '. ' + (none === 1 ? 'One has no price read today. ' : none > 1 ? none + ' have no price read today. ' : '') + 'This is ' + W[k] + ' shops and ' + n + ' items, not the whole market and not everything a shop sells.';
+      c[k] + ' items are priced at ' + B.allWord(k) + ' shops' + (fewer.length ? ', ' + fewer.join(' and ') : '') + (c[1] ? ' (and ' + c[1] + ' at one shop only, which cannot be compared)' : '') + '. ' + (none === 1 ? 'One has no price read today. ' : none > 1 ? none + ' have no price read today. ' : '') + (fresh.n ? plural(fresh.n, 'item') + (fresh.n === 1 ? ' was' : ' were') + ' added on ' + B.dateText(fresh.a + 'T00:00Z') + '; ' + (fresh.n === 1 ? 'its first price appears' : 'their first prices appear') + ' after the next daily read. ' : '') + 'This is ' + W[k] + ' shops and ' + n + ' items, not the whole market and not everything a shop sells.';
     var fr = B.freshness(p, Date.now());
     $('bk-fresh').textContent = p.asOf ? fr.map(function (f) { return f.text; }).join(' ') : 'All shops: prices read ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '.';
     $('bk-about-disclaimer').textContent = disclaimerText();
@@ -718,10 +732,18 @@
     return ('These are regular shelf prices as read without signing in and without a loyalty card' + (opts.schemes.tesco || opts.schemes.sainsburys ? ', with the member price where one was shown without signing in and you have ticked that card\'s box' : '') +
       '. Asda and Aldi prices are read for one fixed store or service area. Prices may differ in store, by postcode, and for delivery or click and collect. Offers and multibuys are not applied. This is not shopping or financial advice. We are not affiliated with, endorsed by or supplied by any of the shops, and we do not have their permission. Corrections or removal: info@yappman.com. ' + B.checkedNote(data.list));
   }
+  // The one line shown on a return visit: the remembered list, the shop and, when both days priced every item, the two totals side by side (no verdict).
+  function returnLine(n, r, date) {
+    var shop = shopMode() ? opts.shop : null, t = 'Your list from your last visit: ' + plural(n, 'item') + (shop ? ' at ' + N[shop] : '') + '. Prices read ' + date + '.', b = ui.back, p = shop && r.per[shop];
+    if (b && b.t && p && b.t[shop] && b.at && String(b.at).slice(0, 10) !== String(data.prices.readTo).slice(0, 10) && p.complete && b.t[shop][1] === b.t[shop][2] && b.t[shop][2] === p.of) t += ' At ' + N[shop] + ' it was ' + B.fmt(b.t[shop][0]) + ' when prices were read on ' + B.shortDate(b.at) + ' and is ' + B.fmt(p.total) + ' now.';
+    return t;
+  }
+  function forget() { try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ } picks = {}; ui.back = null; ui.returned = false; ui.view = 'shop'; if ($('bk-remember')) $('bk-remember').checked = false; renderAll(); announce('Your list was removed from this device.'); }
   function renderTrolley() {
     var box = clear($('bk-trolley')), L = B.lines(data.list, data.prices, picks, opts, Date.now());
     if (!L.length) { box.appendChild(el('p', 'Your trolley is empty. Search for an item or choose an aisle to start.')); return; }
     var u = B.units(picks), r = B.compute(data.list, data.prices, picks, opts, Date.now()), date = B.shortDate(data.prices.readTo);
+    if (ui.returned) box.appendChild(el('p', returnLine(L.length, r, date), 'meta'));
     box.appendChild(el('p', plural(L.length, 'item') + (u !== L.length ? ', ' + u + ' in all' : '') + '.', 'bk-count'));
     if (shopMode()) {           // the chosen shop's total leads; the other shops' totals follow quietly, each on its own terms, with the full table one tap away
       var q = B.quietTotals(r, opts.shop, Date.now(), data.prices), ul0 = el('ul', null, 'bk-quiet');
@@ -738,6 +760,7 @@
     var row = el('div', null, 'bk-actions');
     row.appendChild(btn('Compare shops', 'btn-primary', function () { go('compare'); }));
     row.appendChild(btn('Keep shopping', 'btn-outline bk-small-only', function () { go('shop'); }));
+    if (remember()) row.appendChild(btn('Forget my list on this device', 'btn-outline', forget));
     box.appendChild(row);
     box.appendChild(el('h3', 'Items'));
     var ul = el('ul', null, 'bk-tlines');
@@ -901,6 +924,7 @@
     var shared = B.decodeShare(location.hash, list);
     if (shared) { picks = shared.picks; opts = shared.opts; }
     if (!B.isChoice(opts.shop)) opts.shop = null;
+    if (!shared && B.units(picks) && remember() && B.isChoice(opts.shop)) { ui.view = 'trolley'; ui.returned = true; }   // a return visit with a remembered list opens on the trolley
     ['tesco', 'sainsburys'].forEach(function (s) { if (S.indexOf(s) < 0) opts.schemes[s] = false; });   // no member prices for a shop that is not shown
     if (shared) { var n = shared.unknown + shared.retired; if (n) { var w = $('bk-share-note'); w.hidden = false; w.textContent = n + ' item' + (n > 1 ? 's' : '') + ' in this link ' + (n > 1 ? 'are' : 'is') + ' no longer in our list and ' + (n > 1 ? 'were' : 'was') + ' left out.'; } }
     $('bk-search').addEventListener('input', function () { ui.query = $('bk-search').value.trim(); if (ui.query) { ui.aisle = null; ui.sub = null; ui.all = false; } renderShop(); });
@@ -910,6 +934,7 @@
     try { history.replaceState({ bk: 'shop' }, ''); } catch (e) { /* no history */ }
     $('bk-app').hidden = false;
     renderAll();
+    if (ui.returned) save(true);            // the totals of this visit replace the ones from the last
     $('bk-status').textContent = '';
   }
   function fail() { $('bk-status').textContent = 'The prices could not be loaded just now. Please try again later.'; }
