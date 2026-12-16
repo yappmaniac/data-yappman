@@ -25,6 +25,11 @@ const BANNED = [/cheapest/i, /\bbest\b/i, /\bsav(e|es|ing|ings)\b/i, /\blive\b/i
   /\bpermitted\b/i, /\ballowed\b/i, /\bcompliant\b/i, /\blicensed\b/i, /with permission/i, /robots/i, /\bpartner/i, /coming soon/i, /\bcoming\b/i, /CC BY/i, /creative commons/i,
   /\bbeats?\b/i, /price match/i, /\bbargain/i, /lowest prices?\s+(overall|guaranteed|anywhere)/i];
 
+// The one place the page may say "CC BY-SA 3.0" and "licensed": the product-photo credits block (Open Food Facts photos are shared under that licence, which asks for the credit and for
+// the same terms on our resized copies). It is checked against every banned word except those three, and nothing else on the page may use them.
+const CREDITS_RE = /<section id="bk-photo-credits"[\s\S]*?<\/section>\s*/;
+const CREDITS_ALLOWED = [/\blicensed\b/i, /CC BY/i, /creative commons/i];
+const withoutCredits = s => String(s).replace(CREDITS_RE, " ");
 // The shops shown: the list's shops less any named in removedShops (one line in the list file takes a shop off the page).
 const SHOP_NAMES = { aldi: "Aldi", asda: "Asda", sainsburys: "Sainsbury's", tesco: "Tesco" };
 const WORD = ["no", "one", "two", "three", "four"];
@@ -133,6 +138,10 @@ ${noscriptList(list)}</div></noscript>
 <p>${names} are listed in alphabetical order; the order is not a ranking. <a href="#how-this-works">How this works</a> explains how we compare and shows every product and size. ${out} ${many ? "are" : "is"} not in this comparison.</p>
 <p>Your trolley is a list: nothing is ordered here. Where a shop lists an offer for an item we say &ldquo;On offer&rdquo;. The price shown is for one item; multibuy and card terms are not applied.${schemes.length ? ` Where a shop shows both an offer and a member price, we can&rsquo;t tell whether the offer needs a loyalty card, so the item says ${[has("tesco") ? "&lsquo;may need Clubcard&rsquo;" : "", has("sainsburys") ? "&lsquo;may need Nectar&rsquo;" : ""].filter(Boolean).join(" or ")}.` : ""}${schemes.length ? ` A member price (${schemes.join(" or ")}) is labelled as a member price.` : ""}</p>
 <p id="bk-about-disclaimer" class="meta"></p>
+<section id="bk-photo-credits" hidden>
+<h3>Product photos</h3>
+<p class="meta">Product photos: Open Food Facts contributors, shared under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Each photo links to its page on <a href="https://world.openfoodfacts.org/" rel="noopener">Open Food Facts</a>. We resize the photos and host the small copies ourselves; our resized copies are shared under the same licence, CC BY-SA 3.0. A photo shows one product of the kind listed and is only there to help you recognise the item. Prices and matches are our own.</p>
+</section>
 
 <h2 id="how-this-works">How this works</h2>
 <p><strong>What this is.</strong> A like-for-like check of ${n} everyday items that we chose, ${H(cov.where(sh))}. It is not a survey of every product and it does not show which shop is lowest overall.</p>
@@ -156,7 +165,9 @@ function build(root) {
   const list = JSON.parse(fs.readFileSync(path.join(root, LIST), "utf8"));
   if (list.schema !== 1 || !Array.isArray(list.items) || !list.items.length) throw new Error(`${LIST}: not the expected shape`);
   const html = body(list);
-  const text = html.replace(/<[^>]*>/g, " ");                     // what a visitor reads, not attribute names such as aria-live
+  const credits = (CREDITS_RE.exec(html) || [""])[0], text = withoutCredits(html).replace(/<[^>]*>/g, " ");                     // what a visitor reads, not attribute names such as aria-live
+  if (!credits) throw new Error("the product-photo credits block is missing");
+  for (const re of BANNED) if (!CREDITS_ALLOWED.some(a => a.source === re.source)) { const m = re.exec(credits.replace(/<[^>]*>/g, " ")); if (m) throw new Error(`the photo credits contain a banned word ${re}`); }
   for (const re of BANNED) { const m = re.exec(text); if (m) throw new Error(`the page text contains a banned word ${re}, near: ${text.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\n/g, " ")}`); }
   const raw = fs.readFileSync(path.join(root, TEMPLATE), "utf8").replace(/\r\n/g, "\n");
   const [head0, rest] = raw.split("<main id=\"main\" tabindex=\"-1\">\n");
@@ -207,7 +218,7 @@ function write(root, files) {
   } finally { for (const [, t] of tmp) { try { if (fs.existsSync(t)) fs.unlinkSync(t); } catch { /* shows in git status */ } } }
 }
 
-module.exports = { build, check, write, shopsOf, BANNED, OUT, LIST };
+module.exports = { build, check, write, shopsOf, BANNED, withoutCredits, CREDITS_ALLOWED, OUT, LIST };
 
 if (require.main === module) {
   const args = process.argv.slice(2);

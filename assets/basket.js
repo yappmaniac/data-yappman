@@ -487,6 +487,22 @@
     if (!ok) return null;
     var i = document.createElement('img'); i.src = '/assets/icons/basket/' + id + '.svg'; i.width = 24; i.height = 24; i.alt = ''; i.setAttribute('aria-hidden', 'true'); i.className = 'bk-ico'; return i;
   }
+  // Product photos (Open Food Facts contributors, CC BY-SA 3.0): small thumbnails we host ourselves under /assets/basket-photos/, listed in /data/basket-photos.json.
+  // Nothing is requested from Open Food Facts by the page. An item without a thumbnail shows its aisle icon instead; both sit in one fixed 56 px box, so nothing moves.
+  var PHOTO_BOX = 56;
+  function photoOf(it) {
+    var m = data.photos, e = m && m.items && m.items[it.id];
+    if (!e || typeof e.file !== 'string' || !/^[a-z0-9][a-z0-9.-]*\.webp$/.test(e.file) || !/^\d{8,14}$/.test(String(e.barcode)) || e.product_url !== 'https://world.openfoodfacts.org/product/' + e.barcode) return null;
+    return e;
+  }
+  function thumbNode(it) {
+    var box = el('div', null, 'bk-thumb'), e = photoOf(it);
+    if (e) {
+      var i = document.createElement('img'); i.src = '/assets/basket-photos/' + e.file; i.width = PHOTO_BOX; i.height = PHOTO_BOX; i.alt = it.name; i.loading = 'lazy'; i.decoding = 'async'; i.className = 'bk-photo'; box.appendChild(i);
+      var a = el('a', 'Photo: Open Food Facts', 'bk-credit'); a.href = e.product_url; a.rel = 'noopener noreferrer nofollow'; a.target = '_blank'; a.setAttribute('aria-label', 'Photo of ' + it.name + ': Open Food Facts contributors. Opens the Open Food Facts product page.'); box.appendChild(a);
+    } else { var ic = icon(it.s || it.g); if (ic) { ic.className = 'bk-ico bk-fallback'; box.appendChild(ic); } }
+    return box;
+  }
   var withIcon = function (node, id) { var i = icon(id); if (i) node.insertBefore(i, node.firstChild); return node; };
   var subName = function (it) { var g = groupOf(it.g), x = (g.subs || []).filter(function (y) { return y.id === it.s; })[0]; return x ? x.name : ''; };
   var groupName = function (id) { var g = data.list.groups.filter(function (x) { return x.id === id; })[0]; return g ? g.name : ''; };
@@ -680,7 +696,7 @@
     if (extra) main.appendChild(el('div', extra, 'meta'));
     if (shopMode()) { main.appendChild(leadNode(it, v)); main.appendChild(productDetails(it, v, true)); }
     else { main.appendChild(priceList(v.cells, v.low, it, 1)); main.appendChild(productDetails(it, v)); }
-    li.appendChild(main); li.appendChild(stepper(it, 'r'));
+    li.appendChild(thumbNode(it)); li.appendChild(main); li.appendChild(stepper(it, 'r'));
     return li;
   }
 
@@ -1013,8 +1029,9 @@
 
   function renderAll() { renderViews(); renderHeader(); renderChoose(); renderShopBar(); renderSteps(); renderShop(); renderTrolley(); renderBar(); renderCompare(); renderHandoff(); }
 
-  function start(list, prices) {
-    data = { list: list, prices: prices };
+  function start(list, prices, photos) {
+    data = { list: list, prices: prices, photos: photos && photos.items ? photos : null };
+    if ($('bk-photo-credits')) $('bk-photo-credits').hidden = !(data.photos && Object.keys(data.photos.items).length);
     B.setRemoved(list.removedShops);                       // a shop taken out in the list file is not shown anywhere on the page
     if (S.length < 2) { fail(); return; }
     index = B.buildIndex(list);
@@ -1038,5 +1055,5 @@
   function fail() { $('bk-status').textContent = 'The prices could not be loaded just now. Please try again later.'; }
   var get = function (u) { return fetch(u, { credentials: 'omit', cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }); };
   $('bk-status').textContent = 'Loading prices…';      // set here, not in the page, so a visitor without JavaScript never sees a loading message
-  Promise.all([get('/data/basket-pilot-list.json'), get('/data/basket-pilot.json')]).then(function (a) { start(a[0], a[1]); }).catch(fail);
+  Promise.all([get('/data/basket-pilot-list.json'), get('/data/basket-pilot.json'), get('/data/basket-photos.json').catch(function () { return null; })]).then(function (a) { start(a[0], a[1], a[2]); }).catch(fail);
 }).call(typeof window !== 'undefined' ? window : this);

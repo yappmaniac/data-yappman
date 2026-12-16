@@ -182,7 +182,7 @@ test("the new page text and script strings contain no banned word and no promise
   const js = read("assets/basket.js").replace(/\/\*[\s\S]*?\*\//g, "");
   const strings = [...js.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)].map(m => m[1] || m[2] || "").filter(t => /\s/.test(t.trim()) && t.length > 8).join("\n");
   for (const re of pageBuilder.BANNED) assert.doesNotMatch(strings, re, `script strings contain ${re}`);
-  const body = /<main[^>]*>([\s\S]*)<\/main>/.exec(read("basket/index.html"))[1].replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]*>/g, " ");
+  const body = pageBuilder.withoutCredits(/<main[^>]*>([\s\S]*)<\/main>/.exec(read("basket/index.html"))[1]).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]*>/g, " ");
   for (const re of pageBuilder.BANNED) assert.doesNotMatch(body, re, `page contains ${re}`);
   assert.doesNotMatch(strings, /guaranteed|cheapest|best price|lowest price (overall|anywhere)/i);
 });

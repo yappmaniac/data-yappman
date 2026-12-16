@@ -167,7 +167,7 @@ test("the Prices text says what the price is, that a price cut is included, that
 });
 
 test("the page text, script and styles contain none of the banned words", () => {
-  const html = pageBuilder.build(site()).get(pageBuilder.OUT).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<footer[\s\S]*<\/footer>/, " ").replace(/<[^>]*>/g, " ");
+  const html = pageBuilder.withoutCredits(pageBuilder.build(site()).get(pageBuilder.OUT)).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<footer[\s\S]*<\/footer>/, " ").replace(/<[^>]*>/g, " ");
   const jsSrc = fs.readFileSync(path.join(ROOT, "assets/basket.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const js = [...jsSrc.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)].map(m => m[1] || m[2] || "").filter(t => /\s/.test(t.trim()) && t.length > 8).join("\n");   // the sentences a visitor can read
   const css = fs.readFileSync(path.join(ROOT, "assets/basket.css"), "utf8");
@@ -300,7 +300,7 @@ test("the copied list has the date, the basis, the notice and the totals, groupe
   assert.match(t, /Tesco Clubcard Prices where shown/); assert.match(t, /Aldi: £/);
 });
 
-test("the script sends nothing: no cookie, no beacon, no network beyond the two same-site files, one storage key, no new scripts", () => {
+test("the script sends nothing: no cookie, no beacon, no network beyond the same-site files, one storage key, no new scripts", () => {
   const src = fs.readFileSync(path.join(ROOT, "assets/basket.js"), "utf8");
   assert.doesNotMatch(src, /document\.cookie|sendBeacon|XMLHttpRequest|WebSocket|createElement\(['"]script|innerHTML|insertAdjacentHTML|eval\(|new Function|gtag|analytics/i);
   // Umami: the one deliberate exception (15 Dec 2026): a fixed list of page-level button events, sent only through Basket.track (name and page path, nothing else).
@@ -308,7 +308,7 @@ test("the script sends nothing: no cookie, no beacon, no network beyond the two 
   assert.strictEqual((code.match(/umami/gi) || []).length, (code.match(/win\.umami/g) || []).length, "umami appears only as win.umami inside track");
   assert.strictEqual((code.match(/\.umami\.track\(/g) || []).length, 1);
   assert.match(code, /win\.umami\.track\(name, \{ path: path \}\)/);
-  assert.deepStrictEqual([...src.matchAll(/get\('(\/[^']+)'\)/g)].map(m => m[1]).sort(), ["/data/basket-pilot-list.json", "/data/basket-pilot.json"]);
+  assert.deepStrictEqual([...src.matchAll(/get\('(\/[^']+)'\)/g)].map(m => m[1]).sort(), ["/data/basket-photos.json", "/data/basket-pilot-list.json", "/data/basket-pilot.json"]);   // three same-site files; the photo manifest is optional (the page falls back to the aisle icons)
   assert.strictEqual((src.match(/fetch\(/g) || []).length, 1);
   assert.deepStrictEqual([...new Set([...src.matchAll(/localStorage\.\w+\(([A-Za-z']+)/g)].map(m => m[1]))], ["KEY"]);
   assert.match(src, /KEY = 'yd-basket-v1'/);

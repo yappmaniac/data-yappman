@@ -142,7 +142,7 @@ test("the shelves: a front-page shelf for the chosen shop (six shown, the rest o
   const js = read("assets/basket.js"), css = read("assets/basket.css");
   assert.match(js, /SHELF = 6/); assert.match(js, /'On offer at ' \+ N\[shop\]/); assert.match(js, /title = 'On offer today'/);
   assert.match(js, /'Any shop \(' \+ counts\.any \+ '\)'/); assert.match(js, /B\.offerCounts\(data\.list, p\)/);
-  assert.doesNotMatch(js, /el\('img'|<img|imageUrl/); assert.strictEqual((js.match(/createElement\('img'\)/g) || []).length, 1);   // the only image is the decorative aisle icon in icon(); no product image assert.doesNotMatch(css, /url\(|background-image/);
+  assert.doesNotMatch(js, /el\('img'|<img|imageUrl/); assert.strictEqual((js.match(/createElement\('img'\)/g) || []).length, 2);   // the aisle icon in icon() and the self-hosted thumbnail in thumbNode(); never a hotlinked or retailer image assert.doesNotMatch(css, /url\(|background-image/);
   assert.match(js, /B\.lastWeekItems\(data\.list, p, shop, B\.FLAGS, Date\.now\(\)\)/);
   assert.match(js, /'Show all ' \+ items\.length \+ ' on offer'/);
   assert.doesNotMatch(js, /if \(S\.indexOf\(opts\.shop\) >= 0\) return opts\.shop;/, "the hand-off list does not start with a shop"); assert.match(js, /function defaultHand\(r\) \{\r?\n    if \(ui\.hand && S\.indexOf\(ui\.hand\) >= 0\) return ui\.hand;\r?\n    return null;/, "no shop is preselected in the hand-off");
