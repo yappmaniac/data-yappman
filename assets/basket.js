@@ -172,6 +172,38 @@
     return { kind: 'ok', shop: mine, lines: lines, yourTotal: yourTotal, yourPriced: yours.length, of: lines.length, others: others, head: head, mix: mix, anyStale: anyStale };
   }
 
+  // ---- Stage 5: the split-basket planner. A split of the list across at most SPLIT.maxShops shops is suggested only when it comes to at least
+  // SPLIT.minPercent percent AND at least SPLIT.minSaving pence less than the best single shop that prices every item of the plan. Prices are shelf prices
+  // as read; delivery, minimum spend and store choice are not in the data. A stale shop is never used. Items no shop prices are left out of both sides. ----
+  var SPLIT = { minPercent: 5, minSaving: 100, maxShops: 2 };
+  function splitPlan(list, prices, picks, opts, nowMs) {
+    var rd = shortDate(prices.readTo), usable = SHOPS.filter(function (s) { return !shopStale(prices, s, nowMs); });
+    var rows = lines(list, prices, picks, opts, nowMs).map(function (l) {
+      var p = {}; usable.forEach(function (s) { var ci = cellInfo(l.item, s, prices, opts, rd); if (ci.state === 'priced' && ci.counts) p[s] = ci.price; }); return { item: l.item, qty: l.qty, p: p };
+    });
+    var plan = rows.filter(function (x) { return Object.keys(x.p).length > 0; }), left = rows.length - plan.length;
+    if (!plan.length) return { kind: 'none', why: 'empty', left: left };
+    var total = function (shop) { return plan.reduce(function (t, x) { return t + x.p[shop] * x.qty; }, 0); };
+    var whole = usable.filter(function (s) { return plan.every(function (x) { return x.p[s] !== undefined; }); });
+    if (!whole.length) return { kind: 'none', why: 'nowhole', left: left };           // no single shop prices every item: there is nothing fair to compare a split with
+    var base = whole.reduce(function (b, s) { var t = total(s); return !b || t < b.total ? { shop: s, total: t } : b; }, null), best = null;
+    for (var i = 0; i < usable.length; i++) for (var j = i + 1; j < usable.length && SPLIT.maxShops >= 2; j++) {
+      var a = usable[i], b = usable[j];
+      if (!plan.every(function (x) { return x.p[a] !== undefined || x.p[b] !== undefined; })) continue;
+      var sides = {}, sum = 0; sides[a] = []; sides[b] = [];
+      plan.forEach(function (x) {
+        var pick = x.p[a] === undefined ? b : x.p[b] === undefined ? a : x.p[a] < x.p[b] ? a : x.p[b] < x.p[a] ? b : (a === base.shop ? a : b === base.shop ? b : a);
+        sides[pick].push(x); sum += x.p[pick] * x.qty;
+      });
+      if (!sides[a].length || !sides[b].length) continue;                              // all at one shop is not a split
+      if (!best || sum < best.total) best = { shops: [a, b], total: sum, sides: sides };
+    }
+    if (!best) return { kind: 'none', why: 'nopair', left: left, base: base };
+    var saving = base.total - best.total;
+    if (saving * 100 < SPLIT.minPercent * base.total || saving < SPLIT.minSaving) return { kind: 'none', why: 'small', left: left, base: base, saving: Math.max(saving, 0) };
+    return { kind: 'split', shops: best.shops, total: best.total, base: base, saving: saving, percent: Math.round(saving * 1000 / base.total) / 10, sides: best.sides, left: left, items: plan.length };
+  }
+
   // How many items are priced at 4, 3, 2 or 1 shops today (default basis: cells that count).
   function coverage(list, prices) {
     var out = { 4: 0, 3: 0, 2: 0, 1: 0 }, rd = shortDate(prices.readTo);
@@ -247,8 +279,8 @@
   }
   // The trolley as lines, by aisle then item number: quantity and each shop's cell.
   function lines(list, prices, picks, opts, nowMs) {
-    var order = {}; list.groups.forEach(function (g, i) { order[g.id] = i; });
-    return indexPicks(list, picks).sort(function (a, b) { return (order[a.item.g] - order[b.item.g]) || a.item.n - b.item.n; })
+    var order = {}, sub = {}; list.groups.forEach(function (g, i) { order[g.id] = i; (g.subs || []).forEach(function (x, j) { sub[g.id + '/' + x.id] = j; }); });
+    return indexPicks(list, picks).sort(function (a, b) { return (order[a.item.g] - order[b.item.g]) || ((sub[a.item.g + '/' + a.item.s] || 0) - (sub[b.item.g + '/' + b.item.s] || 0)) || a.item.n - b.item.n; })
       .map(function (x) { var v = itemView(x.item, prices, opts, nowMs); return { item: x.item, qty: x.qty, cells: v.cells, priced: v.priced, low: v.low, only: v.only }; });
   }
   // ---- Stage 3.1: shop first. "all" = Compare all four. Nothing is chosen until the visitor chooses. ----
@@ -303,13 +335,33 @@
     var got = rows.filter(function (r) { return r.counted; });
     return { shop: shop, rows: rows, total: got.reduce(function (t, r) { return t + r.lineTotal; }, 0), priced: got.length, of: rows.length, complete: rows.length > 0 && got.length === rows.length };
   }
+  function subLabel(list, item) { var g = list.groups.filter(function (x) { return x.id === item.g; })[0], x = g && (g.subs || []).filter(function (y) { return y.id === item.s; })[0]; return x ? x.name : ''; }
+  // The split as plain text: one section per shop in aisle order, each item with a tick box, its product at that shop and its price.
+  function toSplitText(list, prices, picks, opts, plan) {
+    var G = {}; list.groups.forEach(function (g) { G[g.id] = g.name; });
+    var out = ['Split shopping list, from Basket check, ' + dateText(prices.readTo), notice(prices, opts), ''];
+    plan.shops.forEach(function (s) {
+      var rows = plan.sides[s], sub = rows.reduce(function (t, x) { return t + x.p[s] * x.qty; }, 0), last = null;
+      out.push(NAME[s].toUpperCase() + ': ' + itemsWord(rows.length) + ', ' + fmt(sub));
+      rows.forEach(function (x) {
+        if (x.item.g !== last) { out.push('  ' + G[x.item.g]); last = x.item.g; }
+        var pin = x.item.cells[s], href = pin ? shopUrl(s, pin.url) : '';
+        out.push('    [ ] ' + x.qty + ' x ' + x.item.name + ': ' + (pin ? pin.name + (pin.pack ? ', ' + pin.pack : '') + ', ' : '') + fmt(x.p[s]) + ' each');
+        if (href) out.push('        ' + href);
+      });
+      out.push('');
+    });
+    out.push('Together ' + fmt(plan.total) + ', ' + fmt(plan.saving) + ' less than ' + NAME[plan.base.shop] + ' for all ' + itemsWord(plan.items) + ' (' + fmt(plan.base.total) + '). Delivery, minimum spend and store choice are not included.');
+    return out.join('\n') + '\n';
+  }
   // Plain text of the list for one shop, to paste or print. It carries the date, the basis and the notice, the product at that shop for each line and its address.
   function toShopText(list, prices, picks, opts, shop) {
     var h = handoff(list, prices, picks, opts, shop), G = {}; list.groups.forEach(function (g) { G[g.id] = g.name; });
-    var out = ['Shopping list for ' + NAME[shop] + ', from Basket check, ' + dateText(prices.readTo), notice(prices, opts), ''], last = null;
+    var out = ['Shopping list for ' + NAME[shop] + ', from Basket check, ' + dateText(prices.readTo), notice(prices, opts), ''], last = null, lastSub = null;
     h.rows.forEach(function (r) {
-      if (r.item.g !== last) { out.push(G[r.item.g].toUpperCase()); last = r.item.g; }
-      out.push('  ' + r.qty + ' x ' + r.item.name);
+      if (r.item.g !== last) { out.push(G[r.item.g].toUpperCase()); last = r.item.g; lastSub = null; }
+      var sn = subLabel(list, r.item); if (sn && sn !== lastSub) { out.push('  ' + sn); lastSub = sn; }
+      out.push('  [ ] ' + r.qty + ' x ' + r.item.name);
       if (r.counted) out.push('     ' + r.pin.name + (r.pin.pack ? ', ' + r.pin.pack : '') + ': ' + fmt(r.ci.price) + ' each');
       else out.push('     ' + (r.pin ? r.pin.name + ': ' : '') + (r.ci.state === 'priced' ? 'not counted in the total (' + r.ci.note.join(' ') + ')' : r.ci.text));
       if (r.href) out.push('     ' + r.href);
@@ -397,7 +449,7 @@
   }
 
   return { offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, quietTotals: quietTotals,
-    itemsWord: itemsWord, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
+    itemsWord: itemsWord, SPLIT: SPLIT, splitPlan: splitPlan, toSplitText: toSplitText, subLabel: subLabel, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
 
@@ -838,6 +890,34 @@
     if (c.mix) box.appendChild(el('p', (c.mix.shops.length > 1 ? 'If you split your shop across ' + c.mix.shops.length + ' shops (each item where its price is lowest): ' + B.fmt(c.mix.total) + (c.mix.diff > 0 ? ', ' + B.fmt(c.mix.diff) + ' less than ' + mine + ' on the same items' : ', no lower than ' + mine) + '. This is not the headline: it means more than one trip or order.' : 'Each of these items has its lowest price at ' + N[c.mix.shops[0]] + ': ' + B.fmt(c.mix.total) + (c.mix.diff > 0 ? ', ' + B.fmt(c.mix.diff) + ' less than ' + mine + ' on the same items' : '') + '.'), 'meta'));
   }
 
+  // Stage 5: the split of the list across two shops, shown only when the planner finds one that clears both thresholds (the numbers live in B.SPLIT).
+  function renderSplit(box) {
+    if (B.units(picks) < 2) return;
+    var plan = B.splitPlan(data.list, data.prices, picks, opts, Date.now()), T = B.SPLIT;
+    if (plan.kind === 'none' && plan.why === 'empty') return;
+    box.appendChild(el('h3', 'Split between two shops'));
+    if (plan.kind === 'none') {
+      box.appendChild(el('p', plan.why === 'nowhole' ? 'No single shop prices every item on your list, so there is nothing fair to compare a split with.'
+        : plan.why === 'nopair' ? 'No pair of shops prices every item on your list.'
+        : 'No split of your list across two shops comes to at least ' + T.minPercent + '% and ' + B.fmt(T.minSaving) + ' less than the single shop that prices them all for the lowest total today (' + N[plan.base.shop] + ', ' + B.fmt(plan.base.total) + ').', 'meta'));
+      return;
+    }
+    var a = plan.shops[0], b = plan.shops[1];
+    box.appendChild(el('p', 'Buy ' + B.itemsWord(plan.sides[a].length) + ' at ' + N[a] + ' and ' + B.itemsWord(plan.sides[b].length) + ' at ' + N[b] + ': ' + B.fmt(plan.total) + '. That is ' + B.fmt(plan.saving) + ' (' + plan.percent + '%) less than buying all ' + B.itemsWord(plan.items) + ' at ' + N[plan.base.shop] + ' (' + B.fmt(plan.base.total) + ').', 'bk-mark'));
+    box.appendChild(el('p', 'Shelf prices as read. Delivery, minimum spend and store choice are not included, and a split means two trips or two orders.' + (plan.left ? ' ' + B.itemsWord(plan.left) + ' no shop prices ' + (plan.left === 1 ? 'is' : 'are') + ' left out.' : ''), 'meta'));
+    plan.shops.forEach(function (s) {
+      var sub = plan.sides[s].reduce(function (t, x) { return t + x.p[s] * x.qty; }, 0);
+      box.appendChild(el('h4', N[s] + ': ' + B.itemsWord(plan.sides[s].length) + ', ' + B.fmt(sub)));
+      var ul = el('ul', null, 'bk-cmp');
+      plan.sides[s].forEach(function (x) { ul.appendChild(el('li', x.qty + ' x ' + x.item.name + ': ' + B.fmt(x.p[s]) + ' each')); });
+      box.appendChild(ul);
+    });
+    var t = el('div', null, 'bk-actions'), msg = el('p', '', 'meta'); msg.setAttribute('role', 'status');
+    var text = B.toSplitText(data.list, data.prices, picks, opts, plan);
+    t.appendChild(btn('Copy split list', 'btn-outline', function () { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { msg.textContent = 'Copied.'; }, function () { msg.textContent = 'Could not copy: use Print split list instead.'; }); }));
+    t.appendChild(btn('Print split list', 'btn-outline', function () { $('bk-printsheet').textContent = text; window.print(); }));
+    box.appendChild(t); box.appendChild(msg);
+  }
   function renderCompare() {
     var box = clear($('bk-compare'));
     if (ui.view !== 'compare') return;
@@ -855,6 +935,7 @@
     var o = el('div', null, 'bk-opts'); renderOptions(o); box.appendChild(o);
     box.appendChild(el('h3', 'Against your usual shop'));
     renderUsual(box, date, basis);
+    renderSplit(box);
     box.appendChild(el('h3', 'Item by item'));
     var ul = el('ul', null, 'bk-cmp');
     B.lines(data.list, data.prices, picks, opts, Date.now()).forEach(function (l) {
