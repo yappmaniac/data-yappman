@@ -175,7 +175,7 @@ test("the page text, script and styles contain none of the banned words", () => 
   assert.doesNotMatch(css, /@import|url\(/);
   // the 17 Nov phrasing must not return in the script strings either, and "cheaper" appears only in the named headline
   assert.doesNotMatch(js, /the shop shows|from each shop's website|each shop's website|shows everyone/i);
-  assert.doesNotMatch(js.replace(/Cheaper elsewhere:|cheaper-elsewhere line/g, ""), /cheaper/i);
+  assert.doesNotMatch(js.replace(/Cheaper elsewhere:|cheaper-elsewhere line|Cheaper than last week at /g, ""), /cheaper/i);
 });
 
 test("the builder refuses text with a banned word, and --check finds a stale page", () => {

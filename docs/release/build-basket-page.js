@@ -80,12 +80,18 @@ function body(list) {
 <noscript><div class="box notice"><p><strong>This checker needs JavaScript</strong> to show prices and totals. Nothing is sent anywhere and no cookies are set. The daily prices are not part of this page; the items we compare are listed here, and ${H(join(sh.names))} show their own prices on their own websites.</p>
 ${noscriptList(list)}</div></noscript>
 <p id="bk-head"></p>
-<p class="meta" id="bk-fresh"></p>
 <div class="box notice" id="bk-stale" hidden></div>
-<p>${names} are listed in alphabetical order; the order is not a ranking. <a href="#how-this-works">How this works</a> explains how we compare and shows every product and size. ${out} ${many ? "are" : "is"} not in this comparison.</p>
 <p class="meta" id="bk-share-note" hidden></p>
 
 <div id="bk-app" data-view="shop" hidden>
+<section id="bk-v-choose" aria-labelledby="bk-h-choose" hidden>
+<h2 id="bk-h-choose" tabindex="-1">Where do you shop?</h2>
+<ul id="bk-choices" class="bk-choices"></ul>
+<p class="meta" id="bk-choose-note"></p>
+<p class="meta">${names} are listed in alphabetical order; the order is not a ranking.</p>
+<div id="bk-choose-remember"></div>
+</section>
+<div id="bk-shopbar" class="bk-shopbar" hidden></div>
 <nav aria-label="Shopping steps" id="bk-steps"><ol></ol></nav>
 <div id="bk-shopping" class="bk-shopping">
 <section id="bk-v-shop" aria-labelledby="bk-h-shop">
@@ -95,6 +101,7 @@ ${noscriptList(list)}</div></noscript>
 <div class="bk-searchrow"><input id="bk-search" type="search" autocomplete="off"> <button type="submit" class="btn btn-primary">Search</button></div>
 </form>
 <p id="bk-results-status" class="bk-sr" role="status"></p>
+<div id="bk-front"></div>
 <div id="bk-aisles"></div>
 <div id="bk-list"></div>
 </section>
@@ -102,7 +109,7 @@ ${noscriptList(list)}</div></noscript>
 <h2 id="bk-h-trolley" tabindex="-1">Your trolley</h2>
 <p class="meta">Your trolley is a list: nothing is ordered here.</p>
 <div id="bk-trolley"></div>
-<p><label><input type="checkbox" id="bk-remember"> Remember my list and settings on this device (kept in your browser only; your list is not sent anywhere)</label></p>
+<p id="bk-remember-wrap"><label><input type="checkbox" id="bk-remember"> Remember my list and settings on this device (kept in your browser only; your list is not sent anywhere)</label></p>
 </aside>
 </div>
 <section id="bk-v-compare" aria-labelledby="bk-h-compare" hidden>
@@ -118,6 +125,13 @@ ${noscriptList(list)}</div></noscript>
 </div>
 <pre id="bk-printsheet"></pre>
 </div>
+
+<h2 id="about-these-prices" tabindex="-1">About these prices</h2>
+<p id="bk-about-head"></p>
+<p class="meta" id="bk-fresh"></p>
+<p>${names} are listed in alphabetical order; the order is not a ranking. <a href="#how-this-works">How this works</a> explains how we compare and shows every product and size. ${out} ${many ? "are" : "is"} not in this comparison.</p>
+<p>Your trolley is a list: nothing is ordered here. Where a shop lists an offer for an item we say &ldquo;On offer&rdquo;. The price shown is for one item; multibuy and card terms are not applied.${schemes.length ? ` A member price (${schemes.join(" or ")}) is labelled as a member price.` : ""}</p>
+<p id="bk-about-disclaimer" class="meta"></p>
 
 <h2 id="how-this-works">How this works</h2>
 <p><strong>What this is.</strong> A like-for-like check of ${n} everyday items that we chose, ${H(cov.where(sh))}. It is not a survey of every product and it does not show which shop is lowest overall.</p>

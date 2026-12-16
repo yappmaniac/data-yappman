@@ -237,6 +237,41 @@
     return indexPicks(list, picks).sort(function (a, b) { return (order[a.item.g] - order[b.item.g]) || a.item.n - b.item.n; })
       .map(function (x) { var v = itemView(x.item, prices, opts, nowMs); return { item: x.item, qty: x.qty, cells: v.cells, priced: v.priced, low: v.low, only: v.only }; });
   }
+  // ---- Stage 3.1: shop first. The visitor's chosen shop leads; "all" (Compare all four) is the other choice. Nothing is chosen until the visitor chooses. ----
+  var ALL = 'all';
+  var FLAGS = { lastWeekShelf: false };            // the last-week shelf stays off until the prices file carries last week's price (see the design note); flag off in the shipped build
+  function isChoice(v) { return v === ALL || SHOPS.indexOf(v) >= 0; }
+  // The items for which a shop shows an offer today: the offer flag (f) on that shop's priced cell, in the list's order. The counts come from the data, never from a constant.
+  function offerItems(list, prices, shop) {
+    return list.items.filter(function (it) { var c = (prices.cells[it.n] || {})[shop]; return !!it.cells[shop] && !!c && c.s === undefined && c.f === 1; });
+  }
+  function offerShops(item, prices) { return SHOPS.filter(function (s) { var c = (prices.cells[item.n] || {})[s]; return !!item.cells[s] && !!c && c.s === undefined && c.f === 1; }); }
+  // Items with an offer at any shown shop, in the list's order, and the count per shop.
+  function offerAny(list, prices) { return list.items.filter(function (it) { return offerShops(it, prices).length > 0; }); }
+  function offerCounts(list, prices) { var o = { any: offerAny(list, prices).length }; SHOPS.forEach(function (s) { o[s] = offerItems(list, prices, s).length; }); return o; }
+  // How many of a shop's offer items also show a member price (Clubcard Price, Nectar Price) in the data: the file cannot say whether the offer is only that member price.
+  function offerMemberCount(list, prices, shop) { return offerItems(list, prices, shop).filter(function (it) { return !!(prices.cells[it.n][shop].m); }).length; }
+  // Last week's price shelf: only with the flag on AND a last-week price (l, pence, the shop's regular price about a week earlier) that is higher than today's regular price, for a shop whose prices are fresh and whose last-week date is 5 to 9 days before its read.
+  function lastWeekItems(list, prices, shop, flags, nowMs) {
+    if (!flags || !flags.lastWeekShelf || !prices.lastWeek || !prices.lastWeek[shop] || shopStale(prices, shop, nowMs)) return [];
+    var days = (Date.parse(shopTime(prices, shop)) - Date.parse(prices.lastWeek[shop])) / 86400000;
+    if (!(days >= 5 && days <= 9)) return [];
+    return list.items.filter(function (it) { var c = (prices.cells[it.n] || {})[shop]; return !!it.cells[shop] && !!c && c.s === undefined && c.l > 0 && c.p < c.l; });
+  }
+  // The trolley's quiet comparison: this list at the chosen shop, then each other shop's total on its own terms. No shop is ranked here.
+  function quietTotals(r, mine, nowMs, prices) {
+    var m = r.per[mine], n = r.chosen.length;
+    var head = 'This list: ' + fmt(m.total) + ' at ' + NAME[mine] + (m.complete ? '' : ', for the ' + m.priced + ' of your ' + n + ' items it prices');
+    var others = SHOPS.filter(function (s) { return s !== mine; }).map(function (s) {
+      var p = r.per[s], stale = shopStale(prices, s, nowMs), t;
+      if (!p.priced) t = NAME[s] + ' prices none of these items.';
+      else if (p.complete && m.complete) t = NAME[s] + ' would be ' + fmt(p.total) + '.';
+      else if (p.complete) t = NAME[s] + ': ' + fmt(p.total) + ' for all ' + n + ' items.';
+      else t = NAME[s] + ': ' + fmt(p.total) + ' for those ' + p.priced + ' of ' + n + ' items only.';
+      return { shop: s, text: t + (stale && p.priced ? ' Prices may be out of date.' : '') };
+    });
+    return { head: head, others: others };
+  }
   // What a person has and has not checked, from the list file itself (same facts as the page's "How items were chosen" paragraph).
   function checkedNote(list) {
     var n = list.items.length, k = Number.isInteger(list.checkedItems) && list.checkedItems < n ? list.checkedItems : n;
@@ -346,7 +381,8 @@
     try { win.umami.track(name, { path: path }); return true; } catch (e) { return false; }
   }
 
-  return { track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
+  return { ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, quietTotals: quietTotals,
+    track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
 
@@ -358,7 +394,8 @@
   if (typeof document === 'undefined' || !document.getElementById('bk-root')) return;
   var B = this.Basket || window.Basket, S = B.SHOPS, N = B.NAME;
   var data = null, index = null, picks = {}, opts = { shop: null, schemes: { tesco: false, sainsburys: false }, includeDiff: false }, KEY = 'yd-basket-v1';
-  var ui = { view: 'shop', aisle: null, sub: null, query: '', all: false, details: false, hand: null };
+  var ui = { view: 'shop', aisle: null, sub: null, query: '', all: false, details: false, hand: null, choosing: false, offerAll: false, offerShop: null };
+  var SHELF = 6, CARD = { tesco: 'Clubcard', sainsburys: 'Nectar card' };
   var $ = function (id) { return document.getElementById(id); };
   var ev = function (name) { B.track(window, name, location.pathname); };
   var el = function (tag, text, cls) { var e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -374,16 +411,57 @@
   var groupName = function (id) { var g = data.list.groups.filter(function (x) { return x.id === id; })[0]; return g ? g.name : ''; };
   var LAB = { s: 'Same product', o: 'Comparable own-label', d: 'Comparable own-label, size differs', v: 'Comparable own-label, value range', u: 'Match being checked' };
 
+  // The first screen carries one short line and a link; the full text (what the old first screen said) is in the "About these prices" section further down.
   function renderHeader() {
     var p = data.prices, c = B.coverage(data.list, p), n = data.list.items.length, k = S.length, W = B.WORD, fewer = [];
     for (var j = k - 1; j >= 2; j--) fewer.push(c[j] + ' at ' + W[j]);
-    $('bk-head').textContent = 'Pick items from our list of ' + n + ' and see each shop\'s total. Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. Today ' +
+    var head = clear($('bk-head')), a = el('a', 'About these prices'); a.href = '#about-these-prices';
+    head.appendChild(document.createTextNode('Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. ' + k + ' shops, ' + n + ' items. '));
+    head.appendChild(a);
+    $('bk-about-head').textContent = 'Pick items from our list of ' + n + ' and see each shop\'s total. Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. Today ' +
       c[k] + ' items are priced at ' + B.allWord(k) + ' shops' + (fewer.length ? ', ' + fewer.join(' and ') : '') + (c[1] ? ' (and ' + c[1] + ' at one shop only, which cannot be compared)' : '') + '. This is ' + W[k] + ' shops and ' + n + ' items, not the whole market and not everything a shop sells.';
     var fr = B.freshness(p, Date.now());
-    if ($('bk-fresh')) $('bk-fresh').textContent = p.asOf ? fr.map(function (f) { return f.text; }).join(' ') : 'All shops: prices read ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '.';
+    $('bk-fresh').textContent = p.asOf ? fr.map(function (f) { return f.text; }).join(' ') : 'All shops: prices read ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '.';
+    $('bk-about-disclaimer').textContent = disclaimerText();
     var old = fr.filter(function (f) { return f.stale; });
     if (old.length) { $('bk-stale').hidden = false; $('bk-stale').textContent = 'Prices at ' + B.joinNames(old.map(function (f) { return N[f.shop]; })) + ' were read more than two days ago and may be out of date. The cheaper-elsewhere line, the split-shop line and the lowest-total mark are not shown.'; }
     else $('bk-stale').hidden = true;
+  }
+
+  // ---- shop first: the choice screen, the shop bar (change shop, trolley count), and what the chosen shop is ----
+  var chooseNow = function () { return !B.isChoice(opts.shop) || ui.choosing; };
+  var shopMode = function () { return S.indexOf(opts.shop) >= 0; };
+  function chooseShop(s) {
+    ev('basket-shop-switch'); opts.shop = s; ui.choosing = false; ui.offerAll = false; ui.offerShop = null; save(); renderAll();
+    announce(s === B.ALL ? 'Comparing all ' + B.WORD[S.length] + ' shops.' : 'Shopping at ' + N[s] + '.');
+    var h = $('bk-h-shop'); if (h) h.focus();
+  }
+  function renderChoose() {
+    var ul = clear($('bk-choices')), note = $('bk-choose-note'), u = B.units(picks);
+    S.concat([B.ALL]).forEach(function (s) {
+      var li = el('li'), b = btn(s === B.ALL ? 'Compare all ' + B.WORD[S.length] : N[s], 'btn-outline bk-choice', function () { chooseShop(s); });
+      if (opts.shop === s) b.setAttribute('aria-pressed', 'true');
+      li.appendChild(b); ul.appendChild(li);
+    });
+    note.textContent = u ? 'Your list has ' + plural(u, 'item') + '.' : '';
+    if (B.isChoice(opts.shop) && ui.choosing) { var li2 = el('li'); li2.appendChild(btn('Keep ' + (opts.shop === B.ALL ? 'comparing all ' + B.WORD[S.length] : 'shopping at ' + N[opts.shop]), 'btn-outline', function () { ui.choosing = false; renderAll(); var h = $('bk-h-shop'); if (h) h.focus(); })); ul.appendChild(li2); }
+  }
+  function trolleyText(r) {
+    var n = Object.keys(picks).filter(function (k) { return picks[k] > 0; }).length;
+    if (!n) return 'Trolley: empty';
+    var t = 'Trolley: ' + plural(n, 'item');
+    if (shopMode()) { var p = r.per[opts.shop]; t += ', ' + B.fmt(p.total) + ' at ' + N[opts.shop] + (p.complete ? '' : ' for ' + p.priced + ' of ' + p.of + ' only'); }
+    return t;
+  }
+  function renderShopBar() {
+    var bar = clear($('bk-shopbar')); bar.hidden = chooseNow(); if (bar.hidden) return;
+    var r = B.compute(data.list, data.prices, picks, opts, Date.now()), t = el('p', null, 'bk-shopname');
+    if (shopMode()) { t.appendChild(document.createTextNode('Shopping at ')); t.appendChild(el('strong', N[opts.shop])); } else t.appendChild(el('strong', 'Comparing all ' + B.WORD[S.length] + ' shops'));
+    bar.appendChild(t);
+    var ctl = el('div', null, 'bk-shopctl');
+    ctl.appendChild(btn('Change shop', 'btn-outline', function () { ui.choosing = true; renderAll(); var h = $('bk-h-choose'); if (h) h.focus(); }));
+    var tb = btn(trolleyText(r), 'btn-primary', function () { go('trolley'); }); tb.classList.add('bk-trolleybtn'); ctl.appendChild(tb);
+    bar.appendChild(ctl);
   }
 
   // ---- steps, and the bar under the product rows on small screens ----
@@ -400,9 +478,10 @@
   }
   function renderBar() {
     var bar = clear($('bk-bar')), n = Object.keys(picks).filter(function (k) { return picks[k] > 0; }).length;
-    bar.hidden = !(ui.view === 'shop' && n > 0);
+    bar.hidden = !(ui.view === 'shop' && n > 0 && !chooseNow());
     if (bar.hidden) return;
-    bar.appendChild(el('span', plural(n, 'item') + ' in your trolley.'));
+    var rr = shopMode() ? B.compute(data.list, data.prices, picks, opts, Date.now()).per[opts.shop] : null;
+    bar.appendChild(el('span', plural(n, 'item') + ' in your trolley' + (rr ? ': ' + B.fmt(rr.total) + ' at ' + N[opts.shop] + (rr.complete ? '' : ' for ' + rr.priced + ' of ' + rr.of + ' only') : '') + '.'));
     bar.appendChild(btn('View trolley', 'btn-primary', function () { go('trolley'); }));
   }
   function go(v, noPush) {
@@ -413,9 +492,13 @@
   }
   function renderViews() {
     if (!B.units(picks) && (ui.view === 'compare' || ui.view === 'list')) ui.view = 'shop';
+    var choose = chooseNow();
     $('bk-app').dataset.view = ui.view;
-    $('bk-shopping').hidden = ui.view === 'compare' || ui.view === 'list';
-    $('bk-v-compare').hidden = ui.view !== 'compare'; $('bk-v-list').hidden = ui.view !== 'list';
+    $('bk-v-choose').hidden = !choose; $('bk-steps').hidden = choose;
+    $('bk-shopping').hidden = choose || ui.view === 'compare' || ui.view === 'list';
+    $('bk-v-compare').hidden = choose || ui.view !== 'compare'; $('bk-v-list').hidden = choose || ui.view !== 'list';
+    var wrap = $('bk-remember-wrap'), target = choose ? $('bk-choose-remember') : $('bk-v-trolley');      // the one "Remember" box: on the choice screen first, in the trolley afterwards
+    if (wrap && target && wrap.parentNode !== target) target.appendChild(wrap);
   }
 
   // ---- find items: search, aisles, product rows ----
@@ -425,7 +508,7 @@
     var ul = el('ul', null, 'bk-aislelist');
     B.aisles(data.list).forEach(function (a) {
       var li = el('li'), b = el('button', a.name + ' (' + a.count + ')', 'bk-aisle'); b.type = 'button'; b.setAttribute('aria-pressed', ui.aisle === a.id ? 'true' : 'false');
-      b.addEventListener('click', function () { ev('basket-aisle-opened'); ui.aisle = ui.aisle === a.id ? null : a.id; ui.sub = null; ui.all = false; renderAisles(); renderList(); });
+      b.addEventListener('click', function () { ev('basket-aisle-opened'); ui.aisle = ui.aisle === a.id ? null : a.id; ui.sub = null; ui.all = false; renderShop(); });
       li.appendChild(b); ul.appendChild(li);
     });
     box.appendChild(ul);
@@ -434,7 +517,7 @@
       var n = data.list.items.filter(function (it) { return it.g === g.id; }).length, sl = el('ul', null, 'bk-aislelist bk-sublist');
       var chip = function (id, label, count) {
         var li = el('li'), b = el('button', label + ' (' + count + ')', 'bk-aisle bk-sub'); b.type = 'button'; b.setAttribute('aria-pressed', ui.sub === id ? 'true' : 'false');
-        b.addEventListener('click', function () { ev('basket-aisle-opened'); ui.sub = ui.sub === id ? null : id; renderAisles(); renderList(); });
+        b.addEventListener('click', function () { ev('basket-aisle-opened'); ui.sub = ui.sub === id ? null : id; renderShop(); });
         li.appendChild(b); sl.appendChild(li);
       };
       box.appendChild(el('h3', 'In ' + g.name));
@@ -457,9 +540,10 @@
     return wrap;
   }
 
-  function productDetails(it, v) {
+  function productDetails(it, v, others) {
     var d = el('details', null, 'bk-more'); d.open = ui.details;
-    d.appendChild(el('summary', 'Products and sizes'));
+    d.appendChild(el('summary', others ? 'Other shops, products and sizes' : 'Products and sizes'));
+    if (others) d.appendChild(priceList(v.cells, null, it, 1, S.filter(function (x) { return x !== opts.shop; })));
     S.forEach(function (s) {
       var ci = v.cells[s], pin = it.cells[s], box = el('div', null, 'bk-prod');
       box.appendChild(el('strong', N[s] + ': '));
@@ -474,9 +558,9 @@
     return d;
   }
 
-  function priceList(cells, low, it, qty) {
+  function priceList(cells, low, it, qty, only) {
     var ul = el('ul', null, 'bk-prices');
-    S.forEach(function (s) {
+    (only || S).forEach(function (s) {
       var ci = cells[s], p = el('li'), lowHere = !!low && low.shops.indexOf(s) >= 0;
       p.appendChild(el('span', N[s], 'bk-shop'));
       if (ci.state === 'priced') {
@@ -491,14 +575,76 @@
     return ul;
   }
 
-  function rowNode(it, showAisle) {
+  // The chosen shop's price leads the row: price, unit price, an "On offer" flag where the shop shows one, and a member price labelled as one.
+  function leadNode(it, v) {
+    var s = opts.shop, ci = v.cells[s], c = (data.prices.cells[it.n] || {})[s] || {}, box = el('div', null, 'bk-lead');
+    if (!it.cells[s]) { box.appendChild(el('span', 'No matching product at ' + N[s] + '.', 'meta')); return box; }
+    if (ci.state !== 'priced') { box.appendChild(el('span', N[s] + ': ' + ci.short + '.', 'meta')); return box; }
+    var top = el('div', null, 'bk-leadtop'); top.appendChild(el('strong', B.fmt(ci.price), 'bk-price'));
+    if (c.f === 1) top.appendChild(el('span', 'On offer', 'bk-offer'));
+    box.appendChild(top);
+    var bits = []; if (ci.unit) bits.push(ci.unit);
+    B.cellFlags(ci, it, s, data.prices).forEach(function (f) { if (f !== 'offer listed') bits.push(f); });
+    if (bits.length) box.appendChild(el('div', bits.join('; '), 'meta'));
+    if (ci.memberAvailable) box.appendChild(el('div', 'Member price: ' + B.SCHEME[s] + ' ' + B.fmt(ci.member) + ' with a ' + CARD[s] + '.', 'meta bk-member'));
+    else if (ci.member && ci.price === ci.member) box.appendChild(el('div', 'Member price shown: ' + B.SCHEME[s] + ' ' + B.fmt(ci.member) + '; regular ' + B.fmt(ci.regular) + '.', 'meta bk-member'));
+    return box;
+  }
+
+  function rowNode(it, showAisle, extra) {
     var v = B.itemView(it, data.prices, opts, Date.now()), li = el('li', null, 'bk-row'), main = el('div', null, 'bk-main');
     main.appendChild(el('strong', it.name, 'bk-name'));
     if (showAisle) main.appendChild(el('div', groupName(it.g) + (it.s ? ': ' + subName(it) : ''), 'meta'));
-    if (opts.shop && !it.cells[opts.shop]) main.appendChild(el('div', 'Not in our list at ' + N[opts.shop] + '.', 'meta'));
-    main.appendChild(priceList(v.cells, v.low, it, 1)); main.appendChild(productDetails(it, v));
+    if (extra) main.appendChild(el('div', extra, 'meta'));
+    if (shopMode()) { main.appendChild(leadNode(it, v)); main.appendChild(productDetails(it, v, true)); }
+    else { main.appendChild(priceList(v.cells, v.low, it, 1)); main.appendChild(productDetails(it, v)); }
     li.appendChild(main); li.appendChild(stepper(it, 'r'));
     return li;
+  }
+
+  // ---- the front page: shelves, like a supermarket's home page. "On offer" comes from the shop's own offer flag in today's file; the counts are worked out from the data. ----
+  function shelfRows(box, items, extraFor) { var ul = el('ul', null, 'bk-rows'); items.forEach(function (it) { ul.appendChild(rowNode(it, true, extraFor ? extraFor(it) : null)); }); box.appendChild(ul); }
+  function renderFront() {
+    var box = clear($('bk-front')); if (ui.query || ui.aisle || ui.all) return;
+    var p = data.prices, n = data.list.items.length, any = opts.shop === B.ALL, shop = opts.shop, counts = B.offerCounts(data.list, p);
+    var sec = el('section', null, 'bk-shelf'), items, title;
+    sec.setAttribute('aria-labelledby', 'bk-h-offers');
+    if (any) {
+      var shown = ui.offerShop || 'any'; items = shown === 'any' ? B.offerAny(data.list, p) : B.offerItems(data.list, p, shown);
+      title = 'On offer today';
+    } else { items = B.offerItems(data.list, p, shop); title = 'On offer at ' + N[shop]; }
+    var h = el('h3', title + ' (' + items.length + ')'); h.id = 'bk-h-offers'; sec.appendChild(h);
+    if (any) {
+      var fl = el('ul', null, 'bk-aislelist bk-offerfilter');
+      [['any', 'Any shop (' + counts.any + ')']].concat(S.map(function (s) { return [s, N[s] + ' (' + counts[s] + ')']; })).forEach(function (x) {
+        var li = el('li'), b = el('button', x[1], 'bk-aisle'); b.type = 'button'; b.setAttribute('aria-pressed', (ui.offerShop || 'any') === x[0] ? 'true' : 'false');
+        b.addEventListener('click', function () { ui.offerShop = x[0] === 'any' ? null : x[0]; ui.offerAll = false; renderFront(); var f = document.querySelector('.bk-offerfilter [aria-pressed="true"]'); if (f) f.focus(); });
+        li.appendChild(b); fl.appendChild(li);
+      });
+      sec.appendChild(fl);
+      sec.appendChild(el('p', items.length + ' of our ' + n + ' items show an offer at ' + (ui.offerShop ? N[ui.offerShop] : 'one or more shops') + ' today. The price is for one item; multibuy and card terms are not applied.', 'meta'));
+    } else {
+      var mc = B.offerMemberCount(data.list, p, shop);
+      sec.appendChild(el('p', items.length + ' of our ' + n + ' items show an offer at ' + N[shop] + ' today' + (B.SCHEME[shop] && mc ? '; ' + mc + ' of them also show a member price (' + B.SCHEME[shop] + ')' : '') + '. The price is for one item; multibuy and card terms are not applied.', 'meta'));
+    }
+    if (!items.length) sec.appendChild(el('p', 'No item on our list shows an offer ' + (any && !ui.offerShop ? 'at any shop' : 'at ' + N[any ? ui.offerShop : shop]) + ' today.'));
+    else {
+      var many = items.length > SHELF && !ui.offerAll, show = many ? items.slice(0, SHELF) : items;
+      shelfRows(sec, show, any ? function (it) { var o = B.offerShops(it, p); return 'On offer at ' + B.joinNames(o.map(function (s) { return N[s]; })) + '.'; } : null);
+      if (items.length > SHELF) {
+        var more = btn(many ? 'Show all ' + items.length + ' on offer' + (any ? '' : ' at ' + N[shop]) : 'Show fewer', 'btn-outline', function () { ui.offerAll = !ui.offerAll; renderFront(); var f = document.querySelector('[data-k="offers-more"]'); if (f) f.focus(); });
+        more.dataset.k = 'offers-more'; sec.appendChild(more);
+      }
+    }
+    box.appendChild(sec);
+    // the last-week shelf: off in this build (B.FLAGS.lastWeekShelf) and shown only when the prices file carries last week's price
+    var lw = shopMode() ? B.lastWeekItems(data.list, p, shop, B.FLAGS, Date.now()) : [];
+    if (lw.length) {
+      var s2 = el('section', null, 'bk-shelf'), h2 = el('h3', 'Cheaper than last week at ' + N[shop] + ' (' + lw.length + ')'); s2.appendChild(h2);
+      s2.appendChild(el('p', 'Regular price today compared with the same shop\'s regular price about a week earlier.', 'meta'));
+      shelfRows(s2, lw.slice(0, SHELF), function (it) { var c = p.cells[it.n][shop]; return 'Last week ' + B.fmt(c.l) + '; today ' + B.fmt(c.p) + '.'; });
+      box.appendChild(s2);
+    }
   }
 
   function renderList() {
@@ -511,15 +657,16 @@
     else if (ui.aisle) sections.push({ title: groupName(ui.aisle), items: data.list.items.filter(function (it) { return it.g === ui.aisle; }) });
     else if (ui.all) data.list.groups.forEach(function (g) { var xs = data.list.items.filter(function (it) { return it.g === g.id; }); if (xs.length) sections.push({ title: g.name, items: xs }); });
     else {
-      box.appendChild(el('p', 'Choose an aisle, or search above.'));
-      box.appendChild(btn('Show all ' + data.list.items.length + ' items', 'btn-outline', function () { ui.all = true; renderList(); }));
+      box.appendChild(el('p', 'Choose an aisle, or search above.', 'meta'));
+      box.appendChild(btn('Show all ' + data.list.items.length + ' items', 'btn-outline', function () { ui.all = true; renderShop(); }));
       return;
     }
     if (ui.query && !sections[0].items.length) { box.appendChild(el('p', 'No item matches that search. Try a shorter word, or choose an aisle.')); return; }
+    box.appendChild(btn('Back to the front page', 'btn-outline', function () { ui.query = ''; $('bk-search').value = ''; ui.aisle = null; ui.sub = null; ui.all = false; renderShop(); }));
     var chk = el('label', null, 'bk-detailsbox'), cb = el('input'); cb.type = 'checkbox'; cb.checked = ui.details;
     cb.addEventListener('change', function () { ui.details = cb.checked; renderList(); });
     chk.appendChild(cb); chk.appendChild(document.createTextNode(' Show product names and sizes on every item')); box.appendChild(chk);
-    box.appendChild(el('p', 'lowest: the lowest price among the shops that price that item, on the date shown.', 'meta'));
+    box.appendChild(el('p', shopMode() ? 'On offer: an offer is listed at this shop for the item. The price is for one item; multibuy and card terms are not applied.' : 'lowest: the lowest price among the shops that price that item, on the date shown.', 'meta'));
     sections.forEach(function (sec) {
       if (sec.title) box.appendChild(el(sec.sub ? 'h4' : 'h3', sec.title + ' (' + sec.items.length + ')'));
       var ul = el('ul', null, 'bk-rows'); sec.items.forEach(function (it) { ul.appendChild(rowNode(it, sec.aisle)); }); box.appendChild(ul);
@@ -533,13 +680,13 @@
     if (v && !old) ev('basket-item-added');            // an item going from none to some: counted once per item, not per click
     if (!v && old) ev('basket-item-removed');
     if (v) picks[n] = v; else delete picks[n];
-    save(); renderShop(); renderTrolley(); renderBar(); renderSteps();
+    save(); renderShop(); renderTrolley(); renderShopBar(); renderBar(); renderSteps();
     announce(it.name + (v ? ': ' + v + ' in your trolley.' : ': removed from your trolley.'));
     var k = ctx + n, f = document.querySelector('[data-k="p' + k + '"]') || document.querySelector('[data-k="a' + k + '"]') || document.querySelector('[data-k="m' + k + '"]');
     if (!f && ctx === 't') f = $('bk-h-trolley');
     if (f) f.focus();
   }
-  function renderShop() { renderAisles(); renderList(); }
+  function renderShop() { renderFront(); renderAisles(); renderList(); }
 
   // ---- the trolley: lines, running totals per shop and the rule ----
   function markLine(r, date, basis) {
@@ -563,18 +710,28 @@
     });
     var w = el('div', null, 'table-wrap'); w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Shop totals table'); w.appendChild(tb); return w;
   }
-  function disclaimer() {
-    return el('p', 'These are regular shelf prices as read without signing in and without a loyalty card' + (opts.schemes.tesco || opts.schemes.sainsburys ? ', with the member price where one was shown without signing in and you have ticked that card\'s box' : '') +
-      '. Asda and Aldi prices are read for one fixed store or service area. Prices may differ in store, by postcode, and for delivery or click and collect. Offers and multibuys are not applied. This is not shopping or financial advice. We are not affiliated with, endorsed by or supplied by any of the shops, and we do not have their permission. Corrections or removal: info@yappman.com. ' + B.checkedNote(data.list), 'meta');
+  function disclaimer() { return el('p', disclaimerText(), 'meta'); }
+  function disclaimerText() {
+    return ('These are regular shelf prices as read without signing in and without a loyalty card' + (opts.schemes.tesco || opts.schemes.sainsburys ? ', with the member price where one was shown without signing in and you have ticked that card\'s box' : '') +
+      '. Asda and Aldi prices are read for one fixed store or service area. Prices may differ in store, by postcode, and for delivery or click and collect. Offers and multibuys are not applied. This is not shopping or financial advice. We are not affiliated with, endorsed by or supplied by any of the shops, and we do not have their permission. Corrections or removal: info@yappman.com. ' + B.checkedNote(data.list));
   }
   function renderTrolley() {
     var box = clear($('bk-trolley')), L = B.lines(data.list, data.prices, picks, opts, Date.now());
     if (!L.length) { box.appendChild(el('p', 'Your trolley is empty. Search for an item or choose an aisle to start.')); return; }
     var u = B.units(picks), r = B.compute(data.list, data.prices, picks, opts, Date.now()), date = B.shortDate(data.prices.readTo);
     box.appendChild(el('p', plural(L.length, 'item') + (u !== L.length ? ', ' + u + ' in all' : '') + '.', 'bk-count'));
-    box.appendChild(el('h3', 'Totals so far'));                 // the running totals come first, above the lines, so they are on screen when an item is added
-    box.appendChild(totalsTable(r, false));
-    box.appendChild(markLine(r, date, B.basisText(opts)));
+    if (shopMode()) {           // the chosen shop's total leads; the other shops' totals follow quietly, each on its own terms, with the full table one tap away
+      var q = B.quietTotals(r, opts.shop, Date.now(), data.prices), ul0 = el('ul', null, 'bk-quiet');
+      box.appendChild(el('p', q.head, 'bk-hero'));
+      box.appendChild(el('p', 'Prices read ' + date + '. Basis: ' + B.basisText(opts) + '.' + (B.shopStale(data.prices, opts.shop, Date.now()) ? ' These prices may be out of date.' : ''), 'meta'));
+      q.others.forEach(function (o) { ul0.appendChild(el('li', o.text, 'meta')); });
+      box.appendChild(ul0);
+      var dt = el('details', null, 'bk-more'); dt.appendChild(el('summary', 'Totals by shop')); dt.appendChild(totalsTable(r, false)); dt.appendChild(markLine(r, date, B.basisText(opts))); box.appendChild(dt);
+    } else {
+      box.appendChild(el('h3', 'Totals so far'));                 // the running totals come first, above the lines, so they are on screen when an item is added
+      box.appendChild(totalsTable(r, false));
+      box.appendChild(markLine(r, date, B.basisText(opts)));
+    }
     var row = el('div', null, 'bk-actions');
     row.appendChild(btn('Compare shops', 'btn-primary', function () { go('compare'); }));
     row.appendChild(btn('Keep shopping', 'btn-outline bk-small-only', function () { go('shop'); }));
@@ -584,7 +741,8 @@
     L.forEach(function (l) {
       var li = el('li'), top = el('div', null, 'bk-tline');
       top.appendChild(el('span', l.item.name, 'bk-name')); li.appendChild(top);
-      li.appendChild(el('div', 'Priced at ' + l.priced.length + ' of ' + S.length + ' shops.', 'meta'));
+      if (shopMode()) { var ci = l.cells[opts.shop]; li.appendChild(el('div', ci.state === 'priced' && ci.counts ? B.fmt(ci.price * l.qty) + (l.qty > 1 ? ' (' + l.qty + ' x ' + B.fmt(ci.price) + ')' : '') : ci.state === 'priced' ? 'Not counted at ' + N[opts.shop] + ': ' + ci.note.join(' ') : N[opts.shop] + ': ' + ci.short + '.', 'meta')); }
+      else li.appendChild(el('div', 'Priced at ' + l.priced.length + ' of ' + S.length + ' shops.', 'meta'));
       var ctl = el('div', null, 'bk-tctl'); ctl.appendChild(stepper(l.item, 't'));
       var rm = btn('Remove', 'btn-outline', function () { setQty(l.item.n, 0, 't'); }); rm.setAttribute('aria-label', 'Remove: ' + l.item.name); ctl.appendChild(rm);
       li.appendChild(ctl); ul.appendChild(li);
@@ -678,8 +836,9 @@
   // ---- take your list to a shop: nothing is sent; the visitor copies, prints or opens each product on the shop's own site ----
   function defaultHand(r) {
     if (ui.hand && S.indexOf(ui.hand) >= 0) return ui.hand;
+    if (S.indexOf(opts.shop) >= 0) return opts.shop;                         // the shop the visitor chose leads
     if (!r.stale && r.mark.kind === 'lowest') return r.mark.shops[0];
-    return opts.shop && S.indexOf(opts.shop) >= 0 ? opts.shop : null;      // no shop chosen and no lowest-total mark: nothing is preselected
+    return null;                                                             // Compare all four and no lowest-total mark: nothing is preselected
   }
   function renderHandoff() {
     var box = clear($('bk-handoff'));
@@ -725,7 +884,7 @@
     var back = el('div', null, 'bk-actions'); back.appendChild(btn('Back to compare shops', 'btn-outline', function () { go('compare'); })); box.appendChild(back);
   }
 
-  function renderAll() { renderViews(); renderHeader(); renderSteps(); renderShop(); renderTrolley(); renderBar(); renderCompare(); renderHandoff(); }
+  function renderAll() { renderViews(); renderHeader(); renderChoose(); renderShopBar(); renderSteps(); renderShop(); renderTrolley(); renderBar(); renderCompare(); renderHandoff(); }
 
   function start(list, prices) {
     data = { list: list, prices: prices };
@@ -735,10 +894,10 @@
     load();
     var shared = B.decodeShare(location.hash, list);
     if (shared) { picks = shared.picks; opts = shared.opts; }
-    if (S.indexOf(opts.shop) < 0) opts.shop = null;
+    if (!B.isChoice(opts.shop)) opts.shop = null;
     ['tesco', 'sainsburys'].forEach(function (s) { if (S.indexOf(s) < 0) opts.schemes[s] = false; });   // no member prices for a shop that is not shown
     if (shared) { var n = shared.unknown + shared.retired; if (n) { var w = $('bk-share-note'); w.hidden = false; w.textContent = n + ' item' + (n > 1 ? 's' : '') + ' in this link ' + (n > 1 ? 'are' : 'is') + ' no longer in our list and ' + (n > 1 ? 'were' : 'was') + ' left out.'; } }
-    $('bk-search').addEventListener('input', function () { ui.query = $('bk-search').value.trim(); if (ui.query) { ui.aisle = null; ui.sub = null; ui.all = false; } renderAisles(); renderList(); });
+    $('bk-search').addEventListener('input', function () { ui.query = $('bk-search').value.trim(); if (ui.query) { ui.aisle = null; ui.sub = null; ui.all = false; } renderShop(); });
     $('bk-searchform').addEventListener('submit', function (e) { e.preventDefault(); if ($('bk-search').value.trim()) ev('basket-search-used'); });
     if ($('bk-remember')) $('bk-remember').addEventListener('change', save);
     window.addEventListener('popstate', function (e) { ui.view = (e.state && e.state.bk) || 'shop'; renderAll(); });

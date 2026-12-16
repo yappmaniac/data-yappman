@@ -59,6 +59,24 @@ html { scroll-padding-bottom: 5rem; }
 .bk-set { border: 1px solid var(--line); border-radius: 8px; margin: .5rem 0; padding: .5rem .75rem; }
 .bk-pick { display: block; }
 
+/* shop first (Stage 3.1): the choice screen, the shop bar, the shelves, the chosen shop's price on each row */
+.bk-choices { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .6rem; padding: 0; margin: .75rem 0; max-width: 40rem; }
+.bk-choice { width: 100%; min-height: 56px; margin: 0; font-size: 1.1rem; font-weight: 700; border-color: var(--brand); }
+.bk-choice[aria-pressed=true] { background: var(--brand); color: #fff; }
+.bk-shopbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; margin: .75rem 0; padding: .4rem .75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.bk-shopname { margin: 0; font-size: 1.05rem; }
+.bk-shopctl { display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
+.bk-shopctl .btn { margin: .2rem 0; }
+.bk-shelf { margin: 1rem 0; padding-top: .25rem; }
+.bk-shelf h3 { margin-bottom: .2rem; }
+.bk-lead { margin: .3rem 0; }
+.bk-price { font-size: 1.25rem; }
+.bk-offer { display: inline-block; margin-left: .5rem; padding: 0 .4rem; border: 2px solid var(--brand); border-radius: 4px; font-size: .8rem; font-weight: 700; color: var(--ink); vertical-align: middle; }
+.bk-member { font-style: italic; }
+.bk-hero { font-size: 1.2rem; font-weight: 700; margin: .4rem 0 .1rem; }
+.bk-quiet { list-style: none; padding: 0; margin: .25rem 0 .5rem; }
+.bk-quiet li { margin: .1rem 0; }
+
 /* the bar under the rows, small screens only */
 #bk-bar { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem .75rem; background: var(--card); border-top: 2px solid var(--brand); font-weight: 700; }
 #bk-bar[hidden] { display: none; }

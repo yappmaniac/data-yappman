@@ -1,0 +1,160 @@
+"use strict";
+// Stage 3.1 (shop first) tests: the shop-choice screen, the remembered shop, the offer shelf counts, the chosen shop's trolley total, the quiet totals for the other shops,
+// the last-week shelf (flag off), and the words the page must not use.   node --test docs/release/basket-stage31.test.js
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs");
+const path = require("path");
+const B = require("../../assets/basket.js");
+const pageBuilder = require("./build-basket-page.js");
+const ROOT = path.resolve(__dirname, "../..");
+const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const LIVE = JSON.parse(read("data/basket-pilot-list.json")), PRICES = JSON.parse(read("data/basket-pilot.json"));
+const NOW = Date.parse("2026-12-16T09:00Z");
+B.setRemoved([]);
+
+const cell = (id, name, extra) => Object.assign({ id, name, pack: "1kg", url: `https://www.tesco.com/shop/en-GB/products/${id}`, q: "o", sz: 1000, su: "g", ean: ["5000000000000"] }, extra);
+const LIST = { schema: 1, retired: [], removedShops: [], shops: ["aldi", "asda", "sainsburys", "tesco"], groups: [{ id: "g1", name: "Dairy" }],
+  items: [0, 1, 2, 3].map(n => ({ n, id: "i" + n, g: "g1", name: "Item " + n, kind: "o", cells: { tesco: cell("t" + n, "T" + n), asda: cell("a" + n, "A" + n), aldi: n < 2 ? cell("l" + n, "L" + n) : undefined } })) };
+LIST.items.forEach(it => { if (!it.cells.aldi) delete it.cells.aldi; });
+const P = { schema: 1, readFrom: "2026-12-16T05:45Z", readTo: "2026-12-16T05:45Z", asOf: { aldi: "2026-12-16T05:45Z", asda: "2026-12-16T05:45Z", sainsburys: "2026-12-16T05:45Z", tesco: "2026-12-16T05:45Z" },
+  cells: { 0: { tesco: { p: 100, f: 1, m: 90 }, asda: { p: 110 }, aldi: { p: 95, f: 1 } }, 1: { tesco: { p: 200 }, asda: { p: 190, f: 1 }, aldi: { p: 180 } }, 2: { tesco: { p: 300, f: 1, s: "h" }, asda: { p: 310 } }, 3: { tesco: { p: 50 }, asda: { p: 40, f: 1 } } } };
+const O = x => Object.assign({ schemes: {}, includeDiff: false }, x);
+
+test("offer shelf: counts come from the data (the offer flag on a priced cell), never from a constant; a held cell is not on a shelf", () => {
+  const c = B.offerCounts(LIST, P);
+  assert.deepStrictEqual(B.offerItems(LIST, P, "tesco").map(i => i.n), [0]);                 // item 2 is flagged but held while the match is checked
+  assert.deepStrictEqual(B.offerItems(LIST, P, "asda").map(i => i.n), [1, 3]);
+  assert.deepStrictEqual(B.offerItems(LIST, P, "aldi").map(i => i.n), [0]);
+  assert.deepStrictEqual(B.offerItems(LIST, P, "sainsburys").map(i => i.n), []);
+  assert.deepStrictEqual([c.tesco, c.asda, c.aldi, c.sainsburys, c.any], [1, 2, 1, 0, 3]);
+  assert.deepStrictEqual(B.offerShops(LIST.items[0], P), ["aldi", "tesco"]);
+  assert.strictEqual(B.offerMemberCount(LIST, P, "tesco"), 1);
+  // the real files: recompute independently and compare
+  const want = {};
+  for (const it of LIVE.items) for (const s of B.SHOPS) { const x = (PRICES.cells[it.n] || {})[s]; if (it.cells[s] && x && x.s === undefined && x.f === 1) want[s] = (want[s] || 0) + 1; }
+  const got = B.offerCounts(LIVE, PRICES);
+  for (const s of B.SHOPS) assert.strictEqual(got[s], want[s] || 0, s);
+  assert.ok(got.any >= Math.max(...B.SHOPS.map(s => got[s])) && got.any <= B.SHOPS.reduce((t, s) => t + got[s], 0));
+  assert.ok(got.aldi > 0 && got.aldi < got.tesco, "Aldi's shelf is the small one");
+});
+
+test("the choice: nothing is chosen until the visitor chooses; Compare all four is a choice of its own; an unknown value is not a choice", () => {
+  assert.strictEqual(B.isChoice(null), false); assert.strictEqual(B.isChoice(undefined), false); assert.strictEqual(B.isChoice("morrisons"), false);
+  assert.ok(B.isChoice("tesco")); assert.ok(B.isChoice(B.ALL));
+  const js = read("assets/basket.js"), html = read("basket/index.html");
+  assert.match(js, /opts = \{ shop: null, schemes/);                              // the starting state has no shop
+  assert.match(js, /if \(opts\.shop === s\) b\.setAttribute\('aria-pressed', 'true'\)/);   // only a shop already chosen is marked, and only when the visitor is changing it
+  assert.match(html, /<section id="bk-v-choose" aria-labelledby="bk-h-choose" hidden>\s*<h2 id="bk-h-choose" tabindex="-1">Where do you shop\?<\/h2>/);
+  assert.match(js, /S\.concat\(\[B\.ALL\]\)/); assert.match(js, /'Compare all ' \+ B\.WORD\[S\.length\]/);
+  assert.ok(html.indexOf('id="bk-v-choose"') < html.indexOf('id="bk-searchform"'), "the choice comes before the search");
+  assert.doesNotMatch(html, /type="radio"[^>]*checked|<input[^>]*checked/);
+  // a shared link or an old saved list with no shop shows the choice, and "all" shares as no shop
+  assert.strictEqual(B.decodeShare(B.encodeShare({ 0: 1 }, { shop: B.ALL, schemes: {}, includeDiff: false }), LIVE).opts.shop, null);
+});
+
+test("the remembered shop: kept only through the one existing storage key and only while the box is ticked; nothing new is stored", () => {
+  const js = read("assets/basket.js").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.match(js, /function save\(\) \{ try \{ if \(remember\(\)\) localStorage\.setItem\(KEY, JSON\.stringify\(\{ picks: picks, opts: opts \}\)\); else localStorage\.removeItem\(KEY\); \}/);
+  assert.strictEqual((js.match(/localStorage/g) || []).length, 3); assert.strictEqual((js.match(/KEY = 'yd-basket-v1'/g) || []).length, 1);
+  assert.doesNotMatch(js, /sessionStorage|indexedDB|document\.cookie/);
+  const choose = /function chooseShop\(s\) \{[\s\S]*?\n  \}/.exec(js)[0];
+  assert.match(choose, /opts\.shop = s;[^]*save\(\)/);                             // choosing goes through save(), which stores nothing unless the box is ticked
+  assert.match(js, /\$\('bk-remember'\)\.addEventListener\('change', save\)/);
+  const html = read("basket/index.html");
+  assert.match(html, /<input type="checkbox" id="bk-remember"> Remember my list and settings on this device \(kept in your browser only; your list is not sent anywhere\)/);
+  assert.doesNotMatch(html, /id="bk-remember"[^>]*checked/);
+  // what the privacy page says is stored is still all that is stored: the list and the settings
+  assert.match(read("privacy/index.html"), /Remember my list and settings on this device/);
+});
+
+test("trolley: the chosen shop's total leads, the other shops follow quietly on their own terms, nobody is called cheaper, a partial total says so", () => {
+  const picks = { 0: 1, 1: 2 };
+  let r = B.compute(LIST, P, picks, O(), NOW), q = B.quietTotals(r, "tesco", NOW, P);
+  assert.strictEqual(q.head, "This list: £5.00 at Tesco");
+  assert.deepStrictEqual(q.others.map(o => o.text), ["Aldi would be £4.55.", "Asda would be £4.90.", "Sainsbury's prices none of these items."]);
+  const picks2 = { 0: 1, 1: 1, 2: 1 };                                                // Aldi prices 2 of 3; Tesco's held cell is not counted
+  r = B.compute(LIST, P, picks2, O(), NOW); q = B.quietTotals(r, "asda", NOW, P);
+  assert.strictEqual(q.head, "This list: " + B.fmt(110 + 190 + 310) + " at Asda");
+  assert.ok(q.others.some(o => o.text === "Aldi: " + B.fmt(95 + 180) + " for those 2 of 3 items only."));
+  assert.ok(q.others.some(o => o.text === "Tesco: " + B.fmt(100 + 200) + " for those 2 of 3 items only."));
+  q = B.quietTotals(r, "tesco", NOW, P);
+  assert.match(q.head, /^This list: £3\.00 at Tesco, for the 2 of your 3 items it prices$/);
+  assert.ok(q.others.some(o => o.text === "Asda: " + B.fmt(610) + " for all 3 items."), "a complete shop beside an incomplete one is not 'would be'");
+  for (const o of q.others) assert.doesNotMatch(o.text, /cheap|lowest|less|more|save|best/i);
+  // an old read is flagged
+  r = B.compute(LIST, Object.assign({}, P, { asOf: Object.assign({}, P.asOf, { asda: "2026-12-10T05:45Z" }) }), picks, O(), NOW);
+  assert.match(B.quietTotals(r, "tesco", NOW, Object.assign({}, P, { asOf: Object.assign({}, P.asOf, { asda: "2026-12-10T05:45Z" }) })).others.find(o => o.shop === "asda").text, /Prices may be out of date\.$/);
+  // the page keeps the existing rules (every-item rule, stale withdrawal, partial totals, Totals by shop) in the same file
+  const js = read("assets/basket.js");
+  assert.match(js, /dt\.appendChild\(el\('summary', 'Totals by shop'\)\)/); assert.match(js, /markLine\(r, date, B\.basisText\(opts\)\)/);
+  assert.match(js, /trolleyText\(r\)/); assert.match(js, /' at ' \+ N\[opts\.shop\]/);
+});
+
+test("the last-week shelf is off in this build: the flag is false, and no data means no shelf; with the flag on it needs a last-week price, a fresh read and a date 5 to 9 days back", () => {
+  assert.strictEqual(B.FLAGS.lastWeekShelf, false); assert.match(read("assets/basket.js"), /var FLAGS = \{ lastWeekShelf: false \}/);
+  assert.ok(!Object.values(PRICES.cells).some(o => Object.values(o).some(c => "l" in c)) && !("lastWeek" in PRICES), "the published file carries no last-week field yet");
+  const P2 = JSON.parse(JSON.stringify(P)); P2.lastWeek = { tesco: "2026-12-09T05:45Z", asda: "2026-12-09T05:45Z" };
+  P2.cells[1].tesco.l = 230; P2.cells[0].tesco.l = 100; P2.cells[3].asda.l = 60;   // item 1 lower than last week; item 0 same; item 3 at Asda lower
+  assert.deepStrictEqual(B.lastWeekItems(LIST, P2, "tesco", B.FLAGS, NOW), [], "flag off: nothing, even with data");
+  const on = { lastWeekShelf: true };
+  assert.deepStrictEqual(B.lastWeekItems(LIST, P2, "tesco", on, NOW).map(i => i.n), [1]);
+  assert.deepStrictEqual(B.lastWeekItems(LIST, P2, "asda", on, NOW).map(i => i.n), [3]);
+  assert.deepStrictEqual(B.lastWeekItems(LIST, P, "tesco", on, NOW), [], "no last-week data: no shelf");
+  assert.deepStrictEqual(B.lastWeekItems(LIST, Object.assign({}, P2, { lastWeek: { tesco: "2026-12-12T05:45Z" } }), "tesco", on, NOW), [], "only 4 days back: not a week");
+  assert.deepStrictEqual(B.lastWeekItems(LIST, Object.assign({}, P2, { lastWeek: { tesco: "2026-12-01T05:45Z" } }), "tesco", on, NOW), [], "15 days back: not a week");
+  assert.deepStrictEqual(B.lastWeekItems(LIST, P2, "tesco", on, Date.parse("2026-12-20T09:00Z")), [], "a stale read shows no shelf");
+  assert.deepStrictEqual(B.lastWeekItems(LIST, P2, "aldi", on, NOW), [], "a shop with no last-week date");
+});
+
+test("words: no discount, save, cheapest, bargain, deal or was-price claim anywhere in the page, the script strings or the styles; 'On offer' only from the offer flag; member prices labelled", () => {
+  const html = read("basket/index.html").replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]*>/g, " ");
+  const js = read("assets/basket.js").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  const strings = [...js.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)].map(m => m[1] || m[2] || "").filter(t => /\s/.test(t.trim()) && t.length > 8).join("\n");
+  const BAN = [/discount/i, /\bsav(e|es|ed|ing|ings)\b/i, /cheapest/i, /bargain/i, /\bdeals?\b/i, /\bwas[ -]?price/i, /\bwas £/i, /\breduced\b/i, /\bhalf price\b/i, /\bbest\b/i, /\bcut price/i];
+  for (const re of BAN) { assert.doesNotMatch(html, re, `page ${re}`); assert.doesNotMatch(strings, re, `script ${re}`); }
+  assert.doesNotMatch(read("assets/basket.css"), /discount|bargain/i);
+  // the published file holds no was-price, so nothing may speak of one
+  assert.ok(!JSON.stringify(PRICES).match(/was/i));
+  // the only place the badge is set is the offer flag, and the member line is labelled as a member price
+  assert.match(js, /if \(c\.f === 1\) top\.appendChild\(el\('span', 'On offer', 'bk-offer'\)\)/);
+  assert.match(js, /'Member price: ' \+ B\.SCHEME\[s\]/);
+  assert.strictEqual((js.match(/'On offer'/g) || []).length, 1);
+});
+
+test("the first screen: one short line and a link; every claims-bearing sentence of the old intro and disclaimer is still on the page, in the About section or the trolley", () => {
+  const html = read("basket/index.html"), js = read("assets/basket.js");
+  assert.match(html, /<p id="bk-head"><\/p>/);
+  assert.match(js, /' shops, ' \+ n \+ ' items\. '/); assert.match(js, /a\.href = '#about-these-prices'/);
+  assert.match(html, /<h2 id="about-these-prices" tabindex="-1">About these prices<\/h2>/);
+  const about = html.slice(html.indexOf('id="about-these-prices"'), html.indexOf('id="how-this-works"'));
+  assert.match(about, /id="bk-about-head"/); assert.match(about, /id="bk-fresh"/); assert.match(about, /id="bk-about-disclaimer"/);
+  assert.match(about, /the order is not a ranking/); assert.match(about, /Your trolley is a list: nothing is ordered here\./); assert.match(about, /is not in this comparison/);
+  assert.match(js, /\$\('bk-about-disclaimer'\)\.textContent = disclaimerText\(\)/); assert.match(js, /B\.checkedNote\(data\.list\)/);
+  assert.match(js, /not the whole market and not everything a shop sells/);
+  assert.match(js, /were read more than two days ago and may be out of date/);          // the stale warning stays on the first screen
+  assert.match(html, /Your trolley is a list: nothing is ordered here\./);
+  assert.match(html, /order is not a ranking/);
+  assert.deepStrictEqual(pageBuilder.check(ROOT), []);
+});
+
+test("the shelves: a front-page shelf for the chosen shop (six shown, the rest one button away), a combined shelf with per-shop filters for Compare all four, rows without images", () => {
+  const js = read("assets/basket.js"), css = read("assets/basket.css");
+  assert.match(js, /var SHELF = 6/); assert.match(js, /'On offer at ' \+ N\[shop\]/); assert.match(js, /title = 'On offer today'/);
+  assert.match(js, /'Any shop \(' \+ counts\.any \+ '\)'/); assert.match(js, /B\.offerCounts\(data\.list, p\)/);
+  assert.doesNotMatch(js, /createElement\('img'\)|el\('img'|<img/); assert.doesNotMatch(css, /url\(|background-image/);
+  assert.match(js, /B\.lastWeekItems\(data\.list, p, shop, B\.FLAGS, Date\.now\(\)\)/);
+  assert.match(js, /'Show all ' \+ items\.length \+ ' on offer'/);
+  assert.match(js, /if \(S\.indexOf\(opts\.shop\) >= 0\) return opts\.shop;/, "the hand-off list starts with the shop the visitor chose");
+});
+
+test("accessibility of the new parts: the choice is a labelled section with buttons, the shop bar and trolley button have names, targets are 44px, no horizontal scroll rule is broken, contrast uses the existing pairs", () => {
+  const css = read("assets/basket.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.match(css, /\.bk-choice \{[^}]*min-height: 56px/);
+  assert.doesNotMatch(css, /transition|animation|@keyframes/);
+  const colours = [...css.matchAll(/(?:color|background|border(?:-color)?):[^;]*?(#[0-9a-f]{3,8})\b/gi)].map(m => m[1].toLowerCase());
+  assert.deepStrictEqual(colours.filter(c => c !== "#fff"), [], "no new colours beyond white on the brand green (4.53)");
+  const js = read("assets/basket.js");
+  assert.match(js, /announce\(s === B\.ALL \? 'Comparing all '/); assert.match(js, /var h = \$\('bk-h-shop'\); if \(h\) h\.focus\(\)/);
+  assert.match(js, /sec\.setAttribute\('aria-labelledby', 'bk-h-offers'\)/); assert.match(js, /b\.setAttribute\('aria-pressed', \(ui\.offerShop \|\| 'any'\)/);
+});
