@@ -246,3 +246,11 @@ test("claims review fixes: 'matched to a product at', the no-price-read count is
   assert.match(html, /we can&rsquo;t tell whether the offer needs a loyalty card, so the item says &lsquo;may need Clubcard&rsquo; or &lsquo;may need Nectar&rsquo;\./);
   assert.match(html, /Comparable own-label pack sizes can differ a little between shops; each row shows the pack size\./); assert.doesNotMatch(html, /same stated size/);
 });
+
+test("the home page, the free-data catalogue, the shelf-price index and the supermarket-data guide no longer say the basket items are 'priced at two to four'; every item is matched at two to four shops", () => {
+  for (const f of ["index.html", "free-data/index.html", "shelf-price-index/index.html", "guides/uk-supermarket-price-data/index.html"]) {
+    const h = read(f); assert.doesNotMatch(h, /priced at two to four/, f); assert.match(h, /matched to a product at two to four/, f);
+  }
+  const per = LIVE.items.map(i => Object.keys(i.cells).length);
+  assert.ok(Math.min(...per) >= 2 && Math.max(...per) <= 4, "the wording 'two to four' is true for every item in the list");
+});
