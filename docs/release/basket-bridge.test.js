@@ -62,15 +62,25 @@ test("the bridge refuses when an old item is now pinned to another product (no h
   for (const x of [a, b]) fs.rmSync(x.tmp, { recursive: true, force: true });
 });
 
-test("a single file with history but no ids is refused; one with no history is bridged (the live bridge file has none)", () => {
+test("a single file with no ids, or with no history, is refused: the bridge never guesses (the live file always has both)", () => {
   const { tmp, out } = oldRoot();
   const noIds = Object.assign({}, out); delete noIds.ids;
   fs.writeFileSync(path.join(tmp, pilot.OUT), pilot.dump(noIds));
-  assert.throws(() => bridge(tmp), /history but no ids/);
-  const flat = Object.assign({}, noIds); delete flat.hd; delete flat.lastWeek;
-  for (const o of Object.values(flat.cells)) for (const c of Object.values(o)) { delete c.h; delete c.l; }
-  fs.writeFileSync(path.join(tmp, pilot.OUT), pilot.dump(flat));
-  bridge(tmp); assert.deepStrictEqual(pilot.check(tmp), []);
+  assert.throws(() => bridge(tmp), /no ids/);
+  const noHd = Object.assign({}, out); delete noHd.hd; delete noHd.lastWeek;
+  for (const o of Object.values(noHd.cells)) for (const c of Object.values(o)) { delete c.h; delete c.l; }
+  fs.writeFileSync(path.join(tmp, pilot.OUT), pilot.dump(noHd));
+  assert.throws(() => bridge(tmp), /no history/);
+  assert.ok(!fs.existsSync(path.join(tmp, pilot.INDEX)), "nothing is written");
   assert.deepStrictEqual(Object.keys(cellIds(FULL)).sort(), ["aldi", "asda", "sainsburys", "tesco"]);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test("the builder's check runs straight after the write; if it fails the bridge is undone", () => {
+  const { tmp, out } = oldRoot();
+  const orig = pilot.check; pilot.check = () => ["forced failure"];
+  try { assert.throws(() => bridge(tmp), /failed the builder's check/); } finally { pilot.check = orig; }
+  assert.ok(!fs.existsSync(path.join(tmp, pilot.OUT_DIR)), "the aisle files are removed");
+  assert.strictEqual(fs.readFileSync(path.join(tmp, pilot.OUT), "utf8"), pilot.dump(out), "the single file is as it was");
   fs.rmSync(tmp, { recursive: true, force: true });
 });

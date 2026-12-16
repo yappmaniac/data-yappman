@@ -28,13 +28,14 @@ function bridge(root) {
   if (fs.existsSync(path.join(root, B.INDEX))) throw new Error("the aisle files already exist: nothing to bridge");
   if (prev.listVersion === list.version) throw new Error("the single file is already for list version " + list.version + ": use build-basket-pilot.js --migrate");
   const now = cellIds(list);
-  if (prev.ids && typeof prev.ids === "object") {
-    const covered = Math.max(...Object.values(prev.ids).map(s => s.length / 3));
-    for (const s of B.SHOPS) {
-      const a = prev.ids[s] || "".padEnd(3 * covered, "-"), b = (now[s] || "").slice(0, 3 * covered);
-      if (a !== b) throw new Error(`${s}: the old file's pinned products differ from the new list's for items 0 to ${covered - 1}; no history is carried`);
-    }
-  } else if (Array.isArray(prev.hd) && prev.hd.length) throw new Error("the single file has history but no ids: cannot show the old items are the same products");
+  // the old file must be able to prove its history belongs to the same products: it needs ids and a history (hd). A file without them is refused, never bridged blind.
+  if (!prev.ids || typeof prev.ids !== "object" || !Object.keys(prev.ids).length) throw new Error("the single file has no ids: it cannot show the old items are the same products");
+  if (!Array.isArray(prev.hd) || !prev.hd.length) throw new Error("the single file has no history (hd): refusing to bridge a file the builder did not write with history");
+  const covered = Math.max(...Object.values(prev.ids).map(s => s.length / 3));
+  for (const s of B.SHOPS) {
+    const a = prev.ids[s] || "".padEnd(3 * covered, "-"), b = (now[s] || "").slice(0, 3 * covered);
+    if (a !== b) throw new Error(`${s}: the old file's pinned products differ from the new list's for items 0 to ${covered - 1}; no history is carried`);
+  }
   // an item with no read yet has a cell with no price: { s: "x" } (what the page shows as 'no price read'; the collector fills it in at its next read)
   const cells = {};
   for (const it of list.items) {
@@ -43,7 +44,10 @@ function bridge(root) {
     cells[it.n] = row;
   }
   const out = Object.assign({}, prev, { listVersion: list.version, ids: now, cells });
+  const had = fs.readFileSync(file, "utf8");
   B.writeSplit(root, out, list);
+  const bad = B.check(root);                              // the builder's own --check, straight after the write: anything wrong undoes the bridge
+  if (bad.length) { fs.rmSync(path.join(root, B.OUT_DIR), { recursive: true, force: true }); fs.writeFileSync(file, had); throw new Error("the bridged files failed the builder's check (" + bad[0] + "); nothing kept"); }
   return { items: list.items.length, version: list.version };
 }
 
