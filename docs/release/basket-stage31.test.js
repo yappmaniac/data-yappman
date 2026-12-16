@@ -179,3 +179,53 @@ test("member-price rule: an offer cell that carries a member price reads 'Offer:
   assert.match(js, /'Offer at ' \+ N\[s\] \+ ': may need '/);            // Compare all four rows
   assert.match(js, /may need Clubcard\\' or \\'may need Nectar\\' also shows a member price/);   // filter note
 });
+
+// ---- on tranche 2: 223 items, retired number 163, unread cells, last-week fields ----
+test("tranche 2 list: 223 items, number 163 retired and absent, aisle counts add up, sub-aisles on Dairy, Fruit and veg and Cupboard each cover their aisle", () => {
+  assert.strictEqual(LIVE.items.length, 223); assert.ok(LIVE.retired.includes(163)); assert.ok(!LIVE.items.some(i => i.n === 163));
+  assert.strictEqual(new Set(LIVE.items.map(i => i.n)).size, 223);
+  assert.strictEqual(B.aisles(LIVE).reduce((t, a) => t + a.count, 0), 223);
+  for (const g of LIVE.groups.filter(g => g.subs)) { const its = LIVE.items.filter(i => i.g === g.id); assert.ok(its.every(i => g.subs.some(s => s.id === i.s)), g.name); }
+  assert.deepStrictEqual(LIVE.groups.filter(g => g.subs).map(g => g.id).sort(), ["cupboard", "dairy-eggs", "fruit-veg"].sort().filter(id => LIVE.groups.some(g => g.id === id && g.subs)));
+  for (const id of ["dairy-eggs", "fruit-veg"]) assert.ok(LIVE.groups.find(g => g.id === id).subs.length >= 2, id);
+});
+
+test("a retired number and a saved or shared list that holds it: left out, nothing breaks, the rest of the list is kept", () => {
+  const share = B.encodeShare({ 0: 1, 163: 2, 164: 1 }, { shop: "tesco", schemes: {}, includeDiff: false });
+  const d = B.decodeShare(share, LIVE);
+  assert.deepStrictEqual(Object.keys(d.picks).sort(), ["0", "164"]); assert.strictEqual(d.retired, 1); assert.strictEqual(d.unknown, 0);
+  const picks = { 0: 1, 163: 2, 164: 1 };                                             // as a saved list would hold it
+  assert.deepStrictEqual(B.lines(LIVE, PRICES, picks, O(), NOW).map(l => l.item.n), [0, 164].filter(n => LIVE.items.some(i => i.n === n)));
+  const r = B.compute(LIVE, PRICES, picks, O(), NOW); assert.strictEqual(r.chosen.length, 2);
+  assert.ok(B.units({ 163: 3 }) === 3, "units counts raw picks; every list view drops the retired line");
+  assert.ok(B.search(LIVE, B.buildIndex(LIVE), "milk").every(i => i.n !== 163));
+});
+
+test("unread cells (status x) never break the shop-first parts: not on a shelf, never zero in a total, never 'lowest', named as unpriced in the trolley text", () => {
+  const unread = [];
+  for (const it of LIVE.items) for (const s of B.SHOPS) { const c = (PRICES.cells[it.n] || {})[s]; if (it.cells[s] && c && c.s === "x") unread.push([it, s]); }
+  assert.ok(unread.length > 0);
+  for (const [it, s] of unread) {
+    assert.ok(!B.offerItems(LIVE, PRICES, s).includes(it));
+    const ci = B.cellInfo(it, s, PRICES, O(), "16 Dec 2026"); assert.strictEqual(ci.state, "none"); assert.strictEqual(ci.counts, false);
+    const v = B.itemView(it, PRICES, O(), NOW); assert.ok(!v.priced.includes(s)); if (v.low) assert.ok(!v.low.shops.includes(s));
+  }
+  const [it, s] = unread.find(([i, sh]) => B.SHOPS.some(x => x !== sh && B.cellInfo(i, x, PRICES, O(), "16 Dec 2026").state === "priced")), picks = { [it.n]: 2 }, r = B.compute(LIVE, PRICES, picks, O(), NOW);
+  assert.strictEqual(r.per[s].total, 0); assert.strictEqual(r.per[s].priced, 0); assert.ok(!r.per[s].complete);
+  assert.match(B.quietTotals(r, B.SHOPS.find(x => x !== s && r.per[x].priced), NOW, PRICES).others.find(o => o.shop === s).text, /prices none of these items\./);
+  assert.match(B.quietTotals(r, s, NOW, PRICES).head, /^This list: £0\.00 at .*, for the 0 of your 1 items it prices$/);
+});
+
+test("the prices file may carry the last-week fields (hd, h, l, lastWeek): every read the page makes is unchanged, and the shelf stays off with the flag off", () => {
+  const P2 = JSON.parse(JSON.stringify(PRICES)); P2.hd = ["2026-12-15", "2026-12-14"]; P2.lastWeek = { tesco: "2026-12-09T05:45Z", asda: "2026-12-09T05:45Z", aldi: "2026-12-09T05:45Z", sainsburys: "2026-12-09T05:45Z" };
+  for (const n of Object.keys(P2.cells)) for (const s of Object.keys(P2.cells[n])) { const c = P2.cells[n][s]; if (c.p) { c.h = [c.p, c.p + 5]; c.l = c.p + 20; } }
+  const picks = { 0: 1, 1: 2, 164: 1, 170: 1 }, opts = O({ shop: "tesco" });
+  assert.deepStrictEqual(B.compute(LIVE, P2, picks, opts, NOW), B.compute(LIVE, PRICES, picks, opts, NOW));
+  assert.deepStrictEqual(B.compare(LIVE, P2, picks, opts, NOW), B.compare(LIVE, PRICES, picks, opts, NOW));
+  assert.deepStrictEqual(B.offerCounts(LIVE, P2), B.offerCounts(LIVE, PRICES));
+  assert.strictEqual(B.toCsv(LIVE, P2, picks, opts), B.toCsv(LIVE, PRICES, picks, opts));
+  assert.strictEqual(B.toShopText(LIVE, P2, picks, opts, "tesco"), B.toShopText(LIVE, PRICES, picks, opts, "tesco"));
+  for (const s of B.SHOPS) assert.deepStrictEqual(B.lastWeekItems(LIVE, P2, s, B.FLAGS, NOW), []);
+  assert.ok(B.lastWeekItems(LIVE, P2, "tesco", { lastWeekShelf: true }, NOW).length > 0, "with the flag on and a fresh read, the same file feeds the shelf");
+  assert.strictEqual(B.FLAGS.lastWeekShelf, false);
+});

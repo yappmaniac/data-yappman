@@ -237,24 +237,21 @@
     return indexPicks(list, picks).sort(function (a, b) { return (order[a.item.g] - order[b.item.g]) || a.item.n - b.item.n; })
       .map(function (x) { var v = itemView(x.item, prices, opts, nowMs); return { item: x.item, qty: x.qty, cells: v.cells, priced: v.priced, low: v.low, only: v.only }; });
   }
-  // ---- Stage 3.1: shop first. The visitor's chosen shop leads; "all" (Compare all four) is the other choice. Nothing is chosen until the visitor chooses. ----
+  // ---- Stage 3.1: shop first. "all" = Compare all four. Nothing is chosen until the visitor chooses. ----
   var ALL = 'all';
   var FLAGS = { lastWeekShelf: false };            // the last-week shelf stays off until the prices file carries last week's price (see the design note); flag off in the shipped build
-  // The offer badge for one cell. An offer cell that also carries a member price may need the card, so it never reads as a plain offer.
+  // Offer badge: an offer cell that also has a member price never reads as a plain offer.
   var MEMBER_LABEL = { tesco: 'Clubcard', sainsburys: 'Nectar' };
   function offerBadge(shop, c) { if (!c || c.f !== 1) return ''; return c.m && MEMBER_LABEL[shop] ? 'Offer: may need ' + MEMBER_LABEL[shop] : 'On offer'; }
   function isChoice(v) { return v === ALL || SHOPS.indexOf(v) >= 0; }
-  // The items for which a shop shows an offer today: the offer flag (f) on that shop's priced cell, in the list's order. The counts come from the data, never from a constant.
   function offerItems(list, prices, shop) {
     return list.items.filter(function (it) { var c = (prices.cells[it.n] || {})[shop]; return !!it.cells[shop] && !!c && c.s === undefined && c.f === 1; });
   }
   function offerShops(item, prices) { return SHOPS.filter(function (s) { var c = (prices.cells[item.n] || {})[s]; return !!item.cells[s] && !!c && c.s === undefined && c.f === 1; }); }
-  // Items with an offer at any shown shop, in the list's order, and the count per shop.
   function offerAny(list, prices) { return list.items.filter(function (it) { return offerShops(it, prices).length > 0; }); }
   function offerCounts(list, prices) { var o = { any: offerAny(list, prices).length }; SHOPS.forEach(function (s) { o[s] = offerItems(list, prices, s).length; }); return o; }
-  // How many of a shop's offer items also show a member price (Clubcard Price, Nectar Price) in the data: the file cannot say whether the offer is only that member price.
   function offerMemberCount(list, prices, shop) { return offerItems(list, prices, shop).filter(function (it) { return !!(prices.cells[it.n][shop].m); }).length; }
-  // Last week's price shelf: only with the flag on AND a last-week price (l, pence, the shop's regular price about a week earlier) that is higher than today's regular price, for a shop whose prices are fresh and whose last-week date is 5 to 9 days before its read.
+  // Last-week shelf: flag on, a last-week price above today's, a fresh read, a last-week date 5 to 9 days back.
   function lastWeekItems(list, prices, shop, flags, nowMs) {
     if (!flags || !flags.lastWeekShelf || !prices.lastWeek || !prices.lastWeek[shop] || shopStale(prices, shop, nowMs)) return [];
     var days = (Date.parse(shopTime(prices, shop)) - Date.parse(prices.lastWeek[shop])) / 86400000;
@@ -605,7 +602,7 @@
     return li;
   }
 
-  // ---- the front page: shelves, like a supermarket's home page. "On offer" comes from the shop's own offer flag in today's file; the counts are worked out from the data. ----
+  // ---- the front page: shelves, from the shop's own offer flag; counts come from the data ----
   function shelfRows(box, items, extraFor) { var ul = el('ul', null, 'bk-rows'); items.forEach(function (it) { ul.appendChild(rowNode(it, true, extraFor ? extraFor(it) : null)); }); box.appendChild(ul); }
   function renderFront() {
     var box = clear($('bk-front')); if (ui.query || ui.aisle || ui.all) return;
