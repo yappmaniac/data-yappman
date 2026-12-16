@@ -27,3 +27,9 @@ What it does, in order:
 Then run the site tests and commit `assets/basket-photos/`, `tools/basket-photos/photos-full.json` and `data/basket-photos.json` with the list change.
 
 Each real run (not the dry run) is a network action on a public service: it is run under a go that names the command, the expected counts from the dry run and the pace. `--seed-from-csv CSV` records the results of an earlier coverage CSV as lookups without any request (it was run once, on 16 December 2026, from the coverage file the first run used).
+
+## Limits added after the security read (16 Dec 2026)
+- `--max-requests N`: the count in the go. A run that needs more requests (lookups plus known downloads) is refused before any request, and the tool never makes more than N (exit 4 if it reaches N).
+- After a 403 or 429 the tool writes `tools/basket-photos/STOP_<UTC date>.flag` and exits 3; no run (real or incremental) starts on a day that has such a flag, and the flag is deleted only by a person after looking. A dry run makes no request and may still run.
+- Images: only JPEG, PNG and WebP are opened, the size is checked before decoding (limit 40 million pixels), a decompression-bomb warning is an error, and the thumbnail is built from copied pixels so EXIF, XMP and ICC profiles cannot come along. The committed 590 thumbnails were checked: every file holds a single `VP8 ` image chunk and nothing else (none needed re-encoding).
+- The manifest is validated on every load, before anything is deleted or requested: barcode keys (8 to 14 digits), `file` equal to key plus `.webp`, source and image URLs on `images.openfoodfacts.org` over https, item ids and barcodes in the item lists.

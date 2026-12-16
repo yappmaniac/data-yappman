@@ -95,9 +95,10 @@ def test_the_run_stops_at_the_first_429_or_403_with_no_retry(tmp_path):
             if n["k"] == 2: raise urllib.error.HTTPError(req.full_url, code, "x", {}, None)
             return Resp(jpeg())
         op = Opener(fn)
-        res = F.run(items, tmp_path / f"p{code}", tmp_path / f"m{code}.json", op, sleep=lambda s: None, log=lambda *_: None)
+        (tmp_path / str(code)).mkdir()
+        res = F.run(items, tmp_path / str(code) / "p", tmp_path / str(code) / "m.json", op, sleep=lambda s: None, log=lambda *_: None)
         assert res == (3, 1, 0, 0) and len(op.calls) == 2                      # the third item is never requested, the second is not retried
-        assert list(json.loads((tmp_path / f"m{code}.json").read_text())["photos"]) == ["5000181024043"]
+        assert list(json.loads((tmp_path / str(code) / "m.json").read_text())["photos"]) == ["5000181024043"]
 
 
 def test_other_failures_are_skipped_not_retried_and_a_delay_below_two_seconds_is_refused(tmp_path):
@@ -229,3 +230,90 @@ def test_seeding_lookups_from_a_coverage_csv_makes_no_request_and_stops_the_firs
     calls = []
     code, info = F.sync(lst, {"s", "o"}, tmp_path / "p", man, tmp_path / "slim.json", api_opener({}, calls), dry_run=True, log=lambda *_: None)
     assert info["lookup"] == 0 and calls == []
+
+
+# ---------- security-read fixes: image limits, manifest validation, metadata, request limit, stop flag ----------
+
+def test_only_jpeg_png_webp_are_opened_and_oversized_or_bomb_images_are_refused():
+    from PIL import Image
+    gif = io.BytesIO(); Image.new("RGB", (10, 10)).save(gif, "GIF")
+    bmp = io.BytesIO(); Image.new("RGB", (10, 10)).save(bmp, "BMP")
+    for data in (gif.getvalue(), bmp.getvalue(), b"%PDF-1.4"):
+        with pytest.raises(Exception): F.thumbnail(data)
+    assert F.thumbnail(jpeg())[1] <= 160
+    big = io.BytesIO(); Image.new("L", (7000, 7000)).save(big, "PNG")                         # 49 million pixels: over the 40 million limit
+    with pytest.raises(Exception): F.thumbnail(big.getvalue())
+    assert Image.MAX_IMAGE_PIXELS == F.MAX_PIXELS == 40_000_000
+    src = Path(F.__file__).read_text(encoding="utf-8")
+    assert 'formats=FORMATS' in src and 'simplefilter("error", Image.DecompressionBombWarning)' in src and src.index("im.width * im.height > MAX_PIXELS") < src.index("im.load()")
+
+
+def test_a_thumbnail_carries_no_exif_xmp_or_icc_chunk():
+    from PIL import Image
+    im = Image.new("RGB", (300, 200), (10, 120, 60)); b = io.BytesIO()
+    e = Image.Exif(); e[0x010F] = "Cam"
+    im.save(b, "JPEG", exif=e.tobytes(), icc_profile=b"x" * 128)
+    th, w, h = F.thumbnail(b.getvalue())
+    names = F.webp_chunks(th)
+    assert not ({"EXIF", "XMP ", "ICCP"} & set(names)), names
+    # a PNG with XMP-like text and an ICC profile
+    p2 = io.BytesIO(); im.save(p2, "PNG", icc_profile=b"y" * 64)
+    assert not ({"EXIF", "XMP ", "ICCP"} & set(F.webp_chunks(F.thumbnail(p2.getvalue())[0])))
+
+
+def good_manifest():
+    return {"schema": 2, "source": "Open Food Facts", "license": F.LICENSE, "photos": {"5000181024043": {"file": "5000181024043.webp", "source_url": URL}}, "items": {"a-1": ["5000181024043"]}, "lookups": {}}
+
+
+def test_the_manifest_is_validated_before_anything_is_deleted_or_requested(tmp_path):
+    out, man = tmp_path / "p", tmp_path / "full.json"; out.mkdir()
+    victim = tmp_path / "victim.txt"; victim.write_text("keep me")
+    for bad in [lambda m: m["photos"].update({"../x": {"file": "../x.webp", "source_url": URL}}), lambda m: m["photos"]["5000181024043"].update({"file": "../victim.txt"}),
+                lambda m: m["photos"]["5000181024043"].update({"source_url": "https://evil.example/a.jpg"}), lambda m: m["items"].update({"a b": ["5000181024043"]}),
+                lambda m: m["items"].update({"a-1": ["../x"]}), lambda m: m["lookups"].update({"abc": {}}), lambda m: m["lookups"].update({"5000181024050": {"image_url": "http://evil.example/x"}})]:
+        m = good_manifest(); bad(m); man.write_text(json.dumps(m))
+        lst = list_file(tmp_path, [("zz", "s", {"tesco": "5000181024999"})])                    # the barcode is no longer wanted: a prune would delete
+        calls = []
+        with pytest.raises(SystemExit):
+            F.sync(lst, {"s"}, out, man, tmp_path / "slim.json", api_opener({}, calls), sleep=lambda s: None, log=lambda *_: None)
+        assert calls == [] and victim.read_text() == "keep me"
+    man.write_text(json.dumps(good_manifest()))
+    assert F.load_manifest(man)["photos"]["5000181024043"]["file"] == "5000181024043.webp"
+
+
+def test_max_requests_refuses_a_larger_run_up_front_and_never_exceeds_the_count(tmp_path):
+    items = [("a-1", "5000181024043", URL), ("b-2", "5000181024050", URL.replace("4043", "4050")), ("c-3", "5000181024692", URL.replace("4043", "4692"))]
+    op = F.Counting(Opener(lambda r: Resp(jpeg())), 2)
+    res = F.run(items, tmp_path / "p", tmp_path / "m.json", op, sleep=lambda s: None, log=lambda *_: None)
+    assert res[0] == 4 and res[1] == 2 and op.n == 2                                               # stopped at the limit, exit 4
+    c, l = setup(tmp_path, [("a-1", "x", "5000181024043", "y", "y", URL), ("b-2", "x", "5000181024050", "y", "y", URL.replace("4043", "4050"))])
+    with pytest.raises(SystemExit):
+        F.main(["--csv", str(c), "--list", str(l), "--kinds", "s", "--max-requests", "1", "--out-dir", str(tmp_path / "o"), "--manifest", str(tmp_path / "mm.json"), "--slim", str(tmp_path / "s.json")])
+    assert not (tmp_path / "mm.json").exists()
+    lst = list_file(tmp_path, [("a-1", "s", {"tesco": "5000181024043"}), ("b-2", "s", {"tesco": "5000181024050"})])
+    calls = []
+    with pytest.raises(SystemExit):
+        F.sync(lst, {"s"}, tmp_path / "p2", tmp_path / "f2.json", tmp_path / "sl2.json", api_opener({}, calls), max_requests=1, sleep=lambda s: None, log=lambda *_: None)
+    assert calls == []
+
+
+def test_a_403_or_429_writes_a_stop_flag_that_blocks_a_same_day_rerun_and_only_that_day(tmp_path):
+    items = [("a-1", "5000181024043", URL)]
+    def fn(req): raise urllib.error.HTTPError(req.full_url, 429, "x", {}, None)
+    man = tmp_path / "m.json"
+    assert F.run(items, tmp_path / "p", man, Opener(fn), sleep=lambda s: None, log=lambda *_: None)[0] == 3
+    flag = F.stop_flag(man); assert flag.exists() and flag.name == "STOP_" + F.utc_today() + ".flag"
+    calls = []
+    with pytest.raises(SystemExit):
+        F.run(items, tmp_path / "p", man, Opener(lambda r: calls.append(1) or Resp(jpeg())), sleep=lambda s: None, log=lambda *_: None)
+    assert calls == []
+    lst = list_file(tmp_path, [("a-1", "s", {"tesco": "5000181024043"})])
+    with pytest.raises(SystemExit):
+        F.sync(lst, {"s"}, tmp_path / "p", man, tmp_path / "s.json", api_opener({}, calls), sleep=lambda s: None, log=lambda *_: None)     # the lookup mode honours it too
+    F.sync(lst, {"s"}, tmp_path / "p", man, tmp_path / "s.json", api_opener({}, calls), dry_run=True, log=lambda *_: None)                     # a dry run makes no request, so it may run
+    flag.rename(tmp_path / "STOP_2000-01-01.flag")
+    assert F.run(items, tmp_path / "p", man, Opener(lambda r: Resp(jpeg())), sleep=lambda s: None, log=lambda *_: None)[0] == 0                # another day's flag does not block
+    # the lookup mode writes the flag too
+    lst2 = list_file(tmp_path, [("z-9", "s", {"tesco": "5000181024692"})]); man2 = tmp_path / "x" / "m.json"
+    code, _ = F.sync(lst2, {"s"}, tmp_path / "x" / "p", man2, tmp_path / "x" / "s.json", api_opener({"5000181024692": (429, None)}), sleep=lambda s: None, log=lambda *_: None)
+    assert code == 3 and F.stop_flag(man2).exists()

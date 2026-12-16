@@ -35,7 +35,7 @@ MAX_SIDE = 160
 LICENSE = {"name": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0/"}
 PRODUCT = "https://world.openfoodfacts.org/product/"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
-EXIT = {"ok": 0, "usage": 2, "blocked": 3}
+EXIT = {"ok": 0, "usage": 2, "blocked": 3, "limit": 4}
 API_HOST = "world.openfoodfacts.org"
 LOOKUP_DELAY = 5.0
 API_PATH = "/api/v2/product/"
@@ -116,19 +116,63 @@ def download(url, opener):
     return data
 
 
+MAX_PIXELS = 40_000_000
+FORMATS = ["JPEG", "PNG", "WEBP"]
+
+
 def thumbnail(data):
-    """WebP, long side at most MAX_SIDE, alpha flattened on white, no metadata. Returns (bytes, width, height)."""
+    """WebP, long side at most MAX_SIDE, alpha flattened on white, no metadata of any kind (the pixels are copied into a fresh image, so EXIF, XMP and ICC cannot come along).
+    Only JPEG, PNG and WebP are opened, the size is checked before the pixels are decoded, and a decompression-bomb warning is an error. Returns (bytes, width, height)."""
+    import warnings
     from PIL import Image
-    im = Image.open(io.BytesIO(data)); im.load()
-    if im.width * im.height > 40_000_000:
-        raise ValueError("image has too many pixels")
+    Image.MAX_IMAGE_PIXELS = MAX_PIXELS
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", Image.DecompressionBombWarning)
+        im = Image.open(io.BytesIO(data), formats=FORMATS)
+        if im.width * im.height > MAX_PIXELS:
+            raise ValueError("image has too many pixels")
+        im.load()
     if im.mode in ("RGBA", "LA", "P"):
         im = im.convert("RGBA"); bg = Image.new("RGB", im.size, (255, 255, 255)); bg.paste(im, mask=im.split()[-1]); im = bg
     else:
         im = im.convert("RGB")
+    fresh = Image.new("RGB", im.size); fresh.paste(im); im = fresh
     im.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
-    out = io.BytesIO(); im.save(out, format="WEBP", quality=80, method=6, exif=b"", icc_profile=None)
+    out = io.BytesIO(); im.save(out, format="WEBP", quality=80, method=6, exif=b"", xmp=b"", icc_profile=None)
     return out.getvalue(), im.width, im.height
+
+
+def webp_chunks(b):
+    """The RIFF chunk names of a WebP file (for the test and for a re-encode check)."""
+    if b[:4] != b"RIFF" or b[8:12] != b"WEBP":
+        raise ValueError("not a WebP")
+    i, names = 12, []
+    while i + 8 <= len(b):
+        names.append(b[i:i + 4].decode("latin-1")); i += 8 + int.from_bytes(b[i + 4:i + 8], "little") + (int.from_bytes(b[i + 4:i + 8], "little") & 1)
+    return names
+
+
+def validate_manifest(m):
+    """Everything the tool later turns into a file name, a path to delete or a URL to request is checked here, before any of it is used."""
+    bc_re = re.compile(r"\d{8,14}")
+    for bc, e in m["photos"].items():
+        if not bc_re.fullmatch(bc) or not isinstance(e, dict) or e.get("file") != bc + ".webp":
+            raise SystemExit(f"manifest: bad photo entry {bc!r}")
+        try:
+            check_url(e.get("source_url"))
+        except Exception:
+            raise SystemExit(f"manifest: bad source URL for {bc}")
+    for iid, bcs in m["items"].items():
+        if not ID_RE.match(iid) or not isinstance(bcs, list) or not all(isinstance(b, str) and bc_re.fullmatch(b) for b in bcs):
+            raise SystemExit(f"manifest: bad item entry {iid!r}")
+    for bc, e in m.get("lookups", {}).items():
+        if not bc_re.fullmatch(bc) or not isinstance(e, dict):
+            raise SystemExit(f"manifest: bad lookup entry {bc!r}")
+        if e.get("image_url") is not None:
+            try:
+                check_url(e["image_url"])
+            except Exception:
+                raise SystemExit(f"manifest: bad image URL in lookup {bc}")
 
 
 def load_manifest(path):
@@ -137,6 +181,7 @@ def load_manifest(path):
         if m.get("schema") != 2 or not isinstance(m.get("photos"), dict) or not isinstance(m.get("items"), dict):
             raise SystemExit("manifest is not the expected shape")
         m.setdefault("lookups", {})
+        validate_manifest(m)
         return m
     return {"schema": 2, "source": "Open Food Facts", "license": LICENSE, "photos": {}, "items": {}, "lookups": {}}
 
@@ -186,9 +231,44 @@ def plan(csv_path, list_path, kinds):
     return out
 
 
+class LimitReached(Exception):
+    pass
+
+
+class Counting:
+    """Wraps an opener: counts requests and refuses to make more than the go's number."""
+    def __init__(self, inner, limit=None):
+        self.inner, self.limit, self.n = inner, limit, 0
+    def open(self, req, timeout=None):
+        if self.limit is not None and self.n >= self.limit:
+            raise LimitReached(f"--max-requests {self.limit} reached")
+        self.n += 1
+        return self.inner.open(req, timeout=timeout)
+
+
+def utc_today():
+    return time.strftime("%Y-%m-%d", time.gmtime())
+
+
+def stop_flag(manifest_path, day=None):
+    return manifest_path.parent / f"STOP_{day or utc_today()}.flag"
+
+
+def check_no_stop_flag(manifest_path, day=None):
+    f = stop_flag(manifest_path, day)
+    if f.exists():
+        raise SystemExit(f"{f.name} exists: Open Food Facts answered 403 or 429 earlier today (UTC); no run until tomorrow, and only after a person has looked")
+
+
+def set_stop_flag(manifest_path, why, day=None):
+    f = stop_flag(manifest_path, day); f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f"{why}\n", encoding="utf-8")
+
+
 def run(items, out_dir, manifest_path, opener, delay=MIN_DELAY, sleep=time.sleep, limit=None, log=print):
     if delay < MIN_DELAY:
         raise SystemExit(f"--delay must be at least {MIN_DELAY} seconds")
+    check_no_stop_flag(manifest_path)
     out_dir.mkdir(parents=True, exist_ok=True)
     m = load_manifest(manifest_path)
     done = failed = skipped = 0
@@ -214,8 +294,11 @@ def run(items, out_dir, manifest_path, opener, delay=MIN_DELAY, sleep=time.sleep
             raw = download(url, opener)
             th, w, h = thumbnail(raw)
         except Blocked as ex:
-            log(f"STOP: {ex}; nothing more is requested"); write_manifest(manifest_path, m)
+            log(f"STOP: {ex}; nothing more is requested"); write_manifest(manifest_path, m); set_stop_flag(manifest_path, str(ex))
             return EXIT["blocked"], done, failed, skipped
+        except LimitReached as ex:
+            log(f"STOP: {ex}"); write_manifest(manifest_path, m)
+            return EXIT["limit"], done, failed, skipped
         except Exception as ex:
             failed += 1; log(f"skip {iid}/{bc}: {type(ex).__name__}: {ex}"); continue
         f.write_bytes(th)
@@ -262,9 +345,11 @@ def list_barcodes(list_path, kinds):
     return out
 
 
-def sync(list_path, kinds, out_dir, manifest_path, slim_path, opener, top_up=False, dry_run=False, sleep=time.sleep, log=print, today=None):
+def sync(list_path, kinds, out_dir, manifest_path, slim_path, opener, top_up=False, dry_run=False, sleep=time.sleep, log=print, today=None, max_requests=None):
     """The step to run with every list change (and monthly with top_up): prune, look up what is new, fetch what is new, rewrite the page file."""
     today = today or time.strftime("%Y-%m-%d")
+    if not dry_run:
+        check_no_stop_flag(manifest_path)
     m = load_manifest(manifest_path)
     want = list_barcodes(list_path, kinds)
     want_norm = {gtin(b) for bs in want.values() for b in bs}
@@ -283,6 +368,9 @@ def sync(list_path, kinds, out_dir, manifest_path, slim_path, opener, top_up=Fal
     have_url = [(i, b, next(v for k, v in m["lookups"].items() if gtin(k) == gtin(b))["image_url"]) for i, bs in want.items() for b in bs
                 if gtin(b) not in held and any(gtin(k) == gtin(b) and v.get("image_url") for k, v in m["lookups"].items())]
     log(f"list: {sum(len(v) for v in want.values())} barcodes over {len(want)} items; photos held {len(m['photos'])}; to drop {len(drop)}; to look up {len(need)}; image URLs already known and not yet fetched {len({b for _, b, _ in have_url})}")
+    certain = len(need) + len({b for _, b, _ in have_url})
+    if max_requests is not None and certain > max_requests:
+        raise SystemExit(f"this run needs at least {certain} requests ({len(need)} lookups, {certain - len(need)} downloads); --max-requests is {max_requests}: nothing is requested")
     if dry_run:
         return EXIT["ok"], {"drop": len(drop), "lookup": len(need), "fetch_known": len({b for _, b, _ in have_url})}
     for b in drop:
@@ -296,7 +384,9 @@ def sync(list_path, kinds, out_dir, manifest_path, slim_path, opener, top_up=Fal
         try:
             res = lookup(b, opener)
         except Blocked as ex:
-            log(f"STOP: {ex}; nothing more is requested"); code = EXIT["blocked"]; break
+            log(f"STOP: {ex}; nothing more is requested"); code = EXIT["blocked"]; set_stop_flag(manifest_path, str(ex)); break
+        except LimitReached as ex:
+            log(f"STOP: {ex}"); code = EXIT["limit"]; break
         except Exception as ex:
             log(f"skip lookup {b}: {type(ex).__name__}: {ex}"); continue
         m["lookups"][b] = {"found": res["found"], "image_url": res["image_url"], "checked": today}
@@ -332,6 +422,7 @@ def main(argv=None):
     ap.add_argument("--delay", type=float, default=MIN_DELAY)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--max-requests", type=int, help="refuse a run that needs more requests than this (the count in the go), and never make more")
     ap.add_argument("--list-change", action="store_true", help="incremental: prune, look up new barcodes (1 per 5 s), fetch new images, rewrite the page file")
     ap.add_argument("--seed-from-csv", metavar="CSV", help="no network: record the found/image results of an earlier coverage CSV as lookups")
     ap.add_argument("--top-up", action="store_true", help="like --list-change, and also ask again about barcodes recorded as not found or without an image")
@@ -342,14 +433,16 @@ def main(argv=None):
     if a.seed_from_csv:
         print(seed_lookups(a.seed_from_csv, Path(a.manifest), time.strftime("%Y-%m-%d")), "lookups recorded from the CSV; no request made"); return 0
     if a.list_change or a.top_up:
-        code, info = sync(a.list, kinds, Path(a.out_dir), Path(a.manifest), Path(a.slim), make_opener(), top_up=a.top_up, dry_run=a.dry_run)
+        code, info = sync(a.list, kinds, Path(a.out_dir), Path(a.manifest), Path(a.slim), Counting(make_opener(), a.max_requests), top_up=a.top_up, dry_run=a.dry_run, max_requests=a.max_requests)
         print(json.dumps(info), f"exit {code}"); return code
     if not a.csv:
         return EXIT["usage"]
     items = plan(a.csv, a.list, kinds)
     if a.dry_run:
         print(f"{len(items)} images would be requested from {HOST}, one every {a.delay:g} s (no request is made)"); return 0
-    code, done, failed, skipped = run(items, Path(a.out_dir), Path(a.manifest), make_opener(), a.delay, limit=a.limit)
+    if a.max_requests is not None and len({b for _, b, _ in items}) > a.max_requests:
+        raise SystemExit(f"{len({b for _, b, _ in items})} images would be requested; --max-requests is {a.max_requests}: nothing is requested")
+    code, done, failed, skipped = run(items, Path(a.out_dir), Path(a.manifest), Counting(make_opener(), a.max_requests), a.delay, limit=a.limit)
     write_slim(Path(a.slim), load_manifest(Path(a.manifest)), a.list)
     print(f"downloaded {done}, failed {failed}, already held {skipped}, exit {code}")
     return code

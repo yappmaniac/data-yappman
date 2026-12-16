@@ -72,7 +72,7 @@ test("the credits: hidden until there is a photo, then name Open Food Facts cont
   assert.match(t, /Product photos: Open Food Facts contributors, shared under CC BY-SA 3\.0\./);
   assert.match(m[0], /href="https:\/\/creativecommons\.org\/licenses\/by-sa\/3\.0\/"/); assert.match(m[0], /href="https:\/\/world\.openfoodfacts\.org\/"/);
   assert.match(t, /our resized copies are shared under the same licence, CC BY-SA 3\.0/);
-  assert.match(t, /Each photo links to its page on Open Food Facts/);
+  assert.match(t, /Each photo links to its page on Open Food Facts/); assert.match(t, /Pack designs and brand names belong to their owners\./);
   assert.doesNotMatch(t, /permission|permitted|allowed|partner|official|retailer/i);
   assert.strictEqual(html.split("CC BY").length - 1, m[0].split("CC BY").length - 1, "CC BY appears nowhere outside the credits block");
   assert.match(read("assets/basket.js"), /\$\('bk-photo-credits'\)\.hidden = !\(data\.photos && Object\.keys\(data\.photos\.items\)\.length\)/);
@@ -95,6 +95,8 @@ test("the slim page file and the full record agree with the thumbnails: every ba
     assert.strictEqual(crypto.createHash("sha256").update(b).digest("hex"), e.sha256, bc); assert.strictEqual(b.length, e.bytes);
     assert.ok(e.w <= 160 && e.h <= 160 && b.length < 15000, bc); assert.strictEqual(b.slice(0, 4).toString(), "RIFF"); assert.strictEqual(b.slice(8, 12).toString(), "WEBP");
     assert.ok(!b.includes("Exif") && !b.includes("EXIF"), bc + " carries no metadata");
+    const chunks = []; for (let i = 12; i + 8 <= b.length; i += 8 + b.readUInt32LE(i + 4) + (b.readUInt32LE(i + 4) & 1)) chunks.push(b.slice(i, i + 4).toString("latin1"));
+    assert.deepStrictEqual(chunks.filter(c => ["EXIF", "XMP ", "ICCP", "ANIM", "ANMF"].includes(c)), [], bc + " has a metadata or animation chunk"); assert.ok(chunks.includes("VP8 ") || chunks.includes("VP8L"), bc);
   }
   for (const [id, l] of Object.entries(MAN.items)) {                                         // the slim file: item, barcode, shops, nothing else
     assert.ok(ids.has(id), id);
