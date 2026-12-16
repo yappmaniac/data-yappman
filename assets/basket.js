@@ -227,7 +227,7 @@
     if (ci.state !== 'priced') return out;
     if (pin && pin.q === 'd') out.push(ci.counts ? 'size differs' : 'size differs: not counted');
     if (pin && pin.q === 'v') out.push(ci.counts ? 'value range' : 'value range: not counted');
-    if (c.f) out.push('offer listed');
+    if (c.f) out.push(c.m && MEMBER_LABEL[shop] ? 'offer: may need ' + MEMBER_LABEL[shop] : 'offer listed');
     if (c.o === 2) out.push('shown out of stock');
     return out;
   }
@@ -240,6 +240,9 @@
   // ---- Stage 3.1: shop first. The visitor's chosen shop leads; "all" (Compare all four) is the other choice. Nothing is chosen until the visitor chooses. ----
   var ALL = 'all';
   var FLAGS = { lastWeekShelf: false };            // the last-week shelf stays off until the prices file carries last week's price (see the design note); flag off in the shipped build
+  // The offer badge for one cell. An offer cell that also carries a member price may need the card, so it never reads as a plain offer.
+  var MEMBER_LABEL = { tesco: 'Clubcard', sainsburys: 'Nectar' };
+  function offerBadge(shop, c) { if (!c || c.f !== 1) return ''; return c.m && MEMBER_LABEL[shop] ? 'Offer: may need ' + MEMBER_LABEL[shop] : 'On offer'; }
   function isChoice(v) { return v === ALL || SHOPS.indexOf(v) >= 0; }
   // The items for which a shop shows an offer today: the offer flag (f) on that shop's priced cell, in the list's order. The counts come from the data, never from a constant.
   function offerItems(list, prices, shop) {
@@ -381,7 +384,7 @@
     try { win.umami.track(name, { path: path }); return true; } catch (e) { return false; }
   }
 
-  return { ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, quietTotals: quietTotals,
+  return { offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, quietTotals: quietTotals,
     track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
@@ -395,7 +398,7 @@
   var B = this.Basket || window.Basket, S = B.SHOPS, N = B.NAME;
   var data = null, index = null, picks = {}, opts = { shop: null, schemes: { tesco: false, sainsburys: false }, includeDiff: false }, KEY = 'yd-basket-v1';
   var ui = { view: 'shop', aisle: null, sub: null, query: '', all: false, details: false, hand: null, choosing: false, offerAll: false, offerShop: null };
-  var SHELF = 6, CARD = { tesco: 'Clubcard', sainsburys: 'Nectar card' };
+  var MEMBER_LABEL2 = { tesco: 'Clubcard', sainsburys: 'Nectar' }, SHELF = 6, CARD = { tesco: 'Clubcard', sainsburys: 'Nectar card' };
   var $ = function (id) { return document.getElementById(id); };
   var ev = function (name) { B.track(window, name, location.pathname); };
   var el = function (tag, text, cls) { var e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -581,10 +584,10 @@
     if (!it.cells[s]) { box.appendChild(el('span', 'No matching product at ' + N[s] + '.', 'meta')); return box; }
     if (ci.state !== 'priced') { box.appendChild(el('span', N[s] + ': ' + ci.short + '.', 'meta')); return box; }
     var top = el('div', null, 'bk-leadtop'); top.appendChild(el('strong', B.fmt(ci.price), 'bk-price'));
-    if (c.f === 1) top.appendChild(el('span', 'On offer', 'bk-offer'));
+    if (c.f === 1) top.appendChild(el('span', B.offerBadge(s, c), 'bk-offer'));
     box.appendChild(top);
     var bits = []; if (ci.unit) bits.push(ci.unit);
-    B.cellFlags(ci, it, s, data.prices).forEach(function (f) { if (f !== 'offer listed') bits.push(f); });
+    B.cellFlags(ci, it, s, data.prices).forEach(function (f) { if (f.indexOf('offer') !== 0) bits.push(f); });
     if (bits.length) box.appendChild(el('div', bits.join('; '), 'meta'));
     if (ci.memberAvailable) box.appendChild(el('div', 'Member price: ' + B.SCHEME[s] + ' ' + B.fmt(ci.member) + ' with a ' + CARD[s] + '.', 'meta bk-member'));
     else if (ci.member && ci.price === ci.member) box.appendChild(el('div', 'Member price shown: ' + B.SCHEME[s] + ' ' + B.fmt(ci.member) + '; regular ' + B.fmt(ci.regular) + '.', 'meta bk-member'));
@@ -622,15 +625,15 @@
         li.appendChild(b); fl.appendChild(li);
       });
       sec.appendChild(fl);
-      sec.appendChild(el('p', items.length + ' of our ' + n + ' items show an offer at ' + (ui.offerShop ? N[ui.offerShop] : 'one or more shops') + ' today. The price is for one item; multibuy and card terms are not applied.', 'meta'));
+      sec.appendChild(el('p', items.length + ' of our ' + n + ' items show an offer at ' + (ui.offerShop ? N[ui.offerShop] : 'one or more shops') + ' today. The price is for one item; multibuy and card terms are not applied. An offer marked \'may need Clubcard\' or \'may need Nectar\' also shows a member price.', 'meta'));
     } else {
       var mc = B.offerMemberCount(data.list, p, shop);
-      sec.appendChild(el('p', items.length + ' of our ' + n + ' items show an offer at ' + N[shop] + ' today' + (B.SCHEME[shop] && mc ? '; ' + mc + ' of them also show a member price (' + B.SCHEME[shop] + ')' : '') + '. The price is for one item; multibuy and card terms are not applied.', 'meta'));
+      sec.appendChild(el('p', items.length + ' of our ' + n + ' items show an offer at ' + N[shop] + ' today' + (B.SCHEME[shop] && mc ? '; ' + mc + ' of them are marked \'Offer: may need ' + MEMBER_LABEL2[shop] + '\' because a member price (' + B.SCHEME[shop] + ') is also shown' : '') + '. The price is for one item; multibuy and card terms are not applied.', 'meta'));
     }
     if (!items.length) sec.appendChild(el('p', 'No item on our list shows an offer ' + (any && !ui.offerShop ? 'at any shop' : 'at ' + N[any ? ui.offerShop : shop]) + ' today.'));
     else {
       var many = items.length > SHELF && !ui.offerAll, show = many ? items.slice(0, SHELF) : items;
-      shelfRows(sec, show, any ? function (it) { var o = B.offerShops(it, p); return 'On offer at ' + B.joinNames(o.map(function (s) { return N[s]; })) + '.'; } : null);
+      shelfRows(sec, show, any ? function (it) { var o = B.offerShops(it, p), pl = o.filter(function (s) { return B.offerBadge(s, p.cells[it.n][s]) === 'On offer'; }), mb = o.filter(function (s) { return pl.indexOf(s) < 0; }); return (pl.length ? 'On offer at ' + B.joinNames(pl.map(function (s) { return N[s]; })) + '.' : '') + (pl.length && mb.length ? ' ' : '') + mb.map(function (s) { return 'Offer at ' + N[s] + ': may need ' + MEMBER_LABEL2[s] + '.'; }).join(' '); } : null);
       if (items.length > SHELF) {
         var more = btn(many ? 'Show all ' + items.length + ' on offer' + (any ? '' : ' at ' + N[shop]) : 'Show fewer', 'btn-outline', function () { ui.offerAll = !ui.offerAll; renderFront(); var f = document.querySelector('[data-k="offers-more"]'); if (f) f.focus(); });
         more.dataset.k = 'offers-more'; sec.appendChild(more);
@@ -666,7 +669,7 @@
     var chk = el('label', null, 'bk-detailsbox'), cb = el('input'); cb.type = 'checkbox'; cb.checked = ui.details;
     cb.addEventListener('change', function () { ui.details = cb.checked; renderList(); });
     chk.appendChild(cb); chk.appendChild(document.createTextNode(' Show product names and sizes on every item')); box.appendChild(chk);
-    box.appendChild(el('p', shopMode() ? 'On offer: an offer is listed at this shop for the item. The price is for one item; multibuy and card terms are not applied.' : 'lowest: the lowest price among the shops that price that item, on the date shown.', 'meta'));
+    box.appendChild(el('p', shopMode() ? 'On offer: an offer is listed at this shop for the item. Offer: may need Clubcard or Nectar: a member price is also shown. The price is for one item; multibuy and card terms are not applied.' : 'lowest: the lowest price among the shops that price that item, on the date shown.', 'meta'));
     sections.forEach(function (sec) {
       if (sec.title) box.appendChild(el(sec.sub ? 'h4' : 'h3', sec.title + ' (' + sec.items.length + ')'));
       var ul = el('ul', null, 'bk-rows'); sec.items.forEach(function (it) { ul.appendChild(rowNode(it, sec.aisle)); }); box.appendChild(ul);

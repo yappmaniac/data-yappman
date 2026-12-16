@@ -117,9 +117,9 @@ test("words: no discount, save, cheapest, bargain, deal or was-price claim anywh
   // the published file holds no was-price, so nothing may speak of one
   assert.ok(!JSON.stringify(PRICES).match(/was/i));
   // the only place the badge is set is the offer flag, and the member line is labelled as a member price
-  assert.match(js, /if \(c\.f === 1\) top\.appendChild\(el\('span', 'On offer', 'bk-offer'\)\)/);
+  assert.match(js, /if \(c\.f === 1\) top\.appendChild\(el\('span', B\.offerBadge\(s, c\), 'bk-offer'\)\)/);
   assert.match(js, /'Member price: ' \+ B\.SCHEME\[s\]/);
-  assert.strictEqual((js.match(/'On offer'/g) || []).length, 1);
+  assert.strictEqual((js.match(/'On offer'/g) || []).length, 2, "the plain label is set in offerBadge and compared in the shelf line, nowhere else");
 });
 
 test("the first screen: one short line and a link; every claims-bearing sentence of the old intro and disclaimer is still on the page, in the About section or the trolley", () => {
@@ -140,7 +140,7 @@ test("the first screen: one short line and a link; every claims-bearing sentence
 
 test("the shelves: a front-page shelf for the chosen shop (six shown, the rest one button away), a combined shelf with per-shop filters for Compare all four, rows without images", () => {
   const js = read("assets/basket.js"), css = read("assets/basket.css");
-  assert.match(js, /var SHELF = 6/); assert.match(js, /'On offer at ' \+ N\[shop\]/); assert.match(js, /title = 'On offer today'/);
+  assert.match(js, /SHELF = 6/); assert.match(js, /'On offer at ' \+ N\[shop\]/); assert.match(js, /title = 'On offer today'/);
   assert.match(js, /'Any shop \(' \+ counts\.any \+ '\)'/); assert.match(js, /B\.offerCounts\(data\.list, p\)/);
   assert.doesNotMatch(js, /createElement\('img'\)|el\('img'|<img/); assert.doesNotMatch(css, /url\(|background-image/);
   assert.match(js, /B\.lastWeekItems\(data\.list, p, shop, B\.FLAGS, Date\.now\(\)\)/);
@@ -157,4 +157,25 @@ test("accessibility of the new parts: the choice is a labelled section with butt
   const js = read("assets/basket.js");
   assert.match(js, /announce\(s === B\.ALL \? 'Comparing all '/); assert.match(js, /var h = \$\('bk-h-shop'\); if \(h\) h\.focus\(\)/);
   assert.match(js, /sec\.setAttribute\('aria-labelledby', 'bk-h-offers'\)/); assert.match(js, /b\.setAttribute\('aria-pressed', \(ui\.offerShop \|\| 'any'\)/);
+});
+
+test("member-price rule: an offer cell that carries a member price reads 'Offer: may need Clubcard' or 'may need Nectar', never plain 'On offer'", () => {
+  assert.strictEqual(B.offerBadge("tesco", { p: 100, f: 1, m: 90 }), "Offer: may need Clubcard");
+  assert.strictEqual(B.offerBadge("sainsburys", { p: 100, f: 1, m: 90 }), "Offer: may need Nectar");
+  assert.strictEqual(B.offerBadge("tesco", { p: 100, f: 1 }), "On offer");
+  assert.strictEqual(B.offerBadge("sainsburys", { p: 100, f: 1 }), "On offer");
+  assert.strictEqual(B.offerBadge("asda", { p: 100, f: 1 }), "On offer"); assert.strictEqual(B.offerBadge("aldi", { p: 100, f: 1 }), "On offer");
+  assert.strictEqual(B.offerBadge("tesco", { p: 100, m: 90 }), "", "a member price with no offer flag is not an offer");
+  assert.strictEqual(B.offerBadge("tesco", undefined), "");
+  // the real file: only Sainsbury's and Tesco carry m; no cell has both m and a plain badge
+  const withM = new Set();
+  for (const n of Object.keys(PRICES.cells)) for (const s of Object.keys(PRICES.cells[n])) { const c = PRICES.cells[n][s]; if ("m" in c) withM.add(s); const b = B.offerBadge(s, c); if (c.m && c.f === 1) assert.match(b, /^Offer: may need (Clubcard|Nectar)$/); if (b === "On offer") assert.ok(!c.m); }
+  assert.deepStrictEqual([...withM].sort(), ["sainsburys", "tesco"]);
+  // the short flag (price lists, hand-off list) follows the same rule
+  const it = { n: 0, cells: { tesco: {} } }, ci = { state: "priced", counts: true };
+  assert.deepStrictEqual(B.cellFlags(ci, it, "tesco", { cells: { 0: { tesco: { p: 1, f: 1, m: 1 } } } }), ["offer: may need Clubcard"]);
+  assert.deepStrictEqual(B.cellFlags(ci, it, "tesco", { cells: { 0: { tesco: { p: 1, f: 1 } } } }), ["offer listed"]);
+  const js = read("assets/basket.js");
+  assert.match(js, /'Offer at ' \+ N\[s\] \+ ': may need '/);            // Compare all four rows
+  assert.match(js, /may need Clubcard\\' or \\'may need Nectar\\' also shows a member price/);   // filter note
 });
