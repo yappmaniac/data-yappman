@@ -1120,7 +1120,7 @@
   function loadPrices(list) {
     return get('/data/basket-pilot/index.json').then(function (idx) {
       if (!idx || idx.schema !== 2 || !idx.files || typeof idx.files !== 'object') return Promise.reject();
-      var ids = Object.keys(idx.files).filter(function (id) { return /^[a-z][a-z-]*$/.test(id) && idx.files[id] && idx.files[id].file === id + '.json' && list.groups.some(function (g) { return g.id === id; }); });
+      var ids = Object.keys(idx.files).filter(function (id) { return /^[a-z][a-z-]*$/.test(id) && id !== 'index' && idx.files[id] && idx.files[id].file === id + '.json' && list.groups.some(function (g) { return g.id === id; }); });
       return Promise.all(ids.map(function (id) {
         // each aisle file is checked against the sha256 the index gives for it (index and file come from separate requests, so a stale or mixed copy is caught); a mismatch is a lost aisle
         return getText('/data/basket-pilot/' + id + '.json').then(function (t) {
