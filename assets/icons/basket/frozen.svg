@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Frozen" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="12,2.5 12,21.5" fill="none" stroke="#1a8754" stroke-width="1.6"/>
+<polyline points="3.2,7.2 20.8,16.8" fill="none" stroke="#1a8754" stroke-width="1.6"/>
+<polyline points="3.2,16.8 20.8,7.2" fill="none" stroke="#1a8754" stroke-width="1.6"/>
+<polyline points="9.5,4.3 12,6.8 14.5,4.3" fill="none" stroke="#1a8754" stroke-width="1.6"/>
+<polyline points="9.5,19.7 12,17.2 14.5,19.7" fill="none" stroke="#1a8754" stroke-width="1.6"/>
+<circle cx="12" cy="12" r="2.3" fill="#1a8754" stroke="#1a8754" stroke-width="1"/>
+</svg>

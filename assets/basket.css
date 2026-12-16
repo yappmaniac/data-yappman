@@ -96,3 +96,6 @@ html { scroll-padding-bottom: 5rem; }
   #bk-printsheet { display: block !important; margin: 0; font-size: 11pt; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.bk-ico { width: 24px; height: 24px; vertical-align: -6px; margin-right: .4rem; flex: none; }
+.bk-aisle[aria-pressed=true] .bk-ico { background: #fff; border-radius: 5px; padding: 1px; }
+@media print { .bk-ico { display: none; } }

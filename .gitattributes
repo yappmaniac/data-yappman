@@ -14,3 +14,5 @@
 /cqc-sample/*.csv -text
 /au-contracts-sample/*.csv -text
 /croatia-sample/*.csv -text
+# the aisle icons are served byte for byte as delivered in Russell's chosen set (the test pins each file's sha256)
+/assets/icons/basket/*.svg -text

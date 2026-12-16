@@ -481,6 +481,13 @@
   var announce = function (t) { var a = $('bk-announce'); a.textContent = ''; setTimeout(function () { a.textContent = t; }, 30); };
   var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
   var groupOf = function (id) { return data.list.groups.filter(function (x) { return x.id === id; })[0] || {}; };
+  // Decorative aisle and sub-aisle icons: our own static files (assets/icons/basket/<id>.svg), shown beside the text label, which stays. The id is checked against the list's own aisle and sub-aisle ids.
+  function icon(id) {
+    var ok = typeof id === 'string' && /^[a-z]+(-[a-z]+)*$/.test(id) && data.list.groups.some(function (g) { return g.id === id || (g.subs || []).some(function (x) { return x.id === id; }); });
+    if (!ok) return null;
+    var i = document.createElement('img'); i.src = '/assets/icons/basket/' + id + '.svg'; i.width = 24; i.height = 24; i.alt = ''; i.setAttribute('aria-hidden', 'true'); i.className = 'bk-ico'; return i;
+  }
+  var withIcon = function (node, id) { var i = icon(id); if (i) node.insertBefore(i, node.firstChild); return node; };
   var subName = function (it) { var g = groupOf(it.g), x = (g.subs || []).filter(function (y) { return y.id === it.s; })[0]; return x ? x.name : ''; };
   var groupName = function (id) { var g = data.list.groups.filter(function (x) { return x.id === id; })[0]; return g ? g.name : ''; };
   var LAB = { s: 'Same product', o: 'Comparable own-label', d: 'Comparable own-label, size differs', v: 'Comparable own-label, value range', u: 'Match being checked' };
@@ -584,7 +591,7 @@
     B.aisles(data.list).forEach(function (a) {
       var li = el('li'), b = el('button', a.name + ' (' + a.count + ')', 'bk-aisle'); b.type = 'button'; b.setAttribute('aria-pressed', ui.aisle === a.id ? 'true' : 'false');
       b.addEventListener('click', function () { ev('basket-aisle-opened'); ui.aisle = ui.aisle === a.id ? null : a.id; ui.sub = null; ui.all = false; renderShop(); });
-      li.appendChild(b); ul.appendChild(li);
+      withIcon(b, a.id); li.appendChild(b); ul.appendChild(li);
     });
     box.appendChild(ul);
     var g = ui.aisle ? groupOf(ui.aisle) : null;
@@ -593,7 +600,7 @@
       var chip = function (id, label, count) {
         var li = el('li'), b = el('button', label + ' (' + count + ')', 'bk-aisle bk-sub'); b.type = 'button'; b.setAttribute('aria-pressed', ui.sub === id ? 'true' : 'false');
         b.addEventListener('click', function () { ev('basket-aisle-opened'); ui.sub = ui.sub === id ? null : id; renderShop(); });
-        li.appendChild(b); sl.appendChild(li);
+        withIcon(b, id === '*' ? g.id : id); li.appendChild(b); sl.appendChild(li);
       };
       box.appendChild(el('h3', 'In ' + g.name));
       chip('*', 'All of ' + g.name, n);
@@ -727,10 +734,10 @@
     st.textContent = '';
     if (ui.query) { items = B.search(data.list, index, ui.query); sections.push({ title: null, items: items, aisle: true }); st.textContent = items.length ? (items.length === 1 ? '1 item matches.' : items.length + ' items match.') : 'No item matches that search.'; }
     else if (ui.aisle && groupOf(ui.aisle).subs && !ui.sub) { box.appendChild(el('p', 'Choose a sub-aisle above, or all of ' + groupName(ui.aisle) + '.')); return; }
-    else if (ui.aisle && groupOf(ui.aisle).subs && ui.sub !== '*') sections.push({ title: groupName(ui.aisle) + ': ' + subName({ g: ui.aisle, s: ui.sub }), items: data.list.items.filter(function (it) { return it.g === ui.aisle && it.s === ui.sub; }) });
-    else if (ui.aisle && groupOf(ui.aisle).subs) groupOf(ui.aisle).subs.forEach(function (x) { var xs = data.list.items.filter(function (it) { return it.g === ui.aisle && it.s === x.id; }); if (xs.length) sections.push({ title: x.name, items: xs, sub: true }); });
-    else if (ui.aisle) sections.push({ title: groupName(ui.aisle), items: data.list.items.filter(function (it) { return it.g === ui.aisle; }) });
-    else if (ui.all) data.list.groups.forEach(function (g) { var xs = data.list.items.filter(function (it) { return it.g === g.id; }); if (xs.length) sections.push({ title: g.name, items: xs }); });
+    else if (ui.aisle && groupOf(ui.aisle).subs && ui.sub !== '*') sections.push({ icon: ui.sub, title: groupName(ui.aisle) + ': ' + subName({ g: ui.aisle, s: ui.sub }), items: data.list.items.filter(function (it) { return it.g === ui.aisle && it.s === ui.sub; }) });
+    else if (ui.aisle && groupOf(ui.aisle).subs) groupOf(ui.aisle).subs.forEach(function (x) { var xs = data.list.items.filter(function (it) { return it.g === ui.aisle && it.s === x.id; }); if (xs.length) sections.push({ icon: x.id, title: x.name, items: xs, sub: true }); });
+    else if (ui.aisle) sections.push({ icon: ui.aisle, title: groupName(ui.aisle), items: data.list.items.filter(function (it) { return it.g === ui.aisle; }) });
+    else if (ui.all) data.list.groups.forEach(function (g) { var xs = data.list.items.filter(function (it) { return it.g === g.id; }); if (xs.length) sections.push({ icon: g.id, title: g.name, items: xs }); });
     else {
       box.appendChild(el('p', 'Choose an aisle, or search above.', 'meta'));
       box.appendChild(btn('Show all ' + data.list.items.length + ' items', 'btn-outline', function () { ui.all = true; renderShop(); }));
@@ -743,7 +750,7 @@
     chk.appendChild(cb); chk.appendChild(document.createTextNode(' Show product names and sizes on every item')); box.appendChild(chk);
     box.appendChild(el('p', shopMode() ? 'On offer: an offer is listed at this shop for the item. Offer: may need Clubcard or Nectar: a member price is also shown. The price is for one item; multibuy and card terms are not applied.' : 'lowest: the lowest price among the shops that price that item, on the date shown.', 'meta'));
     sections.forEach(function (sec) {
-      if (sec.title) box.appendChild(el(sec.sub ? 'h4' : 'h3', sec.title + ' (' + sec.items.length + ')'));
+      if (sec.title) box.appendChild(withIcon(el(sec.sub ? 'h4' : 'h3', sec.title + ' (' + sec.items.length + ')'), sec.icon));
       var ul = el('ul', null, 'bk-rows'); sec.items.forEach(function (it) { ul.appendChild(rowNode(it, sec.aisle)); }); box.appendChild(ul);
     });
   }
