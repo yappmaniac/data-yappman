@@ -294,7 +294,7 @@ def run(items, out_dir, manifest_path, opener, delay=MIN_DELAY, sleep=time.sleep
             raw = download(url, opener)
             th, w, h = thumbnail(raw)
         except Blocked as ex:
-            log(f"STOP: {ex}; nothing more is requested"); write_manifest(manifest_path, m); set_stop_flag(manifest_path, str(ex))
+            log(f"STOP: {ex}; nothing more is requested"); set_stop_flag(manifest_path, str(ex)); write_manifest(manifest_path, m)
             return EXIT["blocked"], done, failed, skipped
         except LimitReached as ex:
             log(f"STOP: {ex}"); write_manifest(manifest_path, m)

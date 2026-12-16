@@ -5,3 +5,5 @@ __pycache__/
 _incoming/
 # a half-written file of docs/release/district_table_site.py (written whole, then renamed)
 *.part
+# photo tool STOP flags: local only, never committed (git clean -x would remove them, so keep them out of clean runs)
+STOP_*.flag
