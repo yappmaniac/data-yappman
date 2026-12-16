@@ -56,6 +56,7 @@
   function cellInfo(item, shop, prices, opts, readDate) {
     var pin = item.cells[shop];
     if (!pin) return { state: 'none', text: 'No matching product at this shop.', short: 'No matching product', counts: false };
+    if (prices.missing && prices.missing[item.g]) return { state: 'none', unavailable: true, text: 'Prices for this aisle could not be loaded just now.', short: 'Prices not loaded', counts: false, pin: pin, label: pin.q };
     var c = (prices.cells[item.n] || {})[shop] || { s: 'x' };
     var base = { pin: pin, label: pin.q };
     if (c.s === 'x' && isNewItem(item, prices)) return Object.assign(base, { state: 'none', isNew: true, text: 'New: first price after the next daily read.', short: 'New: first price after the next daily read', counts: false });
@@ -545,12 +546,12 @@
   function renderHeader() {
     var p = data.prices, c = B.coverage(data.list, p), n = data.list.items.length, k = S.length, W = B.WORD, fewer = [];
     for (var j = k - 1; j >= 2; j--) fewer.push(c[j] + ' at ' + W[j]);
-    var fresh = B.newItems(data.list, p), none = n - c[4] - c[3] - c[2] - c[1] - fresh.n;
+    var fresh = B.newItems(data.list, p), lost = p.missing ? data.list.items.filter(function (it) { return p.missing[it.g]; }).length : 0, none = n - c[4] - c[3] - c[2] - c[1] - fresh.n - lost;
     var head = clear($('bk-head')), a = el('a', 'About these prices'); a.href = '#about-these-prices';
     head.appendChild(document.createTextNode('Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. ' + k + ' shops, ' + n + ' items. '));
     head.appendChild(a);
     $('bk-about-head').textContent = 'Pick items from our list of ' + n + ' and see each shop\'s total. Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. Today ' +
-      c[k] + ' items are priced at ' + B.allWord(k) + ' shops' + (fewer.length ? ', ' + fewer.join(' and ') : '') + (c[1] ? ' (and ' + c[1] + ' at one shop only, which cannot be compared)' : '') + '. ' + (none === 1 ? 'One has no price read today. ' : none > 1 ? none + ' have no price read today. ' : '') + (fresh.n ? plural(fresh.n, 'item') + (fresh.n === 1 ? ' was' : ' were') + ' added on ' + B.dateText(fresh.a + 'T00:00Z') + '; ' + (fresh.n === 1 ? 'its first price appears' : 'their first prices appear') + ' after the next daily read. ' : '') + 'This is ' + W[k] + ' shops and ' + n + ' items, not the whole market and not everything a shop sells.';
+      c[k] + ' items are priced at ' + B.allWord(k) + ' shops' + (fewer.length ? ', ' + fewer.join(' and ') : '') + (c[1] ? ' (and ' + c[1] + ' at one shop only, which cannot be compared)' : '') + '. ' + (none === 1 ? 'One has no price read today. ' : none > 1 ? none + ' have no price read today. ' : '') + (lost ? 'Prices for ' + plural(Object.keys(p.missing).length, 'aisle') + ' (' + plural(lost, 'item') + ') could not be loaded just now; reload the page to try again. ' : '') + (fresh.n ? plural(fresh.n, 'item') + (fresh.n === 1 ? ' was' : ' were') + ' added on ' + B.dateText(fresh.a + 'T00:00Z') + '; ' + (fresh.n === 1 ? 'its first price appears' : 'their first prices appear') + ' after the next daily read. ' : '') + 'This is ' + W[k] + ' shops and ' + n + ' items, not the whole market and not everything a shop sells.';
     var fr = B.freshness(p, Date.now());
     $('bk-fresh').textContent = p.asOf ? fr.map(function (f) { return f.text; }).join(' ') : 'All shops: prices read ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '.';
     $('bk-about-disclaimer').textContent = disclaimerText();
@@ -1106,5 +1107,30 @@
   function fail() { $('bk-status').textContent = 'The prices could not be loaded just now. Please try again later.'; }
   var get = function (u) { return fetch(u, { credentials: 'omit', cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }); };
   $('bk-status').textContent = 'Loading prices…';      // set here, not in the page, so a visitor without JavaScript never sees a loading message
-  Promise.all([get('/data/basket-pilot-list.json'), get('/data/basket-pilot.json'), get('/data/basket-photos.json').catch(function () { return null; })]).then(function (a) { start(a[0], a[1], a[2]); }).catch(fail);
+  // The prices come as an index plus one file per aisle (data/basket-pilot/). The aisle files are fetched in parallel; one that cannot be loaded marks its aisle as not loaded
+  // (its items say so, and never show a price or a zero). Without an index the single file is read, as before.
+  function loadPrices(list) {
+    return get('/data/basket-pilot/index.json').then(function (idx) {
+      if (!idx || idx.schema !== 2 || !idx.files || typeof idx.files !== 'object') return Promise.reject();
+      var ids = Object.keys(idx.files).filter(function (id) { return /^[a-z][a-z-]*$/.test(id) && idx.files[id] && idx.files[id].file === id + '.json' && list.groups.some(function (g) { return g.id === id; }); });
+      return Promise.all(ids.map(function (id) {
+        return get('/data/basket-pilot/' + id + '.json').then(function (f) { return f && f.schema === 2 && f.aisle === id && f.cells && typeof f.cells === 'object' ? f : null; }, function () { return null; });
+      })).then(function (fs_) {
+        var prices = {}, missing = {}, any = false;
+        Object.keys(idx).forEach(function (k) { if (k !== 'files' && k !== 'schema') prices[k] = idx[k]; });
+        prices.schema = 1; prices.cells = {};
+        list.groups.forEach(function (g) { if (idx.files[g.id] && ids.indexOf(g.id) < 0) missing[g.id] = true; });
+        fs_.forEach(function (f, i) {
+          if (!f) { missing[ids[i]] = true; return; }
+          any = true; Object.keys(f.cells).forEach(function (n) { prices.cells[n] = f.cells[n]; });
+        });
+        if (!any) return Promise.reject();
+        if (Object.keys(missing).length) prices.missing = missing;
+        return prices;
+      });
+    }, function () { return get('/data/basket-pilot.json'); });
+  }
+  get('/data/basket-pilot-list.json').then(function (list) {
+    return Promise.all([list, loadPrices(list), get('/data/basket-photos.json').catch(function () { return null; })]);
+  }).then(function (a) { start(a[0], a[1], a[2]); }).catch(fail);
 }).call(typeof window !== 'undefined' ? window : this);

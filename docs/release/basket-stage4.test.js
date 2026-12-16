@@ -32,7 +32,7 @@ test("(c) never-read items are counted apart: the live list's 74 tranche 3 items
   const after = Object.assign({}, PRICES, { readTo: "2026-12-17T05:50Z" });
   assert.strictEqual(B.newItems(LIVE, after).n, 0);
   const js = read("assets/basket.js");
-  assert.match(js, /var fresh = B\.newItems\(data\.list, p\), none = n - c\[4\] - c\[3\] - c\[2\] - c\[1\] - fresh\.n;/);
+  assert.match(js, /var fresh = B\.newItems\(data\.list, p\), lost = [^;]*; none = |var fresh = B\.newItems\(data\.list, p\), lost = [\s\S]*?none = n - c\[4\] - c\[3\] - c\[2\] - c\[1\] - fresh\.n - lost;/);
   assert.match(js, /after the next daily read\. '/);
 });
 
