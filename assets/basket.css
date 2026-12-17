@@ -106,3 +106,4 @@ html { scroll-padding-bottom: 5rem; }
 .bk-hist summary { cursor: pointer; min-height: 24px; padding: .2rem 0; }
 .bk-spark { font-size: 1.25rem; letter-spacing: .1em; line-height: 1.2; }
 .bk-histlist { margin: .3rem 0 0; padding-left: 1.2rem; }
+@media (max-width: 480px) { .bk-row .bk-main { flex-basis: 9rem; } .bk-row > .bk-qty, .bk-row > :last-child { margin-left: auto; } }
