@@ -27,5 +27,5 @@ test("Fruit and vegetables: fruit stays as it was, the vegetables split in three
 
 test("item numbers, ids and everything else in the list are unchanged by the split (only s and groups.subs differ from the list before)", () => {
   assert.deepStrictEqual(subs.validate(LIVE), []); assert.deepStrictEqual(subs.check(ROOT), []);
-  assert.strictEqual(LIVE.items.length, 543);
+  assert.strictEqual(LIVE.items.length, 542);
 });

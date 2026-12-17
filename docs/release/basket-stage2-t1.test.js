@@ -1,5 +1,5 @@
 "use strict";
-// Stage 2 full set after tranche 4 (543 items; tranche 1 was the first 155, tranche 2 the next 68 after the name pass of 16 Dec, tranche 3 the next 74, tranche 4 items numbered 298 and up): properties of the committed list and prices file that the daily collector and the page rely on.
+// Stage 2 full set after tranche 4 (542 items; tranche 1 was the first 155, tranche 2 the next 68 after the name pass of 16 Dec, tranche 3 the next 74, tranche 4 items numbered 298 and up): properties of the committed list and prices file that the daily collector and the page rely on.
 // Invented prices only (rows are built from the committed list's own product ids). No network.
 const test = require("node:test");
 const assert = require("node:assert");
@@ -11,12 +11,12 @@ const list = pilot.loadList(ROOT);
 const cells = [];
 for (const it of list.items) for (const [shop, c] of Object.entries(it.cells)) cells.push({ it, shop, c });
 
-test("543 items, 1,610 cells, under the read cap, with the per-shop counts after tranche 4", () => {
-  assert.strictEqual(list.items.length, 543);
-  assert.strictEqual(cells.length, 1610);
+test("542 items, 1,608 cells, under the read cap, with the per-shop counts after tranche 4", () => {
+  assert.strictEqual(list.items.length, 542);
+  assert.strictEqual(cells.length, 1608);
   assert.ok(cells.length < pilot.CAP);
   const per = {}; for (const x of cells) per[x.shop] = (per[x.shop] || 0) + 1;
-  assert.deepStrictEqual(per, { aldi: 186, asda: 440, sainsburys: 479, tesco: 505 });
+  assert.deepStrictEqual(per, { aldi: 186, asda: 440, sainsburys: 478, tesco: 504 });
 });
 
 test("every item has at least two shops; slot ids and item numbers are unique; numbers 0 to 97 are the original items", () => {
@@ -24,7 +24,7 @@ test("every item has at least two shops; slot ids and item numbers are unique; n
   assert.strictEqual(new Set(list.items.map(it => it.id)).size, list.items.length);
   assert.strictEqual(new Set(list.items.map(it => it.n)).size, list.items.length);
   assert.strictEqual(list.items.filter(it => it.n < 98).length, 98);
-  assert.deepStrictEqual(list.retired, [163, 301]);        // pancakes (163) fell to one shop in the name pass; 301 (cream of tomato soup) is a near-duplicate of 65; both dropped, no number is reused or shifted
+  assert.deepStrictEqual(list.retired, [163, 301, 543]);        // pancakes (163) fell to one shop in the name pass; 301 (cream of tomato soup) is a near-duplicate of 65; both dropped, no number is reused or shifted
 });
 
 test("no product appears twice: unique (shop, product id) and unique URL, and each URL belongs to its shop", () => {
@@ -46,26 +46,26 @@ test("a fully priced day with every offer flag stays under the collector's 60,00
   assert.ok(rows.length <= pilot.CAP);
 });
 
-test("a day that reads 1,610 rows plus the tail of the day before builds one run and ignores the older rows", () => {
+test("a day that reads 1,608 rows plus the tail of the day before builds one run and ignores the older rows", () => {
   const mk = (x, at) => ({ retailerProductId: x.c.id, retailer: x.shop, name: x.c.name, price: 1.5, loyaltyPrice: null, wasPrice: null, promotionText: null, inStock: true, scrapedAt: at });
   const rows = cells.slice(0, 150).map(x => mk(x, "2026-12-15T05:50:00.000Z")).concat(cells.map(x => mk(x, "2026-12-16T05:50:00.000Z")));
-  assert.strictEqual(rows.length, 1760);
+  assert.strictEqual(rows.length, 1758);
   const out = pilot.build(ROOT, rows, null);
-  assert.strictEqual(out.rowsRead, 1610);
+  assert.strictEqual(out.rowsRead, 1608);
   assert.strictEqual(out.ignoredOlder, 150);
 });
 
 test("coverage: how many items are priced at two, three and four shops (the page wording says two to four, never 'four shops')", () => {
   const cov = {}; for (const it of list.items) { const k = Object.keys(it.cells).length; cov[k] = (cov[k] || 0) + 1; }
-  assert.deepStrictEqual(cov, { 2: 107, 3: 348, 4: 88 });
+  assert.deepStrictEqual(cov, { 2: 106, 3: 348, 4: 88 });
 });
 
 test("the first 98 items are the checked ones and the page says so; no sample-check date is set", () => {
   assert.strictEqual(list.sampleCheckedOn, undefined);
   assert.strictEqual(list.checkedItems, 98);
   const page = fs.readFileSync(path.join(ROOT, "basket/index.html"), "utf8");
-  assert.match(page, /We chose the original 98 items by hand; the other 445 were picked by a script from product types we named by hand\./);
-  assert.match(page, /each matched to a product at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 186, Asda 440, Sainsbury&rsquo;s 479, Tesco 505\)/);
+  assert.match(page, /We chose the original 98 items by hand; the other 444 were picked by a script from product types we named by hand\./);
+  assert.match(page, /each matched to a product at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 186, Asda 440, Sainsbury&rsquo;s 478, Tesco 504\)/);
   assert.doesNotMatch(page, /A person checked every match/);
 });
 
@@ -93,23 +93,23 @@ test("the size-differs cells (Bramley sauce 270 g vs 280 g) show the 'differs' n
 test("each item sits in a group that fits it: carrots in water are fruit and vegetables, not drinks", () => {
   const g = id => list.items.find(i => i.id === id).g;
   assert.strictEqual(g("sliced-carrots-in-water-300g"), "fruit-veg");
-  assert.deepStrictEqual(list.retired, [163, 301]);
+  assert.deepStrictEqual(list.retired, [163, 301, 543]);
   assert.ok(!list.items.some(i => i.id === "cream-of-tomato-soup-400g"), "near-duplicate of soup-tomato-400g");
 });
 
-test("four Tasks, each at most 500 product URLs (Actor input schema): A the 155 tranche 1 items (500 cells), B items 155 to 297 (396), C items 298 to 468 (500), D items 469 and up (214); no URL in two Tasks", () => {
+test("four Tasks, each at most 500 product URLs (Actor input schema): A the 155 tranche 1 items (500 cells), B items 155 to 297 (396), C items 298 to 468 (500), D items 469 and up (212); no URL in two Tasks", () => {
   const part = (lo, hi) => cells.filter(x => x.it.n >= lo && x.it.n < hi);
   const T = { A: part(0, 155), B: part(155, 298), C: part(298, 469), D: part(469, 1e9) };
-  assert.deepStrictEqual(Object.fromEntries(Object.entries(T).map(([k, v]) => [k, v.length])), { A: 500, B: 396, C: 500, D: 214 });
+  assert.deepStrictEqual(Object.fromEntries(Object.entries(T).map(([k, v]) => [k, v.length])), { A: 500, B: 396, C: 500, D: 212 });
   assert.ok(Object.values(T).every(v => v.length <= 500));
   assert.strictEqual(Object.values(T).reduce((n, v) => n + v.length, 0), cells.length);
   const all = Object.values(T).flat().map(x => x.c.url);
   assert.strictEqual(new Set(all).size, all.length);
   const count = (lo, hi) => list.items.filter(it => it.n >= lo && it.n < hi).length;
-  assert.deepStrictEqual([count(0, 155), count(155, 298), count(298, 469), count(469, 1e9)], [155, 142, 170, 76]);
+  assert.deepStrictEqual([count(0, 155), count(155, 298), count(298, 469), count(469, 1e9)], [155, 142, 170, 75]);
   const per = x => { const o = {}; for (const c of x) o[c.shop] = (o[c.shop] || 0) + 1; return o; };
   assert.deepStrictEqual(per(T.A), { aldi: 101, asda: 125, sainsburys: 132, tesco: 142 });
   assert.deepStrictEqual(per(T.B), { aldi: 71, asda: 90, sainsburys: 113, tesco: 122 });
   assert.deepStrictEqual(per(T.C), { aldi: 8, asda: 162, sainsburys: 164, tesco: 166 });
-  assert.deepStrictEqual(per(T.D), { aldi: 6, asda: 63, sainsburys: 70, tesco: 75 });
+  assert.deepStrictEqual(per(T.D), { aldi: 6, asda: 63, sainsburys: 69, tesco: 74 });
 });
