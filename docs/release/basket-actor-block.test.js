@@ -1,0 +1,32 @@
+"use strict";
+// The "Prices as data" block on /basket/: a plain, factual pointer to the UK Supermarket & Grocery Prices Actor on the Apify Store.
+//   node --test docs/release/basket-actor-block.test.js
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs");
+const path = require("path");
+const zlib = require("zlib");
+const pageBuilder = require("./build-basket-page.js");
+const ROOT = path.resolve(__dirname, "../..");
+const html = fs.readFileSync(path.join(ROOT, "basket/index.html"), "utf8");
+const block = /<section id="bk-data"[\s\S]*?<\/section>/.exec(html);
+
+test("one block, a plain link to the Actor (no query string, no tracking, not marked as sponsored), facts only", () => {
+  assert.ok(block, "the block is on the page"); assert.strictEqual(html.split('id="bk-data"').length - 1, 1);
+  const links = [...block[0].matchAll(/<a [^>]*href="([^"]*)"[^>]*>/g)];
+  assert.strictEqual(links.length, 1);
+  assert.strictEqual(links[0][1], "https://apify.com/yappman/uk-supermarket-price-scraper");
+  assert.doesNotMatch(links[0][0], /sponsored|utm_|fpr=|\?/);
+  const t = block[0].replace(/<[^>]*>/g, " ");
+  assert.match(t, /reads shelf prices for individual products at .*on demand; a daily basket and price history are separate features\. It is charged per event on Apify\./);
+  assert.doesNotMatch(t, /permission|permitted|authori[sz]ed|licen[cs]ed|partner|official|best|cheapest|live|real-time|guarantee/i);
+});
+
+test("the block is built from the page's own shop list (a removed shop is not named) and the page stays within its size limits", () => {
+  const src = fs.readFileSync(path.join(__dirname, "build-basket-page.js"), "utf8");
+  assert.match(src, /individual products at \$\{names\} on demand/);
+  assert.ok(Buffer.byteLength(html) < 60000, "page " + Buffer.byteLength(html));
+  assert.ok(zlib.gzipSync(html).length < 16000, "page gzip " + zlib.gzipSync(html).length);
+  const base = fs.readFileSync(path.join(ROOT, "assets/basket.js"));
+  assert.ok(zlib.gzipSync(base).length < 30000, "script gzip");
+});
