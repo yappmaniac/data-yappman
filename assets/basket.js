@@ -285,7 +285,7 @@
   }
   // ---- Stage 3.1: shop first. "all" = Compare all four. Nothing is chosen until the visitor chooses. ----
   var ALL = 'all';
-  var FLAGS = { lastWeekShelf: false };            // the last-week shelf stays off until the prices file carries last week's price (see the design note); flag off in the shipped build
+  var FLAGS = { lastWeekShelf: true };             // the last-week shelf: data-driven (it shows only where the prices file carries last week's price, 5 to 9 days back, for a fresh read); set false to switch it off
   // Offer badge: an offer cell that also has a member price never reads as a plain offer.
   var MEMBER_LABEL = { tesco: 'Clubcard', sainsburys: 'Nectar' };
   function offerBadge(shop, c) { if (!c || c.f !== 1) return ''; return c.m && MEMBER_LABEL[shop] ? 'Offer: may need ' + MEMBER_LABEL[shop] : 'On offer'; }
@@ -297,6 +297,26 @@
   function offerAny(list, prices) { return list.items.filter(function (it) { return offerShops(it, prices).length > 0; }); }
   function offerCounts(list, prices) { var o = { any: offerAny(list, prices).length }; SHOPS.forEach(function (s) { o[s] = offerItems(list, prices, s).length; }); return o; }
   function offerMemberCount(list, prices, shop) { return offerItems(list, prices, shop).filter(function (it) { return !!(prices.cells[it.n][shop].m); }).length; }
+  // Price history of one cell: the regular price on each earlier day the file remembers (prices.hd, newest first; cell.h aligned to it, 0 = no read) and today's.
+  // Returns null unless the cell is priced today and at least one earlier day has a price. Member prices never enter the history. Days with no read are kept as gaps.
+  function priceHistory(item, shop, prices) {
+    var c = (prices.cells[item.n] || {})[shop], hd = prices.hd;
+    if (!item.cells[shop] || !c || c.s !== undefined || !(c.p > 0) || !Array.isArray(hd) || !Array.isArray(c.h) || c.h.length !== hd.length) return null;
+    var today = String(shopTime(prices, shop)).slice(0, 10), pts = [], read = 0, lo = c.p, hi = c.p, i;
+    if (!(today > hd[0])) return null;
+    for (i = hd.length - 1; i >= 0; i--) {
+      var v = c.h[i] > 0 ? c.h[i] : 0; pts.push({ d: hd[i], p: v });
+      if (v) { read++; if (v < lo) lo = v; if (v > hi) hi = v; }
+    }
+    if (!read) return null;
+    pts.push({ d: today, p: c.p });
+    return { pts: pts, read: read, lo: lo, hi: hi, same: lo === hi, today: c.p };
+  }
+  function historyText(h) {
+    var n = h.read, days = n === 1 ? '1 earlier day' : n + ' earlier days';
+    return h.same ? 'Regular price: ' + fmt(h.today) + ' today, the same on the ' + days + ' we read it.'
+                  : 'Regular price: ' + fmt(h.today) + ' today; on the ' + days + ' we read it, between ' + fmt(h.lo) + ' and ' + fmt(h.hi) + '.';
+  }
   // Last-week shelf: flag on, a last-week price above today's, a fresh read, a last-week date 5 to 9 days back.
   function lastWeekItems(list, prices, shop, flags, nowMs) {
     if (!flags || !flags.lastWeekShelf || !prices.lastWeek || !prices.lastWeek[shop] || shopStale(prices, shop, nowMs)) return [];
@@ -448,7 +468,7 @@
     try { win.umami.track(name, { path: path }); return true; } catch (e) { return false; }
   }
 
-  return { offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, quietTotals: quietTotals,
+  return { offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
     itemsWord: itemsWord, SPLIT: SPLIT, splitPlan: splitPlan, toSplitText: toSplitText, subLabel: subLabel, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
@@ -643,6 +663,21 @@
     return wrap;
   }
 
+  // Price history (regular prices only): a sentence, a small line drawn from the same numbers (hidden from screen readers; the list carries the facts), and the list.
+  function historyNode(it, s) {
+    var h = B.priceHistory(it, s, data.prices); if (!h) return null;
+    var box = el('details', null, 'bk-hist'), sum = el('summary', 'Price history at ' + N[s] + ' (regular price)'); box.appendChild(sum);
+    box.appendChild(el('p', B.historyText(h), 'meta'));
+    var ps = h.pts.filter(function (x) { return x.p; });
+    if (ps.length > 2) {
+      var BARS = '\u2581\u2582\u2583\u2584\u2585\u2586\u2587\u2588', span = h.hi - h.lo, line = h.pts.map(function (x) { return x.p ? (span ? BARS.charAt(Math.round(7 * (x.p - h.lo) / span)) : BARS.charAt(3)) : '\u00b7'; }).join('');
+      var sp = el('div', line, 'bk-spark'); sp.setAttribute('aria-hidden', 'true'); box.appendChild(sp);
+    }
+    var ul = el('ul', null, 'bk-histlist');
+    h.pts.slice().reverse().forEach(function (x, i) { ul.appendChild(el('li', B.shortDate(x.d) + (i === 0 ? ' (latest read)' : '') + ': ' + (x.p ? B.fmt(x.p) : 'no read'))); });
+    box.appendChild(ul); return box;
+  }
+
   function productDetails(it, v, others) {
     var d = el('details', null, 'bk-more'); d.open = ui.details;
     d.appendChild(el('summary', others ? 'Other shops, products and sizes' : 'Products and sizes'));
@@ -655,6 +690,7 @@
       if (href) { a.href = href; a.rel = 'noopener noreferrer nofollow'; a.target = '_blank'; a.addEventListener('click', function () { ev('basket-shop-link-opened'); }); }
       box.appendChild(a);
       box.appendChild(el('div', LAB[pin.q], 'meta bk-label bk-' + pin.q));
+      var hn = ci.state === 'priced' && !(others && s === opts.shop) ? historyNode(it, s) : null; if (hn) box.appendChild(hn);
       if (ci.state === 'priced') ci.note.forEach(function (t) { box.appendChild(el('div', t, 'meta')); }); else box.appendChild(el('div', ci.text, 'meta'));
       d.appendChild(box);
     });
@@ -691,6 +727,7 @@
     if (bits.length) box.appendChild(el('div', bits.join('; '), 'meta'));
     if (ci.memberAvailable) box.appendChild(el('div', 'Member price: ' + B.SCHEME[s] + ' ' + B.fmt(ci.member) + ' with a ' + CARD[s] + '.', 'meta bk-member'));
     else if (ci.member && ci.price === ci.member) box.appendChild(el('div', 'Member price shown: ' + B.SCHEME[s] + ' ' + B.fmt(ci.member) + '; regular ' + B.fmt(ci.regular) + '.', 'meta bk-member'));
+    var hl = historyNode(it, s); if (hl) box.appendChild(hl);
     return box;
   }
 

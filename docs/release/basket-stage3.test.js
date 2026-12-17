@@ -189,7 +189,7 @@ test("the new page text and script strings contain no banned word and no promise
 
 test("size: the script, the styles and the page stay small; the two data files are unchanged in shape and under the existing limits", () => {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length, raw = f => fs.statSync(path.join(ROOT, f)).size;
-  assert.ok(raw("assets/basket.js") < 98000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 28000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged)
+  assert.ok(raw("assets/basket.js") < 104000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 28000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged)
   assert.ok(raw("assets/basket.css") < 12000); assert.ok(raw("basket/index.html") < 60000);
   assert.ok(raw("data/basket-pilot-list.json") < 400000); assert.ok(raw("data/basket-pilot.json") < 60000);
   // first paint needs the page, the script, the styles and the two files: gzip total in KB, kept visible here

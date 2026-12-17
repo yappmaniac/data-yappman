@@ -91,12 +91,13 @@ test("trolley: the chosen shop's total leads, the other shops follow quietly on 
   assert.match(js, /trolleyText\(r\)/); assert.match(js, /' at ' \+ N\[opts\.shop\]/);
 });
 
-test("the last-week shelf is off in this build: the flag is false, and no data means no shelf; with the flag on it needs a last-week price, a fresh read and a date 5 to 9 days back", () => {
-  assert.strictEqual(B.FLAGS.lastWeekShelf, false); assert.match(read("assets/basket.js"), /var FLAGS = \{ lastWeekShelf: false \}/);
+test("the last-week shelf is on and data-driven (18 Dec): no data means no shelf; it needs a last-week price, a fresh read and a date 5 to 9 days back", () => {
+  assert.strictEqual(B.FLAGS.lastWeekShelf, true); assert.match(read("assets/basket.js"), /var FLAGS = \{ lastWeekShelf: true \}/);
   assert.ok(!Object.values(PRICES.cells).some(o => Object.values(o).some(c => "l" in c)) && !("lastWeek" in PRICES), "the published file carries no last-week field yet");
   const P2 = JSON.parse(JSON.stringify(P)); P2.lastWeek = { tesco: "2026-12-09T05:45Z", asda: "2026-12-09T05:45Z" };
   P2.cells[1].tesco.l = 230; P2.cells[0].tesco.l = 100; P2.cells[3].asda.l = 60;   // item 1 lower than last week; item 0 same; item 3 at Asda lower
-  assert.deepStrictEqual(B.lastWeekItems(LIST, P2, "tesco", B.FLAGS, NOW), [], "flag off: nothing, even with data");
+  assert.deepStrictEqual(B.lastWeekItems(LIST, P2, "tesco", { lastWeekShelf: false }, NOW), [], "flag off: nothing, even with data");
+  assert.deepStrictEqual(B.lastWeekItems(LIST, P, "tesco", B.FLAGS, NOW), [], "the shipped flag with no last-week data: no shelf");
   const on = { lastWeekShelf: true };
   assert.deepStrictEqual(B.lastWeekItems(LIST, P2, "tesco", on, NOW).map(i => i.n), [1]);
   assert.deepStrictEqual(B.lastWeekItems(LIST, P2, "asda", on, NOW).map(i => i.n), [3]);
@@ -216,7 +217,7 @@ test("unread cells (status x) never break the shop-first parts: not on a shelf, 
   assert.match(B.quietTotals(r, s, NOW, PRICES).head, /^This list at .*: not priced \(.* prices none of these items\)\.$/);
 });
 
-test("the prices file may carry the last-week fields (hd, h, l, lastWeek): every read the page makes is unchanged, and the shelf stays off with the flag off", () => {
+test("the prices file may carry the last-week fields (hd, h, l, lastWeek): every read the page makes is unchanged, and the shelf follows the flag", () => {
   const P2 = JSON.parse(JSON.stringify(PRICES)); P2.hd = ["2026-12-15", "2026-12-14"]; P2.lastWeek = { tesco: "2026-12-09T05:45Z", asda: "2026-12-09T05:45Z", aldi: "2026-12-09T05:45Z", sainsburys: "2026-12-09T05:45Z" };
   for (const n of Object.keys(P2.cells)) for (const s of Object.keys(P2.cells[n])) { const c = P2.cells[n][s]; if (c.p) { c.h = [c.p, c.p + 5]; c.l = c.p + 20; } }
   const picks = { 0: 1, 1: 2, 164: 1, 170: 1 }, opts = O({ shop: "tesco" });
@@ -225,9 +226,9 @@ test("the prices file may carry the last-week fields (hd, h, l, lastWeek): every
   assert.deepStrictEqual(B.offerCounts(LIVE, P2), B.offerCounts(LIVE, PRICES));
   assert.strictEqual(B.toCsv(LIVE, P2, picks, opts), B.toCsv(LIVE, PRICES, picks, opts));
   assert.strictEqual(B.toShopText(LIVE, P2, picks, opts, "tesco"), B.toShopText(LIVE, PRICES, picks, opts, "tesco"));
-  for (const s of B.SHOPS) assert.deepStrictEqual(B.lastWeekItems(LIVE, P2, s, B.FLAGS, NOW), []);
+  for (const s of B.SHOPS) assert.deepStrictEqual(B.lastWeekItems(LIVE, P2, s, { lastWeekShelf: false }, NOW), []);
   assert.ok(B.lastWeekItems(LIVE, P2, "tesco", { lastWeekShelf: true }, NOW).length > 0, "with the flag on and a fresh read, the same file feeds the shelf");
-  assert.strictEqual(B.FLAGS.lastWeekShelf, false);
+  assert.strictEqual(B.FLAGS.lastWeekShelf, true);
 });
 
 test("unread-cell wording: 'No price read on <date>.' in the detail and 'No price read' on the row; the old 'could not read' sentence is gone from the script and the page", () => {
