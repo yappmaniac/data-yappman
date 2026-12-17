@@ -32,7 +32,7 @@ test("1 earlier day (second run): a history of two points, today's and one earli
   const out = runDays(2, falling), h = B.priceHistory(some.it, "tesco", out);
   assert.deepStrictEqual(h.pts.map(x => [x.d, x.p]), [[day(0), 1000], [day(1), 990]]);
   assert.strictEqual(h.read, 1); assert.strictEqual(h.same, false);
-  assert.strictEqual(B.historyText(h), "Regular price: £9.90 today; on the 1 earlier day we read it, between £9.90 and £10.00.");
+  assert.strictEqual(B.historyText(h), "Regular price: £9.90 today; £10.00 on the 1 earlier day we read it.");
   const s = B.priceHistory(other.it, "tesco", out);
   assert.strictEqual(B.historyText(s), "Regular price: " + B.fmt(s.today) + " today, the same on the 1 earlier day we read it.");
   assert.deepStrictEqual(B.lastWeekItems(list, out, "tesco", B.FLAGS, at(out, "tesco")), [], "one day is not a week: no shelf");
@@ -48,8 +48,8 @@ test("5 earlier days (six runs): no last-week price yet, so no shelf; 6 earlier 
   const out = runDays(8, falling), h = B.priceHistory(some.it, "tesco", out);
   assert.strictEqual(h.pts.length, 8); assert.strictEqual(h.read, 7);
   assert.deepStrictEqual(h.pts.map(x => x.p), [1000, 990, 980, 970, 960, 950, 940, 930]);
-  assert.strictEqual(h.lo, 930); assert.strictEqual(h.hi, 1000);
-  assert.match(B.historyText(h), /on the 7 earlier days we read it, between £9\.30 and £10\.00\.$/);
+  assert.strictEqual(h.lo, 940); assert.strictEqual(h.hi, 1000);          // the earlier days only: today's £9.30 is not in the range
+  assert.match(B.historyText(h), /on the 7 earlier days we read it, between £9\.40 and £10\.00\.$/);
   assert.deepStrictEqual(B.lastWeekItems(list, out, "tesco", B.FLAGS, at(out, "tesco")).map(i => i.n), [some.it.n]);
 });
 
@@ -88,4 +88,14 @@ test("the page code: history is a closed disclosure with text and a list; the li
   assert.strictEqual(B.FLAGS.lastWeekShelf, true);
   assert.match(fs.readFileSync(path.join(ROOT, "basket/index.html"), "utf8"), /its row has a price history for that shop/);
   assert.doesNotMatch(js.match(/function historyText[\s\S]*?\r?\n  }\r?\n/)[0], /cheaper|dearer|saving|rise|rose|fell|drop|increase|discount|bargain/i, "the history says what was read, never a trend or a verdict");
+});
+
+test("the sentence's range comes from the earlier days only: all earlier days equal to today, all one other value, or varied", () => {
+  const out = runDays(3, falling);
+  const set = (h, p) => { const o = JSON.parse(JSON.stringify(out)); o.cells[some.it.n].tesco.h = h; o.cells[some.it.n].tesco.p = p; return B.historyText(B.priceHistory(some.it, "tesco", o)); };
+  assert.strictEqual(set([200, 200], 200), "Regular price: £2.00 today, the same on the 2 earlier days we read it.");
+  assert.strictEqual(set([200, 200], 300), "Regular price: £3.00 today; £2.00 on the 2 earlier days we read it.", "never 'between £2.00 and £3.00'");
+  assert.strictEqual(set([250, 200], 300), "Regular price: £3.00 today; on the 2 earlier days we read it, between £2.00 and £2.50.", "today's price is outside the range");
+  assert.strictEqual(set([0, 200], 300), "Regular price: £3.00 today; £2.00 on the 1 earlier day we read it.", "a gap day is not counted and not a price");
+  assert.strictEqual(set([250, 0], 200), "Regular price: £2.00 today; £2.50 on the 1 earlier day we read it.");
 });

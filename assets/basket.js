@@ -302,20 +302,21 @@
   function priceHistory(item, shop, prices) {
     var c = (prices.cells[item.n] || {})[shop], hd = prices.hd;
     if (!item.cells[shop] || !c || c.s !== undefined || !(c.p > 0) || !Array.isArray(hd) || !Array.isArray(c.h) || c.h.length !== hd.length) return null;
-    var today = String(shopTime(prices, shop)).slice(0, 10), pts = [], read = 0, lo = c.p, hi = c.p, i;
+    var today = String(shopTime(prices, shop)).slice(0, 10), pts = [], read = 0, lo = 0, hi = 0, i;
     if (!(today > hd[0])) return null;
     for (i = hd.length - 1; i >= 0; i--) {
       var v = c.h[i] > 0 ? c.h[i] : 0; pts.push({ d: hd[i], p: v });
-      if (v) { read++; if (v < lo) lo = v; if (v > hi) hi = v; }
+      if (v) { read++; if (!lo || v < lo) lo = v; if (v > hi) hi = v; }
     }
     if (!read) return null;
     pts.push({ d: today, p: c.p });
-    return { pts: pts, read: read, lo: lo, hi: hi, same: lo === hi, today: c.p };
+    return { pts: pts, read: read, lo: lo, hi: hi, flat: lo === hi, same: lo === hi && lo === c.p, today: c.p };   // lo and hi come from the earlier days only
   }
   function historyText(h) {
     var n = h.read, days = n === 1 ? '1 earlier day' : n + ' earlier days';
     return h.same ? 'Regular price: ' + fmt(h.today) + ' today, the same on the ' + days + ' we read it.'
-                  : 'Regular price: ' + fmt(h.today) + ' today; on the ' + days + ' we read it, between ' + fmt(h.lo) + ' and ' + fmt(h.hi) + '.';
+         : h.flat ? 'Regular price: ' + fmt(h.today) + ' today; ' + fmt(h.lo) + ' on the ' + days + ' we read it.'
+         : 'Regular price: ' + fmt(h.today) + ' today; on the ' + days + ' we read it, between ' + fmt(h.lo) + ' and ' + fmt(h.hi) + '.';
   }
   // Last-week shelf: flag on, a last-week price above today's, a fresh read, a last-week date 5 to 9 days back.
   function lastWeekItems(list, prices, shop, flags, nowMs) {
@@ -670,7 +671,7 @@
     box.appendChild(el('p', B.historyText(h), 'meta'));
     var ps = h.pts.filter(function (x) { return x.p; });
     if (ps.length > 2) {
-      var BARS = '\u2581\u2582\u2583\u2584\u2585\u2586\u2587\u2588', span = h.hi - h.lo, line = h.pts.map(function (x) { return x.p ? (span ? BARS.charAt(Math.round(7 * (x.p - h.lo) / span)) : BARS.charAt(3)) : '\u00b7'; }).join('');
+      var BARS = '\u2581\u2582\u2583\u2584\u2585\u2586\u2587\u2588', lo = Math.min.apply(null, ps.map(function (x) { return x.p; })), hi = Math.max.apply(null, ps.map(function (x) { return x.p; })), span = hi - lo, line = h.pts.map(function (x) { return x.p ? (span ? BARS.charAt(Math.round(7 * (x.p - lo) / span)) : BARS.charAt(3)) : '\u00b7'; }).join('');
       var sp = el('div', line, 'bk-spark'); sp.setAttribute('aria-hidden', 'true'); box.appendChild(sp);
     }
     var ul = el('ul', null, 'bk-histlist');
