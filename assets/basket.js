@@ -509,8 +509,8 @@
     var i = document.createElement('img'); i.src = '/assets/icons/basket/' + id + '.svg'; i.width = 24; i.height = 24; i.alt = ''; i.setAttribute('aria-hidden', 'true'); i.className = 'bk-ico'; return i;
   }
   // Product photos (Open Food Facts contributors, CC BY-SA 3.0): small thumbnails we host ourselves under /assets/basket-photos/, listed in /data/basket-photos.json.
-  // Nothing is requested from Open Food Facts by the page. An item without a thumbnail shows its aisle icon instead; both sit in one fixed 56 px box, so nothing moves.
-  var PHOTO_BOX = 56;
+  // Nothing is requested from Open Food Facts by the page. An item without a thumbnail shows its aisle icon instead; both sit in one fixed 112 px box, so nothing moves. The credit for a photo sits in the item's product details (creditNode), not on the row.
+  var PHOTO_BOX = 112;
   // An item can have several photos (one per shop's product, entries { b: barcode, s: [shops] }): the one for the shop the visitor chose as theirs, else the first.
   // The file name and the Open Food Facts link are built from the barcode alone, so an odd entry cannot point anywhere else.
   function photoOf(it) {
@@ -525,8 +525,15 @@
     var box = el('div', null, 'bk-thumb'), e = photoOf(it);
     if (e) {
       var i = document.createElement('img'); i.src = '/assets/basket-photos/' + e.file; i.width = PHOTO_BOX; i.height = PHOTO_BOX; i.alt = it.name; i.loading = 'lazy'; i.decoding = 'async'; i.className = 'bk-photo'; box.appendChild(i);
-      var a = el('a', 'Photo: Open Food Facts', 'bk-credit'); a.href = e.product_url; a.rel = 'noopener noreferrer nofollow'; a.target = '_blank'; a.setAttribute('aria-label', 'Photo of ' + it.name + ': Open Food Facts contributors. Opens the Open Food Facts product page.'); box.appendChild(a);
     } else { var ic = icon(it.s || it.g); if (ic) { ic.className = 'bk-ico bk-fallback'; box.appendChild(ic); } }
+    return box;
+  }
+  // The credit for a photo (the licence needs one): in the product details of the item, linked to the Open Food Facts page of that product. The page-level Product photos section carries the licence and the share-alike note.
+  function creditNode(it) {
+    var e = photoOf(it); if (!e) return null;
+    var box = el('div', null, 'bk-prod bk-photocredit'), a = el('a', 'Open Food Facts contributors');
+    a.href = e.product_url; a.rel = 'noopener noreferrer nofollow'; a.target = '_blank'; a.setAttribute('aria-label', 'Product photo of ' + it.name + ': Open Food Facts contributors, CC BY-SA 3.0. Opens the Open Food Facts product page.');
+    box.appendChild(el('span', 'Product photo: ')); box.appendChild(a); box.appendChild(el('span', ' (CC BY-SA 3.0)'));
     return box;
   }
   var withIcon = function (node, id) { var i = icon(id); if (i) node.insertBefore(i, node.firstChild); return node; };
@@ -695,6 +702,7 @@
       if (ci.state === 'priced') ci.note.forEach(function (t) { box.appendChild(el('div', t, 'meta')); }); else box.appendChild(el('div', ci.text, 'meta'));
       d.appendChild(box);
     });
+    var cn = creditNode(it); if (cn) d.appendChild(cn);
     return d;
   }
 

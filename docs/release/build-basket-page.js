@@ -141,7 +141,7 @@ ${noscriptList(list)}</div></noscript>
 <p id="bk-about-disclaimer" class="meta"></p>
 <section id="bk-photo-credits" hidden>
 <h3>Product photos</h3>
-<p class="meta">Product photos: Open Food Facts contributors, shared under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Each photo links to its page on <a href="https://world.openfoodfacts.org/" rel="noopener">Open Food Facts</a>. We resize the photos and host the small copies ourselves; our resized copies are shared under the same licence, CC BY-SA 3.0. A photo shows one product of the kind listed and is only there to help you recognise the item. Prices and matches are our own. Pack designs and brand names belong to their owners.</p>
+<p class="meta">Product photos: Open Food Facts contributors, shared under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Each photo&rsquo;s credit, in the item&rsquo;s product details, links to its page on <a href="https://world.openfoodfacts.org/" rel="noopener">Open Food Facts</a>. We resize the photos and host the small copies ourselves; our resized copies are shared under the same licence, CC BY-SA 3.0. A photo shows one product of the kind listed and is only there to help you recognise the item. Prices and matches are our own. Pack designs and brand names belong to their owners.</p>
 </section>
 
 <h2 id="how-this-works">How this works</h2>

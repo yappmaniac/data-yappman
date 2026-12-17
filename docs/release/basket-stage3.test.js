@@ -181,7 +181,9 @@ test("accessibility in the styles: no animation, hidden means hidden, focus is v
 test("the new page text and script strings contain no banned word and no promise of a lowest price beyond the data", () => {
   const js = read("assets/basket.js").replace(/\/\*[\s\S]*?\*\//g, "");
   const strings = [...js.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)].map(m => m[1] || m[2] || "").filter(t => /\s/.test(t.trim()) && t.length > 8).join("\n");
-  for (const re of pageBuilder.BANNED) assert.doesNotMatch(strings, re, `script strings contain ${re}`);
+  const LICENCE = /CC BY-SA 3\.0/g;                      // the licence named in the photo credit (creditNode), which CC BY-SA requires; nowhere else
+  assert.strictEqual((strings.match(LICENCE) || []).length, 2, "the licence name appears only in the credit (its text and its label)");
+  for (const re of pageBuilder.BANNED) assert.doesNotMatch(strings.replace(LICENCE, ""), re, `script strings contain ${re}`);
   const body = pageBuilder.withoutCredits(/<main[^>]*>([\s\S]*)<\/main>/.exec(read("basket/index.html"))[1]).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]*>/g, " ");
   for (const re of pageBuilder.BANNED) assert.doesNotMatch(body, re, `page contains ${re}`);
   assert.doesNotMatch(strings, /guaranteed|cheapest|best price|lowest price (overall|anywhere)/i);
@@ -189,7 +191,7 @@ test("the new page text and script strings contain no banned word and no promise
 
 test("size: the script, the styles and the page stay small; the two data files are unchanged in shape and under the existing limits", () => {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length, raw = f => fs.statSync(path.join(ROOT, f)).size;
-  assert.ok(raw("assets/basket.js") < 104000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 28000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged)
+  assert.ok(raw("assets/basket.js") < 108000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 30000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged)
   assert.ok(raw("assets/basket.css") < 12000); assert.ok(raw("basket/index.html") < 60000);
   assert.ok(raw("data/basket-pilot-list.json") < 400000); assert.ok(raw("data/basket-pilot.json") < 60000);
   // first paint needs the page, the script, the styles and the two files: gzip total in KB, kept visible here

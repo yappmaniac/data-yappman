@@ -171,7 +171,7 @@ test("the page text, script and styles contain none of the banned words", () => 
   const jsSrc = fs.readFileSync(path.join(ROOT, "assets/basket.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const js = [...jsSrc.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)].map(m => m[1] || m[2] || "").filter(t => /\s/.test(t.trim()) && t.length > 8).join("\n");   // the sentences a visitor can read
   const css = fs.readFileSync(path.join(ROOT, "assets/basket.css"), "utf8");
-  for (const [what, text] of [["page", html], ["script strings", js]]) for (const re of pageBuilder.BANNED) assert.doesNotMatch(text, re, `${what} contains ${re}`);
+  for (const [what, text] of [["page", html], ["script strings", js.replace(/CC BY-SA 3\.0/g, "")]]) for (const re of pageBuilder.BANNED) assert.doesNotMatch(text, re, `${what} contains ${re}`);   // the photo credit names its licence (creditNode)
   assert.doesNotMatch(css, /@import|url\(/);
   // the 17 Nov phrasing must not return in the script strings either, and "cheaper" appears only in the named headline
   assert.doesNotMatch(js, /the shop shows|from each shop's website|each shop's website|shows everyone/i);
