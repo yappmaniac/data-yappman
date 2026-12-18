@@ -232,6 +232,7 @@ class WaitRow:
     values: dict[str, int | float | None]
     suppressed: dict[str, str] = field(default_factory=dict)
     provisional: bool = False
+    gap: bool = False                         # centre rows only: DVSA wrote 0 for the median wait and all four shares although tests were booked; those five figures are None here
     level: str | None = None                  # region rows only: 'Country' or 'Region'
     rank: int | None = None
     change3m: float | None = None
@@ -251,7 +252,7 @@ def _check_name(text: str, what: str, row: int) -> str:
     return text
 
 
-def _parse_numeric(cells: dict[str, str], row: int, fields: tuple[str, ...]) -> tuple[dict[str, int | float | None], dict[str, str]]:
+def _parse_numeric(cells: dict[str, str], row: int, fields: tuple[str, ...], allow_gap: bool = False) -> tuple[dict[str, int | float | None], dict[str, str], bool]:
     values: dict[str, int | float | None] = {}
     codes: dict[str, str] = {}
     exact: dict[str, Decimal | None] = {}
@@ -275,12 +276,29 @@ def _parse_numeric(cells: dict[str, str], row: int, fields: tuple[str, ...]) -> 
         if (name in COUNTS or name in TEST_COUNTS) and number != number.to_integral_value():
             raise LayoutError(f'row {row} {name}: a count that is not whole')
     present = [exact.get(n) for n in SHARES]
-    if all(v is not None for v in present) and abs(sum(present) - 100) > 1:
-        raise LayoutError(f'row {row}: the four shares do not add to 100 (percent or fraction?)')
+    # All four shares 0 is a published pattern of the 9 Dec 2026 release (decisions of 14 and 18 Dec 2026):
+    #  - beside NO tests (no standard tests booked in the window, or none conducted): kept as DVSA publishes it;
+    #  - beside tests that WERE booked, with the median wait also 0, on a centre row: a GAP. The median wait and the four shares are
+    #    set to None and the row is flagged; the counts stay as published. Nothing is filled in.
+    #  - anything else that does not add to 100 (a different sum, or zeros without a 0 median, or on a region or national row): held.
+    gap = False
+    all_present = all(v is not None for v in present)
+    all_zero = all_present and all(v == 0 for v in present)
+    no_tests = exact.get('slotsBooked') == 0 or exact.get('testsConducted') == 0
+    booked = exact.get('slotsBooked')
+    if all_present and abs(sum(present) - 100) > 1:
+        if all_zero and no_tests:
+            pass
+        elif all_zero and allow_gap and booked is not None and booked > 0 and exact.get('medianWaitWeeks') == 0:
+            gap = True
+            for name in SHARES + ('medianWaitWeeks',):
+                values[name] = None
+        else:
+            raise LayoutError(f'row {row}: the four shares do not add to 100 (percent or fraction?)')
     passed, conducted = values.get('testsPassed'), values.get('testsConducted')
     if passed is not None and conducted is not None and passed > conducted:
         raise LayoutError(f'row {row}: more tests passed than conducted')
-    return values, codes
+    return values, codes, gap
 
 
 def parse_centres(sheets: dict[str, list[list[str]]]) -> list[WaitRow]:
@@ -308,9 +326,9 @@ def parse_centres(sheets: dict[str, list[list[str]]]) -> list[WaitRow]:
         if (key, month) in seen:
             raise LayoutError(f'row {index}: the centre key {key} appears twice in {month}')
         seen.add((key, month))
-        values, codes = _parse_numeric(record, index, NUMERIC_FIELDS)
+        values, codes, gap = _parse_numeric(record, index, NUMERIC_FIELDS, allow_gap=True)
         rows.append(WaitRow(month, country, region, key, centre, 'closed' if closed else 'open', values, codes,
-                            provisional=month >= PROVISIONAL_FROM))
+                            provisional=month >= PROVISIONAL_FROM, gap=gap))
     return rows
 
 
@@ -341,7 +359,7 @@ def parse_regions(sheets: dict[str, list[list[str]]], region_country: dict[str, 
         if (level, area, month) in seen:
             raise LayoutError(f'row {index}: an area appears twice in {month}')
         seen.add((level, area, month))
-        values, codes = _parse_numeric(record, index, REGION_FIELDS)
+        values, codes, _ = _parse_numeric(record, index, REGION_FIELDS)
         rows.append(WaitRow(month, country, area, None, None, None, values, codes, provisional=month >= PROVISIONAL_FROM, level=level))
     return rows
 
@@ -361,7 +379,7 @@ def parse_national(sheets: dict[str, list[list[str]]]) -> list[dict[str, Any]]:
         if not period or len(period) > 60 or (interval, period) in seen or any(ord(c) < 32 for c in period):
             raise LayoutError(f'row {index}: the period is empty, long or repeated')
         seen.add((interval, period))
-        values, codes = _parse_numeric(record, index, ('testsConducted', 'testsPassed', 'passRatePct'))
+        values, codes, _ = _parse_numeric(record, index, ('testsConducted', 'testsPassed', 'passRatePct'))
         out.append({'interval': interval, 'period': period, **values, 'suppressed': codes})
     return out
 

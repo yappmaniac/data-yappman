@@ -81,7 +81,9 @@ METHOD = (
     'change6m and change12m are the month\'s median wait minus the same centre\'s (or region\'s) median wait 3, 6 and 12 '
     'months earlier, in weeks to two decimal places, and are blank when either month has no figure. DVSA\'s shorthand ([n] no '
     'tests conducted, [r] redacted because of 10 or fewer, [x] not available, [z] not applicable, [rv] revised, [c] '
-    'confidential, and N/A) is kept in suppressed and nothing is filled in. A centre DVSA shows as closed has centreStatus '
+    'confidential, and N/A) is kept in suppressed and nothing is filled in. Where DVSA\'s file shows a median wait of 0 and 0 in all '
+    'four shares for a centre-month in which standard tests were booked, those five figures are left blank and gap is true; the '
+    'counts are as DVSA gives them. A centre DVSA shows as closed has centreStatus '
     'closed and no rank; a centre DVSA marks closed in some months and open in others keeps one key, and changes are not adjusted '
     'for this. provisional is true for months DVSA publishes as provisional (data since April 2025, at the date of '
     'this release). This page is not published by DVSA and carries no endorsement from it. It is not a booking tool: it '
@@ -110,6 +112,7 @@ CENTRE_COLUMNS = (
     ('centreStatus', 'open, or closed when DVSA marks the centre closed'),
 ) + _FIGURES + (
     ('provisional', 'true when DVSA publishes the month as provisional'),
+    ('gap', 'true when DVSA\'s file shows a median wait of 0 and 0 in all four shares although tests were booked; those five figures are blank here and nothing is filled in; blank otherwise'),
     ('suppressed', 'DVSA redaction codes kept as field=code, separated by semicolons; blank when none'),
     ('rank', 'Rank of the centre in that month by median wait, 1 = longest, among open centres with a median wait'),
     ('change3m', 'medianWaitWeeks minus the same centre\'s 3 months earlier, in weeks; blank if either is missing'),
@@ -308,7 +311,7 @@ def centre_record(row: dtw.WaitRow, vintage: str) -> dict[str, Any]:
         'month': row.month, 'country': row.country, 'region': row.region, 'centreKey': row.centreKey,
         'centre': row.centre, 'centreStatus': row.centreStatus,
         **{name: v[name] for name, _ in _FIGURES},
-        'provisional': row.provisional, 'suppressed': _suppressed_text(row.suppressed, dtw.NUMERIC_FIELDS) or None,
+        'provisional': row.provisional, 'gap': True if row.gap else None, 'suppressed': _suppressed_text(row.suppressed, dtw.NUMERIC_FIELDS) or None,
         'rank': row.rank, 'change3m': row.change3m, 'change6m': row.change6m, 'change12m': row.change12m,
         'source': 'DRT122F', 'licence': LICENCE_SHORT, 'vintage': vintage,
     }
@@ -536,9 +539,33 @@ def _footnotes(table: Table, shown: set[str | None]) -> str:
                    for i, (name, note) in enumerate(CENTRE_NOTES.items(), start=1) if name in shown)
 
 
+def gap_note(table: Table) -> str:
+    """The footnote for centre-months DVSA wrote as 0 (median and all four shares) beside booked tests: worked out from the rows."""
+    gaps = [r for r in table.centres if r.gap]
+    if not gaps:
+        return ''
+    latest = sorted((r for r in gaps if r.month == table.month and r.centreStatus == 'open'), key=lambda r: (r.region, r.centre or ''))
+    earlier = [r for r in gaps if r not in latest]
+    parts = []
+    if latest:
+        names = ', '.join(html.escape(r.centre or '') for r in latest)
+        parts.append(f'For {len(latest)} test centre{"s" if len(latest) != 1 else ""} in {month_name(table.month)} ({names}), DVSA\'s file gives a median wait of 0 and '
+                     f'0% in all four wait bands although tests were booked. These figures are shown as gaps, not as zeros, until DVSA corrects them.')
+    else:
+        parts.append('DVSA\'s file gives a median wait of 0 and 0% in all four wait bands for some centre-months although tests were booked. '
+                     'These figures are shown as gaps, not as zeros, until DVSA corrects them.')
+    if earlier:
+        months = sorted({r.month for r in earlier})
+        parts.append(f'{len(earlier)} other centre-month{"s" if len(earlier) != 1 else ""} ({", ".join(month_name(m) for m in months)}) '
+                     f'ha{"ve" if len(earlier) != 1 else "s"} the same pattern.')
+    parts.append('The files hold every such centre-month with the five figures blank and <code>gap</code> true; the booked and available counts are as DVSA gives them.')
+    return f'<p class="note" id="note-dvsa-zero-gaps">{" ".join(parts)}</p>'
+
+
 def headline(table: Table) -> str:
     """The two-sentence summary from the data: the longest and the shortest median wait among open centres."""
-    rows = [r for r in table.centres if r.month == table.month and r.centreStatus == 'open' and r.values['medianWaitWeeks'] is not None]
+    rows = [r for r in table.centres if r.month == table.month and r.centreStatus == 'open' and r.values['medianWaitWeeks'] is not None
+            and r.values.get('slotsBooked') != 0]           # a centre-month with no tests booked has no wait to rank (DVSA writes 0)
     if not rows:
         return ''
     top = max(r.values['medianWaitWeeks'] for r in rows)
@@ -585,6 +612,8 @@ def render_regions(table: Table, sizes: dict[str, int]) -> dict[str, str]:
                     f'<td>{_shown_change(r, "change12m")}</td></tr>')
     rows.append('</tbody></table></div>')
     rows.append(_footnotes(table, {r.centre for r in centres}).rstrip('\n'))
+    if gap_note(table):
+        rows.append(gap_note(table))
     closed = [r for r in latest if r.centreStatus == 'closed']
     if closed:
         rows.append(f'<p class="note">{len(closed)} centre{"s" if len(closed) != 1 else ""} DVSA shows as closed this month '

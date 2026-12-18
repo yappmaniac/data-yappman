@@ -43,14 +43,19 @@ def numbers(ci: int, mi: int, bump: float = 0.0):
     return [100 + mi, 3, median, 60, 25, 10, 5, 1500, 1200, 300, 20.0]
 
 
-def centre_file(*, last='2026-10', skip=None, head=None, bump=0.0, closed_from='2026-01'):
+def centre_file(*, last='2026-10', skip=None, head=None, bump=0.0, closed_from='2026-01', gaps=(), no_test=()):
     rows = []
     for mi, month in enumerate(months('2019-01', last)):
         if month == skip:
             continue
         for ci, (country, region, centre) in enumerate(CENTRES):
             name = f'[z] {centre}' if centre == 'Echo Park' and month >= closed_from else centre
-            rows.append([country, region, name, Date(f'{month}-01'), *numbers(ci, mi, bump), '[z]'])
+            figures = numbers(ci, mi, bump)
+            if (centre, month) in gaps:               # DVSA writes 0 in the median and all four shares although tests were booked
+                figures[2:7] = [0, 0, 0, 0, 0]
+            if (centre, month) in no_test:            # a genuine no-test month: zeros beside nothing booked
+                figures[2:11] = [0] * 9
+            rows.append([country, region, name, Date(f'{month}-01'), *figures, '[z]'])
     return make_ods({'Cover_sheet': [['x']], 'Notes': [['n']],
                      'DRT122F': [['invented title'], ['one table'], ['shorthand'], head or [t for _, t in dtw.CENTRE_HEADERS], *rows]})
 
@@ -130,6 +135,48 @@ class Publish(unittest.TestCase):
         self.assertIn('driving-test-waits.txt', names)
         self.assertFalse(any(n.endswith('.part') for n in names))
         self.assertIn('<lastmod>2026-11-26</lastmod>', self.repo.read('sitemap.xml').split('driving-test-wait-index/</loc>')[1][:60])
+
+    def test_dvsa_zero_gaps_are_blank_flagged_footnoted_and_never_in_the_headline(self) -> None:
+        files = good_files()
+        files['DRT122F'] = centre_file(gaps={('Alpha Town', '2026-10'), ('Beta Road', '2026-09')}, no_test={('Gamma Glen', '2026-10')})
+        self.repo.incoming(files, facts_for(files))
+        code, result = self.repo.run('--publish', '--first-publish')
+        self.assertEqual((code, result['status']), (0, 'published'), result)
+        text = self.repo.read('data/driving-test-waits/driving-test-waits-latest.csv')
+        head, *lines = text.splitlines()
+        columns = head.split(',')
+        self.assertIn('gap', columns)
+        pick = lambda centre, month: next(l for l in lines if f',{centre},' in l and l.startswith(month + ','))   # noqa: E731
+        import csv, io
+        rec = lambda line: dict(zip(columns, next(csv.reader(io.StringIO(line)))))   # noqa: E731
+        a = rec(pick('Alpha Town', '2026-10'))
+        self.assertEqual((a['gap'], a['medianWaitWeeks'], a['shareWithin7Weeks'], a['share7to14'], a['share14to21'], a['shareOver21'], a['rank']),
+                         ('true', '', '', '', '', '', ''))
+        self.assertEqual((a['slotsBooked'], a['slotsInWindow']), ('1200', '1500'))                  # the counts are DVSA's
+        c = rec(pick('Gamma Glen', '2026-10'))
+        self.assertEqual((c['gap'], c['medianWaitWeeks'], c['shareWithin7Weeks']), ('', '0', '0'))   # no tests booked: as published
+        other = rec(pick('Delta Bay', '2026-10'))
+        self.assertEqual(other['gap'], '')
+        page = self.repo.read('driving-test-wait-index/index.html')
+        self.assertIn('id="note-dvsa-zero-gaps"', page)
+        note = page.split('id="note-dvsa-zero-gaps">')[1].split('</p>')[0]
+        self.assertIn('For 1 test centre in October 2026 (Alpha Town)', note)
+        self.assertNotIn('Gamma Glen', note)                                                       # a no-test month is not a gap
+        self.assertIn('1 other centre-month (September 2026) has the same pattern', note)
+        self.assertIn('shown as gaps, not as zeros, until DVSA corrects them', note)
+        lead = page.split('<p class="lead">')[1].split('</p>')[0]
+        self.assertNotIn('Alpha Town', lead)
+        self.assertNotIn('Gamma Glen', lead)                                                       # no 0.0-week "shortest" from a no-test month
+        self.assertNotIn(' 0.0 weeks', lead)
+        self.assertIn('Median wait (weeks)', page)
+        js = json.loads(self.repo.read('data/driving-test-waits/driving-test-waits-latest.json'))
+        self.assertIn('gap', [c['name'] if isinstance(c, dict) else c for c in js['columns']])
+        self.assertIn('gap is true', js['method'])
+
+    def test_no_gaps_no_footnote(self) -> None:
+        self.repo.incoming(good_files())
+        self.assertEqual(self.repo.run('--publish', '--first-publish')[0], 0)
+        self.assertNotIn('note-dvsa-zero-gaps', self.repo.read('driving-test-wait-index/index.html'))
 
     def test_csv_holds_every_month_and_the_json_only_the_latest_24(self) -> None:
         self.repo.incoming(good_files())

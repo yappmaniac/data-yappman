@@ -105,6 +105,31 @@ class Centres(unittest.TestCase):
             parse([centre_row(shares=(60, 25, 10, 20))])
         parse([centre_row(shares=(60, 25, 10, '[x]'))])                       # not all present: no sum check
 
+    def test_all_zero_shares_beside_no_tests_are_kept_as_published(self) -> None:
+        row = parse([centre_row(shares=(0, 0, 0, 0), median=0, booked=0, avail=0, window=0, pct=0)])[0]     # a genuine no-test month
+        self.assertEqual([row.values[k] for k in dtw.SHARES], [0, 0, 0, 0])
+        self.assertEqual((row.values['medianWaitWeeks'], row.gap), (0, False))
+
+    def test_all_zero_shares_and_zero_median_beside_booked_tests_are_a_gap(self) -> None:
+        # the 9 Dec 2026 release: 13 centre-months (South Croydon 2026-11 with 1,268 booked, 12 small Scottish centres)
+        row = parse([centre_row(shares=(0, 0, 0, 0), median=0, booked=1268, avail=58, pct=4.4)])[0]
+        self.assertTrue(row.gap)
+        for name in dtw.SHARES + ('medianWaitWeeks',):
+            self.assertIsNone(row.values[name], name)                        # blank, not zero
+        self.assertEqual((row.values['slotsBooked'], row.values['slotsAvailable']), (1268, 58))      # the counts stay as DVSA gives them
+        self.assertEqual(row.suppressed, {})
+        dtw.derive([row])
+        self.assertIsNone(row.rank)                                            # no median, no rank, no change
+        self.assertEqual((row.change3m, row.change6m, row.change12m), (None, None, None))
+
+    def test_zeros_that_are_not_the_gap_pattern_are_still_held(self) -> None:
+        for kw in ({'shares': (0, 0, 0, 0), 'median': 3.5, 'booked': 40},     # zeros but a real-looking median
+                   {'shares': (0, 0, 0, 0), 'median': '[x]', 'booked': 40},   # median not given
+                   {'shares': (0, 0, 0, 0), 'median': 0, 'booked': '[x]'},    # booked not known
+                   {'shares': (0, 0, 0, 20), 'median': 0, 'booked': 40}):     # a sum that is neither 0 nor 100
+            with self.assertRaises(dtw.LayoutError, msg=str(kw)):
+                parse([centre_row(**kw)])
+
     def test_range_checks(self) -> None:
         for kw in ({'median': -1}, {'median': 500}, {'booked': 1.5}, {'booked': -3}, {'avail': 5_000_000}):
             with self.assertRaises(dtw.LayoutError, msg=str(kw)):
@@ -180,6 +205,12 @@ class Regions(unittest.TestCase):
         self.assertEqual(out[2].values['testsConducted'], 18106)               # text "18,106"
         self.assertEqual(out[2].values['passRatePct'], 51.2)
         self.assertEqual(len({r.key for r in out}), 4)                          # Country Scotland and Region Scotland differ
+
+    def test_a_region_row_with_zero_shares_beside_tests_is_held_never_a_gap(self) -> None:
+        ok = dtw.read_table(region_file([region_row(tests=0, passed=0, rate=0, shares=(0, 0, 0, 0))]), dtw.parse_regions, REGION_COUNTRY)
+        self.assertFalse(ok[0].gap)                                            # no tests conducted: as published
+        with self.assertRaises(dtw.LayoutError):
+            dtw.read_table(region_file([region_row(shares=(0, 0, 0, 0))]), dtw.parse_regions, REGION_COUNTRY)
 
     def test_the_two_spellings_of_yorkshire_are_one_region(self) -> None:
         out = dtw.read_table(region_file([region_row(area='Yorkshire and the Humber', month='2026-09'),
