@@ -134,3 +134,39 @@ test("an aisle id that is not a plain lower-case word is refused by loadList and
   assert.ok(!fs.existsSync(path.join(tmp, "..", "escape.json")) && !fs.existsSync(path.join(tmp, "data", "basket-pilot")));
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+
+// ---- rename retry (Windows: a just-written file can be held for a moment, and the rename then fails with EPERM, EBUSY or EACCES) ----
+function failingRename(code, times) {
+  const real = fs.renameSync; let calls = 0;
+  fs.renameSync = (a, b) => { calls++; if (calls <= times) { const e = new Error(`${code}: simulated, rename '${a}' -> '${b}'`); e.code = code; throw e; } return real(a, b); };
+  return { calls: () => calls, restore: () => { fs.renameSync = real; } };
+}
+const snapshot = tmp => { const d = path.join(tmp, "data/basket-pilot"); return Object.fromEntries(fs.readdirSync(d).map(f => [f, fs.readFileSync(path.join(d, f), "utf8")])); };
+
+test("rename retry: a transient EPERM, EBUSY or EACCES within the limit is retried and the files written are byte for byte the same", () => {
+  const { tmp: a, list } = makeRoot();
+  const out = pilot.build(a, rowsFor(list, 1, price), null);
+  pilot.writeSplit(a, out, pilot.loadList(a));
+  const want = snapshot(a);
+  for (const code of ["EPERM", "EBUSY", "EACCES"]) {
+    const { tmp: b } = makeRoot();
+    const f = failingRename(code, pilot.RENAME_TRIES - 1);                    // fails on every try but the last
+    try { pilot.writeSplit(b, pilot.build(b, rowsFor(list, 1, price), null), pilot.loadList(b)); } finally { f.restore(); }
+    assert.ok(f.calls() >= pilot.RENAME_TRIES, `${code}: the rename was retried (${f.calls()} calls)`);
+    assert.deepStrictEqual(snapshot(b), want, `${code}: same files, same bytes`);
+    assert.deepStrictEqual(pilot.check(b), []);
+  }
+});
+
+test("rename retry: past the limit the original error is thrown after exactly RENAME_TRIES tries; any other error code is thrown at once", () => {
+  const { tmp, list } = makeRoot();
+  const out = pilot.build(tmp, rowsFor(list, 1, price), null);
+  let f = failingRename("EPERM", 1000);
+  try { assert.throws(() => pilot.writeSplit(tmp, out, pilot.loadList(tmp)), e => e.code === "EPERM" && /simulated/.test(e.message)); }
+  finally { f.restore(); }
+  assert.strictEqual(f.calls(), pilot.RENAME_TRIES, "no more than the limit");
+  f = failingRename("ENOENT", 1000);
+  try { assert.throws(() => pilot.writeSplit(tmp, out, pilot.loadList(tmp)), e => e.code === "ENOENT"); } finally { f.restore(); }
+  assert.strictEqual(f.calls(), 1, "a code that is not transient is not retried");
+  assert.strictEqual(typeof pilot.renameRetry, "function");
+});

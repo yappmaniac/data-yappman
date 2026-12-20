@@ -234,6 +234,19 @@ function legacyView(out, list) {
   const order = ["schema", "listVersion", "readFrom", "readTo", "rowsRead", "ignoredOlder", "asOf", "ids", "hd", "lastWeek", "cells"];
   const o = {}; for (const k of order) if (v[k] !== undefined) o[k] = v[k]; return o;
 }
+// rename with a bounded retry: on Windows a just-written file can be held for a few milliseconds by the indexer or a virus scanner, and the rename then fails
+// with EPERM, EBUSY or EACCES (seen about once in six runs of the split test). Local filesystem only; the bytes, names and order are unchanged. After
+// RENAME_TRIES attempts the last error is thrown as it was.
+const RENAME_TRIES = 5, RENAME_CODES = new Set(["EPERM", "EBUSY", "EACCES"]);
+function renameRetry(from, to) {
+  for (let attempt = 1; ; attempt++) {
+    try { return fs.renameSync(from, to); }
+    catch (e) {
+      if (attempt >= RENAME_TRIES || !RENAME_CODES.has(e && e.code)) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50 * attempt);       // 50, 100, 150, 200 ms
+    }
+  }
+}
 function writeSplit(root, out, list) {
   const { index, files } = splitOut(out, list), dir = path.join(root, OUT_DIR);
   const base = path.resolve(dir) + path.sep;
@@ -241,7 +254,7 @@ function writeSplit(root, out, list) {
     if (!AISLE_ID.test(id) || id === RESERVED_AISLE || !path.resolve(dir, `${id}.json`).startsWith(base)) throw new Error(`bad aisle id ${JSON.stringify(id)}: nothing written`);
   }
   fs.mkdirSync(dir, { recursive: true });
-  const put = (f, o) => { const t = path.join(root, f); fs.writeFileSync(t + ".tmp", dump(o)); fs.renameSync(t + ".tmp", t); };
+  const put = (f, o) => { const t = path.join(root, f); fs.writeFileSync(t + ".tmp", dump(o)); renameRetry(t + ".tmp", t); };
   for (const [id, f] of Object.entries(files)) put(`${OUT_DIR}/${id}.json`, f);
   put(INDEX, index);
   for (const e of fs.readdirSync(dir)) if (e.endsWith(".json") && e !== "index.json" && !files[e.slice(0, -5)]) fs.unlinkSync(path.join(dir, e));   // an aisle that no longer has cells
@@ -336,7 +349,7 @@ function check(root) {
   return bad;
 }
 
-module.exports = { build, check, checkData, checkSplit, splitOut, readSplit, writeSplit, legacyView, legacyList, dump, loadList, LIST, OUT, OUT_DIR, INDEX, CAP, SHOPS, HIST_DAYS, MAX_BYTES, MAX_FILE, MAX_INDEX, MAX_SET, LEGACY_MAX_N };
+module.exports = { build, check, checkData, checkSplit, splitOut, readSplit, writeSplit, renameRetry, RENAME_TRIES, legacyView, legacyList, dump, loadList, LIST, OUT, OUT_DIR, INDEX, CAP, SHOPS, HIST_DAYS, MAX_BYTES, MAX_FILE, MAX_INDEX, MAX_SET, LEGACY_MAX_N };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
@@ -360,7 +373,7 @@ if (require.main === module) {
         let previous = null; try { previous = readJson(root, OUT); } catch { /* first run */ }
         const out = build(root, rows, previous);
         const tmp = path.join(root, OUT + ".tmp"); fs.mkdirSync(path.dirname(tmp), { recursive: true });
-        fs.writeFileSync(tmp, dump(out)); fs.renameSync(tmp, path.join(root, OUT));
+        fs.writeFileSync(tmp, dump(out)); renameRetry(tmp, path.join(root, OUT));
         console.log(`wrote ${OUT}: ${Object.values(out.cells).reduce((n, o) => n + Object.keys(o).length, 0)} cells, read ${out.readFrom} to ${out.readTo}`);
       }
     } else if (migrate) {
