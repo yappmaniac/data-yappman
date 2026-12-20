@@ -9,7 +9,7 @@ const B = require("../../assets/basket.js");
 const pageBuilder = require("./build-basket-page.js");
 const ROOT = path.resolve(__dirname, "../..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
-const LIVE = JSON.parse(read("data/basket-pilot-list.json")), PRICES = JSON.parse(read("data/basket-pilot.json"));
+const LIVE = JSON.parse(read("data/basket-pilot-list.json")), PRICES = JSON.parse(read("docs/release/fixtures/basket-pilot-16dec-t4-frozen.json"))   /* a frozen copy of the 16 Dec price file: the live data/basket-pilot.json changes every day */;
 const NOW = Date.parse("2026-12-16T09:00Z");
 B.setRemoved([]);
 

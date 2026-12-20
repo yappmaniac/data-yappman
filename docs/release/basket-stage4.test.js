@@ -7,7 +7,7 @@ const path = require("path");
 const B = require("../../assets/basket.js");
 const ROOT = path.resolve(__dirname, "../..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
-const LIVE = JSON.parse(read("data/basket-pilot-list.json")), PRICES = JSON.parse(read("data/basket-pilot.json"));
+const LIVE = JSON.parse(read("data/basket-pilot-list.json")), PRICES = JSON.parse(read("docs/release/fixtures/basket-pilot-16dec-t4-frozen.json"))   /* a frozen copy of the 16 Dec price file: the live data/basket-pilot.json changes every day */;
 B.setRemoved([]);
 
 test("(c) an item added after the last read says 'New: first price after the next daily read', not 'No price read'; after a read on or after its date it is an ordinary unread cell", () => {
@@ -25,13 +25,13 @@ test("(c) an item added after the last read says 'New: first price after the nex
   assert.strictEqual(B.isNewItem(old, before), false);
 });
 
-test("(c) never-read items are counted apart: the live list's 319 never-read items (74 of tranche 3 dated 17 Dec, 245 of tranche 4 dated 19 Dec, the day of their first read) are 'new' until a read of that date, and 'no price read today' does not count them", () => {
+test("(c) never-read items are counted apart: the live list's 319 never-read items (74 of tranche 3 dated 17 Dec, 245 of tranche 4 dated 21 Dec, the day of their first read) are 'new' until a read of that date, and 'no price read today' does not count them", () => {
   const before = Object.assign({}, PRICES, { readTo: "2026-12-16T05:50Z" });
   const f = B.newItems(LIVE, before);
-  assert.strictEqual(f.n, LIVE.items.filter(i => i.a).length); assert.strictEqual(f.n, 319); assert.strictEqual(f.a, "2026-12-19");
+  assert.strictEqual(f.n, LIVE.items.filter(i => i.a).length); assert.strictEqual(f.n, 319); assert.strictEqual(f.a, "2026-12-21");
   const mid = Object.assign({}, PRICES, { readTo: "2026-12-17T05:50Z" });
   assert.strictEqual(B.newItems(LIVE, mid).n, 245);
-  const after = Object.assign({}, PRICES, { readTo: "2026-12-19T05:50Z" });
+  const after = Object.assign({}, PRICES, { readTo: "2026-12-21T05:50Z" });
   assert.strictEqual(B.newItems(LIVE, after).n, 0);
   const js = read("assets/basket.js");
   assert.match(js, /var fresh = B\.newItems\(data\.list, p\), lost = [^;]*; none = |var fresh = B\.newItems\(data\.list, p\), lost = [\s\S]*?none = n - c\[4\] - c\[3\] - c\[2\] - c\[1\] - fresh\.n - lost;/);

@@ -10,7 +10,7 @@ const B = require("../../assets/basket.js");
 const pageBuilder = require("./build-basket-page.js");
 const ROOT = path.resolve(__dirname, "../..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
-const LIVE = JSON.parse(read("data/basket-pilot-list.json")), PRICES = JSON.parse(read("data/basket-pilot.json"));
+const LIVE = JSON.parse(read("data/basket-pilot-list.json")), PRICES = JSON.parse(read("docs/release/fixtures/basket-pilot-16dec-t4-frozen.json"))   /* a frozen copy of the 16 Dec price file: the live data/basket-pilot.json changes every day */;
 
 const cell = (id, name, extra) => Object.assign({ id, name, pack: "1kg", url: `https://www.tesco.com/shop/en-GB/products/${id}`, q: "o", sz: 1000, su: "g", ean: ["5000000000000"] }, extra);
 const LIST = {
