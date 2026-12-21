@@ -12,7 +12,7 @@
 // Update data/cpi-reference.json when ONS or ABS publish (the checklist line), then rebuild.
 // The "different periods" sentence is written for the CPI month PERIOD_MONTH. When a series in the reference file is for another month,
 // the build stops, so the sentence is rewritten by hand (with the overlap stated for that month) instead of going stale silently.
-const PERIOD_MONTH = "2026-09";
+const PERIOD_MONTH = "2026-11";   // the ONS month in the reference file; the ABS month comes from data/au-abs-food-cpi.json
 const fs = require("fs");
 const { setActive } = require("./site-template.js");
 const AFF = require("./affiliate.js");
@@ -84,7 +84,7 @@ function body(d) {
   const cpiRows = m => d.ref.series.filter(s => s.market === m).map(s => `<tr><td>${esc(s.publisher)}</td><td>${esc(s.name)}${s.seriesId ? ` (series ${esc(s.seriesId)})` : ""}</td><td>${esc(s.period)}</td><td class="num">${signed(s.value, 1)}</td><td>${esc(s.unit)}</td><td>${esc(longDate(s.publishedOn))}</td><td><a href="${esc(s.url)}">source</a></td></tr>`).join("\n");
   const wow = v => (v === null ? "base week" : `${signed(v, 2)}% on the week before`);
   const ukNext = d.ref.series.find(s => s.market === "uk" && s.nextRelease);
-  const auCpi = d.ref.series.find(s => s.market === "au"), absRead = auCpi && auCpi.absRead;
+  const auCpi = d.ref.series.find(s => s.market === "au"), absRead = auCpi && auCpi.absRead, ukCpi = d.ref.series.find(s => s.market === "uk");
   return `<header>
   <h1>Our shelf-price indices and the ONS and ABS consumer price indices</h1>
   <p class="sub">The latest figures of each kind, side by side, and why they are not the same thing. The figures are only for the months and weeks shown. This page draws no conclusion from them.</p>
@@ -109,7 +109,7 @@ ${cpiRows("au")}
 
 <h2 id="differ">Why they are not comparable</h2>
 <ul>
-  <li><strong>Different periods.</strong> ${absRead ? `The latest ONS CPI figures are for September 2026 and the latest ABS figures for ${esc(auCpi.period)}.` : "The latest CPI figures are for September 2026."} Of our UK index, only week 39 of the closed series (data from 27 September 2026) falls in September; the later weeks are in October and November, and the current series starts at week 42 (base 100). The AU index starts in October 2026 (week 41, base 100). A CPI annual rate compares a month with the same month a year earlier; our indices have no year-on-year figure until a year exists.</li>
+  <li><strong>Different periods.</strong> The latest ONS CPI figures are for ${esc(ukCpi.period)}${absRead ? ` and the latest ABS figures for ${esc(auCpi.period)}` : ""}. Our indices are weekly: the current UK series (base 100 at ${esc(d.uk.base)}) runs to ${esc(d.uk.week)} and the current AU series (base 100 at ${esc(d.au.base)}) to ${esc(d.au.week)}; a CPI figure is for a whole calendar month, so a week of ours is not the same period as a CPI month. A CPI annual rate compares a month with the same month a year earlier; our indices have no year-on-year figure until a year exists.</li>
   <li><strong>Different things measured.</strong> Our indices follow the posted online shelf prices of the same products at Tesco, Sainsbury&rsquo;s, Asda and Aldi (UK) and Woolworths and Aldi Australia (AU, from 2026-W47; Coles until 2026-W46): shelf price only, with loyalty-card prices and multibuy promotions left out, no quantities and no transactions. The CPI is a measure of consumer price inflation built by each statistics office from its own sources and weights (<a href="/shelf-price-index/#method">how our index is built</a>).</li>
   <li><strong>Different weighting.</strong> Our indices give equal weight to each product within a retailer-category cell and to each retailer, with no spending weights.</li>
   <li><strong>Different scope.</strong> Our UK headline covers all categories at four retailers; the food and soft drinks subtotal is the nearest to the CPI food group, but it is not defined the same way. Our AU headline covers the categories in its like-for-like set, not food alone, and it covers the products we read at two shops, not their whole range.</li>

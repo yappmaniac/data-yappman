@@ -12,8 +12,8 @@ const TPL = '<!DOCTYPE html>\n<html>\n<head>\n<title>x</title>\n<meta name="desc
 const meta = (v, base) => ({ vintage: v, publishedAt: "2026-11-09T12:49:02Z", revision: 1, recordType: "meta", base });
 const row = (v, rt, cls, level, wow, status = "ok") => ({ vintage: v, recordType: rt, retailer: "", class: cls, level, weekOnWeekPct: wow, status });
 const REF = { schema: 1, retrievedOn: "2026-11-11", series: [
-  { market: "uk", publisher: "Office for National Statistics", name: "CPI annual rate, food", seriesId: "D7G8", period: "September 2026", month: "2026-09", value: 1.3, unit: "%", publishedOn: "2026-10-21", nextRelease: "2026-11-18", url: "https://www.ons.gov.uk/x" },
-  { market: "au", publisher: "Australian Bureau of Statistics", name: "CPI, food, 12 months", seriesId: null, period: "September 2026", month: "2026-09", value: 3.2, unit: "%", publishedOn: "2026-10-28", nextRelease: null, url: "https://www.abs.gov.au/x" },
+  { market: "uk", publisher: "Office for National Statistics", name: "CPI annual rate, food", seriesId: "D7G8", period: "November 2026", month: "2026-11", value: 1.5, unit: "%", publishedOn: "2026-10-21", nextRelease: "2026-11-18", url: "https://www.ons.gov.uk/x" },
+  { market: "au", publisher: "Australian Bureau of Statistics", name: "CPI, food, 12 months", seriesId: null, period: "November 2026", month: "2026-11", value: 3.2, unit: "%", publishedOn: "2026-10-28", nextRelease: null, url: "https://www.abs.gov.au/x" },
 ] };
 function site(ref = REF) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "cpi-"));
@@ -30,14 +30,14 @@ test("our figures come from the index files and the official figures from the re
   assert.match(p, /<td>2026-W45<\/td><td class="num">99\.7<\/td><td>\+0\.01% on the week before<\/td><td>2026-W42<\/td><td>9 November 2026<\/td>/);
   assert.match(p, /food and soft drinks subtotal<\/td><td>2026-W45<\/td><td class="num">99\.9<\/td>/);
   assert.match(p, /<td class="num">100\.1<\/td><td>-0\.50% on the week before<\/td><td>2026-W41<\/td>/);
-  assert.match(p, /<td>Office for National Statistics<\/td><td>CPI annual rate, food \(series D7G8\)<\/td><td>September 2026<\/td><td class="num">\+1\.3<\/td>/);
+  assert.match(p, /<td>Office for National Statistics<\/td><td>CPI annual rate, food \(series D7G8\)<\/td><td>November 2026<\/td><td class="num">\+1\.5<\/td>/);
   assert.match(p, /<td>21 October 2026<\/td><td><a href="https:\/\/www\.ons\.gov\.uk\/x">source<\/a>/);
   assert.match(p, /next ONS release is 18 November 2026/); assert.match(p, /Copied by hand on 11 November 2026/);
 });
 
 test("the page draws no conclusion and makes no accuracy or tracking claim", () => {
   const p = build(site()).get(OUT);
-  assert.match(p, /draws no conclusion/); assert.match(p, /not comparable/); assert.match(p, /only week 39 of the closed series/);
+  assert.match(p, /draws no conclusion/); assert.match(p, /not comparable/); assert.match(p, /a week of ours is not the same period as a CPI month/); assert.match(p, /current UK series \(base 100 at 2026-W42\) runs to 2026-W45/);
   assert.match(p, /The ABS figures shown are the original series, not seasonally adjusted\./);
   assert.match(p, /Open Government Licence v3\.0/); assert.match(p, /Australian Bureau of Statistics, <a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/">CC BY 4\.0/);
   assert.doesNotMatch(p, /\b(accurate|accuracy|tracks|predict|leading indicator|ahead of|confirms|matches CPI|nowcast|official)\b/i);
@@ -55,7 +55,7 @@ test("a source link outside ons.gov.uk and abs.gov.au, a bad value, a bad date o
 });
 
 test("a CPI series for another month stops the build, so the period sentence cannot go stale", () => {
-  const ref = JSON.parse(JSON.stringify(REF)); ref.series[0].month = "2026-10"; ref.series[0].period = "October 2026";
+  const ref = JSON.parse(JSON.stringify(REF)); ref.series[0].month = "2026-12"; ref.series[0].period = "December 2026";
   assert.throws(() => build(site(ref)), /rewrite it in build-cpi-page\.js/);
 });
 
@@ -102,7 +102,7 @@ test("the ABS rows come from the ABS data copy when the site has it, with the ON
   assert.match(p, /September to October 2026[^<]*<\/td><td>October 2026<\/td><td class="num">\+0\.4<\/td><td>% \(change on the month before\)<\/td><td>25 November 2026<\/td>/);
   assert.doesNotMatch(p, /<td class="num">\+3\.2<\/td>/, "the hand-copied AU row is replaced");
   assert.match(p, /ONS figures were copied by hand on 11 November 2026[^<]*the ABS figures were read from the ABS Data API on 21 December 2026/);
-  assert.match(p, /latest ONS CPI figures are for September 2026 and the latest ABS figures for October 2026/);
+  assert.match(p, /latest ONS CPI figures are for November 2026 and the latest ABS figures for October 2026/);
   assert.match(p, /href="\/au-food-prices\/"/);
   abs.meta.releasedOn = "";
   fs.writeFileSync(path.join(root, "data/au-abs-food-cpi.json"), JSON.stringify(abs));
