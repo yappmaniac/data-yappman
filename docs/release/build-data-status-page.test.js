@@ -10,9 +10,9 @@ const { build, check, write, OUT } = require("./build-data-status-page.js");
 const REPO = path.join(__dirname, "..", "..");
 const SCRIPT = path.join(__dirname, "build-data-status-page.js");
 const FILES = ["data/uk-shelf-price-index.json", "data/au-shelf-price-index.json", "data/christmas-basket.json",
-  "data/driving-test-waits/driving-test-waits-latest.json", "data/sold-prices/district-medians-latest.json", "data/rental-yield/rental-yield-latest.json",
+  "data/driving-test-waits/driving-test-waits-latest.json", "data/sold-prices/district-medians-latest.json", "data/rental-yield/rental-yield-latest.json", "data/au-abs-food-cpi.json",
   "notices/w41-skipped/index.html", "_template/nav.tpl", "_template/footer.tpl"];
-const PAGES = ["shelf-price-index", "au-shelf-price-index", "christmas-basket", "driving-test-wait-index", "sold-prices", "rental-yield", "data/v1", "licences", "actors", "coverage", "data-quality", "notices", "free-data"];
+const PAGES = ["shelf-price-index", "au-shelf-price-index", "christmas-basket", "au-food-prices", "driving-test-wait-index", "sold-prices", "rental-yield", "data/v1", "licences", "actors", "coverage", "data-quality", "notices", "free-data"];
 
 function tmpRoot() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "data-status-"));

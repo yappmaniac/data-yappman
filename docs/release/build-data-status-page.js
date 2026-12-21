@@ -79,11 +79,23 @@ function monthly(root, file, pageRel, label, sources, sourceNeedles, release) {
   return { label, page: pageRel, latest: `${monthName(f.month)}${release(f)}`, extra: "", sources, rhythm: "Monthly", licence: f.licence, extraLicence: "The attribution line is in the file and on the page." };
 }
 
+function absFood(root) {
+  const f = readJson(root, "data/au-abs-food-cpi.json"), m = f.meta || {};
+  if (!MONTH_RE.test(m.lastMonth || "")) throw new Error("data/au-abs-food-cpi.json: no valid month");
+  if (typeof m.licence !== "string" || !m.licence) throw new Error("data/au-abs-food-cpi.json: no licence");
+  if (!String(m.attribution || "").includes("Australian Bureau of Statistics")) throw new Error("data/au-abs-food-cpi.json: the attribution does not name the Australian Bureau of Statistics");
+  const read = day(m.retrievedAt, "data/au-abs-food-cpi.json");
+  needsOn(root, "au-food-prices", /updated after each release/, "that it is updated after each ABS release");
+  needsOn(root, "au-food-prices", /CC BY 4\.0/, "the licence CC BY 4.0");
+  return { label: "Australia food prices (ABS CPI)", page: "au-food-prices", latest: `${monthName(m.lastMonth)}, read from the ABS on ${longDate(read)}`, extra: "", sources: "Australian Bureau of Statistics (ABS), Consumer Price Index, Australia", rhythm: "Monthly, after each ABS release", licence: m.licence, extraLicence: "The attribution line is in the file and on the page. Yappman Data is not affiliated with the ABS." };
+}
+
 function load(root) {
   const rows = [
     weeklyIndex(root, "data/uk-shelf-price-index.json", "shelf-price-index", "UK Online Shelf-Price Index"),
     weeklyIndex(root, "data/au-shelf-price-index.json", "au-shelf-price-index", "AU Online Shelf-Price Index"),
     christmas(root),
+    absFood(root),
     monthly(root, "data/driving-test-waits/driving-test-waits-latest.json", "driving-test-wait-index", "Driving test waits by test centre", "Driver and Vehicle Standards Agency (DVSA) figures, Great Britain", ["Driver and Vehicle Standards Agency"], f => {
       if (!DATE_RE.test(f.vintage || "")) throw new Error("driving-test-waits-latest.json: no valid release date"); return `, from the DVSA release of ${longDate(f.vintage)}`; }),
     monthly(root, "data/sold-prices/district-medians-latest.json", "sold-prices", "Median sold prices by postcode district", "HM Land Registry price paid data, England and Wales", ["HM Land Registry"], f => {
@@ -126,6 +138,7 @@ function where(r) {
   const a = [`<a href="/${r.page}/">Free page and download</a>`];
   if (r.page === "shelf-price-index") a.push(`<a href="/data/v1/">Free index files</a>`, `<a href="/licences/">Licensed files</a>`);
   if (r.page === "au-shelf-price-index") a.push(`<a href="/data/v1/">Free index files</a>`, `<a href="https://doi.org/${AU_CONCEPT_DOI}">Zenodo concept DOI ${AU_CONCEPT_DOI}</a>`);
+  if (r.page === "au-food-prices") a.push(`<a href="/data/au-abs-food-cpi.csv">CSV</a>, <a href="/data/au-abs-food-cpi.json">JSON</a>`);
   return a.join("<br>");
 }
 

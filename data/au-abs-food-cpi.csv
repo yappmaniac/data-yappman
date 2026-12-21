@@ -1,0 +1,280 @@
+month,series_code,series,index_sep_2025_100,pct_change_on_month,pct_change_on_year
+2024-04,20001,Food and non-alcoholic beverages,96.18,,
+2024-05,20001,Food and non-alcoholic beverages,96.61,0.4,
+2024-06,20001,Food and non-alcoholic beverages,96.48,-0.1,
+2024-07,20001,Food and non-alcoholic beverages,97.16,0.7,
+2024-08,20001,Food and non-alcoholic beverages,97.36,0.2,
+2024-09,20001,Food and non-alcoholic beverages,96.89,-0.5,
+2024-10,20001,Food and non-alcoholic beverages,97.03,0.1,
+2024-11,20001,Food and non-alcoholic beverages,97.32,0.3,
+2024-12,20001,Food and non-alcoholic beverages,97.56,0.2,
+2025-01,20001,Food and non-alcoholic beverages,98.36,0.8,
+2025-02,20001,Food and non-alcoholic beverages,98.23,-0.1,
+2025-03,20001,Food and non-alcoholic beverages,98.89,0.7,
+2025-04,20001,Food and non-alcoholic beverages,99.27,0.4,3.2
+2025-05,20001,Food and non-alcoholic beverages,99.38,0.1,2.9
+2025-06,20001,Food and non-alcoholic beverages,99.81,0.4,3.5
+2025-07,20001,Food and non-alcoholic beverages,100.16,0.4,3.1
+2025-08,20001,Food and non-alcoholic beverages,100.26,0.1,3.0
+2025-09,20001,Food and non-alcoholic beverages,100.0,-0.3,3.2
+2025-10,20001,Food and non-alcoholic beverages,100.15,0.2,3.2
+2025-11,20001,Food and non-alcoholic beverages,100.53,0.4,3.3
+2025-12,20001,Food and non-alcoholic beverages,100.91,0.4,3.4
+2026-01,20001,Food and non-alcoholic beverages,101.42,0.5,3.1
+2026-02,20001,Food and non-alcoholic beverages,101.28,-0.1,3.1
+2026-03,20001,Food and non-alcoholic beverages,101.96,0.7,3.1
+2026-04,20001,Food and non-alcoholic beverages,102.03,0.1,2.8
+2026-05,20001,Food and non-alcoholic beverages,102.63,0.6,3.3
+2026-06,20001,Food and non-alcoholic beverages,103.06,0.4,3.3
+2026-07,20001,Food and non-alcoholic beverages,103.34,0.3,3.2
+2026-08,20001,Food and non-alcoholic beverages,103.25,-0.1,3.0
+2026-09,20001,Food and non-alcoholic beverages,103.21,0.0,3.2
+2026-10,20001,Food and non-alcoholic beverages,103.61,0.4,3.5
+2024-04,30002,Bread and cereal products,97.67,-0.5,5.0
+2024-05,30002,Bread and cereal products,97.77,0.1,3.4
+2024-06,30002,Bread and cereal products,97.37,-0.4,3.4
+2024-07,30002,Bread and cereal products,98.26,0.9,4.3
+2024-08,30002,Bread and cereal products,98.24,0.0,2.5
+2024-09,30002,Bread and cereal products,98.13,-0.1,1.8
+2024-10,30002,Bread and cereal products,99.41,1.3,3.0
+2024-11,30002,Bread and cereal products,99.75,0.3,2.7
+2024-12,30002,Bread and cereal products,100.35,0.6,2.1
+2025-01,30002,Bread and cereal products,101.08,0.7,3.0
+2025-02,30002,Bread and cereal products,99.84,-1.2,2.4
+2025-03,30002,Bread and cereal products,100.61,0.8,2.5
+2025-04,30002,Bread and cereal products,100.23,-0.4,2.6
+2025-05,30002,Bread and cereal products,99.66,-0.6,1.9
+2025-06,30002,Bread and cereal products,99.52,-0.1,2.2
+2025-07,30002,Bread and cereal products,100.22,0.7,2.0
+2025-08,30002,Bread and cereal products,100.27,0.0,2.1
+2025-09,30002,Bread and cereal products,100.0,-0.3,1.9
+2025-10,30002,Bread and cereal products,100.09,0.1,0.7
+2025-11,30002,Bread and cereal products,100.91,0.8,1.2
+2025-12,30002,Bread and cereal products,101.83,0.9,1.5
+2026-01,30002,Bread and cereal products,102.03,0.2,0.9
+2026-02,30002,Bread and cereal products,100.85,-1.2,1.0
+2026-03,30002,Bread and cereal products,101.19,0.3,0.6
+2026-04,30002,Bread and cereal products,100.93,-0.3,0.7
+2026-05,30002,Bread and cereal products,101.18,0.2,1.5
+2026-06,30002,Bread and cereal products,101.85,0.7,2.3
+2026-07,30002,Bread and cereal products,101.54,-0.3,1.3
+2026-08,30002,Bread and cereal products,101.52,0.0,1.2
+2026-09,30002,Bread and cereal products,101.42,-0.1,1.4
+2026-10,30002,Bread and cereal products,101.32,-0.1,1.2
+2024-04,30003,Meat and seafoods,95.5,0.6,-0.5
+2024-05,30003,Meat and seafoods,95.77,0.3,-0.6
+2024-06,30003,Meat and seafoods,95.23,-0.6,-0.1
+2024-07,30003,Meat and seafoods,96.2,1.0,0.2
+2024-08,30003,Meat and seafoods,96.77,0.6,0.2
+2024-09,30003,Meat and seafoods,96.74,0.0,0.8
+2024-10,30003,Meat and seafoods,97.21,0.5,1.2
+2024-11,30003,Meat and seafoods,97.45,0.2,2.4
+2024-12,30003,Meat and seafoods,97.56,0.1,4.0
+2025-01,30003,Meat and seafoods,98.22,0.7,4.7
+2025-02,30003,Meat and seafoods,98.23,0.0,4.4
+2025-03,30003,Meat and seafoods,98.5,0.3,3.8
+2025-04,30003,Meat and seafoods,97.91,-0.6,2.5
+2025-05,30003,Meat and seafoods,98.7,0.8,3.1
+2025-06,30003,Meat and seafoods,98.42,-0.3,3.3
+2025-07,30003,Meat and seafoods,98.46,0.0,2.3
+2025-08,30003,Meat and seafoods,99.56,1.1,2.9
+2025-09,30003,Meat and seafoods,100.0,0.4,3.4
+2025-10,30003,Meat and seafoods,100.95,1.0,3.8
+2025-11,30003,Meat and seafoods,101.27,0.3,3.9
+2025-12,30003,Meat and seafoods,101.85,0.6,4.4
+2026-01,30003,Meat and seafoods,102.09,0.2,3.9
+2026-02,30003,Meat and seafoods,102.65,0.5,4.5
+2026-03,30003,Meat and seafoods,103.2,0.5,4.8
+2026-04,30003,Meat and seafoods,102.85,-0.3,5.0
+2026-05,30003,Meat and seafoods,103.99,1.1,5.4
+2026-06,30003,Meat and seafoods,103.72,-0.3,5.4
+2026-07,30003,Meat and seafoods,103.95,0.2,5.6
+2026-08,30003,Meat and seafoods,103.03,-0.9,3.5
+2026-09,30003,Meat and seafoods,102.28,-0.7,2.3
+2026-10,30003,Meat and seafoods,102.42,0.1,1.5
+2024-04,30001,Dairy and related products,98.46,0.0,2.7
+2024-05,30001,Dairy and related products,98.05,-0.4,2.5
+2024-06,30001,Dairy and related products,98.03,0.0,1.7
+2024-07,30001,Dairy and related products,98.03,0.0,-0.2
+2024-08,30001,Dairy and related products,98.03,0.0,-0.2
+2024-09,30001,Dairy and related products,97.49,-0.6,-0.3
+2024-10,30001,Dairy and related products,96.58,-0.9,-1.8
+2024-11,30001,Dairy and related products,97.45,0.9,-0.9
+2024-12,30001,Dairy and related products,98.36,0.9,-1.0
+2025-01,30001,Dairy and related products,98.27,-0.1,-0.4
+2025-02,30001,Dairy and related products,97.56,-0.7,-0.3
+2025-03,30001,Dairy and related products,98.52,1.0,0.1
+2025-04,30001,Dairy and related products,98.56,0.0,0.1
+2025-05,30001,Dairy and related products,98.13,-0.4,0.1
+2025-06,30001,Dairy and related products,98.3,0.2,0.3
+2025-07,30001,Dairy and related products,98.25,-0.1,0.2
+2025-08,30001,Dairy and related products,99.31,1.1,1.3
+2025-09,30001,Dairy and related products,100.0,0.7,2.6
+2025-10,30001,Dairy and related products,99.5,-0.5,3.0
+2025-11,30001,Dairy and related products,100.53,1.0,3.2
+2025-12,30001,Dairy and related products,101.23,0.7,2.9
+2026-01,30001,Dairy and related products,100.84,-0.4,2.6
+2026-02,30001,Dairy and related products,100.21,-0.6,2.7
+2026-03,30001,Dairy and related products,101.02,0.8,2.5
+2026-04,30001,Dairy and related products,100.84,-0.2,2.3
+2026-05,30001,Dairy and related products,103.19,2.3,5.2
+2026-06,30001,Dairy and related products,104.52,1.3,6.3
+2026-07,30001,Dairy and related products,104.78,0.2,6.6
+2026-08,30001,Dairy and related products,104.7,-0.1,5.4
+2026-09,30001,Dairy and related products,103.45,-1.2,3.5
+2026-10,30001,Dairy and related products,102.6,-0.8,3.1
+2024-04,114120,Fruit and vegetables,98.97,3.9,3.4
+2024-05,114120,Fruit and vegetables,101.31,2.4,4.4
+2024-06,114120,Fruit and vegetables,101.54,0.2,3.5
+2024-07,114120,Fruit and vegetables,102.3,0.7,7.5
+2024-08,114120,Fruit and vegetables,102.99,0.7,9.6
+2024-09,114120,Fruit and vegetables,99.33,-3.6,9.0
+2024-10,114120,Fruit and vegetables,98.79,-0.5,8.5
+2024-11,114120,Fruit and vegetables,98.57,-0.2,6.1
+2024-12,114120,Fruit and vegetables,97.17,-1.4,4.5
+2025-01,114120,Fruit and vegetables,100.37,3.3,7.0
+2025-02,114120,Fruit and vegetables,99.86,-0.5,5.3
+2025-03,114120,Fruit and vegetables,102.54,2.7,7.6
+2025-04,114120,Fruit and vegetables,104.99,2.4,6.1
+2025-05,114120,Fruit and vegetables,104.16,-0.8,2.8
+2025-06,114120,Fruit and vegetables,106.52,2.3,4.9
+2025-07,114120,Fruit and vegetables,107.27,0.7,4.9
+2025-08,114120,Fruit and vegetables,104.18,-2.9,1.2
+2025-09,114120,Fruit and vegetables,100.0,-4.0,0.7
+2025-10,114120,Fruit and vegetables,100.54,0.5,1.8
+2025-11,114120,Fruit and vegetables,101.22,0.7,2.7
+2025-12,114120,Fruit and vegetables,101.04,-0.2,4.0
+2026-01,114120,Fruit and vegetables,101.8,0.8,1.4
+2026-02,114120,Fruit and vegetables,101.8,0.0,1.9
+2026-03,114120,Fruit and vegetables,104.42,2.6,1.8
+2026-04,114120,Fruit and vegetables,105.13,0.7,0.1
+2026-05,114120,Fruit and vegetables,106.24,1.1,2.0
+2026-06,114120,Fruit and vegetables,107.25,1.0,0.7
+2026-07,114120,Fruit and vegetables,106.34,-0.8,-0.9
+2026-08,114120,Fruit and vegetables,105.12,-1.1,0.9
+2026-09,114120,Fruit and vegetables,105.75,0.6,5.8
+2026-10,114120,Fruit and vegetables,108.12,2.2,7.5
+2024-04,131179,Food products n.e.c.,95.38,0.7,4.2
+2024-05,131179,Food products n.e.c.,95.0,-0.4,4.1
+2024-06,131179,Food products n.e.c.,95.02,0.0,3.7
+2024-07,131179,Food products n.e.c.,95.48,0.5,4.4
+2024-08,131179,Food products n.e.c.,95.49,0.0,4.2
+2024-09,131179,Food products n.e.c.,95.87,0.4,4.1
+2024-10,131179,Food products n.e.c.,95.88,0.0,3.8
+2024-11,131179,Food products n.e.c.,96.34,0.5,3.3
+2024-12,131179,Food products n.e.c.,97.58,1.3,3.0
+2025-01,131179,Food products n.e.c.,98.88,1.3,3.1
+2025-02,131179,Food products n.e.c.,97.62,-1.3,2.7
+2025-03,131179,Food products n.e.c.,97.89,0.3,3.3
+2025-04,131179,Food products n.e.c.,98.85,1.0,3.6
+2025-05,131179,Food products n.e.c.,98.56,-0.3,3.7
+2025-06,131179,Food products n.e.c.,98.61,0.1,3.8
+2025-07,131179,Food products n.e.c.,98.98,0.4,3.7
+2025-08,131179,Food products n.e.c.,99.45,0.5,4.1
+2025-09,131179,Food products n.e.c.,100.0,0.6,4.3
+2025-10,131179,Food products n.e.c.,99.53,-0.5,3.8
+2025-11,131179,Food products n.e.c.,99.77,0.2,3.6
+2025-12,131179,Food products n.e.c.,100.66,0.9,3.2
+2026-01,131179,Food products n.e.c.,101.76,1.1,2.9
+2026-02,131179,Food products n.e.c.,100.66,-1.1,3.1
+2026-03,131179,Food products n.e.c.,100.76,0.1,2.9
+2026-04,131179,Food products n.e.c.,101.0,0.2,2.2
+2026-05,131179,Food products n.e.c.,100.11,-0.9,1.6
+2026-06,131179,Food products n.e.c.,99.89,-0.2,1.3
+2026-07,131179,Food products n.e.c.,99.91,0.0,0.9
+2026-08,131179,Food products n.e.c.,100.23,0.3,0.8
+2026-09,131179,Food products n.e.c.,100.69,0.5,0.7
+2026-10,131179,Food products n.e.c.,100.48,-0.2,1.0
+2024-04,131180,Non-alcoholic beverages,95.38,-0.5,2.8
+2024-05,131180,Non-alcoholic beverages,96.17,0.8,3.8
+2024-06,131180,Non-alcoholic beverages,96.29,0.1,6.1
+2024-07,131180,Non-alcoholic beverages,96.15,-0.1,4.9
+2024-08,131180,Non-alcoholic beverages,96.09,-0.1,5.1
+2024-09,131180,Non-alcoholic beverages,94.86,-1.3,3.9
+2024-10,131180,Non-alcoholic beverages,94.98,0.1,4.6
+2024-11,131180,Non-alcoholic beverages,95.31,0.3,3.6
+2024-12,131180,Non-alcoholic beverages,95.61,0.3,3.1
+2025-01,131180,Non-alcoholic beverages,96.75,1.2,2.7
+2025-02,131180,Non-alcoholic beverages,98.78,2.1,4.3
+2025-03,131180,Non-alcoholic beverages,99.68,0.9,3.9
+2025-04,131180,Non-alcoholic beverages,99.1,-0.6,3.9
+2025-05,131180,Non-alcoholic beverages,101.13,2.0,5.2
+2025-06,131180,Non-alcoholic beverages,101.53,0.4,5.4
+2025-07,131180,Non-alcoholic beverages,101.61,0.1,5.7
+2025-08,131180,Non-alcoholic beverages,100.81,-0.8,4.9
+2025-09,131180,Non-alcoholic beverages,100.0,-0.8,5.4
+2025-10,131180,Non-alcoholic beverages,99.58,-0.4,4.8
+2025-11,131180,Non-alcoholic beverages,99.78,0.2,4.7
+2025-12,131180,Non-alcoholic beverages,99.47,-0.3,4.0
+2026-01,131180,Non-alcoholic beverages,100.03,0.6,3.4
+2026-02,131180,Non-alcoholic beverages,100.75,0.7,2.0
+2026-03,131180,Non-alcoholic beverages,101.84,1.1,2.2
+2026-04,131180,Non-alcoholic beverages,101.13,-0.7,2.0
+2026-05,131180,Non-alcoholic beverages,102.62,1.5,1.5
+2026-06,131180,Non-alcoholic beverages,103.61,1.0,2.0
+2026-07,131180,Non-alcoholic beverages,103.61,0.0,2.0
+2026-08,131180,Non-alcoholic beverages,103.96,0.3,3.1
+2026-09,131180,Non-alcoholic beverages,103.54,-0.4,3.5
+2026-10,131180,Non-alcoholic beverages,103.75,0.2,4.2
+2024-04,30007,Meals out and take away foods,95.32,,
+2024-05,30007,Meals out and take away foods,95.65,0.3,
+2024-06,30007,Meals out and take away foods,95.48,-0.2,
+2024-07,30007,Meals out and take away foods,96.31,0.9,
+2024-08,30007,Meals out and take away foods,96.44,0.1,
+2024-09,30007,Meals out and take away foods,96.54,0.1,
+2024-10,30007,Meals out and take away foods,96.75,0.2,
+2024-11,30007,Meals out and take away foods,97.05,0.3,
+2024-12,30007,Meals out and take away foods,97.29,0.2,
+2025-01,30007,Meals out and take away foods,97.39,0.1,
+2025-02,30007,Meals out and take away foods,97.64,0.3,
+2025-03,30007,Meals out and take away foods,97.85,0.2,
+2025-04,30007,Meals out and take away foods,98.14,0.3,3.0
+2025-05,30007,Meals out and take away foods,98.34,0.2,2.8
+2025-06,30007,Meals out and take away foods,98.72,0.4,3.4
+2025-07,30007,Meals out and take away foods,99.08,0.4,2.9
+2025-08,30007,Meals out and take away foods,99.68,0.6,3.4
+2025-09,30007,Meals out and take away foods,100.0,0.3,3.6
+2025-10,30007,Meals out and take away foods,100.21,0.2,3.6
+2025-11,30007,Meals out and take away foods,100.41,0.2,3.5
+2025-12,30007,Meals out and take away foods,100.68,0.3,3.5
+2026-01,30007,Meals out and take away foods,101.2,0.5,3.9
+2026-02,30007,Meals out and take away foods,101.28,0.1,3.7
+2026-03,30007,Meals out and take away foods,101.62,0.3,3.9
+2026-04,30007,Meals out and take away foods,101.8,0.2,3.7
+2026-05,30007,Meals out and take away foods,102.26,0.5,4.0
+2026-06,30007,Meals out and take away foods,102.66,0.4,4.0
+2026-07,30007,Meals out and take away foods,103.54,0.9,4.5
+2026-08,30007,Meals out and take away foods,103.78,0.2,4.1
+2026-09,30007,Meals out and take away foods,103.88,0.1,3.9
+2026-10,30007,Meals out and take away foods,104.31,0.4,4.1
+2024-04,10001,All groups CPI,96.4,,
+2024-05,10001,All groups CPI,96.17,-0.2,
+2024-06,10001,All groups CPI,96.52,0.4,
+2024-07,10001,All groups CPI,96.77,0.3,
+2024-08,10001,All groups CPI,96.49,-0.3,
+2024-09,10001,All groups CPI,96.54,0.1,
+2024-10,10001,All groups CPI,96.32,-0.2,
+2024-11,10001,All groups CPI,96.68,0.4,
+2024-12,10001,All groups CPI,97.31,0.7,
+2025-01,10001,All groups CPI,97.58,0.3,
+2025-02,10001,All groups CPI,97.67,0.1,
+2025-03,10001,All groups CPI,97.96,0.3,
+2025-04,10001,All groups CPI,98.68,0.7,2.4
+2025-05,10001,All groups CPI,98.2,-0.5,2.1
+2025-06,10001,All groups CPI,98.34,0.1,1.9
+2025-07,10001,All groups CPI,99.63,1.3,3.0
+2025-08,10001,All groups CPI,99.55,-0.1,3.2
+2025-09,10001,All groups CPI,100.0,0.5,3.6
+2025-10,10001,All groups CPI,99.99,0.0,3.8
+2025-11,10001,All groups CPI,100.01,0.0,3.4
+2025-12,10001,All groups CPI,100.97,1.0,3.8
+2026-01,10001,All groups CPI,101.33,0.4,3.8
+2026-02,10001,All groups CPI,101.31,0.0,3.7
+2026-03,10001,All groups CPI,102.44,1.1,4.6
+2026-04,10001,All groups CPI,102.8,0.4,4.2
+2026-05,10001,All groups CPI,102.09,-0.7,4.0
+2026-06,10001,All groups CPI,102.03,-0.1,3.8
+2026-07,10001,All groups CPI,103.07,1.0,3.5
+2026-08,10001,All groups CPI,103.5,0.4,4.0
+2026-09,10001,All groups CPI,104.34,0.8,4.3
+2026-10,10001,All groups CPI,104.91,0.5,4.9
