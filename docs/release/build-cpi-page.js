@@ -20,6 +20,7 @@ const path = require("path");
 
 const OUT = "shelf-price-index/vs-cpi/index.html";
 const CPI = "data/cpi-reference.json";
+const ABS_FOOD = "data/au-abs-food-cpi.json";     // when it exists, the ABS rows are read from it (the Australia food prices page), not copied by hand
 const TEMPLATE = "notices/w41-skipped/index.html";
 const SITE = "https://data.yappman.com";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -44,18 +45,37 @@ function ours(items, label, pickSubtotal) {
   return out;
 }
 
+// The two ABS food rows (annual and monthly change, latest month) from the ABS data copy written by fetch_abs_food_cpi.py.
+function absRows(root) {
+  const f = path.join(root, ABS_FOOD);
+  if (!fs.existsSync(f)) return null;
+  const d = readJson(root, ABS_FOOD), m = d.meta || {}, n = (d.months || []).length - 1;
+  const food = (d.series || []).find(s => s.role === "headline");
+  if (!food || n < 1 || m.lastMonth !== d.months[n] || typeof food.pctYear[n] !== "number" || typeof food.pctMonth[n] !== "number") throw new Error(`${ABS_FOOD}: no latest food figures`);
+  longDate(m.releasedOn || "");
+  const period = `${MONTHS[Number(m.lastMonth.slice(5)) - 1]} ${m.lastMonth.slice(0, 4)}`, prev = MONTHS[(Number(m.lastMonth.slice(5)) + 10) % 12];
+  const url = "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release";
+  const base = { market: "au", publisher: "Australian Bureau of Statistics", seriesId: null, period, publishedOn: m.releasedOn, nextRelease: null, url, month: m.lastMonth, absRead: String(m.retrievedAt).slice(0, 10) };
+  return [
+    { ...base, name: `CPI, Food and non-alcoholic beverages, 12 months to ${period} (Australia, original)`, value: food.pctYear[n], unit: "% (change on the same month a year earlier)" },
+    { ...base, name: `CPI, Food and non-alcoholic beverages, ${prev} to ${period} (Australia, original, not seasonally adjusted)`, value: food.pctMonth[n], unit: "% (change on the month before)" },
+  ];
+}
+
 function load(root) {
   const uk = ours(readJson(root, "data/uk-shelf-price-index.json"), "UK index", "food-soft-drinks");
   const au = ours(readJson(root, "data/au-shelf-price-index.json"), "AU index", null);
   const ref = readJson(root, CPI);
   if (ref.schema !== 1 || !Array.isArray(ref.series) || !ref.series.length) throw new Error(`${CPI}: not the expected shape`);
   longDate(ref.retrievedOn);
+  const abs = absRows(root);
+  if (abs) ref.series = ref.series.filter(s => s.market !== "au").concat(abs);
   for (const s of ref.series) {
     if (!["uk", "au"].includes(s.market) || typeof s.value !== "number" || !isFinite(s.value)) throw new Error(`${CPI}: a series has a bad market or value`);
     for (const k of ["publisher", "name", "period", "unit", "url"]) if (typeof s[k] !== "string" || !s[k]) throw new Error(`${CPI}: a series has no ${k}`);
     if (!/^https:\/\/(www\.ons\.gov\.uk|www\.abs\.gov\.au)\//.test(s.url)) throw new Error(`${CPI}: ${s.name} has a source link outside ons.gov.uk and abs.gov.au`);
     longDate(s.publishedOn); if (s.nextRelease) longDate(s.nextRelease);
-    if (s.month !== PERIOD_MONTH) throw new Error(`${CPI}: ${s.name} is for ${s.month}; the page's period sentence is written for ${PERIOD_MONTH}: rewrite it in build-cpi-page.js for the new month, then set PERIOD_MONTH`);
+    if (s.market === "uk" || !s.absRead) if (s.month !== PERIOD_MONTH) throw new Error(`${CPI}: ${s.name} is for ${s.month}; the page's period sentence is written for ${PERIOD_MONTH}: rewrite it in build-cpi-page.js for the new month, then set PERIOD_MONTH`);
   }
   return { uk, au, ref };
 }
@@ -64,6 +84,7 @@ function body(d) {
   const cpiRows = m => d.ref.series.filter(s => s.market === m).map(s => `<tr><td>${esc(s.publisher)}</td><td>${esc(s.name)}${s.seriesId ? ` (series ${esc(s.seriesId)})` : ""}</td><td>${esc(s.period)}</td><td class="num">${signed(s.value, 1)}</td><td>${esc(s.unit)}</td><td>${esc(longDate(s.publishedOn))}</td><td><a href="${esc(s.url)}">source</a></td></tr>`).join("\n");
   const wow = v => (v === null ? "base week" : `${signed(v, 2)}% on the week before`);
   const ukNext = d.ref.series.find(s => s.market === "uk" && s.nextRelease);
+  const auCpi = d.ref.series.find(s => s.market === "au"), absRead = auCpi && auCpi.absRead;
   return `<header>
   <h1>Our shelf-price indices and the ONS and ABS consumer price indices</h1>
   <p class="sub">The latest figures of each kind, side by side, and why they are not the same thing. The figures are only for the months and weeks shown. This page draws no conclusion from them.</p>
@@ -79,7 +100,7 @@ ${AFF.DISCLOSURE_HTML}
 </tbody></table></div>
 
 <h2 id="cpi">ONS and ABS CPI, food and non-alcoholic beverages (monthly)</h2>
-<p>Copied by hand on ${esc(longDate(d.ref.retrievedOn))} from the release pages linked in the table. They are the publishers&rsquo; figures, not ours, and are replaced when a newer release is published${ukNext ? ` (the next ONS release is ${esc(longDate(ukNext.nextRelease))})` : ""}.</p>
+<p>${absRead ? `The ONS figures were copied by hand on ${esc(longDate(d.ref.retrievedOn))} from the release page linked in the table; the ABS figures were read from the ABS Data API on ${esc(longDate(absRead))} (see <a href="/au-food-prices/">Australia food prices</a>).` : `Copied by hand on ${esc(longDate(d.ref.retrievedOn))} from the release pages linked in the table.`} They are the publishers&rsquo; figures, not ours, and are replaced when a newer release is published${ukNext ? ` (the next ONS release is ${esc(longDate(ukNext.nextRelease))})` : ""}.</p>
 <div class="table-wrap"><table><thead><tr><th>Publisher</th><th>Series</th><th>Month</th><th class="num">Value</th><th>Unit</th><th>Published</th><th>Link</th></tr></thead><tbody>
 ${cpiRows("uk")}
 ${cpiRows("au")}
@@ -88,7 +109,7 @@ ${cpiRows("au")}
 
 <h2 id="differ">Why they are not comparable</h2>
 <ul>
-  <li><strong>Different periods.</strong> The latest CPI figures are for September 2026. Of our UK index, only week 39 of the closed series (data from 27 September 2026) falls in September; the later weeks are in October and November, and the current series starts at week 42 (base 100). The AU index starts in October 2026 (week 41, base 100). A CPI annual rate compares a month with the same month a year earlier; our indices have no year-on-year figure until a year exists.</li>
+  <li><strong>Different periods.</strong> ${absRead ? `The latest ONS CPI figures are for September 2026 and the latest ABS figures for ${esc(auCpi.period)}.` : "The latest CPI figures are for September 2026."} Of our UK index, only week 39 of the closed series (data from 27 September 2026) falls in September; the later weeks are in October and November, and the current series starts at week 42 (base 100). The AU index starts in October 2026 (week 41, base 100). A CPI annual rate compares a month with the same month a year earlier; our indices have no year-on-year figure until a year exists.</li>
   <li><strong>Different things measured.</strong> Our indices follow the posted online shelf prices of the same products at Tesco, Sainsbury&rsquo;s, Asda and Aldi (UK) and Woolworths and Aldi Australia (AU, from 2026-W47; Coles until 2026-W46): shelf price only, with loyalty-card prices and multibuy promotions left out, no quantities and no transactions. The CPI is a measure of consumer price inflation built by each statistics office from its own sources and weights (<a href="/shelf-price-index/#method">how our index is built</a>).</li>
   <li><strong>Different weighting.</strong> Our indices give equal weight to each product within a retailer-category cell and to each retailer, with no spending weights.</li>
   <li><strong>Different scope.</strong> Our UK headline covers all categories at four retailers; the food and soft drinks subtotal is the nearest to the CPI food group, but it is not defined the same way. Our AU headline covers the categories in its like-for-like set, not food alone, and it covers the products we read at two shops, not their whole range.</li>

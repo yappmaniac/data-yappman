@@ -77,6 +77,9 @@ MONTH_RE = re.compile(r'^\d{4}-(0[1-9]|1[0-2])$')
 LICENCE = 'https://creativecommons.org/licenses/by/4.0/'
 DATAFLOW = 'ABS,CPI,2.0.0'
 SOURCE_PAGE = 'https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release'
+# ABS release days (ABS release page, 21 Dec 2026): reference month -> day published. Hand-kept: add a line when the ABS announces one.
+# Written into the data file's meta (releasedOn, nextMonth, nextReleaseOn) so every page that quotes the figures reads one source.
+RELEASES = {'2026-10': '2026-11-25', '2026-11': '2027-01-06', '2026-12': '2027-01-27', '2027-01': '2027-02-24'}
 CSV_HEADER = ['month', 'series_code', 'series', 'index_sep_2025_100', 'pct_change_on_month', 'pct_change_on_year']
 
 
@@ -214,6 +217,9 @@ def build_json(parsed: dict[str, Any], retrieved_at: str) -> dict[str, Any]:
             'frequency': 'Monthly',
             'firstMonth': months[0],
             'lastMonth': months[-1],
+            'releasedOn': RELEASES.get(months[-1]),
+            'nextMonth': next_month(months[-1]),
+            'nextReleaseOn': RELEASES.get(next_month(months[-1])),
             'retrievedAt': retrieved_at,
             'licence': 'CC BY 4.0',
             'licenceUrl': LICENCE,

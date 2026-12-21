@@ -90,3 +90,21 @@ test("the script uses only fs, path and the shared site template: no network, ev
   assert.doesNotMatch(src, /\beval\s*\(|new Function|fetch\s*\(|process\.env/);
   assert.deepStrictEqual([...src.matchAll(/require\(["']([^"']+)["']\)/g)].map(m => m[1]).sort(), ["./affiliate.js", "./site-template.js", "fs", "path"]);
 });
+
+test("the ABS rows come from the ABS data copy when the site has it, with the ONS rows from the reference file", () => {
+  const root = site();
+  const months = ["2026-08", "2026-09", "2026-10"];
+  const abs = { meta: { lastMonth: "2026-10", retrievedAt: "2026-12-21T11:37:07Z", releasedOn: "2026-11-25" }, months,
+    series: [{ role: "headline", pctYear: [3.0, 3.2, 3.5], pctMonth: [0.1, 0.0, 0.4] }] };
+  fs.writeFileSync(path.join(root, "data/au-abs-food-cpi.json"), JSON.stringify(abs));
+  const p = build(root).get(OUT);
+  assert.match(p, /<td>Australian Bureau of Statistics<\/td><td>CPI, Food and non-alcoholic beverages, 12 months to October 2026 \(Australia, original\)<\/td><td>October 2026<\/td><td class="num">\+3\.5<\/td>/);
+  assert.match(p, /September to October 2026[^<]*<\/td><td>October 2026<\/td><td class="num">\+0\.4<\/td><td>% \(change on the month before\)<\/td><td>25 November 2026<\/td>/);
+  assert.doesNotMatch(p, /<td class="num">\+3\.2<\/td>/, "the hand-copied AU row is replaced");
+  assert.match(p, /ONS figures were copied by hand on 11 November 2026[^<]*the ABS figures were read from the ABS Data API on 21 December 2026/);
+  assert.match(p, /latest ONS CPI figures are for September 2026 and the latest ABS figures for October 2026/);
+  assert.match(p, /href="\/au-food-prices\/"/);
+  abs.meta.releasedOn = "";
+  fs.writeFileSync(path.join(root, "data/au-abs-food-cpi.json"), JSON.stringify(abs));
+  assert.throws(() => build(root), /bad date/);
+});

@@ -26,14 +26,11 @@ const PAGE_URL = `${SITE}/au-food-prices/`;
 const ABS_RELEASE = "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release";
 const ATTRIBUTION = "Source: Australian Bureau of Statistics, Consumer Price Index, Australia (CC BY 4.0). Yappman Data is not affiliated with the ABS.";
 const PAUSED_AFTER_WEEK = "2026-W49";      // the panel says the AU shelf-price index is paused; the build stops if a newer week is published, so the text is reviewed
-// ABS release days (from the ABS release page, 21 Dec 2026): reference month -> day published. Hand-kept; a month not listed gets no date line.
-const RELEASES = { "2026-10": "2026-11-25", "2026-11": "2027-01-06", "2026-12": "2027-01-27", "2027-01": "2027-02-24" };
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const monthName = m => `${MONTHS[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}`;
 const monthShort = m => `${MONTHS[Number(m.slice(5)) - 1].slice(0, 3)} ${m.slice(0, 4)}`;
 const longDate = d => { const [y, m, dd] = d.split("-").map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
-const nextMonth = m => { const y = Number(m.slice(0, 4)), mo = Number(m.slice(5)); return `${y + (mo === 12 ? 1 : 0)}-${String(mo % 12 + 1).padStart(2, "0")}`; };
 const idx = v => Number(v).toFixed(2);
 const pct = v => v === null || v === undefined ? "n/a" : `${v > 0 ? "+" : ""}${Number(v).toFixed(1)}%`;
 const num = v => Number(v).toLocaleString("en-GB");
@@ -119,9 +116,9 @@ function body(L) {
   const { d, m, by, au } = L;
   const n = d.months.length - 1, lastM = d.months[n];
   const f = by.headline, a = by.all;
-  const released = RELEASES[lastM] ? `, published by the ABS on ${longDate(RELEASES[lastM])}` : "";
-  const nextRef = nextMonth(lastM);
-  const next = RELEASES[nextRef] ? ` The ABS publishes ${monthName(nextRef)} on ${longDate(RELEASES[nextRef])}; this page is updated after each release.` : ` Later releases are on the <a href="${ABS_RELEASE}">ABS release page</a>; this page is updated after each release.`;
+  const released = m.releasedOn ? `, published by the ABS on ${longDate(m.releasedOn)}` : "";
+  const nextRef = m.nextMonth;
+  const next = m.nextReleaseOn ? ` The ABS publishes ${monthName(nextRef)} on ${longDate(m.nextReleaseOn)}; this page is updated after each release.` : ` Later releases are on the <a href="${ABS_RELEASE}">ABS release page</a>; this page is updated after each release.`;
   const retrieved = longDate(m.retrievedAt.slice(0, 10));
   const subRows = by.sub.concat([a]).map(s => `<tr><th scope="row">${esc(s.name)}</th><td class="num">${idx(s.index[n])}</td><td class="num">${pct(s.pctMonth[n])}</td><td class="num">${pct(s.pctYear[n])}</td></tr>`);
   const foodRow = `<tr><th scope="row">${esc(f.name)}</th><td class="num">${idx(f.index[n])}</td><td class="num">${pct(f.pctMonth[n])}</td><td class="num">${pct(f.pctYear[n])}</td></tr>`;
