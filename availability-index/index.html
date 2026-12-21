@@ -43,7 +43,7 @@
   },
   "keywords": ["UK", "supermarket", "grocery", "availability", "delisting", "Tesco", "Sainsbury's", "Asda", "Aldi"],
   "spatialCoverage": "United Kingdom",
-  "dateModified": "2026-11-30",
+  "dateModified": "2026-12-21",
   "distribution": [
     {
       "@type": "DataDownload",
@@ -89,15 +89,13 @@
 
 <div class="box" id="where">
   <p><strong>The dataset.</strong> <code>uk-availability-index</code> on Apify, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cite as &ldquo;Yappman Data, UK Availability and Delisting Index, CC BY 4.0, https://data.yappman.com/availability-index/&rdquo;.</p>
-  <p>Dataset ID: <code>CLngusrmJRTS18JSw</code>. Download: <a href="https://api.apify.com/v2/datasets/CLngusrmJRTS18JSw/items?format=json&amp;clean=true">JSON</a> or <a href="https://api.apify.com/v2/datasets/CLngusrmJRTS18JSw/items?format=csv&amp;clean=true&amp;attachment=true">CSV</a> (every vintage, readable by anyone with the dataset id). Weeks published: 2026-W43 to 2026-W48.</p>
+  <p>Dataset ID: <code>CLngusrmJRTS18JSw</code>. Download: <a href="https://api.apify.com/v2/datasets/CLngusrmJRTS18JSw/items?format=json&amp;clean=true">JSON</a> or <a href="https://api.apify.com/v2/datasets/CLngusrmJRTS18JSw/items?format=csv&amp;clean=true&amp;attachment=true">CSV</a> (every vintage, readable by anyone with the dataset id). Weeks published: 2026-W43 to 2026-W51.</p>
 </div>
 
 <h2 id="method">What this measures, and what it doesn&rsquo;t</h2>
 <div class="box notice">
   <p id="method-text"><strong>UK Availability and Delisting Index.</strong> From each weekly snapshot of the online catalogue we collect from product pages on each retailer's website, we count products shown as not available to order, products that left the listing, products that came back, and products listed two weeks ago that were absent in both weeks since. "Delisted" here means only that absence; it is not a statement that a shop has stopped selling a product. Weekly points mean weeks, not days. "Not available" is the website's own flag at the time of the snapshot; it does not mean out of stock in stores. The shops are not comparable with each other: Tesco's is one national online flag; Asda's is read at one store; Sainsbury's listing mostly drops products that are not available, so its flagged count is near zero and absence is the signal; Aldi shows no flag, so only its listing counts (entered, left, delisted, relisted) are given. A shop-week whose snapshot is more than 10% smaller or 15% larger than that shop's median is marked and not compared, and neither is the week after; a smaller shortfall, or one lost category, is not detected and can show as products leaving. No week in our data so far has been marked, so this check has been tested on synthetic data only. The median moves as weeks are added, so a week's mark can change in a later vintage. Class-level "entered" and "left" counts also include products that only moved to another class between weeks. A week with no snapshot shows "missing" and is not filled in. Morrisons is not included in this dataset. The files hold counts only, with no product names. We hold no permission from any retailer and are not affiliated with one. Row-level stock flags (<code>inStock</code>) come from the UK Supermarket Price Scraper on the Apify Store (apify.com/yappman/uk-supermarket-price-scraper).</p>
 </div>
-
-<p class="meta">Weeks after 2026-W48 have not been published yet; the next update follows the weekly UK index. (Written 21 December 2026.)</p>
 
 <h2 id="published">What is published, and what is not</h2>
 <ul>
@@ -106,17 +104,17 @@
   <li><strong>Not claimed:</strong> that a flagged product is out of stock in stores, that a delisted product is no longer sold, that the shops can be compared, or that the size check would catch a smaller shortfall or one lost category. No week in our data so far has been marked by that check. We hold no permission from any retailer and are not affiliated with one.</li>
 </ul>
 
-<h2 id="example">A worked week: 2026-W48</h2>
+<h2 id="example">A worked week: 2026-W51</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Shop</th><th>Products listed</th><th>Flagged as not available</th><th>Share flagged</th><th>Note</th></tr></thead>
 <tbody>
-  <tr><td>Tesco</td><td>24,872</td><td>463</td><td>1.9%</td><td>One national online flag</td></tr>
-  <tr><td>Asda</td><td>21,019</td><td>1,035</td><td>4.9%</td><td>Read at one store</td></tr>
-  <tr><td>Sainsbury&rsquo;s</td><td>27,093</td><td>0</td><td>0.0%</td><td>Its listing mostly drops products that are not available, so absence is the signal</td></tr>
-  <tr><td>Aldi</td><td>4,043</td><td>no flag</td><td>no flag</td><td>Entered 159, left 78, delisted 60, relisted 7</td></tr>
+  <tr><td>Tesco</td><td>24,420</td><td>732</td><td>3.0%</td><td>One national online flag</td></tr>
+  <tr><td>Asda</td><td>20,889</td><td>960</td><td>4.6%</td><td>Read at one store</td></tr>
+  <tr><td>Sainsbury&rsquo;s</td><td>26,531</td><td>0</td><td>0.0%</td><td>Its listing mostly drops products that are not available, so absence is the signal</td></tr>
+  <tr><td>Aldi</td><td>3,800</td><td>no flag</td><td>no flag</td><td>Entered 51, left 87, delisted 86, relisted 6</td></tr>
 </tbody>
 </table></div>
-<p class="meta">From the weekly snapshots of 2026-W48. Sainsbury&rsquo;s shows two flagged products in each week from 2026-W43 to 2026-W46 and none in 2026-W47 and 2026-W48.</p>
+<p class="meta">From the weekly snapshots of 2026-W51. Sainsbury&rsquo;s shows two flagged products in each week from 2026-W43 to 2026-W46 and none from 2026-W47 to 2026-W51.</p>
 
 <h2 id="fields">Fields</h2>
 <p>Each vintage holds one <code>meta</code> item and one <code>row</code> item per shop and class (and an <code>all</code> row per shop). Counts only. The counts are built from a series that starts at 2026-W39; weeks before 2026-W43 are not published. A published vintage is never rewritten; the median that the size check uses moves as weeks are added, so a week&rsquo;s mark can differ in a later vintage.</p>

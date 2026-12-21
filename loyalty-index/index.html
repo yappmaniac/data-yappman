@@ -43,7 +43,7 @@
   },
   "keywords": ["UK", "supermarket", "grocery", "store card", "Clubcard", "Nectar", "Tesco", "Sainsbury's"],
   "spatialCoverage": "United Kingdom",
-  "dateModified": "2026-11-30",
+  "dateModified": "2026-12-21",
   "distribution": [
     {
       "@type": "DataDownload",
@@ -89,15 +89,13 @@
 
 <div class="box" id="where">
   <p><strong>The dataset.</strong> <code>uk-loyalty-index</code> on Apify, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cite as &ldquo;Yappman Data, UK Store-Card Price Share, CC BY 4.0, https://data.yappman.com/loyalty-index/&rdquo;.</p>
-  <p>Dataset ID: <code>bxAUykD5FJhoerJm9</code>. Download: <a href="https://api.apify.com/v2/datasets/bxAUykD5FJhoerJm9/items?format=json&amp;clean=true">JSON</a> or <a href="https://api.apify.com/v2/datasets/bxAUykD5FJhoerJm9/items?format=csv&amp;clean=true&amp;attachment=true">CSV</a> (every vintage, readable by anyone with the dataset id). Weeks published: 2026-W43 to 2026-W48.</p>
+  <p>Dataset ID: <code>bxAUykD5FJhoerJm9</code>. Download: <a href="https://api.apify.com/v2/datasets/bxAUykD5FJhoerJm9/items?format=json&amp;clean=true">JSON</a> or <a href="https://api.apify.com/v2/datasets/bxAUykD5FJhoerJm9/items?format=csv&amp;clean=true&amp;attachment=true">CSV</a> (every vintage, readable by anyone with the dataset id). Weeks published: 2026-W43 to 2026-W51.</p>
 </div>
 
 <h2 id="method">What this measures, and what it doesn&rsquo;t</h2>
 <div class="box notice">
   <p id="method-text"><strong>UK Store-Card Price Share.</strong> For each week we hold a snapshot, we take the online catalogue we collect from product pages on each retailer's website at Tesco and Sainsbury's and count the products that show a single-item store-card price (Clubcard, Nectar) and how far under the standard price that card price sits. Card-only multibuy offers are not counted, so the share is a lower bound for card-linked offers. The collector sends no login, account or loyalty credential. A card row is a product whose card price is a number above zero. The gap is the standard price minus the card price, as a percentage of the standard price; a card price that is not below the standard price is counted but left out of the gap. Our data holds no member price for Asda or Aldi, so they show "not published", not zero; that says nothing about either shop's loyalty scheme. A cell with fewer than 30 products shows "insufficient"; a cell with 1 to 29 card products shows its share but no gap. A shop-week with no snapshot shows "missing". Morrisons is not included in this dataset. These are posted online prices that need a store card: not CPI, not savings advice, and not what any customer pays. They are the first member-price aggregates we publish from this data. We hold no permission from any retailer and are not affiliated with one. The files hold counts and shares only, with no product names. Row-level prices, including the card price field <code>loyaltyPrice</code>, come from the UK Supermarket Price Scraper on the Apify Store (apify.com/yappman/uk-supermarket-price-scraper).</p>
 </div>
-
-<p class="meta">Weeks after 2026-W48 have not been published yet; the next update follows the weekly UK index. (Written 21 December 2026.)</p>
 
 <h2 id="published">What is published, and what is not</h2>
 <ul>
@@ -106,17 +104,20 @@
   <li><strong>Not claimed:</strong> that this is CPI, that it is a price comparison, or what any customer pays. We hold no permission from any retailer and are not affiliated with one. Prices are facts; the retailers&rsquo; own content is not ours and is not in this dataset.</li>
 </ul>
 
-<h2 id="example">A worked week: 2026-W48</h2>
+<h2 id="example">A worked week: 2026-W51</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Shop</th><th>Products</th><th>With a single-item card price</th><th>Share</th><th>Median gap under the standard price</th></tr></thead>
 <tbody>
-  <tr><td>Tesco</td><td>24,872</td><td>7,170</td><td>28.8%</td><td>22.7%</td></tr>
-  <tr><td>Sainsbury&rsquo;s</td><td>27,093</td><td>6,161</td><td>22.7%</td><td>24.2%</td></tr>
-  <tr><td>Asda</td><td>21,019</td><td>not published</td><td>not published</td><td>not published</td></tr>
-  <tr><td>Aldi</td><td>4,043</td><td>not published</td><td>not published</td><td>not published</td></tr>
+  <tr><td>Tesco</td><td>24,420</td><td>6,312</td><td>25.9%</td><td>25.0%</td></tr>
+  <tr><td>Sainsbury&rsquo;s</td><td>26,531</td><td>6,493</td><td>24.5%</td><td>25.0%</td></tr>
+  <tr><td>Asda</td><td>20,889</td><td>not published</td><td>not published</td><td>not published</td></tr>
+  <tr><td>Aldi</td><td>3,800</td><td>not published</td><td>not published</td><td>not published</td></tr>
 </tbody>
 </table></div>
-<p class="meta">From the weekly snapshots of 2026-W48, counted once by the retailer&rsquo;s product id. Products that show a store-card offer in their promotion text without a single-item card price are not counted above, which is why the share is a lower bound.</p>
+<p class="meta">From the weekly snapshots of 2026-W51, counted once by the retailer&rsquo;s product id. Products that show a store-card offer in their promotion text without a single-item card price are not counted above, which is why the share is a lower bound.</p>
+
+<h3 id="week-to-week">Week to week</h3>
+<p class="meta">The share of Tesco products with a single-item card price was 28.8% in 2026-W48 (7,170 of 24,872 products) and 25.9% in 2026-W49 (6,323 of 24,436); it was 25.2% in 2026-W50 and 25.9% in 2026-W51. The Sainsbury&rsquo;s share over the same four weeks was 22.7%, 24.8%, 25.4% and 24.5%. These are counts from the weekly snapshots; this page does not give a reason for any change.</p>
 
 <h2 id="fields">Fields</h2>
 <p>Each vintage holds one <code>meta</code> item and one <code>row</code> item per shop and class (and an <code>all</code> row per shop). Counts and shares only.</p>
