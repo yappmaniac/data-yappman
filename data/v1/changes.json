@@ -450,6 +450,47 @@
         "/data/v1/uk-shelf-price-index.csv",
         "/data/v1/uk-shelf-price-index.json"
       ]
+    },
+    {
+      "vintage": "2026-W51",
+      "revision": 1,
+      "publishedAt": "2026-12-21T09:31:51Z",
+      "previous": "2026-W50",
+      "weeksSincePrevious": 1,
+      "headline": {
+        "level": 99.2793,
+        "weekOnWeekPct": -0.0759,
+        "fourWeekPct": -0.2764,
+        "matchedShare": 0.9829,
+        "status": "ok"
+      },
+      "retailers": {
+        "count": 4,
+        "up": 2,
+        "down": 2,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "classes": {
+        "count": 16,
+        "up": 6,
+        "down": 10,
+        "flat": 0,
+        "unavailable": 0
+      },
+      "rowsAdded": 90,
+      "rowsAddedByType": {
+        "class": 16,
+        "headline": 1,
+        "retailer": 4,
+        "retailer_class": 64,
+        "retailer_subtotal": 4,
+        "subtotal": 1
+      },
+      "filesChanged": [
+        "/data/v1/uk-shelf-price-index.csv",
+        "/data/v1/uk-shelf-price-index.json"
+      ]
     }
   ]
 }

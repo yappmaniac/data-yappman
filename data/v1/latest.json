@@ -2,22 +2,22 @@
   "schema": 1,
   "version": "v1",
   "note": "Weekly series, not real time; no delivery hour is promised. Aggregate figures only, nothing at product level. Free files, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-  "latestVintage": "2026-W50",
+  "latestVintage": "2026-W51",
   "revision": 1,
-  "publishedAt": "2026-12-14T17:36:07Z",
+  "publishedAt": "2026-12-21T09:31:51Z",
   "base": "2026-W42",
   "rows": 90,
-  "vintageSha256": "ef43e0dc654b5175f9e3093861d679189ca17601d37c9ebcaa61a922eddf227d",
+  "vintageSha256": "1fd03175cfca6ee75e6ee91fd66bd98c9045ab4b6935f2096d6851fc95b2841a",
   "files": [
     {
       "path": "/data/v1/uk-shelf-price-index.csv",
-      "bytes": 102263,
-      "sha256": "01c729f89d5abcea4d796b8dc7dee1771e4878d96d3f3276cb246e241bb0894f"
+      "bytes": 112165,
+      "sha256": "1dbf2d4de5639782a70783440fa30df892041178682c3ee2c9e37da4f76cd68c"
     },
     {
       "path": "/data/v1/uk-shelf-price-index.json",
-      "bytes": 295003,
-      "sha256": "c1ef44adf3cf8923071d5fa553faaf46050f1976dd9317ecdcc376f105ead3d3"
+      "bytes": 324182,
+      "sha256": "f65043a9994984bc60fa5c2c2ee05e457193e2ac7ccfe3fd4563d5e073fe58a9"
     }
   ],
   "links": {
