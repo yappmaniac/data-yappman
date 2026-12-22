@@ -496,3 +496,42 @@ test("a product link is used only if it is https on that shop's own site; two sh
   for (const it of live.items) for (const [s, c] of Object.entries(it.cells)) assert.ok(B.shopUrl(s, c.url), `${it.id}/${s} link refused`);
   assert.strictEqual(B.allWord(2), "both"); assert.strictEqual(B.allWord(3), "all three"); assert.strictEqual(B.allWord(4), "all four");
 });
+
+// ---- the removal script on the real committed layout (aisle files and index), once for each shop; all or nothing -----------------------------------
+const REAL = path.resolve(__dirname, "../..");
+function realCopy() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "bkreal-"));
+  for (const f of [pilot.LIST, pilot.OUT, pageBuilder.OUT, "notices/w41-skipped/index.html"]) { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.copyFileSync(path.join(REAL, f), path.join(root, f)); }
+  fs.cpSync(path.join(REAL, pilot.OUT_DIR), path.join(root, pilot.OUT_DIR), { recursive: true });
+  return root;
+}
+const readAll = root => JSON.stringify(remover.publicFiles(root));
+
+for (const shop of ["aldi", "asda", "sainsburys", "tesco"]) {
+  test(`removal on the real layout: ${shop} leaves no price, key, id or link in any public basket file, the builder check and page check pass`, () => {
+    const root = realCopy(), list0 = JSON.parse(fs.readFileSync(path.join(root, pilot.LIST), "utf8")), strings = remover.shopStrings(list0, shop);
+    assert.ok(remover.leftOf(root, shop, strings).length > 100, "before: the shop is all over the public files");
+    const r = remover.apply(root, shop, false);
+    assert.ok(r.cells > 100 && r.entries > 100);
+    assert.deepStrictEqual(remover.leftOf(root, shop, strings), []);
+    assert.deepStrictEqual(pilot.check(root), []); assert.deepStrictEqual(pageBuilder.check(root), []);
+    const idx = JSON.parse(fs.readFileSync(path.join(root, pilot.INDEX), "utf8"));
+    for (const k of ["asOf", "ids", "lastWeek"]) assert.ok(!(idx[k] && shop in idx[k]), `index.json ${k} holds ${shop}`);
+    let n = 0; for (const [id, e] of Object.entries(idx.files)) { const f = JSON.parse(fs.readFileSync(path.join(root, pilot.OUT_DIR, e.file), "utf8")); n += Object.keys(f.cells).length; assert.strictEqual(e.cells, Object.values(f.cells).reduce((t, o) => t + Object.keys(o).length, 0), id + " cell count"); }
+    const left = Object.values(remover.publicFiles(root));
+    assert.ok(left.every(t => !new RegExp(`"${shop}":\\{`).test(t)), "no cell object of the shop anywhere");
+    const again = remover.apply(root, shop, false); assert.strictEqual(again.changed, false);                      // a second run changes nothing
+    assert.deepStrictEqual(pilot.check(root), []);
+  });
+}
+
+test("removal is all or nothing: a step that fails puts every public basket file back as it was", () => {
+  const root = realCopy(); fs.rmSync(path.join(root, "notices/w41-skipped/index.html"));                           // the page cannot be built
+  const before = readAll(root);
+  assert.throws(() => remover.apply(root, "asda", false));
+  assert.strictEqual(readAll(root), before);
+  const root2 = realCopy(), b2 = readAll(root2);                                                                  // a failing builder check after the writes also restores
+  const realCheck = pilot.check; pilot.check = () => ["forced failure"];
+  try { assert.throws(() => remover.apply(root2, "tesco", false), /the basket checks fail after the removal: forced failure/); } finally { pilot.check = realCheck; }
+  assert.strictEqual(readAll(root2), b2);
+});
