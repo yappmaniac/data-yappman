@@ -65,6 +65,7 @@ NAMES = {
     'tuna-chunks-brine-4x145g': 'Tuna chunks in brine, 4 x 145 g', 'jam-strawberry-454g': 'Strawberry jam, 454 g', 'bacon-streaky-300g': 'Streaky bacon, 300 g',
     'potatoes-white-2kg': 'White potatoes, 2 kg', 'avocado-single': 'Avocado, one', 'bolognese-sauce-500g': 'Bolognese sauce, about 500 g',
     'cheese-cheddar-slices-240g': 'Cheddar slices, about 250 g', 'fish-pie-mix-360g': 'Fish pie mix, about 350 g', 'sauce-bbq-460g': 'BBQ sauce, about 460 g', 'hash-browns-frozen-750g': 'Hash browns, about 750 g', 'british-fresh-medium-whole-chicken-1550g': 'British fresh medium whole chicken, about 1.55 kg',
+    'butter-lurpak-slightly-salted-250g': 'Lurpak slightly salted spreadable (butter and rapeseed oil), 250 g', 'kingsmill-medium-sliced-bread-800g': 'Kingsmill 50/50 medium sliced bread, 800 g', 'lasagne-sheets-250g': 'Fresh lasagne sheets, about 250 g',
 }
 
 
