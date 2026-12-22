@@ -188,6 +188,7 @@ ${dash ? "<p class=\"meta\">A dash means this page does not state the figure.</p
 <div class="table-wrap"><table><thead><tr><th>Retailer</th><th>Held from</th><th class="num">Weeks in the published index</th></tr></thead><tbody>
 ${auRows}
 </tbody></table></div>
+<p>No Australian index week has been published since ${esc(au.latest.week)}; the index is paused.</p>
 
 <h2 id="index">Published index weeks</h2>
 <div class="table-wrap"><table><thead><tr><th>Index</th><th>First published week</th><th>Latest published week</th><th class="num">Weeks published</th><th>Weeks not published</th><th>Series</th></tr></thead><tbody>

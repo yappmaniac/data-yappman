@@ -38,7 +38,7 @@ const needsOn = (root, rel, re, what) => { if (!re.test(readPage(root, rel))) th
 const day = (v, where) => { const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(v || "")); if (!m || isNaN(new Date(m[1] + "T00:00:00Z")) || new Date(m[1] + "T00:00:00Z").toISOString().slice(0, 10) !== m[1]) throw new Error(`${where}: no valid date`); return m[1]; };
 
 // Weekly index: newest meta item.
-function weeklyIndex(root, file, pageRel, label) {
+function weeklyIndex(root, file, pageRel, label, pausedRhythm) {
   const items = readJson(root, file);
   if (!Array.isArray(items)) throw new Error(`${file}: not an array`);
   const metas = items.filter(r => r && r.recordType === "meta");
@@ -51,8 +51,9 @@ function weeklyIndex(root, file, pageRel, label) {
   if (!WEEK_RE.test(m.base || "")) throw new Error(`${file}: no valid base week`);
   const when = day(m.publishedAt, file);
   needsOn(root, pageRel, /Weekly index/, "that it is a weekly index");
+  if (pausedRhythm) needsOn(root, pageRel, /paused/i, "that the index is paused");           // the rhythm below says so, so the page must still say it
   needsOn(root, pageRel, new RegExp(m.license.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), `the licence ${m.license}`);
-  return { label, page: pageRel, latest: `Week ${m.vintage}, published ${longDate(when)}`, extra: `Base 100 at ${m.base}.`, sources: list(m.retailers.map(r => NAMES[r])), rhythm: "Weekly", licence: m.license, extraLicence: "" };
+  return { label, page: pageRel, latest: `Week ${m.vintage}, published ${longDate(when)}`, extra: `Base 100 at ${m.base}.`, sources: list(m.retailers.map(r => NAMES[r])), rhythm: pausedRhythm || "Weekly", licence: m.license, extraLicence: "" };
 }
 
 function christmas(root) {
@@ -93,7 +94,7 @@ function absFood(root) {
 function load(root) {
   const rows = [
     weeklyIndex(root, "data/uk-shelf-price-index.json", "shelf-price-index", "UK Online Shelf-Price Index"),
-    weeklyIndex(root, "data/au-shelf-price-index.json", "au-shelf-price-index", "AU Online Shelf-Price Index"),
+    weeklyIndex(root, "data/au-shelf-price-index.json", "au-shelf-price-index", "AU Online Shelf-Price Index", "Paused since 9 December 2026 (Woolworths unavailable)"),
     christmas(root),
     absFood(root),
     monthly(root, "data/driving-test-waits/driving-test-waits-latest.json", "driving-test-wait-index", "Driving test waits by test centre", "Driver and Vehicle Standards Agency (DVSA) figures, Great Britain", ["Driver and Vehicle Standards Agency"], f => {
