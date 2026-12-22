@@ -96,3 +96,60 @@ test("member-priced lines carry the Clubcard or Nectar label in the split text, 
   const js = require("fs").readFileSync(require("path").join(__dirname, "../../assets/basket.js"), "utf8");
   assert.match(js, /' each' \+ \(x\.m && x\.m\[s\] \? ' \(' \+ B\.SCHEME\[s\] \+ '\)' : ''\)/);       // the on-page list shows it too
 });
+
+// ---- edge cases (22 Dec): thresholds are inclusive ("at least"), ties, missing prices, one item, an item sold at one shop only ----
+const plan2 = (rows, picks) => B.splitPlan(LIST, PRICES(rows), picks || ALL, O(), NOW);
+
+test("exactly 5% (and over £1) is a split; a hair under 5% is not", () => {
+  const at = tesco23 => plan2({ 0: { asda: 1000, tesco: 1500 }, 1: { asda: 1000, tesco: 1500 }, 2: { asda: 1000, tesco: tesco23 }, 3: { asda: 1000, tesco: tesco23 } });
+  const p = at(900);                                                                   // base asda 4,000p; split 2,000 + 1,800 = 3,800p: saving 200p = exactly 5%
+  assert.strictEqual(p.kind, "split"); assert.strictEqual(p.saving, 200); assert.strictEqual(p.percent, 5);
+  const q = at(905);                                                                   // 3,810p: saving 190p = 4.75%
+  assert.strictEqual(q.kind, "none"); assert.strictEqual(q.why, "small"); assert.strictEqual(q.saving, 190);
+});
+
+test("exactly £1 (and over 5%) is a split; 99p is not", () => {
+  const at = tesco23 => plan2({ 0: { asda: 250, tesco: 400 }, 1: { asda: 250, tesco: 400 }, 2: { asda: 250, tesco: tesco23[0] }, 3: { asda: 250, tesco: tesco23[1] } });
+  const p = at([200, 200]);                                                            // base 1,000p; split 500 + 400 = 900p: saving exactly 100p = 10%
+  assert.strictEqual(p.kind, "split"); assert.strictEqual(p.saving, 100);
+  const q = at([200, 201]);                                                            // saving 99p
+  assert.strictEqual(q.kind, "none"); assert.strictEqual(q.why, "small"); assert.strictEqual(q.saving, 99);
+});
+
+test("exactly 5% and exactly £1 together is a split", () => {
+  const p = plan2({ 0: { asda: 500, tesco: 800 }, 1: { asda: 500, tesco: 800 }, 2: { asda: 500, tesco: 450 }, 3: { asda: 500, tesco: 450 } });   // base 2,000p; split 1,000 + 900 = 1,900p
+  assert.strictEqual(p.kind, "split"); assert.strictEqual(p.saving, 100); assert.strictEqual(p.percent, 5);
+});
+
+test("ties: equal prices at both shops stay with the one-shop base, both sides still get an item, and the result is the same on a second call", () => {
+  const rows = { 0: { asda: 400, tesco: 400 }, 1: { asda: 400, tesco: 400 }, 2: { asda: 900, tesco: 300 }, 3: { asda: 300, tesco: 900 } };
+  const a = plan2(rows), b = plan2(rows);
+  assert.strictEqual(a.kind, "split"); assert.deepStrictEqual(a, b);
+  assert.deepStrictEqual(a.sides[a.base.shop].map(x => x.item.n).sort().slice(0, 2), [0, 1]);   // the tied items 0 and 1 are on the base shop's side
+  assert.ok(a.sides[a.shops[0]].length >= 1 && a.sides[a.shops[1]].length >= 1);
+  const flat = plan2({ 0: { asda: 400, tesco: 400 }, 1: { asda: 400, tesco: 400 } });             // all tied: nothing saved, never a split
+  assert.strictEqual(flat.kind, "none");
+});
+
+test("a missing price at one shop: that shop cannot be the single-shop base, but can still be one side of a split; with two shops missing prices no pair covers the list", () => {
+  const p = plan2({ 0: { asda: 400, tesco: 900, aldi: 450 }, 1: { asda: 400, tesco: 900, aldi: 450 }, 2: { asda: 900, tesco: 300 }, 3: { asda: 900, tesco: 300 } });   // aldi prices only items 0 and 1
+  assert.strictEqual(p.kind, "split");
+  assert.notStrictEqual(p.base.shop, "aldi");                                          // aldi does not price every item, so it is not the base
+  const hole = plan2({ 0: { asda: 400 }, 1: { tesco: 400 }, 2: { aldi: 400 }, 3: { sainsburys: 400 } });   // four different single shops: no one shop prices all, no pair covers all
+  assert.strictEqual(hole.kind, "none"); assert.strictEqual(hole.why, "nowhole");
+});
+
+test("a one-item list never splits, at any quantity; two items at one shop each need both priced", () => {
+  const P = { 0: { asda: 400, tesco: 100 }, 1: { asda: 400, tesco: 400 } };
+  assert.notStrictEqual(plan2(P, { 0: 1 }).kind, "split"); assert.notStrictEqual(plan2(P, { 0: 5 }).kind, "split");
+  assert.strictEqual(plan2(P, { 0: 1 }).kind, "none");
+});
+
+test("an item sold at one shop only goes to that shop's side; a split can still be suggested, and one shop that prices everything is the base", () => {
+  const p = plan2({ 0: { asda: 400, tesco: 900 }, 1: { asda: 400, tesco: 900 }, 2: { asda: 400, tesco: 900 }, 3: { tesco: 300 } });   // item 3 is priced at tesco only
+  assert.strictEqual(p.kind, "split"); assert.strictEqual(p.base.shop, "tesco"); assert.strictEqual(p.base.total, 3000);
+  assert.deepStrictEqual(p.sides.tesco.map(x => x.item.n), [3]); assert.deepStrictEqual(p.sides.asda.map(x => x.item.n).sort(), [0, 1, 2]);
+  assert.strictEqual(p.total, 1500);
+  const sole = plan2({ 0: { tesco: 300 }, 1: { tesco: 300 } });                         // every item at one shop only: nothing to split
+  assert.strictEqual(sole.kind, "none");
+});

@@ -99,3 +99,14 @@ test("the sentence's range comes from the earlier days only: all earlier days eq
   assert.strictEqual(set([0, 200], 300), "Regular price: £3.00 today; £2.00 on the 1 earlier day we read it.", "a gap day is not counted and not a price");
   assert.strictEqual(set([250, 0], 200), "Regular price: £2.00 today; £2.50 on the 1 earlier day we read it.");
 });
+
+test("the last-week shelf is behind its data check: it shows only when the last-week read is 5 to 9 days back, the read is fresh and the flag is on; fixtures only, nothing else decides it", () => {
+  const out = runDays(9, falling), asOf = Date.parse(out.asOf.tesco), fix = d => Object.assign({}, out, { lastWeek: Object.assign({}, out.lastWeek, { tesco: new Date(asOf - d * 86400000).toISOString().slice(0, 16) + "Z" }) });
+  const shown = o => B.lastWeekItems(list, o, "tesco", B.FLAGS, at(o, "tesco")).length;
+  for (const d of [0, 1, 4]) assert.strictEqual(shown(fix(d)), 0, d + " days back is not a week");
+  for (const d of [5, 6, 7, 9]) assert.strictEqual(shown(fix(d)), 1, d + " days back is shown");
+  assert.strictEqual(shown(fix(10)), 0, "10 days back is too old");
+  const none = Object.assign({}, out); delete none.lastWeek; assert.strictEqual(shown(none), 0, "no lastWeek in the file: nothing");
+  assert.deepStrictEqual(B.lastWeekItems(list, out, "tesco", { lastWeekShelf: false }, at(out, "tesco")), [], "flag off: nothing");
+  assert.deepStrictEqual(B.lastWeekItems(list, out, "tesco", null, at(out, "tesco")), [], "no flags object: nothing");
+});
