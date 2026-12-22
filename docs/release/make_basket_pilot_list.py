@@ -57,7 +57,7 @@ NAMES = {
     'orange-juice-1l': 'Orange juice, 1 litre', 'apple-juice-1l': 'Apple juice, 1 litre', 'cola-2l': 'Cola, 2 litres', 'lemonade-2l': 'Lemonade, 2 litres',
     'water-still-6x2l': 'Still water, 6 x 2 litres', 'peas-frozen-900g': 'Frozen peas, 900 g', 'oven-chips-1.5kg': 'Oven chips, 1.5 kg',
     'ice-cream-vanilla-1l': 'Vanilla ice cream, 1 litre', 'pizza-margherita-350g': 'Margherita pizza, about 350 g', 'toilet-roll-9': 'Toilet roll, pack of 9',
-    'kitchen-roll-2': 'Kitchen roll, pack of 2', 'washing-up-liquid-500ml': 'Washing-up liquid, 500 ml', 'laundry-liquid-1.5l': 'Laundry liquid, 1.5 litres',
+    'kitchen-roll-2': 'Kitchen roll, pack of 2', 'washing-up-liquid-500ml': 'Fairy original washing-up liquid, 320 ml', 'laundry-liquid-1.5l': 'Laundry liquid, 1.5 litres',
     'bin-bags-20': 'Bin bags, pack of 20', 'dishwasher-tabs-30': 'Dishwasher tablets, pack of 30', 'bleach-thick-750ml': 'Thick bleach, 750 ml',
     'fabric-conditioner-1.5l': 'Fabric conditioner, 1.5 litres', 'toothpaste-75ml': 'Toothpaste, 75 ml', 'shampoo-400ml': 'Shampoo, 400 ml',
     'deodorant-spray-150ml': 'Deodorant spray, 150 ml', 'hand-wash-250ml': 'Hand wash, 250 ml', 'baby-wipes-72': 'Baby wipes, pack of 72',

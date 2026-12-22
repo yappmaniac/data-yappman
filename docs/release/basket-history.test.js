@@ -147,14 +147,14 @@ const sizeOf = (price, o) => {
     l: Object.values(out.cells).reduce((k, c) => k + Object.values(c).filter(x => "l" in x).length, 0) };
 };
 
-test("SIZE: a full eight-day file at every cell (896 cells) stays under the 78,000 check with real-shaped prices, and under the collector's 80,000 limit even if every price is four digits and moves every day", () => {
+test("SIZE: a full eight-day file at every cell (895 cells) stays under the 78,000 check with real-shaped prices, and under the collector's 80,000 limit even if every price is four digits and moves every day", () => {
   // real-shaped: today's real shelf prices (the shipped file) with a small move most days; a cell the shipped file has not read gets a typical price
   const shipped = JSON.parse(fs.readFileSync(path.join(ROOT, "data/basket-pilot.json"), "utf8"));
   const real = x => { const c = shipped.cells[x.it.n] && shipped.cells[x.it.n][x.shop]; return c && c.p ? c.p : 100 + (x.it.n * 29) % 500; };
   const realistic = sizeOf((x, n) => real(x) + ((x.it.n * 7 + n * 3) % 5 === 0 ? 10 : 0), { member: true, offer: true });
   console.log(`# size (real-shaped prices): ${realistic.n} cells x ${realistic.out.hd.length} days: ${realistic.bytes} bytes, ${realistic.gz} gzip, ${realistic.l} cells with l`);
   assert.strictEqual(realistic.out.hd.length, 8);
-  assert.strictEqual(realistic.n, 896);
+  assert.strictEqual(realistic.n, 895);
   assert.ok(realistic.bytes < pilot.MAX_BYTES, `${realistic.bytes} bytes`);
   // worst case: four-digit prices that move every day, every cell offered, members at two shops
   const worst = sizeOf((x, n) => 1500 + ((x.it.n * 37 + n * 113) % 7000), { member: true, offer: true });
