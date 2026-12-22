@@ -8,6 +8,10 @@
 //
 // Rules (a failure names the rule, the item number n and the shop):
 //   size-name     the size in the item name lies outside the sizes of the matched cells (1% allowed; "about" 20%); a range in the name is not judged
+//   size-cell     a counted cell (mark s or o) whose size is further from the item NAME than 5% (one tolerance, "about" or not), or a cell marked d (size differs)
+//                 that is within that tolerance: the name is the reference, not the other shops' cells (a range in the name is not judged)
+//   grade         a grade word in one counted cell's title or page address that another counted cell lacks and the item name does not carry: fillets, mini, extra lean,
+//                 extra mature, frozen, bavarian, sliced (title only); and a colour group, a fat percentage or a kind of oil that differs from another counted cell's
 //   size-ratio    one cell's size is more than 10 times another's (same unit family): a size field gone wrong (Kleenex 2 against 90)
 //   ean-conflict  kind "s" (same product): the barcodes of the cells that carry one do not all connect through a shared barcode
 //   brand         kind "s": a cell outside the shared-barcode group whose title and page address both omit the brand the item is named for
@@ -30,7 +34,7 @@ const words = s => (String(s || "").toLowerCase().replace(/['’]/g, "").match(/
 // the size an item name states, as { v, fam } in g, ml or ea; null when it states none or says "about" or gives a range
 function nameSize(name) {
   const s = String(name || "").toLowerCase();
-  if (/\d\s*(?:to|-)\s*\d/.test(s)) return { skip: "range" };
+  if (/\d\s*(?:kg|g|ml|litres?|l|cl)?\s*(?:to|-)\s*\d/.test(s)) return { skip: "range" };
   const about = /\babout\b/.test(s);
   let m = /(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(kg|g|ml|litres?|l|cl)\b/.exec(s);
   if (m) { const u = m[3].startsWith("litre") ? "l" : m[3]; return { v: Number(m[1]) * Number(m[2]) * FACTOR[u], fam: FAMILY[u], about }; }
@@ -65,6 +69,29 @@ function brandOf(cells, group) {
   return best && best[1] >= 2 && !STOP.has(best[0]) ? best[0] : null;
 }
 
+// grade words (a different cut, grade, state or colour of the same kind of food): found in a cell's title and page address
+const COLOURS = new Set(["red", "white or green", "yellow", "black"]), OILS = new Set(["sunflower oil", "vegetable oil", "olive oil", "rapeseed oil"]);
+function gradeTokens(text, address) {
+  const t = " " + String(text || "").toLowerCase().replace(/['’]/g, "").replace(/[-_/]+/g, " ") + " ", out = new Set();
+  const has = re => re.test(t);
+  if (has(/ fillets? /)) out.add("fillets");
+  if (has(/ mini /)) out.add("mini");
+  if (has(/ extra lean /)) out.add("extra lean");
+  if (has(/ extra mature /)) out.add("extra mature");
+  if (has(/ frozen /)) out.add("frozen");
+  if (has(/ sliced /) && !address) out.add("sliced");                 // a title word only: shop aisle names in an address (grated-sliced-cheese) are not a product grade
+  if (has(/ red /)) out.add("red");
+  if (has(/ (white|green) /)) out.add("white or green");
+  if (has(/ yellow /)) out.add("yellow");
+  if (has(/ black /)) out.add("black");
+  if (has(/ bavarian /)) out.add("bavarian");
+  for (const o of ["sunflower", "vegetable", "olive", "rapeseed"]) if (has(new RegExp(" " + o + " oil "))) out.add(o + " oil");
+  const fat = /(?:under |less than )?(\d+)\s*%\s*(?:fat)?/.exec(t); if (fat && /fat/.test(t)) out.add("fat " + fat[1] + "%");
+  return out;
+}
+
+const SIZE_TOLERANCE = 0.05;                // one tolerance, "about" or not: a counted cell is within 5% of the size the item name states, a size-differs cell is not
+
 const VALUE_WORD = /\b(just essentials|everyday essentials|essentials|hearty food|stockwell|smart price|basics|value range)\b/i;
 
 function check(list, prices) {
@@ -90,6 +117,30 @@ function check(list, prices) {
         const lo = Math.min(...f.map(x => x.z.v)), hi = Math.max(...f.map(x => x.z.v));
         const slack = ns.about ? 0.2 : 0.01;                // "about" allows 20% either side of the matched sizes; an exact size allows 1%
         if (ns.v < lo * (1 - slack) || ns.v > hi * (1 + slack)) fail("size-name", it, null, `name says ${ns.v}${ns.fam}, cells ${lo}${lo === hi ? "" : " to " + hi}${ns.fam}`);
+      }
+    }
+    // against the item name first: counted cells must be near the named size, d cells must not be
+    if (ns && !ns.skip) {
+      const tol = SIZE_TOLERANCE;
+      for (const s of shops) {
+        const z = cellSize(cells[s]), q = cells[s].q;
+        if (!z || z.fam !== ns.fam) continue;
+        const gap = Math.abs(z.v - ns.v) / ns.v;
+        if ((q === "s" || q === "o") && gap > tol) fail("size-cell", it, s, `counted at ${z.v}${z.fam}, ${(gap * 100).toFixed(1)}% from the named ${ns.v}${z.fam} (limit ${tol * 100}%)`);
+        if (q === "d" && gap <= tol) fail("size-cell", it, s, `marked size differs but ${z.v}${z.fam} is within ${tol * 100}% of the named ${ns.v}${z.fam}`);
+      }
+    }
+    // grade words: what one counted cell carries and another lacks (a colour or a fat percentage: where another counted cell carries a different one)
+    const counted = shops.filter(s => cells[s].q === "s" || cells[s].q === "o"), nameTok = gradeTokens(it.name);
+    if (counted.length >= 2) {
+      const toks = Object.fromEntries(counted.map(s => [s, new Set([...gradeTokens(cells[s].name), ...gradeTokens(String(cells[s].url || "").split("/").slice(-3).join(" "), true)])]));
+      for (const s of counted) for (const t of toks[s]) {
+        if (nameTok.has(t)) continue;
+        if (t === "frozen" && (it.g === "frozen" || /\bfrozen\b/i.test(it.name))) continue;                       // a frozen-aisle item: every cell is frozen, the name need not say so
+        const family = t.startsWith("fat ") ? "fat" : COLOURS.has(t) ? "colour" : OILS.has(t) ? "oil" : null;
+        const inFamily = u => (family === "fat" ? u.startsWith("fat ") : family === "colour" ? COLOURS.has(u) : OILS.has(u));
+        const differs = family ? counted.some(o => o !== s && [...toks[o]].some(u => u !== t && inFamily(u))) : counted.some(o => o !== s && !toks[o].has(t));
+        if (differs) fail("grade", it, s, `'${t}' here, ${family ? "a different " + (family === "fat" ? "fat percentage" : family === "oil" ? "oil" : "colour") + " at another counted cell" : "not in every counted cell"}, and not in the item name`);
       }
     }
     // same-product items: barcodes and brand
@@ -150,7 +201,7 @@ function run(root, withPrices) {
   return apply(check(list, withPrices ? readPrices(root) : null), ex);
 }
 
-module.exports = { check, apply, validateExceptions, nameSize, cellSize, components, brandOf, run, readPrices, LIST, EXC };
+module.exports = { check, apply, gradeTokens, validateExceptions, nameSize, cellSize, components, brandOf, run, readPrices, LIST, EXC };
 
 if (require.main === module) {
   const a = process.argv.slice(2), root = a.includes("--root") ? a[a.indexOf("--root") + 1] : path.resolve(__dirname, "../..");

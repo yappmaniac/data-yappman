@@ -29,5 +29,185 @@
   "rule": "ean-conflict",
   "n": 86,
   "reason": "Known and open: three Lynx 150 ml fragrances (Gold, Africa, Epic Fresh), different barcodes; Tesco and Asda are marked u (held, not counted), Sainsbury's is marked s."
+ },
+ {
+  "rule": "grade",
+  "n": 13,
+  "shop": "sainsburys",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'mini' here, not in every counted cell, and not in the item name"
+ },
+ {
+  "rule": "size-cell",
+  "n": 15,
+  "shop": "tesco",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): counted at 1400g, 12.5% from the named 1600g (limit 5%)"
+ },
+ {
+  "rule": "size-cell",
+  "n": 15,
+  "shop": "sainsburys",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): counted at 1450g, 9.4% from the named 1600g (limit 5%)"
+ },
+ {
+  "rule": "grade",
+  "n": 16,
+  "shop": "tesco",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 10%' here, a different fat percentage at another counted cell, and not in the item name"
+ },
+ {
+  "rule": "grade",
+  "n": 16,
+  "shop": "sainsburys",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 5%' here, a different fat percentage at another counted cell, and not in the item name"
+ },
+ {
+  "rule": "grade",
+  "n": 16,
+  "shop": "asda",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 5%' here, a different fat percentage at another counted cell, and not in the item name"
+ },
+ {
+  "rule": "grade",
+  "n": 16,
+  "shop": "aldi",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 10%' here, a different fat percentage at another counted cell, and not in the item name"
+ },
+ {
+  "rule": "grade",
+  "n": 20,
+  "shop": "tesco",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 10%' here, a different fat percentage at another counted cell, and not in the item name"
+ },
+ {
+  "rule": "grade",
+  "n": 20,
+  "shop": "aldi",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 20%' here, a different fat percentage at another counted cell, and not in the item name"
+ },
+ {
+  "rule": "grade",
+  "n": 21,
+  "shop": "asda",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'extra lean' here, not in every counted cell, and not in the item name"
+ },
+ {
+  "rule": "grade",
+  "n": 208,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
+ },
+ {
+  "rule": "grade",
+  "n": 264,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
+ },
+ {
+  "rule": "size-cell",
+  "n": 24,
+  "shop": "tesco",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): counted at 280g, 12.0% from the named 250g (limit 5%)"
+ },
+ {
+  "rule": "grade",
+  "n": 26,
+  "shop": "sainsburys",
+  "reason": "'Fillet' in Sainsbury's title describes the fish in the fish fingers (cod fillet fish fingers), not a different cut."
+ },
+ {
+  "rule": "grade",
+  "n": 239,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
+ },
+ {
+  "rule": "grade",
+  "n": 29,
+  "shop": "aldi",
+  "reason": "Aldi's Mini Easy Peelers are a small easy-peeler variety in an item named for a 500 to 600 g bag of easy peelers; same kind of fruit."
+ },
+ {
+  "rule": "grade",
+  "n": 37,
+  "shop": "tesco",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'sliced' here, not in every counted cell, and not in the item name"
+ },
+ {
+  "rule": "grade",
+  "n": 37,
+  "shop": "sainsburys",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'sliced' here, not in every counted cell, and not in the item name"
+ },
+ {
+  "rule": "grade",
+  "n": 37,
+  "shop": "aldi",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'sliced' here, not in every counted cell, and not in the item name"
+ },
+ {
+  "rule": "size-cell",
+  "n": 38,
+  "shop": "tesco",
+  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): counted at 220g, 10.0% from the named 200g (limit 5%)"
+ },
+ {
+  "rule": "size-cell",
+  "n": 144,
+  "shop": "asda",
+  "reason": "Asda 280 g against the named 270 g (3.7%) is marked d; it is within the 5% tolerance, so a person should confirm it back to o (a mark change, not made here)."
+ },
+ {
+  "rule": "grade",
+  "n": 381,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
+ },
+ {
+  "rule": "grade",
+  "n": 384,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
+ },
+ {
+  "rule": "grade",
+  "n": 392,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
+ },
+ {
+  "rule": "grade",
+  "n": 399,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
+ },
+ {
+  "rule": "grade",
+  "n": 413,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
+ },
+ {
+  "rule": "grade",
+  "n": 426,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
+ },
+ {
+  "rule": "grade",
+  "n": 454,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
+ },
+ {
+  "rule": "grade",
+  "n": 482,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
+ },
+ {
+  "rule": "grade",
+  "n": 483,
+  "shop": "asda",
+  "reason": "Frozen product: the Asda page address carries the frozen aisle, the other shops' addresses carry no aisle, so the word is not a difference between the products."
  }
 ]

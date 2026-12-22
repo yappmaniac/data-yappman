@@ -87,3 +87,43 @@ test("size-name: an exact name inside the cells' range passes, a range or one-si
   assert.strictEqual(M.nameSize("Baby wipes, pack of 60").v, 60);
   assert.strictEqual(M.nameSize("Cucumber, one"), null);
 });
+
+// ---- 22 Dec (Fable review): size against the item NAME first, and grade words ----
+test("replay of 0a232a4e: the nine wrong counted cells and the inverted marks are each caught once the old marks are put back", () => {
+  const l = clone(), old = [[13, "asda", "o"], [14, "sainsburys", "o"], [19, "asda", "o"], [39, "tesco", "o"], [55, "tesco", "o"], [55, "sainsburys", "o"], [55, "asda", "o"], [245, "tesco", "d"],
+    [81, "tesco", "o"], [81, "asda", "o"], [81, "sainsburys", "d"], [245, "asda", "d"], [245, "aldi", "d"], [239, "tesco", "d"], [254, "tesco", "d"], [184, "sainsburys", "d"], [265, "asda", "d"]];
+  for (const [n, shop, q] of old) item(l, n).cells[shop].q = q;
+  const got = M.check(l).fails.map(f => `${f.rule}:${f.n}:${f.shop}`);
+  const want = ["grade:13:asda", "grade:14:sainsburys", "grade:19:asda", "grade:39:tesco", "grade:55:tesco", "grade:55:sainsburys", "grade:55:asda", "grade:245:tesco",
+    "size-cell:81:tesco", "size-cell:81:asda", "size-cell:81:sainsburys", "size-cell:245:asda", "size-cell:245:aldi", "size-cell:239:tesco", "size-cell:254:tesco", "size-cell:184:sainsburys", "size-cell:265:asda"];
+  for (const w of want) assert.ok(got.includes(w) || got.includes(w.replace("grade:245:tesco", "size-cell:245:tesco")), `not caught: ${w}`);
+  assert.ok(got.includes("size-cell:245:tesco") || got.includes("grade:245:tesco"));
+});
+test("the committed list passes the new rules with no exception for any of the nine cells or the corrected marks", () => {
+  const touched = new Set(["13:asda", "14:sainsburys", "19:asda", "39:tesco", "55:tesco", "55:sainsburys", "55:asda", "245:tesco", "81:tesco", "81:asda", "81:sainsburys", "245:asda", "245:aldi", "239:tesco", "254:tesco", "184:sainsburys", "265:asda", "284:aldi", "230:aldi", "233:asda"]);
+  assert.deepStrictEqual(M.check(LIST).fails.filter(f => touched.has(f.n + ":" + f.shop)), []);
+  assert.deepStrictEqual(EX.filter(e => touched.has(e.n + ":" + e.shop)), []);
+});
+test("size is measured against the item name: a counted cell beyond 5% fails, a size-differs cell within 5% fails, and both are fine the other way round", () => {
+  const l = clone(), it = item(l, 58);                                              // Cornflakes, 450 g
+  it.cells.tesco.sz = 500; has(l, "size-cell:58:tesco");                           // counted at 11% over the name
+  it.cells.tesco.sz = 450; it.cells.tesco.q = "d"; has(l, "size-cell:58:tesco");    // size differs but it is the named size
+  it.cells.tesco.sz = 500; assert.ok(!rules(l).includes("size-cell:58:tesco"));     // size differs and it is
+});
+test("grade words: fillets, mini, extra lean, extra mature, frozen, bavarian, a colour, a fat percentage and a kind of oil", () => {
+  const g = M.gradeTokens;
+  assert.deepStrictEqual([...g("Sainsbury's 1kg British Chicken Breast Mini Fillets")].sort(), ["fillets", "mini"]);
+  assert.ok(g("Extra Lean Turkey Mince 500g").has("extra lean") && g("Tesco 10 Extra Mature Cheddar Slices 250G").has("extra mature"));
+  assert.ok(g("Tesco 10% Fat Beef Mince 500g").has("fat 10%") && g("Beef Mince <5% Fat 500g").has("fat 5%"));
+  assert.ok(g("Tesco Red Seedless Grapes 500G").has("red") && g("Seedless Green Grapes 500g").has("white or green"));
+  assert.ok(g("Tesco Pure Vegetable Oil 1L").has("vegetable oil") && g("Sunflower Oil").has("sunflower oil"));
+  assert.ok(g("frozen-burgers/asda-8-beef-burgers", true).has("frozen") && !g("grated-sliced-cheese", true).has("sliced") && g("Sliced Mushrooms").has("sliced"));
+  assert.strictEqual(g("Tesco Beef Burgers 8 Pack").size, 0);
+});
+test("a grade word that every counted cell carries, or that the item name carries, is not a difference; a colour or fat percentage only counts against a different one", () => {
+  const l = clone(), it = item(l, 14);
+  for (const s of Object.keys(it.cells)) it.cells[s].name = it.cells[s].name.replace(/\s*(Thigh Fillets|Thighs)/i, " Thigh Fillets");
+  assert.ok(!rules(l).includes("grade:14:sainsburys"), "all three say fillets: no difference");
+  const g = clone(), p = item(g, 39); p.cells.tesco.q = "o"; p.cells.tesco.name = "Tesco Red Seedless Grapes 500G"; has(g, "grade:39:tesco");
+  p.cells.tesco.name = "Tesco Seedless Grapes 500G"; assert.ok(!rules(g).includes("grade:39:tesco"), "no colour on this cell: not a different colour");
+});
