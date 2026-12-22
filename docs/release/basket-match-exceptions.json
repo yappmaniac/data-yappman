@@ -1,0 +1,33 @@
+[
+ {
+  "rule": "ean-conflict",
+  "n": 52,
+  "reason": "Known and open: Asda's 430 ml bottle (404 g) carries a different barcode from the 400 g jar at Tesco and Sainsbury's; same size within 1%, brand not in the title; a person has not confirmed it is the same Hellmann's product."
+ },
+ {
+  "rule": "brand",
+  "n": 52,
+  "shop": "asda",
+  "reason": "Known and open, same cell as the barcode exception above: the Asda title omits the brand and its address carries none."
+ },
+ {
+  "rule": "ean-conflict",
+  "n": 62,
+  "reason": "Known and open: three Rowse barcodes (squeezy, jar, runny; all with Rowse's 5011273 prefix); Tesco and Sainsbury's are marked u (held, not counted), Asda is marked s."
+ },
+ {
+  "rule": "ean-conflict",
+  "n": 83,
+  "reason": "Known and open: three Comfort fragrances (Sunshiny Days, Pure, Fresh Blue Skies), 1.56 litres each, different barcodes; Tesco and Sainsbury's are marked u (held, not counted), Asda is marked s."
+ },
+ {
+  "rule": "ean-conflict",
+  "n": 84,
+  "reason": "Known and open: Oral-B Extra Fresh at Sainsbury's against Asda's Vitalizing Fresh, both 75 ml, different barcodes; both are marked s, which a person has not confirmed."
+ },
+ {
+  "rule": "ean-conflict",
+  "n": 86,
+  "reason": "Known and open: three Lynx 150 ml fragrances (Gold, Africa, Epic Fresh), different barcodes; Tesco and Asda are marked u (held, not counted), Sainsbury's is marked s."
+ }
+]
