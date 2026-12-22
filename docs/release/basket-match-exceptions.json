@@ -32,24 +32,6 @@
  },
  {
   "rule": "grade",
-  "n": 13,
-  "shop": "sainsburys",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'mini' here, not in every counted cell, and not in the item name"
- },
- {
-  "rule": "size-cell",
-  "n": 15,
-  "shop": "tesco",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): counted at 1400g, 12.5% from the named 1600g (limit 5%)"
- },
- {
-  "rule": "size-cell",
-  "n": 15,
-  "shop": "sainsburys",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): counted at 1450g, 9.4% from the named 1600g (limit 5%)"
- },
- {
-  "rule": "grade",
   "n": 16,
   "shop": "tesco",
   "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 10%' here, a different fat percentage at another counted cell, and not in the item name"
@@ -71,24 +53,6 @@
   "n": 16,
   "shop": "aldi",
   "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 10%' here, a different fat percentage at another counted cell, and not in the item name"
- },
- {
-  "rule": "grade",
-  "n": 20,
-  "shop": "tesco",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 10%' here, a different fat percentage at another counted cell, and not in the item name"
- },
- {
-  "rule": "grade",
-  "n": 20,
-  "shop": "aldi",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 20%' here, a different fat percentage at another counted cell, and not in the item name"
- },
- {
-  "rule": "grade",
-  "n": 21,
-  "shop": "asda",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'extra lean' here, not in every counted cell, and not in the item name"
  },
  {
   "rule": "grade",
