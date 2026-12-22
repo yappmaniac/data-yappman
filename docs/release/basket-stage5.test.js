@@ -153,3 +153,42 @@ test("an item sold at one shop only goes to that shop's side; a split can still 
   const sole = plan2({ 0: { tesco: 300 }, 1: { tesco: 300 } });                         // every item at one shop only: nothing to split
   assert.strictEqual(sole.kind, "none");
 });
+
+// ---- out-of-stock cells (review of 22 Dec, M1): the single shop to compare with is the one the comparison table shows; the split never uses an out-of-stock cell ----
+const PRICESO = rows => ({ schema: 1, readFrom: "2026-12-16T05:45Z", readTo: "2026-12-16T05:45Z", asOf: Object.fromEntries(SH.map(s => [s, "2026-12-16T05:45Z"])),
+  cells: Object.fromEntries(Object.entries(rows).map(([n, o]) => [n, Object.fromEntries(Object.entries(o).map(([s, v]) => [s, Array.isArray(v) ? { p: v[0], o: v[1] } : { p: v }]))])) });
+const LIST2 = Object.assign({}, LIST, { items: [0, 1].map(mk) });
+
+test("the review's example: Asda's out-of-stock £10.00 still counts in the single-shop total the page shows (£20.00), so the saving is £1.00, not £8.00", () => {
+  const P = PRICESO({ 0: { asda: [1000, 2], tesco: 1400, aldi: 900 }, 1: { asda: 1000, tesco: 1300 } }), picks = { 0: 1, 1: 1 };
+  const r = B.compute(LIST2, P, picks, O(), NOW); assert.strictEqual(r.per.asda.total, 2000); assert.strictEqual(r.per.tesco.total, 2700);
+  const plan = B.splitPlan(LIST2, P, picks, O(), NOW);
+  assert.strictEqual(plan.kind, "split"); assert.strictEqual(plan.base.shop, "asda"); assert.strictEqual(plan.base.total, 2000); assert.strictEqual(plan.base.oos, 1);
+  assert.strictEqual(plan.total, 1900); assert.strictEqual(plan.saving, 100);
+  assert.deepStrictEqual(plan.shops.slice().sort(), ["aldi", "asda"]);
+  assert.deepStrictEqual(plan.sides.asda.map(x => x.item.n), [1]);                           // item 0 goes to Aldi, never to Asda's out-of-stock cell
+  assert.deepStrictEqual(plan.sides.aldi.map(x => x.item.n), [0]);
+  const t = B.toSplitText(LIST2, P, picks, O(), plan);
+  assert.match(t, /£1\.00 less than Asda for all 2 items \(£20\.00\)\. 1 item is shown out of stock at Asda today and counted at its shelf price\./);
+});
+
+test("when a shop prices every item only by counting an out-of-stock cell, the planner does not say that no shop prices every item", () => {
+  const P = PRICESO({ 0: { asda: [1000, 2] }, 1: { asda: 1000, tesco: 500 } }), picks = { 0: 1, 1: 1 };
+  assert.strictEqual(B.compute(LIST2, P, picks, O(), NOW).per.asda.complete, true);
+  assert.notStrictEqual(B.splitPlan(LIST2, P, picks, O(), NOW).why, "nowhole");
+});
+
+test("the saving is never more than the gap to the cheapest whole-list total the page shows, and no side uses an out-of-stock cell (1,000 invented lists)", () => {
+  let seed = 12345; const rnd = n => { seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff; return (seed >>> 8) % n; };
+  let splits = 0, withOos = 0;
+  for (let k = 0; k < 1000; k++) {
+    const rows = {}; for (let n = 0; n < 4; n++) { rows[n] = {}; for (const s of SH) if (rnd(5)) rows[n][s] = [200 + rnd(1800), rnd(4) === 0 ? 2 : 1]; }
+    const P = PRICESO(rows), r = B.compute(LIST, P, ALL, O(), NOW), plan = B.splitPlan(LIST, P, ALL, O(), NOW);
+    const whole = SH.filter(s => r.per[s].complete); if (!whole.length || plan.kind !== "split") continue;
+    splits++;
+    const cheapest = Math.min(...whole.map(s => r.per[s].total)), comparable = plan.items === 4;
+    if (comparable) assert.ok(plan.saving <= cheapest - plan.total, `saving ${plan.saving} against a page gap of ${cheapest - plan.total}`);
+    for (const s of plan.shops) for (const x of plan.sides[s]) { assert.notStrictEqual(rows[x.item.n][s][1], 2, "split used an out-of-stock cell"); if (rows[x.item.n][s][1] === 2) withOos++; }
+  }
+  assert.ok(splits > 30, "enough splits were exercised: " + splits); assert.strictEqual(withOos, 0);
+});
