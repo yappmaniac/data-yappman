@@ -2,13 +2,13 @@
  {
   "rule": "ean-conflict",
   "n": 52,
-  "reason": "Known and open: Asda's 430 ml bottle (404 g) carries a different barcode from the 400 g jar at Tesco and Sainsbury's; same size within 1%, brand not in the title; a person has not confirmed it is the same Hellmann's product."
+  "reason": "Known and open: Asda's 430 ml bottle (404 g) carries a different barcode from the 400 g jar at Tesco and Sainsbury's; same size within 1%, brand not in the title; the Asda cell is now marked u (held, not counted) until a person confirms it is the same Hellmann's product."
  },
  {
   "rule": "brand",
   "n": 52,
   "shop": "asda",
-  "reason": "Known and open, same cell as the barcode exception above: the Asda title omits the brand and its address carries none."
+  "reason": "Known and open, same cell as the barcode exception above: the Asda title omits the brand and its address carries none; the cell is marked u (held, not counted)."
  },
  {
   "rule": "ean-conflict",
@@ -23,7 +23,7 @@
  {
   "rule": "ean-conflict",
   "n": 84,
-  "reason": "Known and open: Oral-B Extra Fresh at Sainsbury's against Asda's Vitalizing Fresh, both 75 ml, different barcodes; both are marked s, which a person has not confirmed."
+  "reason": "Known and open: Oral-B Extra Fresh at Sainsbury's against Asda's Vitalizing Fresh, both 75 ml, different barcodes and a different variant; the Asda cell is now marked u (held, not counted)."
  },
  {
   "rule": "ean-conflict",
