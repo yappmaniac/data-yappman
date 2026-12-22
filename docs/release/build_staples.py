@@ -37,8 +37,10 @@ WEEK_RE = re.compile(r'^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$')
 FAMILY_FACTOR = {'kg': (Decimal(1), 'kg'), '100g': (Decimal(10), 'kg'), 'l': (Decimal(1), 'l'), '100ml': (Decimal(10), 'l'), 'each': (Decimal(1), 'item')}
 BASIS_LABEL = {'kg': 'GBP per kg', 'l': 'GBP per litre', 'item': 'GBP per item'}
 CENT = Decimal('0.01')
+UNIT_NOTE = ('From the week of 2026-W52, Asda unit prices posted in pence are kept to a fraction of a penny (10.4p, not 10p), so the per-item staples '
+             '(eggs, bananas, apples, cereal) can step by up to a penny from that week; the kg and litre staples are not affected.')
 NOTE = ('Posted online shelf prices, not prices paid, of the products in each staple, pooled over Tesco, Sainsbury\'s, Asda and Aldi from the public UK daily basket. '
-        'Unit prices as the retailers post them. Pooled figures only: no retailer, product or link is given. Not CPI and not a price comparison; '
+        'Unit prices as the retailers post them. ' + UNIT_NOTE + ' Pooled figures only: no retailer, product or link is given. Not CPI and not a price comparison; '
         'weeks with too few products are left out. If the basket was read more than once on a day, the latest read counts. '
         'Credit: Yappman Data, UK Supermarket Prices: Daily 212-Item Basket, CC BY 4.0. Retailer names are used only to describe the source of public product information; '
         'no affiliation, endorsement or partnership is claimed.')
@@ -198,7 +200,7 @@ def build(basket_path, staples_path, min_products, min_days):
         'unitRule': 'Unit price as posted; 100g and 100ml converted to kg and l; each staple uses its most common unit; other products left out.',
     }
     weekly = {'schema': 1, 'note': NOTE, 'notCpi': True, 'license': LICENSE, 'definition': definition, 'staples': staples_out}
-    moves = {'schema': 1, 'note': NOTE.replace('Unit prices as the retailers post them.', 'Counts of products whose posted shelf price rose, fell or stayed the same on the week before.'),
+    moves = {'schema': 1, 'note': NOTE.replace('Unit prices as the retailers post them. ' + UNIT_NOTE, 'Counts of products whose posted shelf price rose, fell or stayed the same on the week before.'),
              'notCpi': True, 'license': LICENSE, 'definition': definition, 'staples': moves_out}
     return weekly, moves, skipped
 

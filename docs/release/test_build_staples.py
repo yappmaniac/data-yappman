@@ -161,6 +161,7 @@ def test_notes_carry_the_credit_and_say_posted_not_paid(tmp_path):
     for d in (weekly, moves):
         assert 'not prices paid' in d['note'] and 'CC BY 4.0' in d['note'] and 'Daily 212-Item Basket' in d['note']
         assert 'latest read counts' in d['note']
+        assert ('From the week of 2026-W52' in d['note']) == (d is weekly), 'the Asda unit-price note is in the unit-price file only'
 
 
 def test_bad_date_or_missing_column_stops_the_build(tmp_path):
