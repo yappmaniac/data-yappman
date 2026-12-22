@@ -39,10 +39,20 @@ BASIS_LABEL = {'kg': 'GBP per kg', 'l': 'GBP per litre', 'item': 'GBP per item'}
 CENT = Decimal('0.01')
 UNIT_NOTE = ('From the week of 2026-W52, Asda unit prices posted in pence are kept to a fraction of a penny (10.4p, not 10p), so the per-item staples '
              '(eggs, bananas, apples, cereal) can step by up to a penny from that week; the kg and litre staples are not affected.')
-RANGE_NOTE = 'The series run from 2026-W40 to the last full week named in definition.lastDay; later weeks are added when the basket history is refreshed.'
+REFRESH_TAIL = 'later weeks are added when the basket history is refreshed.'
+
+
+def range_note(first, last):
+    """How far a file runs, worked out from the file's own weeks (never typed by hand): `last` None means each staple names its own
+    last week (the unit-price file); with neither week there is nothing to say about the range."""
+    if first is None:
+        return 'No week has enough products yet; ' + REFRESH_TAIL
+    return f'The series run from {first} to ' + (f'the week given in each staple\'s lastWeek; ' if last is None else f'{last}; ') + REFRESH_TAIL
+
+
 NOTE = ('Posted online shelf prices, not prices paid, of the products in each staple, pooled over Tesco, Sainsbury\'s, Asda and Aldi from the public UK daily basket. '
         'Unit prices as the retailers post them. ' + UNIT_NOTE + ' Pooled figures only: no retailer, product or link is given. Not CPI and not a price comparison; '
-        'weeks with too few products are left out. ' + RANGE_NOTE + ' If the basket was read more than once on a day, the latest read counts. '
+        'weeks with too few products are left out. {RANGE} If the basket was read more than once on a day, the latest read counts. '
         'Credit: Yappman Data, UK Supermarket Prices: Daily 212-Item Basket, CC BY 4.0. Retailer names are used only to describe the source of public product information; '
         'no affiliation, endorsement or partnership is claimed.')
 LICENSE = 'https://creativecommons.org/licenses/by/4.0/'
@@ -200,8 +210,10 @@ def build(basket_path, staples_path, min_products, min_days):
         'minProducts': min_products, 'minDays': min_days,
         'unitRule': 'Unit price as posted; 100g and 100ml converted to kg and l; each staple uses its most common unit; other products left out.',
     }
-    weekly = {'schema': 1, 'note': NOTE, 'notCpi': True, 'license': LICENSE, 'definition': definition, 'staples': staples_out}
-    moves = {'schema': 1, 'note': NOTE.replace('Unit prices as the retailers post them. ' + UNIT_NOTE, 'Counts of products whose posted shelf price rose, fell or stayed the same on the week before.'),
+    first_w = min((x['firstWeek'] for x in staples_out if x['firstWeek']), default=None)
+    moves_weeks = sorted({w['week'] for x in moves_out for w in x['weeks']})
+    weekly = {'schema': 1, 'note': NOTE.replace('{RANGE}', range_note(first_w, None)), 'notCpi': True, 'license': LICENSE, 'definition': definition, 'staples': staples_out}
+    moves = {'schema': 1, 'note': NOTE.replace('Unit prices as the retailers post them. ' + UNIT_NOTE, 'Counts of products whose posted shelf price rose, fell or stayed the same on the week before.').replace('{RANGE}', range_note(moves_weeks[0] if moves_weeks else None, moves_weeks[-1] if moves_weeks else None)),
              'notCpi': True, 'license': LICENSE, 'definition': definition, 'staples': moves_out}
     return weekly, moves, skipped
 

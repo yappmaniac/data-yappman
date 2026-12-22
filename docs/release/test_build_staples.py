@@ -162,7 +162,10 @@ def test_notes_carry_the_credit_and_say_posted_not_paid(tmp_path):
         assert 'not prices paid' in d['note'] and 'CC BY 4.0' in d['note'] and 'Daily 212-Item Basket' in d['note']
         assert 'latest read counts' in d['note']
         assert ('From the week of 2026-W52' in d['note']) == (d is weekly), 'the Asda unit-price note is in the unit-price file only'
-        assert 'to the last full week named in definition.lastDay' in d['note'], 'both files say how far they run'
+        assert 'later weeks are added when the basket history is refreshed.' in d['note'] and '{RANGE}' not in d['note']
+    assert "The series run from 2026-W" in weekly['note'] and "to the week given in each staple's lastWeek;" in weekly['note']
+    last = max(w['week'] for x in moves['staples'] for w in x['weeks'])
+    assert f'to {last}; later weeks' in moves['note'], 'the moves file names its last week, filled in by the build'
 
 
 def test_bad_date_or_missing_column_stops_the_build(tmp_path):
