@@ -7,7 +7,7 @@
     "source": "UK daily 212-item basket (public dataset), CC BY 4.0",
     "staplesFile": "uk-staples.json version 2026-09, built 2026-09-24",
     "firstDay": "2026-09-24",
-    "lastDay": "2026-10-26",
+    "lastDay": "2026-11-30",
     "weekRule": "A product counts in an ISO week if seen on at least 5 days of it; its value is the low median of its daily values. A week needs at least 5 counted products.",
     "minProducts": 5,
     "minDays": 5,
@@ -18,7 +18,7 @@
       "id": "milk",
       "name": "Milk",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -37,6 +37,41 @@
         },
         {
           "week": "2026-W43",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W44",
+          "matched": 12,
+          "rose": 3,
+          "fell": 0,
+          "unchanged": 9
+        },
+        {
+          "week": "2026-W45",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W46",
+          "matched": 12,
+          "rose": 3,
+          "fell": 0,
+          "unchanged": 9
+        },
+        {
+          "week": "2026-W47",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W48",
           "matched": 12,
           "rose": 0,
           "fell": 0,
@@ -48,7 +83,7 @@
       "id": "bread",
       "name": "Bread",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -71,6 +106,41 @@
           "rose": 1,
           "fell": 0,
           "unchanged": 11
+        },
+        {
+          "week": "2026-W44",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W45",
+          "matched": 12,
+          "rose": 0,
+          "fell": 2,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W46",
+          "matched": 12,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W47",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W48",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
         }
       ]
     },
@@ -78,7 +148,7 @@
       "id": "eggs",
       "name": "Eggs",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -101,6 +171,41 @@
           "rose": 1,
           "fell": 0,
           "unchanged": 11
+        },
+        {
+          "week": "2026-W44",
+          "matched": 12,
+          "rose": 2,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W45",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W46",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W47",
+          "matched": 12,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W48",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
         }
       ]
     },
@@ -108,7 +213,7 @@
       "id": "butter",
       "name": "Butter",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -127,6 +232,41 @@
         },
         {
           "week": "2026-W43",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W44",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W45",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W46",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W47",
+          "matched": 12,
+          "rose": 6,
+          "fell": 0,
+          "unchanged": 6
+        },
+        {
+          "week": "2026-W48",
           "matched": 12,
           "rose": 0,
           "fell": 0,
@@ -138,7 +278,7 @@
       "id": "cheddar",
       "name": "Cheddar",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -161,6 +301,41 @@
           "rose": 4,
           "fell": 0,
           "unchanged": 8
+        },
+        {
+          "week": "2026-W44",
+          "matched": 12,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W45",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W46",
+          "matched": 12,
+          "rose": 0,
+          "fell": 1,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W47",
+          "matched": 12,
+          "rose": 0,
+          "fell": 2,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W48",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
         }
       ]
     },
@@ -168,7 +343,7 @@
       "id": "chicken-breast",
       "name": "Chicken breast",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -191,6 +366,41 @@
           "rose": 1,
           "fell": 0,
           "unchanged": 11
+        },
+        {
+          "week": "2026-W44",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W45",
+          "matched": 12,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W46",
+          "matched": 12,
+          "rose": 0,
+          "fell": 1,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W47",
+          "matched": 12,
+          "rose": 3,
+          "fell": 0,
+          "unchanged": 9
+        },
+        {
+          "week": "2026-W48",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
         }
       ]
     },
@@ -198,7 +408,7 @@
       "id": "bananas",
       "name": "Bananas",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -221,6 +431,41 @@
           "rose": 0,
           "fell": 0,
           "unchanged": 10
+        },
+        {
+          "week": "2026-W44",
+          "matched": 10,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W45",
+          "matched": 10,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W46",
+          "matched": 10,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W47",
+          "matched": 10,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W48",
+          "matched": 10,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 10
         }
       ]
     },
@@ -228,7 +473,7 @@
       "id": "apples",
       "name": "Apples",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -251,6 +496,41 @@
           "rose": 0,
           "fell": 0,
           "unchanged": 12
+        },
+        {
+          "week": "2026-W44",
+          "matched": 12,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W45",
+          "matched": 11,
+          "rose": 2,
+          "fell": 0,
+          "unchanged": 9
+        },
+        {
+          "week": "2026-W46",
+          "matched": 11,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W47",
+          "matched": 11,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W48",
+          "matched": 11,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 11
         }
       ]
     },
@@ -258,7 +538,7 @@
       "id": "potatoes",
       "name": "Potatoes",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -281,6 +561,41 @@
           "rose": 1,
           "fell": 0,
           "unchanged": 7
+        },
+        {
+          "week": "2026-W44",
+          "matched": 8,
+          "rose": 0,
+          "fell": 1,
+          "unchanged": 7
+        },
+        {
+          "week": "2026-W45",
+          "matched": 8,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 7
+        },
+        {
+          "week": "2026-W46",
+          "matched": 8,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 8
+        },
+        {
+          "week": "2026-W47",
+          "matched": 8,
+          "rose": 2,
+          "fell": 0,
+          "unchanged": 6
+        },
+        {
+          "week": "2026-W48",
+          "matched": 8,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 8
         }
       ]
     },
@@ -288,7 +603,7 @@
       "id": "onions",
       "name": "Onions",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -311,6 +626,41 @@
           "rose": 0,
           "fell": 1,
           "unchanged": 11
+        },
+        {
+          "week": "2026-W44",
+          "matched": 12,
+          "rose": 1,
+          "fell": 1,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W45",
+          "matched": 12,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W46",
+          "matched": 12,
+          "rose": 2,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W47",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W48",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
         }
       ]
     },
@@ -318,7 +668,7 @@
       "id": "tomatoes",
       "name": "Tomatoes",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -341,6 +691,41 @@
           "rose": 1,
           "fell": 0,
           "unchanged": 11
+        },
+        {
+          "week": "2026-W44",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W45",
+          "matched": 12,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W46",
+          "matched": 12,
+          "rose": 1,
+          "fell": 1,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W47",
+          "matched": 12,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W48",
+          "matched": 12,
+          "rose": 0,
+          "fell": 1,
+          "unchanged": 11
         }
       ]
     },
@@ -348,7 +733,7 @@
       "id": "pasta",
       "name": "Pasta",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -367,6 +752,41 @@
         },
         {
           "week": "2026-W43",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W44",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W45",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W46",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W47",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W48",
           "matched": 12,
           "rose": 0,
           "fell": 0,
@@ -378,7 +798,7 @@
       "id": "rice",
       "name": "Rice",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -401,6 +821,41 @@
           "rose": 0,
           "fell": 0,
           "unchanged": 5
+        },
+        {
+          "week": "2026-W44",
+          "matched": 5,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 5
+        },
+        {
+          "week": "2026-W45",
+          "matched": 5,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 5
+        },
+        {
+          "week": "2026-W46",
+          "matched": 5,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 5
+        },
+        {
+          "week": "2026-W47",
+          "matched": 5,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 5
+        },
+        {
+          "week": "2026-W48",
+          "matched": 5,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 5
         }
       ]
     },
@@ -408,7 +863,7 @@
       "id": "baked-beans",
       "name": "Baked beans",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -431,6 +886,41 @@
           "rose": 0,
           "fell": 0,
           "unchanged": 10
+        },
+        {
+          "week": "2026-W44",
+          "matched": 10,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W45",
+          "matched": 10,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 9
+        },
+        {
+          "week": "2026-W46",
+          "matched": 10,
+          "rose": 0,
+          "fell": 5,
+          "unchanged": 5
+        },
+        {
+          "week": "2026-W47",
+          "matched": 10,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W48",
+          "matched": 10,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 10
         }
       ]
     },
@@ -438,7 +928,7 @@
       "id": "cereal",
       "name": "Cereal",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -461,6 +951,41 @@
           "rose": 0,
           "fell": 0,
           "unchanged": 7
+        },
+        {
+          "week": "2026-W44",
+          "matched": 7,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 7
+        },
+        {
+          "week": "2026-W45",
+          "matched": 7,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 7
+        },
+        {
+          "week": "2026-W46",
+          "matched": 7,
+          "rose": 0,
+          "fell": 1,
+          "unchanged": 6
+        },
+        {
+          "week": "2026-W47",
+          "matched": 7,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 7
+        },
+        {
+          "week": "2026-W48",
+          "matched": 7,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 7
         }
       ]
     },
@@ -468,7 +993,7 @@
       "id": "coffee",
       "name": "Coffee",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -487,6 +1012,41 @@
         },
         {
           "week": "2026-W43",
+          "matched": 10,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W44",
+          "matched": 10,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W45",
+          "matched": 10,
+          "rose": 0,
+          "fell": 1,
+          "unchanged": 9
+        },
+        {
+          "week": "2026-W46",
+          "matched": 10,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 9
+        },
+        {
+          "week": "2026-W47",
+          "matched": 10,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W48",
           "matched": 10,
           "rose": 0,
           "fell": 0,
@@ -498,7 +1058,7 @@
       "id": "tea-bags",
       "name": "Tea bags",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -521,6 +1081,41 @@
           "rose": 1,
           "fell": 0,
           "unchanged": 10
+        },
+        {
+          "week": "2026-W44",
+          "matched": 11,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W45",
+          "matched": 11,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W46",
+          "matched": 11,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W47",
+          "matched": 11,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W48",
+          "matched": 11,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 11
         }
       ]
     },
@@ -528,7 +1123,7 @@
       "id": "sugar",
       "name": "Sugar",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -547,6 +1142,41 @@
         },
         {
           "week": "2026-W43",
+          "matched": 8,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 8
+        },
+        {
+          "week": "2026-W44",
+          "matched": 8,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 8
+        },
+        {
+          "week": "2026-W45",
+          "matched": 8,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 8
+        },
+        {
+          "week": "2026-W46",
+          "matched": 8,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 8
+        },
+        {
+          "week": "2026-W47",
+          "matched": 8,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 8
+        },
+        {
+          "week": "2026-W48",
           "matched": 8,
           "rose": 0,
           "fell": 0,
@@ -558,7 +1188,7 @@
       "id": "orange-juice",
       "name": "Orange juice",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -581,6 +1211,41 @@
           "rose": 0,
           "fell": 0,
           "unchanged": 12
+        },
+        {
+          "week": "2026-W44",
+          "matched": 12,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 12
+        },
+        {
+          "week": "2026-W45",
+          "matched": 12,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W46",
+          "matched": 12,
+          "rose": 2,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W47",
+          "matched": 11,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W48",
+          "matched": 11,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 11
         }
       ]
     },
@@ -588,7 +1253,7 @@
       "id": "olive-oil",
       "name": "Olive oil",
       "withheld": [
-        "2026-W44"
+        "2026-W49"
       ],
       "weeks": [
         {
@@ -611,6 +1276,41 @@
           "rose": 0,
           "fell": 1,
           "unchanged": 10
+        },
+        {
+          "week": "2026-W44",
+          "matched": 11,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W45",
+          "matched": 11,
+          "rose": 1,
+          "fell": 0,
+          "unchanged": 10
+        },
+        {
+          "week": "2026-W46",
+          "matched": 11,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W47",
+          "matched": 11,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 11
+        },
+        {
+          "week": "2026-W48",
+          "matched": 11,
+          "rose": 0,
+          "fell": 0,
+          "unchanged": 11
         }
       ]
     }

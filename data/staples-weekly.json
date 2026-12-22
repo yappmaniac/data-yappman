@@ -7,7 +7,7 @@
     "source": "UK daily 212-item basket (public dataset), CC BY 4.0",
     "staplesFile": "uk-staples.json version 2026-09, built 2026-09-24",
     "firstDay": "2026-09-24",
-    "lastDay": "2026-10-26",
+    "lastDay": "2026-11-30",
     "weekRule": "A product counts in an ISO week if seen on at least 5 days of it; its value is the low median of its daily values. A week needs at least 5 counted products.",
     "minProducts": 5,
     "minDays": 5,
@@ -19,11 +19,11 @@
       "name": "Milk",
       "basis": "GBP per litre",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 1,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -45,6 +45,31 @@
           "week": "2026-W43",
           "n": 11,
           "medianUnitPrice": 1.06
+        },
+        {
+          "week": "2026-W44",
+          "n": 12,
+          "medianUnitPrice": 1.01
+        },
+        {
+          "week": "2026-W45",
+          "n": 12,
+          "medianUnitPrice": 1.01
+        },
+        {
+          "week": "2026-W46",
+          "n": 12,
+          "medianUnitPrice": 1.05
+        },
+        {
+          "week": "2026-W47",
+          "n": 12,
+          "medianUnitPrice": 1.05
+        },
+        {
+          "week": "2026-W48",
+          "n": 12,
+          "medianUnitPrice": 1.05
         }
       ]
     },
@@ -53,11 +78,11 @@
       "name": "Bread",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 1,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -79,6 +104,31 @@
           "week": "2026-W43",
           "n": 12,
           "medianUnitPrice": 2.25
+        },
+        {
+          "week": "2026-W44",
+          "n": 12,
+          "medianUnitPrice": 2.25
+        },
+        {
+          "week": "2026-W45",
+          "n": 12,
+          "medianUnitPrice": 2.25
+        },
+        {
+          "week": "2026-W46",
+          "n": 12,
+          "medianUnitPrice": 2.25
+        },
+        {
+          "week": "2026-W47",
+          "n": 12,
+          "medianUnitPrice": 2.25
+        },
+        {
+          "week": "2026-W48",
+          "n": 12,
+          "medianUnitPrice": 2.25
         }
       ]
     },
@@ -87,11 +137,11 @@
       "name": "Eggs",
       "basis": "GBP per item",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 1,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -113,6 +163,31 @@
           "week": "2026-W43",
           "n": 11,
           "medianUnitPrice": 0.28
+        },
+        {
+          "week": "2026-W44",
+          "n": 11,
+          "medianUnitPrice": 0.3
+        },
+        {
+          "week": "2026-W45",
+          "n": 12,
+          "medianUnitPrice": 0.33
+        },
+        {
+          "week": "2026-W46",
+          "n": 12,
+          "medianUnitPrice": 0.33
+        },
+        {
+          "week": "2026-W47",
+          "n": 12,
+          "medianUnitPrice": 0.33
+        },
+        {
+          "week": "2026-W48",
+          "n": 12,
+          "medianUnitPrice": 0.33
         }
       ]
     },
@@ -121,11 +196,11 @@
       "name": "Butter",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 0,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -147,6 +222,31 @@
           "week": "2026-W43",
           "n": 12,
           "medianUnitPrice": 7.4
+        },
+        {
+          "week": "2026-W44",
+          "n": 12,
+          "medianUnitPrice": 7.4
+        },
+        {
+          "week": "2026-W45",
+          "n": 12,
+          "medianUnitPrice": 7.4
+        },
+        {
+          "week": "2026-W46",
+          "n": 12,
+          "medianUnitPrice": 7.4
+        },
+        {
+          "week": "2026-W47",
+          "n": 12,
+          "medianUnitPrice": 7.8
+        },
+        {
+          "week": "2026-W48",
+          "n": 12,
+          "medianUnitPrice": 7.8
         }
       ]
     },
@@ -155,11 +255,11 @@
       "name": "Cheddar",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 0,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -181,6 +281,31 @@
           "week": "2026-W43",
           "n": 12,
           "medianUnitPrice": 8.0
+        },
+        {
+          "week": "2026-W44",
+          "n": 12,
+          "medianUnitPrice": 8.0
+        },
+        {
+          "week": "2026-W45",
+          "n": 12,
+          "medianUnitPrice": 8.0
+        },
+        {
+          "week": "2026-W46",
+          "n": 12,
+          "medianUnitPrice": 8.0
+        },
+        {
+          "week": "2026-W47",
+          "n": 12,
+          "medianUnitPrice": 7.69
+        },
+        {
+          "week": "2026-W48",
+          "n": 12,
+          "medianUnitPrice": 7.69
         }
       ]
     },
@@ -189,11 +314,11 @@
       "name": "Chicken breast",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 0,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -215,6 +340,31 @@
           "week": "2026-W43",
           "n": 12,
           "medianUnitPrice": 7.22
+        },
+        {
+          "week": "2026-W44",
+          "n": 12,
+          "medianUnitPrice": 7.22
+        },
+        {
+          "week": "2026-W45",
+          "n": 12,
+          "medianUnitPrice": 7.22
+        },
+        {
+          "week": "2026-W46",
+          "n": 12,
+          "medianUnitPrice": 7.22
+        },
+        {
+          "week": "2026-W47",
+          "n": 12,
+          "medianUnitPrice": 7.22
+        },
+        {
+          "week": "2026-W48",
+          "n": 12,
+          "medianUnitPrice": 7.22
         }
       ]
     },
@@ -223,11 +373,11 @@
       "name": "Bananas",
       "basis": "GBP per item",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 2,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -247,6 +397,31 @@
         },
         {
           "week": "2026-W43",
+          "n": 8,
+          "medianUnitPrice": 0.16
+        },
+        {
+          "week": "2026-W44",
+          "n": 8,
+          "medianUnitPrice": 0.16
+        },
+        {
+          "week": "2026-W45",
+          "n": 8,
+          "medianUnitPrice": 0.16
+        },
+        {
+          "week": "2026-W46",
+          "n": 8,
+          "medianUnitPrice": 0.16
+        },
+        {
+          "week": "2026-W47",
+          "n": 8,
+          "medianUnitPrice": 0.16
+        },
+        {
+          "week": "2026-W48",
           "n": 8,
           "medianUnitPrice": 0.16
         }
@@ -257,11 +432,11 @@
       "name": "Apples",
       "basis": "GBP per item",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 0,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -283,6 +458,31 @@
           "week": "2026-W43",
           "n": 12,
           "medianUnitPrice": 0.43
+        },
+        {
+          "week": "2026-W44",
+          "n": 12,
+          "medianUnitPrice": 0.43
+        },
+        {
+          "week": "2026-W45",
+          "n": 11,
+          "medianUnitPrice": 0.48
+        },
+        {
+          "week": "2026-W46",
+          "n": 11,
+          "medianUnitPrice": 0.48
+        },
+        {
+          "week": "2026-W47",
+          "n": 11,
+          "medianUnitPrice": 0.48
+        },
+        {
+          "week": "2026-W48",
+          "n": 11,
+          "medianUnitPrice": 0.48
         }
       ]
     },
@@ -291,11 +491,11 @@
       "name": "Potatoes",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 0,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -317,6 +517,31 @@
           "week": "2026-W43",
           "n": 8,
           "medianUnitPrice": 0.91
+        },
+        {
+          "week": "2026-W44",
+          "n": 8,
+          "medianUnitPrice": 0.91
+        },
+        {
+          "week": "2026-W45",
+          "n": 8,
+          "medianUnitPrice": 0.91
+        },
+        {
+          "week": "2026-W46",
+          "n": 8,
+          "medianUnitPrice": 0.91
+        },
+        {
+          "week": "2026-W47",
+          "n": 8,
+          "medianUnitPrice": 0.93
+        },
+        {
+          "week": "2026-W48",
+          "n": 8,
+          "medianUnitPrice": 0.93
         }
       ]
     },
@@ -325,11 +550,11 @@
       "name": "Onions",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 7,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -351,6 +576,31 @@
           "week": "2026-W43",
           "n": 7,
           "medianUnitPrice": 0.95
+        },
+        {
+          "week": "2026-W44",
+          "n": 7,
+          "medianUnitPrice": 0.95
+        },
+        {
+          "week": "2026-W45",
+          "n": 7,
+          "medianUnitPrice": 0.95
+        },
+        {
+          "week": "2026-W46",
+          "n": 7,
+          "medianUnitPrice": 0.95
+        },
+        {
+          "week": "2026-W47",
+          "n": 7,
+          "medianUnitPrice": 0.95
+        },
+        {
+          "week": "2026-W48",
+          "n": 7,
+          "medianUnitPrice": 0.95
         }
       ]
     },
@@ -359,11 +609,11 @@
       "name": "Tomatoes",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 4,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -385,6 +635,31 @@
           "week": "2026-W43",
           "n": 9,
           "medianUnitPrice": 3.38
+        },
+        {
+          "week": "2026-W44",
+          "n": 9,
+          "medianUnitPrice": 3.38
+        },
+        {
+          "week": "2026-W45",
+          "n": 9,
+          "medianUnitPrice": 3.38
+        },
+        {
+          "week": "2026-W46",
+          "n": 9,
+          "medianUnitPrice": 3.38
+        },
+        {
+          "week": "2026-W47",
+          "n": 9,
+          "medianUnitPrice": 3.38
+        },
+        {
+          "week": "2026-W48",
+          "n": 9,
+          "medianUnitPrice": 3.38
         }
       ]
     },
@@ -393,11 +668,11 @@
       "name": "Pasta",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 1,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -419,6 +694,31 @@
           "week": "2026-W43",
           "n": 12,
           "medianUnitPrice": 1.38
+        },
+        {
+          "week": "2026-W44",
+          "n": 12,
+          "medianUnitPrice": 1.38
+        },
+        {
+          "week": "2026-W45",
+          "n": 12,
+          "medianUnitPrice": 1.38
+        },
+        {
+          "week": "2026-W46",
+          "n": 12,
+          "medianUnitPrice": 1.38
+        },
+        {
+          "week": "2026-W47",
+          "n": 12,
+          "medianUnitPrice": 1.38
+        },
+        {
+          "week": "2026-W48",
+          "n": 12,
+          "medianUnitPrice": 1.38
         }
       ]
     },
@@ -427,11 +727,11 @@
       "name": "Rice",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 0,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -453,6 +753,31 @@
           "week": "2026-W43",
           "n": 5,
           "medianUnitPrice": 1.79
+        },
+        {
+          "week": "2026-W44",
+          "n": 5,
+          "medianUnitPrice": 1.79
+        },
+        {
+          "week": "2026-W45",
+          "n": 5,
+          "medianUnitPrice": 1.79
+        },
+        {
+          "week": "2026-W46",
+          "n": 5,
+          "medianUnitPrice": 1.79
+        },
+        {
+          "week": "2026-W47",
+          "n": 5,
+          "medianUnitPrice": 1.79
+        },
+        {
+          "week": "2026-W48",
+          "n": 5,
+          "medianUnitPrice": 1.79
         }
       ]
     },
@@ -461,11 +786,11 @@
       "name": "Baked beans",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 0,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -487,6 +812,31 @@
           "week": "2026-W43",
           "n": 10,
           "medianUnitPrice": 0.93
+        },
+        {
+          "week": "2026-W44",
+          "n": 10,
+          "medianUnitPrice": 0.93
+        },
+        {
+          "week": "2026-W45",
+          "n": 10,
+          "medianUnitPrice": 0.93
+        },
+        {
+          "week": "2026-W46",
+          "n": 10,
+          "medianUnitPrice": 0.9
+        },
+        {
+          "week": "2026-W47",
+          "n": 10,
+          "medianUnitPrice": 0.9
+        },
+        {
+          "week": "2026-W48",
+          "n": 10,
+          "medianUnitPrice": 0.9
         }
       ]
     },
@@ -503,7 +853,12 @@
         "2026-W41",
         "2026-W42",
         "2026-W43",
-        "2026-W44"
+        "2026-W44",
+        "2026-W45",
+        "2026-W46",
+        "2026-W47",
+        "2026-W48",
+        "2026-W49"
       ],
       "series": []
     },
@@ -512,11 +867,11 @@
       "name": "Coffee",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 0,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -538,6 +893,31 @@
           "week": "2026-W43",
           "n": 10,
           "medianUnitPrice": 24.95
+        },
+        {
+          "week": "2026-W44",
+          "n": 10,
+          "medianUnitPrice": 35.48
+        },
+        {
+          "week": "2026-W45",
+          "n": 10,
+          "medianUnitPrice": 35.48
+        },
+        {
+          "week": "2026-W46",
+          "n": 10,
+          "medianUnitPrice": 35.48
+        },
+        {
+          "week": "2026-W47",
+          "n": 10,
+          "medianUnitPrice": 35.48
+        },
+        {
+          "week": "2026-W48",
+          "n": 10,
+          "medianUnitPrice": 35.48
         }
       ]
     },
@@ -546,11 +926,11 @@
       "name": "Tea bags",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 2,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -572,6 +952,31 @@
           "week": "2026-W43",
           "n": 10,
           "medianUnitPrice": 9.74
+        },
+        {
+          "week": "2026-W44",
+          "n": 11,
+          "medianUnitPrice": 9.74
+        },
+        {
+          "week": "2026-W45",
+          "n": 11,
+          "medianUnitPrice": 9.74
+        },
+        {
+          "week": "2026-W46",
+          "n": 11,
+          "medianUnitPrice": 9.74
+        },
+        {
+          "week": "2026-W47",
+          "n": 11,
+          "medianUnitPrice": 9.74
+        },
+        {
+          "week": "2026-W48",
+          "n": 11,
+          "medianUnitPrice": 9.74
         }
       ]
     },
@@ -580,11 +985,11 @@
       "name": "Sugar",
       "basis": "GBP per kg",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 0,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -604,6 +1009,31 @@
         },
         {
           "week": "2026-W43",
+          "n": 8,
+          "medianUnitPrice": 1.12
+        },
+        {
+          "week": "2026-W44",
+          "n": 8,
+          "medianUnitPrice": 1.12
+        },
+        {
+          "week": "2026-W45",
+          "n": 8,
+          "medianUnitPrice": 1.12
+        },
+        {
+          "week": "2026-W46",
+          "n": 8,
+          "medianUnitPrice": 1.12
+        },
+        {
+          "week": "2026-W47",
+          "n": 8,
+          "medianUnitPrice": 1.12
+        },
+        {
+          "week": "2026-W48",
           "n": 8,
           "medianUnitPrice": 1.12
         }
@@ -614,11 +1044,11 @@
       "name": "Orange juice",
       "basis": "GBP per litre",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 0,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -640,6 +1070,31 @@
           "week": "2026-W43",
           "n": 12,
           "medianUnitPrice": 1.48
+        },
+        {
+          "week": "2026-W44",
+          "n": 12,
+          "medianUnitPrice": 1.48
+        },
+        {
+          "week": "2026-W45",
+          "n": 12,
+          "medianUnitPrice": 1.48
+        },
+        {
+          "week": "2026-W46",
+          "n": 12,
+          "medianUnitPrice": 1.5
+        },
+        {
+          "week": "2026-W47",
+          "n": 11,
+          "medianUnitPrice": 1.5
+        },
+        {
+          "week": "2026-W48",
+          "n": 11,
+          "medianUnitPrice": 1.5
         }
       ]
     },
@@ -648,11 +1103,11 @@
       "name": "Olive oil",
       "basis": "GBP per litre",
       "firstWeek": "2026-W40",
-      "lastWeek": "2026-W43",
+      "lastWeek": "2026-W48",
       "productsOnOtherUnit": 0,
       "withheld": [
         "2026-W39",
-        "2026-W44"
+        "2026-W49"
       ],
       "series": [
         {
@@ -672,6 +1127,31 @@
         },
         {
           "week": "2026-W43",
+          "n": 11,
+          "medianUnitPrice": 7.75
+        },
+        {
+          "week": "2026-W44",
+          "n": 11,
+          "medianUnitPrice": 7.75
+        },
+        {
+          "week": "2026-W45",
+          "n": 11,
+          "medianUnitPrice": 7.75
+        },
+        {
+          "week": "2026-W46",
+          "n": 11,
+          "medianUnitPrice": 7.75
+        },
+        {
+          "week": "2026-W47",
+          "n": 11,
+          "medianUnitPrice": 7.75
+        },
+        {
+          "week": "2026-W48",
           "n": 11,
           "medianUnitPrice": 7.75
         }
