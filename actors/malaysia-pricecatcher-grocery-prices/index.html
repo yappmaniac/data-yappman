@@ -57,11 +57,11 @@
 <p>Pay per event, as shown on the Apify Store on 3 December 2026. Prices are in US dollars.</p>
 <div class="table-wrap"><table><thead><tr><th>Event</th><th class="num">Price (US dollars)</th><th>When</th></tr></thead>
 <tbody>
-<tr><td><code>run</code></td><td class="num">0.005</td><td>once per run, when the first month file has been read</td></tr>
-<tr><td><code>monthFile</code></td><td class="num">0.003</td><td>once per monthly file read, even if no row matches</td></tr>
+<tr><td><code>run</code></td><td class="num">0.005</td><td>once per run, and only when the run returns at least one row</td></tr>
+<tr><td><code>monthFile</code></td><td class="num">0.003</td><td>once for each monthly file that at least one returned row comes from</td></tr>
 <tr><td><code>row</code></td><td class="num">0.0015</td><td>for each row returned (a price row or a summary row)</td></tr>
 </tbody></table></div>
-<p>Example from the README, with one month file read: a 100-row run costs $0.005 + $0.003 + 100 &times; $0.0015 = $0.158. Each further month file adds $0.003: a 7-day window reads two files in the first days of a month. A run in which every file is skipped charges nothing.</p>
+<p>Example from the README, with rows from one month file: a 100-row run costs $0.005 + $0.003 + 100 &times; $0.0015 = $0.158. Each further month file that gives you rows adds $0.003: a 7-day window can draw on two files in the first days of a month. A run that finds no row, or in which every file is skipped, charges nothing.</p>
 
 <h2 id="not">What the data does not contain</h2>
 <ul>

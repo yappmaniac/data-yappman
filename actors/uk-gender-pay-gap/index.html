@@ -57,12 +57,12 @@
 <div class="table-wrap"><table><thead><tr><th>Event</th><th class="num">Price (US dollars)</th><th>When</th></tr></thead>
 <tbody>
 <tr><td><code>run</code></td><td class="num">0.005</td><td>once per run that returns at least one paid row, charged before the rows</td></tr>
-<tr><td><code>employer-year</code></td><td class="num">0.002</td><td>one employer&amp;rsquo;s figures for one reporting year</td></tr>
-<tr><td><code>change</code></td><td class="num">0.004</td><td>one employer&amp;rsquo;s change between two years</td></tr>
+<tr><td><code>employer-year</code></td><td class="num">0.002</td><td>one employer&rsquo;s figures for one reporting year</td></tr>
+<tr><td><code>change</code></td><td class="num">0.004</td><td>one employer&rsquo;s change between two years</td></tr>
 <tr><td><code>compare</code></td><td class="num">0.005</td><td>one peer comparison row</td></tr>
 </tbody></table></div>
 <p>Prices are for the Apify Free plan. Paid plans pay less per employer-year row: Bronze $1.80, Silver $1.60, Gold and above $1.40 per 1,000. Other events cost the same on every plan.</p>
-<p>Rows that are not found are free, and a run with no chargeable row costs nothing. The run event is charged before any row, so set a maximum charge of at least the run price plus the rows you want.</p>
+<p>Rows that are not found are free, and a run with no chargeable row costs nothing. The run event is charged only when your maximum charge covers it and one row, so set a maximum charge of at least the run price plus the rows you want.</p>
 
 <h2 id="not">What the data does not contain</h2>
 <ul>

@@ -55,11 +55,11 @@
 <p>Pay per event, as shown on the Apify Store on 10 December 2026. Prices are in US dollars.</p>
 <div class="table-wrap"><table><thead><tr><th>Event</th><th class="num">Price (US dollars)</th><th>When</th></tr></thead>
 <tbody>
-<tr><td><code>run</code></td><td class="num">0.005</td><td>per run that read data, including a run that finds nothing new</td></tr>
+<tr><td><code>run</code></td><td class="num">0.005</td><td>per run that has rows to return, and per alert run that finds nothing new; a search that finds nothing is not charged</td></tr>
 <tr><td><code>recall</code></td><td class="num">0.005</td><td>per row returned, on the Apify Free plan; paid plans pay less (Bronze 0.0045, Silver 0.004, Gold and above 0.003)</td></tr>
 <tr><td><code>product-check</code></td><td class="num">0.002</td><td>per product checked in catalogue mode, match or no match</td></tr>
 </tbody></table></div>
-<p>Example from the README: a default run costs up to $0.105 ($0.005 for the run and $0.005 for each of the 20 newest recalls). Runs refused before anything is read, and runs where no source could be read, are not charged.</p>
+<p>Example from the README: a default run costs up to $0.105 ($0.005 for the run and $0.005 for each of the 20 newest recalls). A search that finds nothing, a run refused before anything is read and a run where no source could be read are not charged.</p>
 
 <h2 id="not">What the data does not contain</h2>
 <ul>
