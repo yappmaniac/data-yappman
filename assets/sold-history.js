@@ -91,8 +91,10 @@
     $('sh-status').textContent = 'Loading area ' + area + '…';
     get(H.areaUrl(index, area, 'json')).then(function (d) {
       if (!d || !Array.isArray(d.rows) || d.area !== area) return Promise.reject();
-      cache[area] = d; showArea(area, d);
-    }).catch(fail);
+      cache[area] = d;
+      if ($('sh-area').value !== area) return;          // the visitor has chosen another area since: this one stays cached, the newer choice fills the page
+      showArea(area, d);
+    }).catch(function () { if ($('sh-area').value === area) fail(); });
   }
   get(H.BASE + 'index.json').then(function (idx) {
     if (!idx || !Array.isArray(idx.areas) || !idx.areas.length) return Promise.reject();

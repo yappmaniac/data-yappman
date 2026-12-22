@@ -152,10 +152,12 @@
       body.appendChild(tr);
     });
   }
+  function sameSelection(a, b) { return a.region === b.region && a.area === b.area && a.type === b.type; }
   function refresh(keepSplit) {
     var s = selected();
     $('sa-status').textContent = 'Loading…';
     rowsOfArea(s).then(function (rows) {
+      if (!sameSelection(s, selected())) return;       // a slower answer for a choice the visitor has since changed: dropped (the newer choice has its own load)
       var sel = $('sa-split'), keep = sel.value, splits = A.splitsFor(rows, s.area, s.type);
       clear(sel); splits.forEach(function (x) { option(sel, x, A.SPLIT_LABEL[x] || x); });
       sel.value = keepSplit && splits.indexOf(keep) >= 0 ? keep : (splits.indexOf('all') >= 0 ? 'all' : splits[0]);
@@ -163,12 +165,14 @@
       current = { rows: rows, s: s };
       $('sa-status').textContent = '';
       renderTable(rows, s);
-    }).catch(fail);
+    }).catch(function () { if (sameSelection(s, selected())) fail(); });
   }
   function pickRegion() {
     var region = $('sa-region').value, name = regionNames[region] || region;
     $('sa-status').textContent = 'Loading ' + name + '…';
+    $('sa-area').disabled = true; $('sa-period').disabled = true;       // until this region's areas are in: the choices cannot name another region's areas
     loadYears(region).then(function (rows) {
+      if ($('sa-region').value !== region) return;                        // the visitor has moved on to another region: its own load fills the page
       var sel = clear($('sa-area'));
       option(sel, region, 'All of ' + name + ' (region)');
       A.authoritiesOf(rows).forEach(function (a) { option(sel, a.code, a.name); });
@@ -178,7 +182,7 @@
       [['ah_' + region + '_year', 'json', 'years, JSON'], ['ah_' + region + '_year', 'csv', 'years, CSV']].concat(A.quarterKeys(index, region).map(function (k) { return [k, 'csv', 'quarters ' + k.replace(/^.*_qtr_/, '') + ', CSV']; }))
         .forEach(function (p, i) { if (i) files.appendChild(document.createTextNode(' · ')); var a = el('a', p[2]); a.href = A.fileUrl(index, p[0], p[1]); files.appendChild(a); });
       refresh(false);
-    }).catch(fail);
+    }).catch(function () { if ($('sa-region').value === region) fail(); });
   }
   getJson(A.BASE + 'index.json').then(function (idx) {
     if (!idx || !Array.isArray(idx.files) || !idx.files.length) return Promise.reject();
