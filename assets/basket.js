@@ -812,7 +812,7 @@
     var lw = shopMode() && B.lastWeekDates(p, shop) ? B.lastWeekItems(data.list, p, shop, B.FLAGS, Date.now()) : [];
     if (lw.length) {
       var s2 = el('section', null, 'bk-shelf'), h2 = el('h3', 'Cheaper than last week at ' + N[shop] + ' (' + lw.length + ')'); s2.appendChild(h2);
-      s2.appendChild(el('p', 'Regular price on the later date compared with the same shop\'s regular price on the earlier date, about a week before.', 'meta'));
+      s2.appendChild(el('p', 'The price of one item without a loyalty card on each of the two days. Today\'s price may be an offer.', 'meta'));
       shelfRows(s2, lw.slice(0, SHELF), function (it) { var c = p.cells[it.n][shop]; return B.lastWeekRow(p, shop, c); });
       box.appendChild(s2);
     }

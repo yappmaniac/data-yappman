@@ -141,3 +141,17 @@ test("the shelf is built only when both days are known: a held or replaced item,
   const noAsOf = JSON.parse(JSON.stringify(out)); delete noAsOf.asOf.tesco;
   assert.strictEqual(B.lastWeekDates(noAsOf, "tesco"), null, "no asOf for the shop: the page builds no shelf");
 });
+
+test("the shelf line says what is compared (one item, no loyalty card, today may be an offer) and an offer row shows its offer badge; p is the price without a loyalty scheme", () => {
+  const src = fs.readFileSync(path.join(ROOT, "assets/basket.js"), "utf8");
+  assert.ok(src.includes("The price of one item without a loyalty card on each of the two days. Today\\'s price may be an offer."), "the shelf line");
+  assert.ok(!src.includes("Regular price on the later date"), "the old line is gone");
+  assert.strictEqual(B.offerBadge("tesco", { p: 80, f: 1 }), "On offer");
+  assert.strictEqual(B.offerBadge("sainsburys", { p: 80, f: 1, m: 70 }), "Offer: may need Nectar");
+  assert.strictEqual(B.offerBadge("aldi", { p: 62, f: 1 }), "On offer");
+  assert.strictEqual(B.offerBadge("aldi", { p: 62 }), "");
+  assert.match(src, /if \(c\.f === 1\) top\.appendChild\(el\('span', B\.offerBadge\(s, c\), 'bk-offer'\)\)/, "the shop-mode row (which the shelf uses) shows the badge when f = 1");
+  const b = fs.readFileSync(path.join(ROOT, "docs/release/build-basket-pilot.js"), "utf8");
+  assert.match(b, /c\.p = pence\(r\.price\)/, "p is the shelf price field");
+  assert.match(b, /MEMBER_SHOPS\.has\(w\.shop\) && typeof r\.loyaltyPrice === "number" && pence\(r\.loyaltyPrice\) < c\.p\) c\.m = /, "a loyalty price is kept apart in m, never in p");
+});
