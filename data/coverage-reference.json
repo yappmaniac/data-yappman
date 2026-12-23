@@ -12,7 +12,8 @@
     "supply-floor": { "confirmed": true, "source": "Publisher's decision of 17 Nov 2026: the Actor's price history is supplied from 2026-W42 for Tesco, Sainsbury's, Asda and Aldi, and the licensed weekly files from the same week for Sainsbury's, Asda and Aldi (from 3 Dec 2026 Tesco is not in the licensed files, per the publisher's Tesco decision of 3 Dec 2026); a check of our run records on 17 Nov 2026 showed weeks 42 to 46 read direct for those four shops; the records for weeks 39 to 41 no longer exist. UK Actor build 0.2.44 enforces the floor." },
     "aldi-w41": { "confirmed": true, "source": "Apify dataset metadata only (name, item count, created date; no items read), checked 12 Nov 2026: snapshot-aldi-2026-W41, 3,759 items, created 2026-10-11T03:00:26Z" },
     "morrisons-no-price-history": { "confirmed": true, "source": "UK session code evidence, 12 Nov 2026: the Actor's price-history mode returns an empty priceHistory for every Morrisons row and never charges for it (src/history/__init__.py line 26, HISTORY_RETAILERS = tesco, sainsburys, asda, aldi; src/history/enrich.py line 48)" },
-    "morrisons-w44-w45": { "confirmed": true, "source": "Apify dataset metadata only, checked 12 Nov 2026: snapshot-morrisons-2026-W44, 26,549 items, created 2026-11-01T05:00:02Z; snapshot-morrisons-2026-W45, 26,513 items, created 2026-11-08T05:00:23Z" }
+    "morrisons-w44-w45": { "confirmed": true, "source": "Apify dataset metadata only, checked 12 Nov 2026: snapshot-morrisons-2026-W44, 26,549 items, created 2026-11-01T05:00:02Z; snapshot-morrisons-2026-W45, 26,513 items, created 2026-11-08T05:00:23Z" },
+    "morrisons-w44-w51": { "confirmed": true, "source": "Apify dataset metadata only, checked 23 Dec 2026: the 8 datasets snapshot-morrisons-2026-W44 to snapshot-morrisons-2026-W51, each with 24,122 to 26,549 items (name, item count and created date only; no items read)" }
   },
   "uk": {
     "weeklyStart": { "claim": "weekly-start", "week": "2026-W39", "date": "2026-09-27" },
@@ -24,7 +25,7 @@
       { "id": "sainsburys", "name": "Sainsbury's", "inIndex": true, "heldFrom": "2026-W39", "notHeld": ["2026-W41"], "notHeldClaim": "w41-three-retailers" },
       { "id": "asda", "name": "Asda", "inIndex": true, "heldFrom": "2026-W39", "notHeld": ["2026-W41"], "notHeldClaim": "w41-three-retailers" },
       { "id": "aldi", "name": "Aldi", "inIndex": true, "heldFrom": "2026-W39", "notHeld": [], "notHeldClaim": "aldi-w41" },
-      { "id": "morrisons", "name": "Morrisons", "inIndex": false, "heldFrom": "2026-W44", "heldFromClaim": "morrisons-from-w44", "heldThrough": "2026-W45", "heldThroughClaim": "morrisons-w44-w45" }
+      { "id": "morrisons", "name": "Morrisons", "inIndex": false, "heldFrom": "2026-W44", "heldFromClaim": "morrisons-from-w44", "heldThrough": "2026-W51", "heldThroughClaim": "morrisons-w44-w51" }
     ]
   },
   "au": {
