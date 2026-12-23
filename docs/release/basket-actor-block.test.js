@@ -20,7 +20,7 @@ test("one block, a plain link to the Actor (no query string, no tracking, not ma
   assert.strictEqual(links[1][1], "https://apify.com/yappman/uk-supermarket-price-scraper/examples/uk-basket-10-items-three-shops");
   for (const l of links) assert.doesNotMatch(l[0], /sponsored|utm_|fpr=|\?/);
   const t = block[0].replace(/<[^>]*>/g, " ");
-  assert.match(t, /reads shelf prices for individual products at .*on demand\. An example Task, .*prices ten branded staples at those three shops, matched by barcode\. It is charged per event on Apify\./);
+  assert.match(t, /reads shelf prices for individual products at .*on demand\. An example Task, .*prices the same ten branded staples at those three shops\. It is charged per event on Apify\./);
   assert.doesNotMatch(t, /permission|permitted|authori[sz]ed|licen[cs]ed|partner|official|best|cheapest|live|real-time|guarantee/i);
 });
 
