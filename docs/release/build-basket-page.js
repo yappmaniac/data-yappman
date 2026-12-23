@@ -180,8 +180,8 @@ function build(root) {
   if (!rest || !rest.includes("</main>\n")) throw new Error(`${TEMPLATE}: not the expected page shape`);
   const foot = rest.split("</main>\n").slice(1).join("</main>\n");
   const shopNames = join(shopsOf(list).names);
-  const title = `Basket check: everyday items at ${shopNames}`;
-  const desc = `A pilot: pick items from a list of ${list.items.length}${coverage(list).short(shopsOf(list))} and see each shop's total at ${shopNames}, with the date the prices were read and how the items were matched.`;
+  const title = `Compare a basket at ${shopNames}`;
+  const desc = `Pick everyday items and see each shop's basket total at ${shopNames}, with the date the prices were read. A free pilot.`;
   const lines = head0.split("\n");
   const set = (start, v) => { const i = lines.findIndex(l => l.startsWith(start)); if (i < 0) throw new Error("template line missing: " + start); lines[i] = v; };
   set("<title>", `<title>${esc(title)} — Yappman Data</title>`);

@@ -32,7 +32,8 @@ test("items priced at two to four shops: the page says so and gives the per-shop
   const p = page(base());
   assert.match(p, /each matched to a product at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 2, Asda 4, Sainsbury&rsquo;s 3, Tesco 4\)/);
   assert.doesNotMatch(p, /everyday items that we chose, at four shops/);
-  assert.match(p, /each matched to a product at two to four of the shops and see/);      // meta description, JSON-LD and og text share it
+  const desc = p.match(/<meta name="description" content="([^"]*)">/)[1];
+  assert.doesNotMatch(desc, /at four shops|list of \d/);                                // the meta description (shared with JSON-LD and og) makes no coverage or count claim
 });
 
 test("when a person checked only the first items the page says which, and that the rest were matched by a script", () => {

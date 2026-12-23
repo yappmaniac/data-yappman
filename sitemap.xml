@@ -102,11 +102,11 @@
   </url>
   <url>
     <loc>https://data.yappman.com/sold-prices/history/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/sold-prices/history/areas/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/basket/</loc>
@@ -234,7 +234,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/guides/uk-supermarket-price-data/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/mcp/</loc>
@@ -326,6 +326,10 @@
   </url>
   <url>
     <loc>https://data.yappman.com/actors/lidl-romania-prices/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://data.yappman.com/uk-importers-exporters/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>

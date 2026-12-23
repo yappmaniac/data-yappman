@@ -134,7 +134,7 @@ test("the command line writes atomically, refuses an older read and leaves the f
 
 test("the page is built from the template, names the four shops alphabetically, holds no prices and has the approved fixed lines", () => {
   const p = pageBuilder.build(site()).get(pageBuilder.OUT);
-  assert.ok(p.includes("<title>Basket check: everyday items at Aldi, Asda, Sainsbury&#39;s and Tesco — Yappman Data</title>") || p.includes("<title>Basket check: everyday items at Aldi, Asda, Sainsbury's and Tesco — Yappman Data</title>"));
+  assert.ok(p.includes("<title>Compare a basket at Aldi, Asda, Sainsbury&#39;s and Tesco — Yappman Data</title>") || p.includes("<title>Compare a basket at Aldi, Asda, Sainsbury's and Tesco — Yappman Data</title>"));
   assert.match(p, /Morrisons is not in this comparison\./);
   assert.match(p, /Aldi, Asda, Sainsbury&rsquo;s and Tesco are named only to say where each price was read\. Morrisons is named only to say it is not included\. We are not affiliated with, endorsed by or supplied by any of them, and we do not have their permission\./);
   assert.match(p, /A person checked every match on 17 November 2026\./);
@@ -343,7 +343,7 @@ test("with no shop removed the page and the script behave exactly as before", ()
 
 test("a removed shop is named nowhere on the page except as not included", () => {
   const p = pageBuilder.build(site(LISTR(["asda"]))).get(pageBuilder.OUT), t = textOf(p);
-  assert.match(p, /<title>Basket check: everyday items at Aldi, Sainsbury&#39;s and Tesco|<title>Basket check: everyday items at Aldi, Sainsbury's and Tesco/);
+  assert.match(p, /<title>Compare a basket at Aldi, Sainsbury&#39;s and Tesco|<title>Compare a basket at Aldi, Sainsbury's and Tesco/);
   assert.match(p, /<h1>Basket check: everyday items at Aldi, Sainsbury&rsquo;s and Tesco<\/h1>/);
   assert.match(t, /Aldi, Sainsbury&rsquo;s and Tesco are listed in alphabetical order/);
   assert.match(t, /Asda and Morrisons are not in this comparison\./);

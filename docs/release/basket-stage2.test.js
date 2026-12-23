@@ -109,7 +109,7 @@ test("the page builder and share links work at 300 items", () => {
   for (const d of ["_template"]) if (fs.existsSync(path.join(ROOT, d))) fs.cpSync(path.join(ROOT, d), path.join(r, d), { recursive: true });
   const files = pageBuilder.build(r);
   const html = files.get(pageBuilder.OUT);
-  assert.ok(html.includes("Invented item 299, 500 g") && html.includes("list of 300"));
+  assert.ok(html.includes("Invented item 299, 500 g") && /\b300\b/.test(html));
   // share link: every number up to 299 fits in two base-36 characters and round-trips
   B.setRemoved([]);
   const picks = {}; for (let n = 0; n < 300; n += 3) picks[n] = 1 + (n % 20);
