@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK public chargepoints, November 2024: counts by region, operator and power — Yappman Data</title>
+<meta name="description" content="Free counts of UK public chargepoints on 11 November 2024: 43,541 devices and 64,070 connectors by region, operator, power band and connector type, as CSV.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yappman Data">
+<meta property="og:title" content="UK public chargepoints, November 2024: counts by region, operator and power — Yappman Data">
+<meta property="og:description" content="Free counts of UK public chargepoints on 11 November 2024: 43,541 devices and 64,070 connectors by region, operator, power band and connector type, as CSV.">
+<meta property="og:url" content="https://data.yappman.com/uk-chargepoint-counts-2024/">
+<meta property="og:image" content="https://data.yappman.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://data.yappman.com/uk-chargepoint-counts-2024/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c00190ad-2f7f-4304-881a-34c7e1e2b0dc" data-domains="data.yappman.com" data-do-not-track="true"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "UK public chargepoints, November 2024: counts",
+  "description": "Counts of public electric-vehicle chargepoints in the UK as recorded in the National Charge-point Registry on 11 November 2024: 43,541 devices and 64,070 connectors, by region, operator, power band, connector type and location type. Counts only: no individual chargepoint locations or identifiers.",
+  "url": "https://data.yappman.com/uk-chargepoint-counts-2024/",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-23",
+  "temporalCoverage": "2024-11-11/2024-11-11",
+  "spatialCoverage": "United Kingdom",
+  "creditText": "Archived National Charge-point Registry data supplied by the Office for Zero Emission Vehicles (DfT). Counted and formatted by Yappman Data. Not endorsed by OZEV or DfT.",
+  "creator": {
+    "@type": "Organization",
+    "name": "Yappman Data",
+    "url": "https://data.yappman.com/"
+  },
+  "keywords": ["electric vehicle charging", "chargepoints", "National Charge-point Registry", "UK", "counts"],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Devices by region, CSV",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://data.yappman.com/uk-chargepoint-counts-2024/devices_by_region.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Devices by operator, CSV",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://data.yappman.com/uk-chargepoint-counts-2024/devices_by_operator.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Connectors by power band, CSV",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://data.yappman.com/uk-chargepoint-counts-2024/connectors_by_power_band.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Connectors by connector type, CSV",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://data.yappman.com/uk-chargepoint-counts-2024/connectors_by_type.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Devices by location type, CSV",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://data.yappman.com/uk-chargepoint-counts-2024/devices_by_location_type.csv"
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+<!-- site:nav active=free -->
+<nav aria-label="Main" class="mainnav">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">Y</span>Yappman Data</a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <ul class="nav-list" id="site-menu">
+    <li class="nav-group"><button type="button" class="nav-top active" aria-current="true" aria-expanded="false" aria-controls="panel-free" aria-haspopup="true">Free data<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-free"><ul><li><a class="mi" href="/free-data/"><span class="mi-top"><span class="mi-name">Free data catalogue</span></span></a></li><li><a class="mi" href="/this-week/"><span class="mi-top"><span class="mi-name">This week in our free data</span></span></a></li><li><a class="mi" href="/data-status/"><span class="mi-top"><span class="mi-name">Data status</span></span></a></li><li><a class="mi" href="/shelf-price-index/"><span class="mi-top"><span class="mi-name">UK Online Shelf-Price Index</span></span></a></li><li><a class="mi" href="/au-shelf-price-index/"><span class="mi-top"><span class="mi-name">AU Online Shelf-Price Index</span></span></a></li><li><a class="mi" href="/au-food-prices/"><span class="mi-top"><span class="mi-name">Australia food prices (ABS CPI)</span></span></a></li><li><a class="mi" href="/shelf-price-index/vs-cpi/"><span class="mi-top"><span class="mi-name">Our indices and the ONS and ABS price indices</span></span></a></li><li><a class="mi" href="/loyalty-index/"><span class="mi-top"><span class="mi-name">UK Store-Card Price Share</span></span></a></li><li><a class="mi" href="/availability-index/"><span class="mi-top"><span class="mi-name">UK Availability and Delisting Index</span></span></a></li><li><a class="mi" href="/basket/"><span class="mi-top"><span class="mi-name">Basket check: everyday items</span></span></a></li><li><a class="mi" href="/christmas-basket/"><span class="mi-top"><span class="mi-name">UK Christmas dinner basket</span></span></a></li><li><a class="mi" href="/council-tax/"><span class="mi-top"><span class="mi-name">Council tax Band D table</span></span></a></li><li><a class="mi" href="/sold-prices/"><span class="mi-top"><span class="mi-name">Median sold prices by postcode district</span></span></a></li><li><a class="mi" href="/sold-prices/history/"><span class="mi-top"><span class="mi-name">Median sold prices since 1995</span></span></a></li><li><a class="mi" href="/sold-prices/history/areas/"><span class="mi-top"><span class="mi-name">Median sold prices by local authority and region</span></span></a></li><li><a class="mi" href="/rental-yield/"><span class="mi-top"><span class="mi-name">Gross rental yield by local authority</span></span></a></li><li><a class="mi" href="/driving-test-wait-index/"><span class="mi-top"><span class="mi-name">Driving test waits by test centre</span></span></a></li><li><a class="mi" href="/gender-pay-gap/"><span class="mi-top"><span class="mi-name">UK gender pay gap sample</span></span></a></li><li><a class="mi" href="/recalls-sample/"><span class="mi-top"><span class="mi-name">Product recalls sample</span></span></a></li><li><a class="mi" href="/eu-air-sea-traffic-sample/"><span class="mi-top"><span class="mi-name">EU airport and port traffic sample</span></span></a></li><li><a class="mi" href="/360giving-grants-sample/"><span class="mi-top"><span class="mi-name">Charity grants sample (360Giving)</span></span></a></li><li><a class="mi" href="/contracts-sample/"><span class="mi-top"><span class="mi-name">UK public contracts sample</span></span></a></li><li><a class="mi" href="/lei-sample/"><span class="mi-top"><span class="mi-name">LEI sample (GB organisations)</span></span></a></li><li><a class="mi" href="/fsa-sample/"><span class="mi-top"><span class="mi-name">FSA approved food establishments sample</span></span></a></li><li><a class="mi" href="/sponsor-changes-sample/"><span class="mi-top"><span class="mi-name">UK sponsor register changes sample</span></span></a></li><li><a class="mi" href="/cqc-sample/"><span class="mi-top"><span class="mi-name">CQC care locations sample</span></span></a></li><li><a class="mi" href="/au-contracts-sample/"><span class="mi-top"><span class="mi-name">Australian contract notices sample</span></span></a></li><li><a class="mi" href="/croatia-sample/"><span class="mi-top"><span class="mi-name">Croatia supermarket prices sample</span></span></a></li></ul></div></li>
+    <li class="nav-group mega"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-actors" aria-haspopup="true">Actors<span class="caret" aria-hidden="true"></span></button><div class="panel panel-mega" id="panel-actors"><p class="panel-note">Pay-per-use Actors on the Apify Store.</p><div class="panel-cols"><div class="panel-col"><h3 class="panel-h">Price data</h3><ul><li><a class="mi" href="https://apify.com/yappman/uk-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK supermarket prices</span><span class="badge live">Latest</span></span><span class="mi-desc">On-demand prices and a daily 212-item basket.</span></a></li><li><a class="mi" href="https://apify.com/yappman/au-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">AU supermarket prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Aldi Australia shelf prices by keyword, category or product page.</span></a></li><li><a class="mi" href="https://apify.com/yappman/nl-de-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Aldi Netherlands and Germany prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Aldi, Hofer, Continente and Auchan prices in the Netherlands, Germany, Belgium, France, Italy, Portugal, Poland (promotions only) and Austria.</span></a></li><li><a class="mi" href="https://apify.com/yappman/serbia-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Serbia grocery prices</span><span class="badge soon">Paused</span></span><span class="mi-desc">Paused since 17 December 2026: no data returned and nothing charged.</span></a></li><li><a class="mi" href="https://apify.com/yappman/croatia-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Croatia supermarket prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Croatian supermarket prices by barcode, product name or category, from price lists chains publish on their own websites.</span></a></li><li><a class="mi" href="https://apify.com/yappman/lidl-romania-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Lidl Romania prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search the daily price list Lidl Romania publishes on its own website.</span></a></li><li><a class="mi" href="https://apify.com/yappman/malaysia-pricecatcher-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Malaysia grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Malaysian grocery prices by item, state and shop, from the PriceCatcher open dataset.</span></a></li><li><a class="mi" href="https://apify.com/yappman/argentina-sepa-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Argentina grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Argentine supermarket prices by barcode, store, banner and province, from the daily SEPA Precios Claros open data files.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-fuel-station-history" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK fuel station price history</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">UK petrol and diesel forecourt price changes by station and day, with weekly area statistics, from Fuel Finder data. Past weeks, not current prices.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-property-listings" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK property listings</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Rightmove and OnTheMarket listings, plus HM Land Registry sold prices (England and Wales).</span></a></li><li><a class="mi" href="https://apify.com/yappman/ireland-rent-index" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Ireland rent index</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Average rents by place, bedrooms and quarter (CSO table RIQ02), and the CSO residential property price index (HPM09).</span></a></li><li><a class="mi" href="https://apify.com/yappman/google-hotels-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Google Hotels rates</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Google Hotels results and per-booking-site rates, by city or hotel.</span></a></li></ul></div><div class="panel-col"><h3 class="panel-h">Open data</h3><ul><li><a class="mi" href="https://apify.com/yappman/contracts-lookup" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Public contracts</span><span class="badge live">Latest</span></span><span class="mi-desc">Search UK public procurement notices. $0.005 a notice ($5.00 per 1,000) plus $0.005 a run.</span></a></li><li><a class="mi" href="https://apify.com/yappman/au-contract-notices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Australian contract notices (AusTender)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Look up, search and monitor Australian Government contract awards, read from the AusTender API.</span></a></li><li><a class="mi" href="https://apify.com/yappman/lei-lookup" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">LEI lookup</span><span class="badge live">Latest</span></span><span class="mi-desc">Legal Entity Identifier records by LEI, name or registration status. $0.002 an entity ($2.00 per 1,000), no start fee.</span></a></li><li><a class="mi" href="https://apify.com/yappman/cricos-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">CRICOS register lookup (Australia)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Australian education providers registered to enrol overseas students: one row each with type, state, postcode, city, capacity and course counts. $0.002 a row ($2.00 per 1,000), no start fee. Not affiliated with the Department of Education.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-importers-exporters" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK importers and exporters</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">HMRC trade lists by month, under the Open Government Licence. $0.005 a run plus $0.003 a trader row. Not affiliated with HMRC.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-sponsor-register-changes" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK sponsor register changes</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Dated changes to the UK register of licensed sponsors, one row per change. $0.003 a change row ($3.00 per 1,000), no start fee. Not affiliated with the Home Office or UK Visas and Immigration.</span></a></li><li><a class="mi" href="https://apify.com/yappman/cqc-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">CQC England care locations</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search and look up care locations in the CQC directory for England, and list what changed between its files. $0.005 a run plus $0.004 a location or $0.003 a change. Not affiliated with the Care Quality Commission.</span></a></li><li><a class="mi" href="https://apify.com/yappman/fsa-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Approved food establishments (FSA)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Approved food establishments in England, Wales and Northern Ireland from the Food Standards Agency daily file: lookup, search and changes. Scotland is not covered. Not affiliated with the Food Standards Agency.</span></a></li><li><a class="mi" href="https://apify.com/yappman/gambling-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">GB gambling business register</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Look up and watch the Gambling Commission register of gambling businesses for Great Britain, with dated changes. Not affiliated with the Gambling Commission.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-eu-recalls-feed" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK and EU product recalls</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search and monitor product recalls and safety alerts from UK OPSS, FSA and MHRA and from EU Safety Gate, in one row schema.</span></a></li><li><a class="mi" href="https://apify.com/yappman/aviation-airport-traffic-eu" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">EU airport passengers by month and port freight (Eurostat)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Eurostat airport passengers, flights and freight, route pairs and port traffic for EU and EFTA countries.</span></a></li></ul></div></div><div class="panel-foot"><a href="/actors/">Our Actors page: every Actor, what it returns and how to try it</a><a href="https://www.kaggle.com/datasets/russellyapp/uk-supermarket-prices-daily-212-item-basket" target="_blank" rel="noopener">Free basket snapshot, monthly (Kaggle)</a><a href="/methodology/#delivery">Delivery &amp; formats</a></div></div></li>
+    <li class="nav-group"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-institutions" aria-haspopup="true">For institutions<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-institutions"><ul><li><a class="mi" href="/contact/#sample"><span class="mi-top"><span class="mi-name">Start with a sample</span></span></a></li><li><a class="mi" href="/methodology/"><span class="mi-top"><span class="mi-name">Methodology</span></span></a></li><li><a class="mi" href="/data-quality/"><span class="mi-top"><span class="mi-name">Data quality</span></span></a></li><li><a class="mi" href="/coverage/"><span class="mi-top"><span class="mi-name">How much history we hold</span></span></a></li><li><a class="mi" href="/licences/"><span class="mi-top"><span class="mi-name">Data licences</span></span></a></li><li><a class="mi" href="/notices/"><span class="mi-top"><span class="mi-name">Notices (change log)</span></span></a></li><li><a class="mi" href="/#trust"><span class="mi-top"><span class="mi-name">Check schedule</span></span></a></li></ul></div></li>
+    <li class="nav-group"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-resources" aria-haspopup="true">Resources<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-resources"><ul><li><a class="mi" href="/using-the-data-in-your-app/"><span class="mi-top"><span class="mi-name">Using the data in your app</span></span></a></li><li><a class="mi" href="/guides/uk-supermarket-price-data/"><span class="mi-top"><span class="mi-name">Where to get UK supermarket price data</span></span></a></li><li><a class="mi" href="/mcp/"><span class="mi-top"><span class="mi-name">Grocery price snapshots MCP server</span></span></a></li><li><a class="mi" href="/demos/"><span class="mi-top"><span class="mi-name">Demos</span></span></a></li><li><a class="mi" href="https://github.com/yappmaniac/yappman-examples" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Examples (GitHub)</span></span></a></li><li><a class="mi" href="https://www.kaggle.com/datasets/russellyapp/uk-supermarket-prices-daily-212-item-basket" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Kaggle dataset</span></span></a></li><li><a class="mi" href="https://yappman.substack.com/" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Newsletter (Substack)</span></span></a></li><li><a class="mi" href="https://dev.to/yappman" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Articles (dev.to)</span></span></a></li><li><a class="mi" href="/press/"><span class="mi-top"><span class="mi-name">Press</span></span></a></li></ul></div></li>
+    <li class="nav-cta"><a class="btn btn-primary" href="/contact/">Contact</a></li>
+  </ul>
+</nav>
+<!-- /site:nav -->
+</div></div>
+<main id="main" tabindex="-1">
+<header>
+  <h1>UK public chargepoints, November 2024: counts</h1>
+  <p class="sub">Counts of public electric-vehicle chargepoints in the UK as recorded in the government&rsquo;s National Charge-point Registry on 11 November 2024, just before it closed on 28 November 2024. 43,541 devices and 64,070 connectors, by region, operator, power band, connector type and location type. Counts only: no individual chargepoint locations or identifiers are included.</p>
+</header>
+<p>This is a snapshot. It is no longer updated by the registry&rsquo;s publisher, and chargepoints have been added, moved and removed since. Regions are approximate (derived from postcode areas). Operators with fewer than 5 devices are grouped.</p>
+<p>Download the five CSV files: <a href="/uk-chargepoint-counts-2024/devices_by_region.csv">region</a>, <a href="/uk-chargepoint-counts-2024/devices_by_operator.csv">operator</a>, <a href="/uk-chargepoint-counts-2024/connectors_by_power_band.csv">power band</a>, <a href="/uk-chargepoint-counts-2024/connectors_by_type.csv">connector type</a> and <a href="/uk-chargepoint-counts-2024/devices_by_location_type.csv">location type</a>. The tables below show the same figures.</p>
+<h2 id="region">Devices by region</h2>
+<p>Region counts are approximate: each postcode area is given to the region it mostly lies in, and a few areas cross borders. They are not statistics from the registry. London is large because the registry counts on-street posts, one device per post (18,701 devices are at on-street locations).</p>
+<div class="table-wrap"><table><caption class="meta">Devices by region, 11 November 2024 (approximate)</caption><thead><tr><th scope="col">Region</th><th scope="col" class="num">Devices</th></tr></thead>
+<tbody>
+<tr><td>London</td><td class="num">19,695</td></tr>
+<tr><td>South East</td><td class="num">4,711</td></tr>
+<tr><td>West Midlands</td><td class="num">3,217</td></tr>
+<tr><td>North West</td><td class="num">2,507</td></tr>
+<tr><td>South West</td><td class="num">2,168</td></tr>
+<tr><td>East Midlands</td><td class="num">2,086</td></tr>
+<tr><td>East of England</td><td class="num">2,047</td></tr>
+<tr><td>Scotland</td><td class="num">1,879</td></tr>
+<tr><td>North East</td><td class="num">1,792</td></tr>
+<tr><td>Yorkshire and the Humber</td><td class="num">1,701</td></tr>
+<tr><td>Wales</td><td class="num">1,115</td></tr>
+<tr><td>Northern Ireland</td><td class="num">398</td></tr>
+<tr><td>Not assigned (postcode area unknown or grouped, including Isle of Man)</td><td class="num">225</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>43,541</strong></td></tr>
+</tbody></table></div>
+<h2 id="operator">Devices by operator</h2>
+<p>The 20 largest operators are shown. All 190 groups are in <a href="/uk-chargepoint-counts-2024/devices_by_operator.csv">the CSV</a>. Operator names are as recorded in the registry in November 2024 and were not standardised, so one operator can appear under more than one name.</p>
+<div class="table-wrap"><table><caption class="meta">Devices by operator: the 20 largest, then all others</caption><thead><tr><th scope="col">Operator</th><th scope="col" class="num">Devices</th></tr></thead>
+<tbody>
+<tr><td>BP Pulse</td><td class="num">5,365</td></tr>
+<tr><td>POD Point</td><td class="num">2,876</td></tr>
+<tr><td>Connected Kerb</td><td class="num">2,752</td></tr>
+<tr><td>Source London</td><td class="num">2,659</td></tr>
+<tr><td>London Borough of Hammersmith and Fulham</td><td class="num">2,353</td></tr>
+<tr><td>City of Westminster</td><td class="num">2,307</td></tr>
+<tr><td>London Borough of Southwark</td><td class="num">1,743</td></tr>
+<tr><td>ChargePoint Network (Netherlands) B.V.</td><td class="num">1,666</td></tr>
+<tr><td>Charge Your Car</td><td class="num">1,503</td></tr>
+<tr><td>Blink Charging</td><td class="num">1,076</td></tr>
+<tr><td>Zest</td><td class="num">995</td></tr>
+<tr><td>Shell Recharge</td><td class="num">988</td></tr>
+<tr><td>Equans EV Solutions</td><td class="num">967</td></tr>
+<tr><td>Believ</td><td class="num">926</td></tr>
+<tr><td>London Borough of Wandsworth</td><td class="num">920</td></tr>
+<tr><td>Royal Borough of Kensington and Chelsea</td><td class="num">692</td></tr>
+<tr><td>GRIDSERVE Sustainable Energy</td><td class="num">691</td></tr>
+<tr><td>London Borough of Richmond upon Thames</td><td class="num">672</td></tr>
+<tr><td>London Borough of Merton</td><td class="num">619</td></tr>
+<tr><td>ChargePlace Scotland</td><td class="num">571</td></tr>
+<tr><td>All other 170 operator groups (in the CSV, including "Other (fewer than 5 devices)")</td><td class="num">11,200</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>43,541</strong></td></tr>
+</tbody></table></div>
+<h2 id="power">Connectors by power band</h2>
+<svg viewBox="0 0 640 178" role="img" aria-labelledby="pb-t pb-d" style="max-width:100%;height:auto">
+<title id="pb-t">Connectors by power band, 11 November 2024</title>
+<desc id="pb-d">up to 7.4 kW: 38,437; above 7.4 to 22 kW: 13,704; above 22 to 50 kW: 8,279; above 50 to 150 kW: 2,315; above 150 kW: 1,335. Total 64,070. The same figures are in the table below.</desc>
+<text x="0" y="23" font-size="14" fill="currentColor">up to 7.4 kW</text><rect x="170" y="8" width="380" height="22" style="fill:var(--chart)"/><text x="556" y="24" font-size="14" fill="currentColor">38,437</text>
+<text x="0" y="57" font-size="14" fill="currentColor">above 7.4 to 22 kW</text><rect x="170" y="42" width="135" height="22" style="fill:var(--chart)"/><text x="311" y="58" font-size="14" fill="currentColor">13,704</text>
+<text x="0" y="91" font-size="14" fill="currentColor">above 22 to 50 kW</text><rect x="170" y="76" width="82" height="22" style="fill:var(--chart)"/><text x="258" y="92" font-size="14" fill="currentColor">8,279</text>
+<text x="0" y="125" font-size="14" fill="currentColor">above 50 to 150 kW</text><rect x="170" y="110" width="23" height="22" style="fill:var(--chart)"/><text x="199" y="126" font-size="14" fill="currentColor">2,315</text>
+<text x="0" y="159" font-size="14" fill="currentColor">above 150 kW</text><rect x="170" y="144" width="13" height="22" style="fill:var(--chart)"/><text x="189" y="160" font-size="14" fill="currentColor">1,335</text>
+</svg>
+<div class="table-wrap"><table><caption class="meta">Connectors by power band, 11 November 2024</caption><thead><tr><th scope="col">Power band</th><th scope="col" class="num">Connectors</th></tr></thead>
+<tbody>
+<tr><td>up to 7.4 kW</td><td class="num">38,437</td></tr>
+<tr><td>above 7.4 to 22 kW</td><td class="num">13,704</td></tr>
+<tr><td>above 22 to 50 kW</td><td class="num">8,279</td></tr>
+<tr><td>above 50 to 150 kW</td><td class="num">2,315</td></tr>
+<tr><td>above 150 kW</td><td class="num">1,335</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>64,070</strong></td></tr>
+</tbody></table></div>
+<h2 id="type">Connectors by connector type</h2>
+<div class="table-wrap"><table><caption class="meta">Connectors by connector type, 11 November 2024</caption><thead><tr><th scope="col">Connector type</th><th scope="col" class="num">Connectors</th></tr></thead>
+<tbody>
+<tr><td>Type 2 Mennekes (IEC62196)</td><td class="num">52,838</td></tr>
+<tr><td>CCS Type 2 Combo (IEC62196)</td><td class="num">6,233</td></tr>
+<tr><td>JEVS G105 (CHAdeMO) DC</td><td class="num">4,427</td></tr>
+<tr><td>3-pin Type G (BS1363)</td><td class="num">529</td></tr>
+<tr><td>Type 2 Tesla (IEC62196) DC</td><td class="num">20</td></tr>
+<tr><td>Type 1 SAEJ1772 (IEC 62196)</td><td class="num">16</td></tr>
+<tr><td>Type 3 Scame (IEC62196)</td><td class="num">7</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>64,070</strong></td></tr>
+</tbody></table></div>
+<h2 id="location">Devices by location type</h2>
+<div class="table-wrap"><table><caption class="meta">Devices by location type, 11 November 2024</caption><thead><tr><th scope="col">Location type</th><th scope="col" class="num">Devices</th></tr></thead>
+<tbody>
+<tr><td>On-street</td><td class="num">18,701</td></tr>
+<tr><td>Other</td><td class="num">13,518</td></tr>
+<tr><td>Public car park</td><td class="num">5,445</td></tr>
+<tr><td>Retail car park</td><td class="num">2,294</td></tr>
+<tr><td>Service station</td><td class="num">870</td></tr>
+<tr><td>Leisure centre</td><td class="num">688</td></tr>
+<tr><td>Workplace car park</td><td class="num">681</td></tr>
+<tr><td>Park &amp; Ride site</td><td class="num">387</td></tr>
+<tr><td>Educational establishment</td><td class="num">274</td></tr>
+<tr><td>NHS property</td><td class="num">211</td></tr>
+<tr><td>Hotel / Accommodation</td><td class="num">206</td></tr>
+<tr><td>Dealership forecourt</td><td class="num">177</td></tr>
+<tr><td>Public estate</td><td class="num">89</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>43,541</strong></td></tr>
+</tbody></table></div>
+<h2 id="files">The files</h2>
+<p>Each file has two columns and a header row. Counts only.</p>
+<div class="table-wrap"><table><caption class="meta">The five CSV files, with the SHA-256 of each</caption><thead><tr><th scope="col">File</th><th scope="col">Contents</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Size</th><th scope="col">SHA-256</th></tr></thead>
+<tbody>
+<tr><td><a href="/uk-chargepoint-counts-2024/devices_by_region.csv">devices_by_region.csv</a></td><td>Devices by region</td><td class="num">13</td><td class="num">279 bytes</td><td><code>12eb985644a928733d357c4392e12aa89456f6d63ae9571a8da10ecbe5d3d933</code></td></tr>
+<tr><td><a href="/uk-chargepoint-counts-2024/devices_by_operator.csv">devices_by_operator.csv</a></td><td>Devices by operator</td><td class="num">190</td><td class="num">5,099 bytes</td><td><code>ee35e65d9c4d9f41a531e1190cb8bbb3cd67b55a4855d4d98d610963463d4cb0</code></td></tr>
+<tr><td><a href="/uk-chargepoint-counts-2024/connectors_by_power_band.csv">connectors_by_power_band.csv</a></td><td>Connectors by power band</td><td class="num">5</td><td class="num">137 bytes</td><td><code>09a0c24707fbe228d6b4a6009eabcebfcf395910d6544a7a0cfde0839b6c1d0b</code></td></tr>
+<tr><td><a href="/uk-chargepoint-counts-2024/connectors_by_type.csv">connectors_by_type.csv</a></td><td>Connectors by connector type</td><td class="num">7</td><td class="num">241 bytes</td><td><code>331c9ec689b1406b8e5dbe7a48d3f51606ab228eb139530c07b25249e7ac13a3</code></td></tr>
+<tr><td><a href="/uk-chargepoint-counts-2024/devices_by_location_type.csv">devices_by_location_type.csv</a></td><td>Devices by location type</td><td class="num">13</td><td class="num">304 bytes</td><td><code>d8e1f2608217285e039b518206ea42ced48ea5bb4828ae8c5fc8bfe7e8368263</code></td></tr>
+</tbody></table></div>
+<h2 id="source">Source</h2>
+<p>Source: archived National Charge-point Registry data supplied by the Office for Zero Emission Vehicles (DfT), who confirmed in writing on 22 December 2026 that the data was publicly available and can be used with no restrictions. Counted and formatted by Yappman Data. Not endorsed by OZEV or DfT. Provided as is, with no warranty of accuracy or currency.</p>
+<p>Looking for more detailed chargepoint data? Tell us what you need: <a href="mailto:data@yappman.com">data@yappman.com</a></p>
+</main>
+<!-- site:footer -->
+<footer class="site-footer">
+<div class="wrap">
+  <div class="foot-grid">
+    <div><a class="brand" href="/"><span class="mark" aria-hidden="true">Y</span>Yappman Data</a><p>Price data kept as first published.</p></div>
+    <div><h4>Data</h4><a href="/shelf-price-index/">Shelf-Price Index</a><a href="/au-shelf-price-index/">AU Shelf-Price Index</a><a href="/data-quality/">Data quality</a><a href="/methodology/">Methodology</a><a href="/demos/">Demos</a><a href="/actors/">Our Actors</a></div>
+    <div><h4>Notices</h4><a href="/notices/">All notices</a><a href="/whats-new/">What&rsquo;s new</a><a href="/privacy/">Privacy</a><a href="/ideas/">Ideas we are testing</a></div>
+    <div><h4>Contact</h4><a href="mailto:info@yappman.com">info@yappman.com</a><a href="/#pricing">Pricing</a><a href="/press/">Press</a><a href="https://www.youtube.com/@yappmandata" rel="noopener">YouTube</a><a href="https://bsky.app/profile/yappmandata.bsky.social" rel="noopener">Bluesky</a><a href="https://www.linkedin.com/company/yappman-data" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="foot-legal">
+    <p class="co">Yappman Data is a trading name of Abley-Yapp Consulting Limited, registered in England and Wales (company no. 16120444), registered office High Trees Trystings Close, Claygate, Esher, England, KT10 0TF.</p>
+<!-- site:notes -->
+    <p>Counts from archived National Charge-point Registry data supplied by the Office for Zero Emission Vehicles (DfT). Not endorsed by OZEV or DfT.</p>
+<!-- /site:notes -->
+    <p><a href="#top">Back to top &uarr;</a></p>
+  </div>
+</div>
+</footer>
+<!-- /site:footer -->
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

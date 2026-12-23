@@ -9,6 +9,7 @@
 # the contracts and LEI sample CSVs are served byte for byte, as published on Kaggle (the pages state their SHA-256)
 /contracts-sample/*.csv -text
 /lei-sample/*.csv -text
+/uk-chargepoint-counts-2024/*.csv -text
 /fsa-sample/*.csv -text
 /sponsor-changes-sample/*.csv -text
 /cqc-sample/*.csv -text
