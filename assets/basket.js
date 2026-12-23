@@ -334,6 +334,19 @@
     if (!(days >= 5 && days <= 9)) return [];
     return list.items.filter(function (it) { var c = (prices.cells[it.n] || {})[shop]; return !!it.cells[shop] && !!c && c.s === undefined && c.l > 0 && c.p < c.l; });
   }
+  // The two days a last-week row compares, as 'D Month' (UTC): the last-week read day and today's read day at this shop. null unless both are in the file: no guess, no fallback to another date.
+  function lastWeekDates(prices, shop) {
+    var a = prices && prices.lastWeek && prices.lastWeek[shop], b = prices && prices.asOf && prices.asOf[shop];
+    if (typeof a !== 'string' || typeof b !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(a) || !/^\d{4}-\d{2}-\d{2}/.test(b)) return null;
+    var da = new Date(a.slice(0, 10) + 'T00:00:00Z'), db = new Date(b.slice(0, 10) + 'T00:00:00Z');
+    if (isNaN(da) || isNaN(db) || !(db > da)) return null;
+    return { last: da.getUTCDate() + ' ' + MONTHS[da.getUTCMonth()], today: db.getUTCDate() + ' ' + MONTHS[db.getUTCMonth()] };
+  }
+  // One shelf row: 'D Month £x; D Month £y.' (the earlier day first). Prices as read; no word for the difference.
+  function lastWeekRow(prices, shop, cell) {
+    var d = lastWeekDates(prices, shop);
+    return d ? d.last + ' ' + fmt(cell.l) + '; ' + d.today + ' ' + fmt(cell.p) + '.' : null;
+  }
   // The trolley's quiet comparison: this list at the chosen shop, then each other shop's total on its own terms. No shop is ranked here.
   function quietTotals(r, mine, nowMs, prices) {
     var m = r.per[mine], n = r.chosen.length;
@@ -478,7 +491,7 @@
     try { win.umami.track(name, { path: path }); return true; } catch (e) { return false; }
   }
 
-  return { offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
+  return { offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, lastWeekDates: lastWeekDates, lastWeekRow: lastWeekRow, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
     itemsWord: itemsWord, splitBaseNote: splitBaseNote, SPLIT: SPLIT, splitPlan: splitPlan, toSplitText: toSplitText, subLabel: subLabel, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
@@ -795,12 +808,12 @@
       }
     }
     box.appendChild(sec);
-    // the last-week shelf: off in this build (B.FLAGS.lastWeekShelf) and shown only when the prices file carries last week's price
-    var lw = shopMode() ? B.lastWeekItems(data.list, p, shop, B.FLAGS, Date.now()) : [];
+    // the last-week shelf: on (B.FLAGS.lastWeekShelf); shown only when the prices file carries last week's price and both days the rows name
+    var lw = shopMode() && B.lastWeekDates(p, shop) ? B.lastWeekItems(data.list, p, shop, B.FLAGS, Date.now()) : [];
     if (lw.length) {
       var s2 = el('section', null, 'bk-shelf'), h2 = el('h3', 'Cheaper than last week at ' + N[shop] + ' (' + lw.length + ')'); s2.appendChild(h2);
-      s2.appendChild(el('p', 'Regular price today compared with the same shop\'s regular price about a week earlier.', 'meta'));
-      shelfRows(s2, lw.slice(0, SHELF), function (it) { var c = p.cells[it.n][shop]; return 'Last week ' + B.fmt(c.l) + '; today ' + B.fmt(c.p) + '.'; });
+      s2.appendChild(el('p', 'Regular price on the later date compared with the same shop\'s regular price on the earlier date, about a week before.', 'meta'));
+      shelfRows(s2, lw.slice(0, SHELF), function (it) { var c = p.cells[it.n][shop]; return B.lastWeekRow(p, shop, c); });
       box.appendChild(s2);
     }
   }

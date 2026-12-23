@@ -110,3 +110,34 @@ test("the last-week shelf is behind its data check: it shows only when the last-
   assert.deepStrictEqual(B.lastWeekItems(list, out, "tesco", { lastWeekShelf: false }, at(out, "tesco")), [], "flag off: nothing");
   assert.deepStrictEqual(B.lastWeekItems(list, out, "tesco", null, at(out, "tesco")), [], "no flags object: nothing");
 });
+
+test("a last-week row names the two days it compares (earlier day first, from lastWeek and asOf); a missing or unusable date gives no row, never a guess; no word for a saving", () => {
+  const P = (lw, as) => ({ lastWeek: lw === undefined ? undefined : { tesco: lw }, asOf: as === undefined ? undefined : { tesco: as } });
+  assert.deepStrictEqual(B.lastWeekDates(P("2026-12-16T06:15Z", "2026-12-23T06:15Z"), "tesco"), { last: "16 December", today: "23 December" });
+  assert.strictEqual(B.lastWeekRow(P("2026-12-16T06:15Z", "2026-12-23T06:15Z"), "tesco", { l: 75, p: 69 }), "16 December £0.75; 23 December £0.69.");
+  assert.strictEqual(B.lastWeekRow(P("2026-12-28T06:15Z", "2027-01-04T06:15Z"), "tesco", { l: 200, p: 150 }), "28 December £2.00; 4 January £1.50.", "a year change");
+  assert.strictEqual(B.lastWeekRow(P("2026-11-27T06:15Z", "2026-12-04T06:15Z"), "tesco", { l: 100, p: 90 }), "27 November £1.00; 4 December £0.90.", "a month change");
+  assert.strictEqual(B.lastWeekRow(P("2026-12-16T06:15Z", undefined), "tesco", { l: 75, p: 69 }), null, "no asOf: no row (readTo is not used)");
+  assert.strictEqual(B.lastWeekRow(P(undefined, "2026-12-23T06:15Z"), "tesco", { l: 75, p: 69 }), null, "no lastWeek: no row");
+  assert.strictEqual(B.lastWeekRow({ asOf: { tesco: "2026-12-23T06:15Z" }, lastWeek: { asda: "2026-12-16T06:15Z" } }, "tesco", { l: 75, p: 69 }), null, "lastWeek for another shop only");
+  assert.strictEqual(B.lastWeekRow(P("garbage", "2026-12-23T06:15Z"), "tesco", { l: 75, p: 69 }), null, "unreadable date");
+  assert.strictEqual(B.lastWeekRow(P("2026-12-23T06:15Z", "2026-12-16T06:15Z"), "tesco", { l: 75, p: 69 }), null, "the later day must be later");
+  assert.strictEqual(B.lastWeekRow(null, "tesco", { l: 75, p: 69 }), null);
+  const src = fs.readFileSync(path.join(ROOT, "assets/basket.js"), "utf8");
+  assert.ok(!/off in this build/.test(src), "the stale comment is gone");
+  assert.ok(/Cheaper than last week at /.test(src) && !/saving|saved|you save/i.test(src.slice(src.indexOf("lastWeekDates"), src.indexOf("quietTotals"))), "heading kept; no saving word in the shelf code");
+});
+
+test("the shelf is built only when both days are known: a held or replaced item, a shop with no read (x) and an unchanged price never get a row", () => {
+  const out = runDays(9, falling), shelf = B.lastWeekItems(list, out, "tesco", B.FLAGS, at(out, "tesco"));
+  assert.ok(shelf.length >= 1 && B.lastWeekDates(out, "tesco"));
+  for (const it of shelf) { const c = out.cells[it.n].tesco; assert.ok(c.s === undefined && c.l > c.p); assert.match(B.lastWeekRow(out, "tesco", c), /^\d+ [A-Z][a-z]+ £\d+\.\d\d; \d+ [A-Z][a-z]+ £\d+\.\d\d\.$/); }
+  const held = JSON.parse(JSON.stringify(out)); held.cells[some.it.n].tesco.s = "h";
+  assert.ok(!B.lastWeekItems(list, held, "tesco", B.FLAGS, at(held, "tesco")).some(i => i.n === some.it.n), "held: no row");
+  const same = JSON.parse(JSON.stringify(out)); same.cells[some.it.n].tesco.l = same.cells[some.it.n].tesco.p;
+  assert.ok(!B.lastWeekItems(list, same, "tesco", B.FLAGS, at(same, "tesco")).some(i => i.n === some.it.n), "price did not change: no row");
+  const noRead = JSON.parse(JSON.stringify(out)); noRead.cells[some.it.n].tesco.s = "x";
+  assert.ok(!B.lastWeekItems(list, noRead, "tesco", B.FLAGS, at(noRead, "tesco")).some(i => i.n === some.it.n), "no read today: no row");
+  const noAsOf = JSON.parse(JSON.stringify(out)); delete noAsOf.asOf.tesco;
+  assert.strictEqual(B.lastWeekDates(noAsOf, "tesco"), null, "no asOf for the shop: the page builds no shelf");
+});
