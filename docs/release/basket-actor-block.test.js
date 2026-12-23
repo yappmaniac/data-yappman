@@ -14,11 +14,13 @@ const block = /<section id="bk-data"[\s\S]*?<\/section>/.exec(html);
 test("one block, a plain link to the Actor (no query string, no tracking, not marked as sponsored), facts only", () => {
   assert.ok(block, "the block is on the page"); assert.strictEqual(html.split('id="bk-data"').length - 1, 1);
   const links = [...block[0].matchAll(/<a [^>]*href="([^"]*)"[^>]*>/g)];
-  assert.strictEqual(links.length, 1);
+  // the Actor link, and (when the page lists Tesco, Sainsbury's and Asda) the link to its 10-item basket example Task: both plain
+  assert.strictEqual(links.length, 2);
   assert.strictEqual(links[0][1], "https://apify.com/yappman/uk-supermarket-price-scraper");
-  assert.doesNotMatch(links[0][0], /sponsored|utm_|fpr=|\?/);
+  assert.strictEqual(links[1][1], "https://apify.com/yappman/uk-supermarket-price-scraper/examples/uk-basket-10-items-three-shops");
+  for (const l of links) assert.doesNotMatch(l[0], /sponsored|utm_|fpr=|\?/);
   const t = block[0].replace(/<[^>]*>/g, " ");
-  assert.match(t, /reads shelf prices for individual products at .*on demand; a daily basket and price history are separate features\. It is charged per event on Apify\./);
+  assert.match(t, /reads shelf prices for individual products at .*on demand\. An example Task, .*prices ten branded staples at those three shops, matched by barcode\. It is charged per event on Apify\./);
   assert.doesNotMatch(t, /permission|permitted|authori[sz]ed|licen[cs]ed|partner|official|best|cheapest|live|real-time|guarantee/i);
 });
 
