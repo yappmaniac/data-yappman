@@ -16,7 +16,7 @@
     ALL_SHOPS.forEach(function (s) { if (REMOVED.indexOf(s) < 0) SHOPS.push(s); });
     return SHOPS;
   }
-  // A product link is used only if it is an https address on that shop's own site; anything else is shown as plain text.
+  // A product link is used only if it is an https address on that shop's own site.
   var HOST = { aldi: 'www.aldi.co.uk', asda: 'www.asda.com', sainsburys: 'www.sainsburys.co.uk', tesco: 'www.tesco.com' };
   function shopUrl(shop, url) { var m = /^https:\/\/([^\/?#@:]+)\//.exec(String(url || '')); return m && HOST[shop] && m[1].toLowerCase() === HOST[shop] ? String(url) : ''; }
   function allWord(k) { return k === 2 ? 'both' : 'all ' + WORD[k]; }
@@ -40,9 +40,9 @@
     return '';
   }
 
-  // An item added to the list (item.a, a date) after the last daily read has never had a read: its cells say so, instead of 'no price read'.
+  // An item added to the list (item.a, a date) after the last daily read has never had a read.
   function isNewItem(item, prices) { return !!(item.a && prices.readTo && String(prices.readTo).slice(0, 10) < item.a); }
-  // Items with no priced cell whose every cell is new: counted apart from 'no price read today'. Returns { n: how many, a: the date they were added }.
+  // Items with no priced cell whose every cell is new.
   function newItems(list, prices) {
     var n = 0, a = '';
     list.items.forEach(function (it) {
@@ -80,7 +80,7 @@
     return Object.keys(picks).map(function (n) { return { item: byN[n], qty: picks[n] }; }).filter(function (x) { return x.item && x.qty > 0; });
   }
 
-  // Totals per shop and the lowest-total rule. Nothing is guessed: a cell that does not count is listed, never zero.
+  // Totals per shop and the lowest-total rule. Nothing is guessed.
   function compute(list, prices, picks, opts, nowMs) {
     var readDate = shortDate(prices.readTo);
     var chosen = indexPicks(list, picks);
@@ -107,7 +107,7 @@
     var common = chosen.filter(function (x) { return SHOPS.every(function (s) { var ci = cellInfo(x.item, s, prices, opts, readDate); return ci.state === 'priced' && ci.counts; }); });
     var commonTotals = {};
     SHOPS.forEach(function (s) { commonTotals[s] = common.reduce(function (t, x) { return t + cellInfo(x.item, s, prices, opts, readDate).price * x.qty; }, 0); });
-    // the split of the picked items by how they were matched, and the member prices not used
+    // the split of the picked items by how they were matched.
     var split = { s: 0, o: 0 };
     chosen.forEach(function (x) { var k = x.item.kind; split[k] = (split[k] || 0) + 1; });
     var memberNotUsed = { tesco: 0, sainsburys: 0 };
@@ -115,7 +115,7 @@
     return { per: per, chosen: chosen, mark: mark, stale: stale, common: common, commonTotals: commonTotals, split: split, memberNotUsed: memberNotUsed, readDate: readDate };
   }
 
-  // When a shop's prices were read: its own time if the prices file carries one (asOf), otherwise the one read window.
+  // When a shop's prices were read: its asOf time, else the one read window.
   function shopTime(prices, shop) { return (prices.asOf && prices.asOf[shop]) || prices.readTo; }
   function shopStale(prices, shop, nowMs) { return !!nowMs && (nowMs - Date.parse(shopTime(prices, shop))) > STALE_MS; }
   function freshness(prices, nowMs) {
@@ -127,9 +127,9 @@
 
   // Your usual shop against the others. A missing price is never zero.
   //  - your total: the lines your shop prices
-  //  - another shop is compared only on the lines BOTH price (overlap); it is offered as cheaper only if it prices EVERY line your shop prices
-  //  - per line: the lowest priced shop (ties named together); the mix total buys each of your shop's lines at its lowest priced shop
-  // A stale shop (read more than two days ago) is never offered, and the headline is withdrawn if your own shop is stale.
+  // - another shop is compared only on the lines BOTH price.
+  // - per line: the lowest priced shop (ties named together).
+  // A stale shop (read more than two days ago) is never offered.
   function compare(list, prices, picks, opts, nowMs) {
     var mine = opts && opts.shop, rd = shortDate(prices.readTo);
     if (SHOPS.indexOf(mine) < 0) return { kind: 'noshop' };
@@ -174,8 +174,8 @@
   }
 
   // ---- Stage 5: the split-basket planner. A split of the list across at most SPLIT.maxShops shops is suggested only when it comes to at least
-  // SPLIT.minPercent percent AND at least SPLIT.minSaving pence less than the best single shop that prices every item of the plan. Prices are shelf prices
-  // as read; delivery, minimum spend and store choice are not in the data. A stale shop is never used, and neither is a cell that read as out of stock. Items no shop prices are left out of both sides. ----
+  // SPLIT.minPercent percent AND at least SPLIT.minSaving pence less than the best single shop that prices every item of the plan.
+  // as read; delivery, minimum spend and store choice are not in the data.
   var SPLIT = { minPercent: 5, minSaving: 100, maxShops: 2 };
   function splitPlan(list, prices, picks, opts, nowMs) {
     var rd = shortDate(prices.readTo), usable = SHOPS.filter(function (s) { return !shopStale(prices, s, nowMs); });
@@ -184,13 +184,13 @@
     });
     var plan = rows.filter(function (x) { return Object.keys(x.p).length > 0; }), left = rows.length - plan.length;
     if (!plan.length) return { kind: 'none', why: 'empty', left: left };
-    // The single shop to compare with is the one the comparison table calls lowest: it counts a shop's out-of-stock cell at its shelf price (pa), as the totals do, so a saving is never
-    // worked out against a dearer shop than the page shows. The split itself never uses an out-of-stock cell (p).
+    // The single shop to compare with is the one the comparison table calls lowest.
+    // worked out against a dearer shop than the page shows.
     var total = function (shop) { return plan.reduce(function (t, x) { return t + x.pa[shop] * x.qty; }, 0); };
     var whole = usable.filter(function (s) { return plan.every(function (x) { return x.pa[s] !== undefined; }); });
     if (!whole.length) return { kind: 'none', why: 'nowhole', left: left };           // no single shop prices every item: there is nothing fair to compare a split with
     var base = whole.reduce(function (b, s) { var t = total(s); return !b || t < b.total ? { shop: s, total: t } : b; }, null), best = null;
-    base.oos = plan.filter(function (x) { return x.oos[base.shop]; }).length;          // items of the plan shown out of stock at that shop today (counted at their shelf price)
+    base.oos = plan.filter(function (x) { return x.oos[base.shop]; }).length;          // items of the plan shown out of stock at that shop today.
     for (var i = 0; i < usable.length; i++) for (var j = i + 1; j < usable.length && SPLIT.maxShops >= 2; j++) {
       var a = usable[i], b = usable[j];
       if (!plan.every(function (x) { return x.p[a] !== undefined || x.p[b] !== undefined; })) continue;
@@ -213,7 +213,7 @@
     return n ? ' ' + (n === 1 ? '1 item is' : n + ' items are') + ' shown out of stock at ' + NAME[plan.base.shop] + ' today and counted at ' + (n === 1 ? 'its' : 'their') + ' shelf ' + (n === 1 ? 'price' : 'prices') + '.' : '';
   }
 
-  // How many items are priced at 4, 3, 2 or 1 shops today (default basis: cells that count).
+  // How many items are priced at 4, 3, 2 or 1 shops today.
   function coverage(list, prices) {
     var out = { 4: 0, 3: 0, 2: 0, 1: 0 }, rd = shortDate(prices.readTo);
     list.items.forEach(function (it) { var n = SHOPS.filter(function (s) { var ci = cellInfo(it, s, prices, {}, rd); return ci.state === 'priced' && ci.counts; }).length; if (n) out[n]++; });
@@ -221,11 +221,11 @@
   }
 
 
-  // ---- the shopping flow (Stage 3): search, aisles, product rows, trolley lines, hand-off list. Pure functions: no page, no clock, no network. ----
-  // Search text is compared in a plain form: lower case, accents and punctuation removed, "&" read as "and".
+  // ---- the shopping flow (Stage 3): search, aisles, product rows.
+  // Search text is compared in a plain form: lower case.
   function norm(s) { return String(s === undefined || s === null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function words(s) { var n = norm(s); return n ? n.split(' ') : []; }
-  // One entry per item, in the list's order: the words of the item name, of each shown shop's product name and of the aisle name. (The barcode field is an audit field and is never used here.)
+  // One entry per item, in list order: the words of the item name.
   function buildIndex(list) {
     var G = {}; list.groups.forEach(function (g) { G[g.id] = g.name; });
     return list.items.map(function (it) {
@@ -234,7 +234,7 @@
       return { n: it.n, name: words(it.name), shop: shop, group: words(G[it.g]) };
     });
   }
-  // A word of the search scores 4 for a whole word of the item name, 3 for the start of one, 2 and 1.5 for the shops' product names, 1 for the aisle name (second pass only); 0 = no match.
+  // A word of the search scores 4 for a whole word of the item name.
   function tokenScore(ix, t, useGroup) {
     var forms = [t], best = 0;
     if (t.length > 3 && t.charAt(t.length - 1) === 's') forms.push(t.slice(0, -1));
@@ -245,7 +245,7 @@
     });
     return best;
   }
-  // The items that match every word of the query, best match first (ties in list order).
+  // The items that match every word of the query, best match first.
   function search(list, index, query) {
     var q = norm(query), toks = q ? q.split(' ') : [];
     if (!toks.length) return [];
@@ -259,14 +259,14 @@
       return out;
     }
     var found = pass(false);
-    if (!found.length) found = pass(true);          // an aisle name counts only when nothing matches by item or product name ("dairy" finds the dairy aisle)
+    if (!found.length) found = pass(true);          // an aisle name counts only when nothing matches by item or product name.
     return found.sort(function (a, b) { return b.score - a.score || a.item.n - b.item.n; }).map(function (x) { return x.item; });
   }
   // The aisles with at least one item, in the list's order, with their item counts.
   function aisles(list) {
     return list.groups.map(function (g) { return { id: g.id, name: g.name, count: list.items.filter(function (it) { return it.g === g.id; }).length }; }).filter(function (a) { return a.count > 0; });
   }
-  // What one item looks like across the shops: each shop's cell, the shops with a counted price, and the lowest of them (ties named together; none if a pricing shop's prices are stale).
+  // One item across the shops: each cell, the shops with a counted price.
   function itemView(item, prices, opts, nowMs) {
     var rd = shortDate(prices.readTo), cells = {}, priced = [], low = null;
     SHOPS.forEach(function (s) {
@@ -276,7 +276,7 @@
     var stale = priced.some(function (s) { return shopStale(prices, s, nowMs); });       // as the totals do: no "lowest" while any shop that prices the item has prices over two days old
     return { item: item, cells: cells, priced: priced, low: low && priced.length > 1 && !stale ? low : null, only: priced.length === 1, stale: stale };
   }
-  // Short flags for one cell (the long notes stay in cellInfo): what a shopper needs to see beside the price.
+  // Short flags for one cell (the long notes stay in cellInfo).
   function cellFlags(ci, item, shop, prices) {
     var out = [], c = (prices.cells[item.n] || {})[shop] || {}, pin = item.cells[shop];
     if (ci.state !== 'priced') return out;
@@ -286,13 +286,13 @@
     if (c.o === 2) out.push('shown out of stock');
     return out;
   }
-  // The trolley as lines, by aisle then item number: quantity and each shop's cell.
+  // The trolley as lines, by aisle then item number.
   function lines(list, prices, picks, opts, nowMs) {
     var order = {}, sub = {}; list.groups.forEach(function (g, i) { order[g.id] = i; (g.subs || []).forEach(function (x, j) { sub[g.id + '/' + x.id] = j; }); });
     return indexPicks(list, picks).sort(function (a, b) { return (order[a.item.g] - order[b.item.g]) || ((sub[a.item.g + '/' + a.item.s] || 0) - (sub[b.item.g + '/' + b.item.s] || 0)) || a.item.n - b.item.n; })
       .map(function (x) { var v = itemView(x.item, prices, opts, nowMs); return { item: x.item, qty: x.qty, cells: v.cells, priced: v.priced, low: v.low, only: v.only }; });
   }
-  // ---- Stage 3.1: shop first. "all" = Compare all four. Nothing is chosen until the visitor chooses. ----
+  // ---- Stage 3.1: shop first. "all" = Compare all four.
   var ALL = 'all';
   var FLAGS = { lastWeekShelf: true };             // the last-week shelf: data-driven (it shows only where the prices file carries last week's price, 5 to 9 days back, for a fresh read); set false to switch it off
   // Offer badge: an offer cell that also has a member price never reads as a plain offer.
@@ -306,8 +306,8 @@
   function offerAny(list, prices) { return list.items.filter(function (it) { return offerShops(it, prices).length > 0; }); }
   function offerCounts(list, prices) { var o = { any: offerAny(list, prices).length }; SHOPS.forEach(function (s) { o[s] = offerItems(list, prices, s).length; }); return o; }
   function offerMemberCount(list, prices, shop) { return offerItems(list, prices, shop).filter(function (it) { return !!(prices.cells[it.n][shop].m); }).length; }
-  // Price history of one cell: the regular price on each earlier day the file remembers (prices.hd, newest first; cell.h aligned to it, 0 = no read) and today's.
-  // Returns null unless the cell is priced today and at least one earlier day has a price. Member prices never enter the history. Days with no read are kept as gaps.
+  // Price history of one cell: the regular price on each earlier day the file remembers.
+  // Returns null unless the cell is priced today and at least one earlier day has a price.
   function priceHistory(item, shop, prices) {
     var c = (prices.cells[item.n] || {})[shop], hd = prices.hd;
     if (!item.cells[shop] || !c || c.s !== undefined || !(c.p > 0) || !Array.isArray(hd) || !Array.isArray(c.h) || c.h.length !== hd.length) return null;
@@ -334,7 +334,7 @@
     if (!(days >= 5 && days <= 9)) return [];
     return list.items.filter(function (it) { var c = (prices.cells[it.n] || {})[shop]; return !!it.cells[shop] && !!c && c.s === undefined && c.l > 0 && c.p < c.l; });
   }
-  // The two days a last-week row compares, as 'D Month' (UTC): the last-week read day and today's read day at this shop. null unless both are in the file: no guess, no fallback to another date.
+  // The two days a last-week row compares, as 'D Month'.
   function lastWeekDates(prices, shop) {
     var a = prices && prices.lastWeek && prices.lastWeek[shop], b = prices && prices.asOf && prices.asOf[shop];
     if (typeof a !== 'string' || typeof b !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(a) || !/^\d{4}-\d{2}-\d{2}/.test(b)) return null;
@@ -342,12 +342,12 @@
     if (isNaN(da) || isNaN(db) || !(db > da)) return null;
     return { last: da.getUTCDate() + ' ' + MONTHS[da.getUTCMonth()], today: db.getUTCDate() + ' ' + MONTHS[db.getUTCMonth()] };
   }
-  // One shelf row: 'D Month £x; D Month £y.' (the earlier day first). Prices as read; no word for the difference.
+  // One shelf row: 'D Month £x; D Month £y.' (the earlier day first).
   function lastWeekRow(prices, shop, cell) {
     var d = lastWeekDates(prices, shop);
     return d ? d.last + ' ' + fmt(cell.l) + '; ' + d.today + ' ' + fmt(cell.p) + '.' : null;
   }
-  // The trolley's quiet comparison: this list at the chosen shop, then each other shop's total on its own terms. No shop is ranked here.
+  // The trolley's quiet comparison: the chosen shop, then each other shop's total. No shop is ranked.
   function quietTotals(r, mine, nowMs, prices) {
     var m = r.per[mine], n = r.chosen.length;
     var head = m.priced ? 'This list: ' + fmt(m.total) + ' at ' + NAME[mine] + (m.complete ? '' : ', for the ' + m.priced + ' of your ' + n + ' items it prices') : 'This list at ' + NAME[mine] + ': not priced (' + NAME[mine] + ' prices none of these items).';
@@ -361,7 +361,7 @@
     });
     return { head: head, others: others };
   }
-  // What a person has and has not checked, from the list file itself (same facts as the page's "How items were chosen" paragraph).
+  // What a person has and has not checked, from the list file itself.
   function checkedNote(list) {
     var n = list.items.length, k = Number.isInteger(list.checkedItems) && list.checkedItems < n ? list.checkedItems : n;
     if (k >= n) return 'A person checked every match.';
@@ -369,7 +369,7 @@
     return 'A person checked the original ' + k + ' matches on ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + '. The other ' + (n - k) + ' were matched by a script' + (list.sampleCheckedOn ? ', and a sample of them was checked by a person.' : '; a person has not yet checked them line by line.');
   }
   function units(picks) { return Object.keys(picks).reduce(function (t, n) { return t + (picks[n] > 0 ? picks[n] : 0); }, 0); }
-  // The list for one chosen shop: each line with that shop's product, its price and its link (a link only if it is on that shop's own site), and the total over the counted lines.
+  // The list for one chosen shop: each line, its price and link.
   function handoff(list, prices, picks, opts, shop) {
     var rows = lines(list, prices, picks, opts).map(function (l) {
       var pin = l.item.cells[shop] || null, ci = l.cells[shop], counted = ci.state === 'priced' && ci.counts;
@@ -379,7 +379,7 @@
     return { shop: shop, rows: rows, total: got.reduce(function (t, r) { return t + r.lineTotal; }, 0), priced: got.length, of: rows.length, complete: rows.length > 0 && got.length === rows.length };
   }
   function subLabel(list, item) { var g = list.groups.filter(function (x) { return x.id === item.g; })[0], x = g && (g.subs || []).filter(function (y) { return y.id === item.s; })[0]; return x ? x.name : ''; }
-  // The split as plain text: one section per shop in aisle order, each item with a tick box, its product at that shop and its price.
+  // The split as plain text: one section per shop in aisle order.
   function toSplitText(list, prices, picks, opts, plan) {
     var G = {}; list.groups.forEach(function (g) { G[g.id] = g.name; });
     var out = ['Split shopping list, from Basket check, ' + dateText(prices.readTo), notice(prices, opts), ''];
@@ -397,7 +397,7 @@
     out.push('Together ' + fmt(plan.total) + ', ' + fmt(plan.saving) + ' less than ' + NAME[plan.base.shop] + ' for all ' + itemsWord(plan.items) + ' (' + fmt(plan.base.total) + ').' + splitBaseNote(plan) + ' Delivery, minimum spend and store choice are not included, and a split means two trips or two orders.');
     return out.join('\n') + '\n';
   }
-  // Plain text of the list for one shop, to paste or print. It carries the date, the basis and the notice, the product at that shop for each line and its address.
+  // Plain text of the list for one shop, to paste or print.
   function toShopText(list, prices, picks, opts, shop) {
     var h = handoff(list, prices, picks, opts, shop), G = {}; list.groups.forEach(function (g) { G[g.id] = g.name; });
     var out = ['Shopping list for ' + NAME[shop] + ', from Basket check, ' + dateText(prices.readTo), notice(prices, opts), ''], last = null, lastSub = null;
@@ -413,9 +413,9 @@
     return out.join('\n') + '\n';
   }
 
-  // Share link. #v1. then 3 characters per item (2 for its permanent number, 1 for the quantity), then ~ and three setting digits.
-  // #v2. is the same with one extra character after the dot: the shop the visitor usually uses (0 to 3, the place in ALL_SHOPS, or x for none).
-  // v1 links still decode. A v2 shop that is no longer shown decodes as none. Fragment only; nothing is sent to a server.
+  // Share link: #v1. then 3 characters per item.
+  // #v2. is the same with one extra character after the dot.
+  // v1 links still decode. A v2 shop that is no longer shown decodes as none.
   var b36 = function (n, w) { var s = n.toString(36); while (s.length < w) s = '0' + s; return s; };
   function encodeShare(picks, opts) {
     var shop = opts.shop ? ALL_SHOPS.indexOf(opts.shop) : -1;
@@ -443,7 +443,7 @@
     return { picks: picks, unknown: unknown, retired: retired, opts: { shop: shop, schemes: { tesco: m[2][0] === '1', sainsburys: m[2][1] === '1' }, includeDiff: m[2][2] === '1' } };
   }
 
-  // CSV of the visitor's own list only. Row 1 is one notice cell, row 2 the column names. Cells that could be read as formulas are neutralised.
+  // CSV of the visitor's own list only: row 1 a notice, row 2 the column names; formula-like cells are neutralised.
   function csvCell(v) { var s = String(v === undefined || v === null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
   function notice(prices, opts) {
     var out = ['Morrisons'].concat(REMOVED.map(function (s) { return NAME[s]; })).sort();
@@ -481,9 +481,9 @@
     return out.join('\n') + '\n';
   }
 
-  // Page-level Umami events (no cookie, no identifier, nothing about the list): only the event name and the page path are sent, and only if Umami's
-  // script is present (it is not when blocked or when the visitor sends Do Not Track). Names: basket-item-added, basket-shop-switch, basket-copy-list,
-  // basket-print-list, basket-download-csv, basket-copy-link, basket-clear-list; Stage 3 adds basket-search-used (the Search button; never the words searched), basket-aisle-opened, basket-view-trolley, basket-view-compare, basket-view-handoff, basket-item-removed, basket-shop-link-opened.
+  // Page-level Umami events (no cookie, no identifier, nothing about the list).
+  // script is present (it is not when blocked or when the visitor sends Do Not Track).
+  // basket-print-list, basket-download-csv, basket-copy-link.
   var EVENTS = ['basket-item-added', 'basket-shop-switch', 'basket-copy-list', 'basket-print-list', 'basket-download-csv', 'basket-copy-link', 'basket-clear-list',
     'basket-search-used', 'basket-aisle-opened', 'basket-view-trolley', 'basket-view-compare', 'basket-view-handoff', 'basket-item-removed', 'basket-shop-link-opened'];
   function track(win, name, path) {
@@ -511,7 +511,7 @@
   var el = function (tag, text, cls) { var e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; };
   var clear = function (e) { while (e.firstChild) e.removeChild(e.firstChild); return e; };
   var remember = function () { return $('bk-remember') && $('bk-remember').checked; };
-  // The totals kept from the last visit are read back only if every part has the expected shape; anything else is dropped (a hand-edited or old value must not break the page).
+  // The totals kept from the last visit are read back only if every part has the expected shape.
   function validSeen(x) {
     if (!x || typeof x !== 'object' || typeof x.at !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(x.at) || isNaN(Date.parse(x.at)) || !x.t || typeof x.t !== 'object') return null;
     var ok = S.every(function (s) { var v = x.t[s]; return Array.isArray(v) && v.length === 3 && v.every(function (n) { return typeof n === 'number' && isFinite(n) && n >= 0; }); });
@@ -524,17 +524,17 @@
   var announce = function (t) { var a = $('bk-announce'); a.textContent = ''; setTimeout(function () { a.textContent = t; }, 30); };
   var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
   var groupOf = function (id) { return data.list.groups.filter(function (x) { return x.id === id; })[0] || {}; };
-  // Decorative aisle and sub-aisle icons: our own static files (assets/icons/basket/<id>.svg), shown beside the text label, which stays. The id is checked against the list's own aisle and sub-aisle ids.
+  // Decorative aisle and sub-aisle icons: our own static files.
   function icon(id) {
     var ok = typeof id === 'string' && /^[a-z]+(-[a-z]+)*$/.test(id) && data.list.groups.some(function (g) { return g.id === id || (g.subs || []).some(function (x) { return x.id === id; }); });
     if (!ok) return null;
     var i = document.createElement('img'); i.src = '/assets/icons/basket/' + id + '.svg'; i.width = 24; i.height = 24; i.alt = ''; i.setAttribute('aria-hidden', 'true'); i.className = 'bk-ico'; return i;
   }
-  // Product photos (Open Food Facts contributors, CC BY-SA 3.0): small thumbnails we host ourselves under /assets/basket-photos/, listed in /data/basket-photos.json.
-  // Nothing is requested from Open Food Facts by the page. An item without a thumbnail shows its aisle icon instead; both sit in one fixed 112 px box, so nothing moves. The credit for a photo sits in the item's product details (creditNode), not on the row.
+  // Product photos (Open Food Facts contributors, CC BY-SA 3.0).
+  // Nothing is requested from Open Food Facts by the page.
   var PHOTO_BOX = 112;
-  // An item can have several photos (one per shop's product, entries { b: barcode, s: [shops] }): the one for the shop the visitor chose as theirs, else the first.
-  // The file name and the Open Food Facts link are built from the barcode alone, so an odd entry cannot point anywhere else.
+  // An item can have several photos ({ b: barcode, s: [shops] }): the chosen shop's, else the first.
+  // The file name and the Open Food Facts link are built from the barcode alone.
   function photoOf(it) {
     var m = data.photos, l = m && m.items && m.items[it.id];
     if (!Array.isArray(l)) return null;
@@ -550,7 +550,7 @@
     } else { var ic = icon(it.s || it.g); if (ic) { ic.className = 'bk-ico bk-fallback'; box.appendChild(ic); } }
     return box;
   }
-  // The credit for a photo (the licence needs one): in the product details of the item, linked to the Open Food Facts page of that product. The page-level Product photos section carries the licence and the share-alike note.
+  // The credit for a photo (the licence needs one).
   function creditNode(it) {
     var e = photoOf(it); if (!e) return null;
     var box = el('div', null, 'bk-prod bk-photocredit'), a = el('a', 'Open Food Facts contributors');
@@ -563,7 +563,7 @@
   var groupName = function (id) { var g = data.list.groups.filter(function (x) { return x.id === id; })[0]; return g ? g.name : ''; };
   var LAB = { s: 'Same product', o: 'Comparable own-label', d: 'Comparable own-label, size differs', v: 'Comparable own-label, value range', u: 'Match being checked' };
 
-  // The first screen carries one short line and a link; the full text (what the old first screen said) is in the "About these prices" section further down.
+  // The first screen carries one short line and a link.
   function renderHeader() {
     var p = data.prices, c = B.coverage(data.list, p), n = data.list.items.length, k = S.length, W = B.WORD, fewer = [];
     for (var j = k - 1; j >= 2; j--) fewer.push(c[j] + ' at ' + W[j]);
@@ -581,7 +581,7 @@
     else $('bk-stale').hidden = true;
   }
 
-  // ---- shop first: the choice screen, the shop bar (change shop, trolley count), and what the chosen shop is ----
+  // ---- shop first: the choice screen, the shop bar.
   var chooseNow = function () { return !B.isChoice(opts.shop) || ui.choosing; };
   var shopMode = function () { return S.indexOf(opts.shop) >= 0; };
   function chooseShop(s) {
@@ -650,7 +650,7 @@
     $('bk-v-choose').hidden = !choose; $('bk-steps').hidden = choose;
     $('bk-shopping').hidden = choose || ui.view === 'compare' || ui.view === 'list';
     $('bk-v-compare').hidden = choose || ui.view !== 'compare'; $('bk-v-list').hidden = choose || ui.view !== 'list';
-    var wrap = $('bk-remember-wrap'), target = choose ? $('bk-choose-remember') : $('bk-v-trolley');      // the one "Remember" box: on the choice screen first, in the trolley afterwards
+    var wrap = $('bk-remember-wrap'), target = choose ? $('bk-choose-remember') : $('bk-v-trolley');      // the one "Remember" box: on the choice screen first.
     if (wrap && target && wrap.parentNode !== target) target.appendChild(wrap);
   }
 
@@ -666,7 +666,7 @@
     });
     box.appendChild(ul);
     var g = ui.aisle ? groupOf(ui.aisle) : null;
-    if (g && g.subs) {                                      // sub-aisles: a display grouping only; chips with counts, "all of" first
+    if (g && g.subs) {                                      // sub-aisles: a display grouping only; chips with counts.
       var n = data.list.items.filter(function (it) { return it.g === g.id; }).length, sl = el('ul', null, 'bk-aislelist bk-sublist');
       var chip = function (id, label, count) {
         var li = el('li'), b = el('button', label + ' (' + count + ')', 'bk-aisle bk-sub'); b.type = 'button'; b.setAttribute('aria-pressed', ui.sub === id ? 'true' : 'false');
@@ -693,7 +693,7 @@
     return wrap;
   }
 
-  // Price history (regular prices only): a sentence, a small line drawn from the same numbers (hidden from screen readers; the list carries the facts), and the list.
+  // Price history (regular prices only): a sentence, a small line drawn from the same numbers.
   function historyNode(it, s) {
     var h = B.priceHistory(it, s, data.prices); if (!h) return null;
     var box = el('details', null, 'bk-hist'), sum = el('summary', 'Price history at ' + N[s] + ' (regular price)'); box.appendChild(sum);
@@ -745,7 +745,7 @@
     return ul;
   }
 
-  // The chosen shop's price leads the row: price, unit price, an "On offer" flag where the shop shows one, and a member price labelled as one.
+  // The chosen shop's price leads the row: price, unit price, an offer flag, a labelled member price.
   function leadNode(it, v) {
     var s = opts.shop, ci = v.cells[s], c = (data.prices.cells[it.n] || {})[s] || {}, box = el('div', null, 'bk-lead');
     if (!it.cells[s]) { box.appendChild(el('span', 'No matching product at ' + N[s] + '.', 'meta')); return box; }
@@ -808,7 +808,7 @@
       }
     }
     box.appendChild(sec);
-    // the last-week shelf: on (B.FLAGS.lastWeekShelf); shown only when the prices file carries last week's price and both days the rows name
+    // the last-week shelf: on (B.FLAGS.lastWeekShelf).
     var lw = shopMode() && B.lastWeekDates(p, shop) ? B.lastWeekItems(data.list, p, shop, B.FLAGS, Date.now()) : [];
     if (lw.length) {
       var s2 = el('section', null, 'bk-shelf'), h2 = el('h3', 'Cheaper than last week at ' + N[shop] + ' (' + lw.length + ')'); s2.appendChild(h2);
@@ -844,11 +844,11 @@
     });
   }
 
-  // Change one quantity (0 removes the line). The lists are redrawn and focus goes back to the control that was used, or to its neighbour if that control no longer exists.
+  // Change one quantity (0 removes the line).
   function setQty(n, v, ctx) {
     var it = data.list.items.filter(function (x) { return x.n === n; })[0], old = picks[n] || 0;
     v = Math.max(0, Math.min(B.MAX_QTY, v));
-    if (v && !old) ev('basket-item-added');            // an item going from none to some: counted once per item, not per click
+    if (v && !old) ev('basket-item-added');            // an item going from none to some: counted once per item.
     if (!v && old) ev('basket-item-removed');
     if (v) picks[n] = v; else delete picks[n];
     save(); renderShop(); renderTrolley(); renderShopBar(); renderBar(); renderSteps();
@@ -886,7 +886,7 @@
     return ('These are regular shelf prices as read without signing in and without a loyalty card' + (opts.schemes.tesco || opts.schemes.sainsburys ? ', with the member price where one was shown without signing in and you have ticked that card\'s box' : '') +
       '. Asda and Aldi prices are read for one fixed store or service area. Prices may differ in store, by postcode, and for delivery or click and collect. Offers and multibuys are not applied. This is not shopping or financial advice. We are not affiliated with, endorsed by or supplied by any of the shops, and we do not have their permission. Corrections or removal: info@yappman.com. ' + B.checkedNote(data.list));
   }
-  // The one line shown on a return visit: the remembered list, the shop and, when both days priced every item, the two totals side by side (no verdict).
+  // The one line shown on a return visit: the remembered list.
   function returnLine(n, r, date) {
     var shop = shopMode() ? opts.shop : null, t = 'Your list from your last visit: ' + plural(n, 'item') + (shop ? ' at ' + N[shop] : '') + '. Prices read ' + date + '.', b = ui.back, p = shop && r.per[shop];
     if (b && b.t && p && b.t[shop] && b.at && String(b.at).slice(0, 10) !== String(data.prices.readTo).slice(0, 10) && p.complete && b.t[shop][1] === b.t[shop][2] && b.t[shop][2] === p.of) t += ' At ' + N[shop] + ' it was ' + B.fmt(b.t[shop][0]) + ' when prices were read on ' + B.shortDate(b.at) + ' and is ' + B.fmt(p.total) + ' now.';
@@ -903,7 +903,7 @@
     var u = B.units(picks), r = B.compute(data.list, data.prices, picks, opts, Date.now()), date = B.shortDate(data.prices.readTo);
     if (ui.returned) box.appendChild(el('p', returnLine(L.length, r, date), 'meta'));
     box.appendChild(el('p', plural(L.length, 'item') + (u !== L.length ? ', ' + u + ' in all' : '') + '.', 'bk-count'));
-    if (shopMode()) {           // the chosen shop's total leads; the other shops' totals follow quietly, each on its own terms, with the full table one tap away
+    if (shopMode()) {           // the chosen shop's total leads; the other shops' totals follow quietly.
       var q = B.quietTotals(r, opts.shop, Date.now(), data.prices), ul0 = el('ul', null, 'bk-quiet');
       box.appendChild(el('p', q.head, 'bk-hero'));
       box.appendChild(el('p', 'Prices read ' + date + '. Basis: ' + B.basisText(opts) + '.' + (B.shopStale(data.prices, opts.shop, Date.now()) ? ' These prices may be out of date.' : ''), 'meta'));
@@ -911,7 +911,7 @@
       box.appendChild(ul0);
       var dt = el('details', null, 'bk-more'); dt.appendChild(el('summary', 'Totals by shop')); dt.appendChild(totalsTable(r, false)); dt.appendChild(markLine(r, date, B.basisText(opts))); box.appendChild(dt);
     } else {
-      box.appendChild(el('h3', 'Totals so far'));                 // the running totals come first, above the lines, so they are on screen when an item is added
+      box.appendChild(el('h3', 'Totals so far'));                 // the running totals come first, above the lines.
       box.appendChild(totalsTable(r, false));
       box.appendChild(markLine(r, date, B.basisText(opts)));
     }
@@ -955,7 +955,7 @@
     o.appendChild(btn('Reset to regular prices', 'btn-outline', function () { opts = { shop: opts.shop, schemes: { tesco: false, sainsburys: false }, includeDiff: false }; save(); renderAll(); }));
   }
 
-  // Your usual shop against the others: headline, an overlap table and the split-shop line. Wording avoids any claim beyond the items and date shown.
+  // Your usual shop against the others: headline, an overlap table and the split-shop line.
   function renderUsual(box, date, basis) {
     var c = B.compare(data.list, data.prices, picks, opts, Date.now());
     if (c.kind === 'noshop') { box.appendChild(el('p', 'Choose where you usually shop (above) to compare your list with the other shops.', 'meta')); return; }
@@ -986,7 +986,7 @@
     if (c.mix) box.appendChild(el('p', (c.mix.shops.length > 1 ? 'If you split your shop across ' + c.mix.shops.length + ' shops (each item where its price is lowest): ' + B.fmt(c.mix.total) + (c.mix.diff > 0 ? ', ' + B.fmt(c.mix.diff) + ' less than ' + mine + ' on the same items' : ', no lower than ' + mine) + '. This is not the headline: it means more than one trip or order.' : 'Each of these items has its lowest price at ' + N[c.mix.shops[0]] + ': ' + B.fmt(c.mix.total) + (c.mix.diff > 0 ? ', ' + B.fmt(c.mix.diff) + ' less than ' + mine + ' on the same items' : '') + '.'), 'meta'));
   }
 
-  // Stage 5: the split of the list across two shops, shown only when the planner finds one that clears both thresholds (the numbers live in B.SPLIT).
+  // Stage 5: the split of the list across two shops, shown only when the planner finds one that clears both thresholds.
   function renderSplit(box) {
     if (B.units(picks) < 2) return;
     var plan = B.splitPlan(data.list, data.prices, picks, opts, Date.now()), T = B.SPLIT;
@@ -1046,7 +1046,7 @@
     box.appendChild(row);
   }
 
-  // ---- take your list to a shop: nothing is sent; the visitor copies, prints or opens each product on the shop's own site ----
+  // ---- take your list to a shop: nothing is sent.
   function defaultHand(r) {
     if (ui.hand && S.indexOf(ui.hand) >= 0) return ui.hand;
     return null;                                                             // no shop is preselected: the visitor chooses one first
@@ -1128,7 +1128,7 @@
   function fail() { $('bk-status').textContent = 'The prices could not be loaded just now. Please try again later.'; }
   var getText = function (u) { return fetch(u, { credentials: 'omit', cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }); };
   var get = function (u) { return getText(u).then(function (t) { return JSON.parse(t); }); };
-  // the hex SHA-256 of a text, or a rejection when the browser cannot compute it (then the aisle counts as not loaded: nothing unchecked is shown)
+  // the hex SHA-256 of a text, or a rejection when the browser cannot compute it.
   function sha256hex(t) {
     if (!(window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined')) return Promise.reject();
     return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
@@ -1136,14 +1136,14 @@
     });
   }
   $('bk-status').textContent = 'Loading prices…';      // set here, not in the page, so a visitor without JavaScript never sees a loading message
-  // The prices come as an index plus one file per aisle (data/basket-pilot/). The aisle files are fetched in parallel; one that cannot be loaded marks its aisle as not loaded
-  // (its items say so, and never show a price or a zero). Without an index the single file is read, as before.
+  // The prices come as an index plus one file per aisle.
+  // (its items say so, and never show a price or a zero).
   function loadPrices(list) {
     return get('/data/basket-pilot/index.json').then(function (idx) {
       if (!idx || idx.schema !== 2 || !idx.files || typeof idx.files !== 'object') return Promise.reject();
       var ids = Object.keys(idx.files).filter(function (id) { return /^[a-z][a-z-]*$/.test(id) && id !== 'index' && idx.files[id] && idx.files[id].file === id + '.json' && list.groups.some(function (g) { return g.id === id; }); });
       return Promise.all(ids.map(function (id) {
-        // each aisle file is checked against the sha256 the index gives for it (index and file come from separate requests, so a stale or mixed copy is caught); a mismatch is a lost aisle
+        // each aisle file is checked against the sha256 the index gives for it.
         return getText('/data/basket-pilot/' + id + '.json').then(function (t) {
           return sha256hex(t.replace(/\r\n/g, '\n')).then(function (h) {
             if (h !== idx.files[id].sha256) return null;
@@ -1164,7 +1164,7 @@
         return prices;
       });
     }, function () {
-      // No usable index. The single file is only the first 297 items once the aisle files exist: an aisle with an item it has no cell for is shown as not loaded, never as 'no price'.
+      // No usable index. The single file is only the first 297 items once the aisle files exist.
       return get('/data/basket-pilot.json').then(function (p) {
         var missing = {}, cells = (p && p.cells) || {}, retired = {}; (list.retired || []).forEach(function (n) { retired[n] = true; });
         list.items.forEach(function (it) { if (!cells[it.n] && !retired[it.n]) missing[it.g] = true; });
