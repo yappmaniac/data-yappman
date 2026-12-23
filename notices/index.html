@@ -26,7 +26,7 @@
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<div class="strip" id="strip" role="region" aria-label="Announcement" data-until="2026-11-12"><span>Next change: ean clean-up (UK Supermarket &amp; Grocery Prices), ships no earlier than 12 November 2026. <a href="/notices/ean-cleanup/">Read the notice</a></span><button type="button" class="strip-x" aria-label="Dismiss announcement">&times;</button></div>
+<div class="strip" id="strip" role="region" aria-label="Announcement" data-until="2027-01-05"><span>Next changes, no earlier than 5 January 2027: UK supermarket compare mode, UK property agent phone number. <a href="#upcoming">Read the notices</a></span><button type="button" class="strip-x" aria-label="Dismiss announcement">&times;</button></div>
 <div class="topbar"><div class="wrap">
 <!-- site:nav active=institutions -->
 <nav aria-label="Main" class="mainnav">
@@ -48,6 +48,24 @@
   <p class="sub">Announced changes to Yappman Data products and Actors, the <a href="#corrections">corrections log</a> and where to send <a href="#concerns">concerns</a>. Schema and coverage changes are announced ahead; the earliest ship date is on each notice.</p>
 </header>
 
+<div class="card notice-card" id="upcoming">
+  <div class="notice-top"><span class="tag sm">UK Supermarket &amp; Grocery Prices</span><span class="pill">Ships no earlier than 6 January 2027</span></div>
+  <h3><a href="/notices/uk-january-2027/">New features, and the end of the live basket endpoint: check your saved inputs</a></h3>
+  <p>No price goes up, but two kinds of saved input will start to cost money: a <code>catalogue</code> run that names one, two or three of Tesco, Sainsbury&rsquo;s, Asda and Aldi, and not Morrisons; and an input that sends <code>includeDetails: true</code>. The live basket endpoint, <code>POST /basket</code>, ends when basket mode replaces it.</p>
+  <p class="notice-posted">Announced on the Actor&rsquo;s Store page on 23 December 2026</p>
+</div>
+<div class="card notice-card">
+  <div class="notice-top"><span class="tag sm">UK Supermarket &amp; Grocery Prices</span><span class="pill">Ships no earlier than 5 January 2027</span></div>
+  <h3>A new mode, compare, and a new paid event, comparison</h3>
+  <p><code>compare</code> will return one row per product that at least two of Tesco, Sainsbury&rsquo;s and Asda list under the same barcode, with each shop&rsquo;s price from our weekly snapshot (not today&rsquo;s price). Each row will cost one <code>comparison</code> event: $0.005 on the Free plan, $0.0045 at Bronze, $0.004 at Silver and $0.003 at Gold, Platinum and Diamond, plus the usual $0.005 start fee. It is charged in <code>compare</code> mode only. No other mode, event or price changes, and the mode is not available until it ships.</p>
+  <p class="notice-posted">Announced on the Actor&rsquo;s Store page on 22 December 2026</p>
+</div>
+<div class="card notice-card">
+  <div class="notice-top"><span class="tag pl">UK Property Listings</span><span class="pill">Ships no earlier than 5 January 2027</span></div>
+  <h3>The agent&rsquo;s phone number will be empty from version 0.4.0</h3>
+  <p>From version 0.4.0, <code>agent.phone</code> will always be <code>null</code>. The key stays in the <code>agent</code> object, so existing code does not break; each listing&rsquo;s <code>url</code> still leads to the portal&rsquo;s own contact options. If your workflow uses the phone number, please plan for this now.</p>
+  <p class="notice-posted">Announced on the Actor&rsquo;s Store page on 22 December 2026</p>
+</div>
 <div class="card notice-card">
   <div class="notice-top"><span class="tag sm">AU Shelf-Price Index</span><span class="pill">Paused</span></div>
   <h3><a href="/au-shelf-price-index/">AU Online Shelf-Price Index: paused</a></h3>
@@ -93,8 +111,8 @@
 <div class="card notice-card">
   <div class="notice-top"><span class="tag sm">UK Supermarket &amp; Grocery Prices</span><span class="pill">Shipped 9 November 2026</span></div>
   <h3><a href="/notices/default-retailers/">Default retailers change</a></h3>
-  <p>A run that does not set retailers searches all five retailers instead of Aldi and Sainsbury's.</p>
-  <p class="notice-posted">Posted 8 October 2026. Updated 11 November 2026.</p>
+  <p>From 9 November 2026, a run that does not set retailers searched all five retailers instead of Aldi and Sainsbury's. Since 14 December 2026 it searches four: Tesco, Sainsbury's, Asda and Aldi, without Morrisons.</p>
+  <p class="notice-posted">Posted 8 October 2026. Changed again on 14 December 2026.</p>
 </div>
 <div class="card notice-card">
   <div class="notice-top"><span class="tag sm">UK Supermarket &amp; Grocery Prices</span><span class="pill">Shipped 4 November 2026</span></div>

@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/notices/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/data/v1/</loc>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/notices/default-retailers/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/notices/matchkey/</loc>
@@ -347,6 +347,10 @@
   <url>
     <loc>https://data.yappman.com/notices/ean-cleanup/</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://data.yappman.com/notices/uk-january-2027/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/christmas-basket/</loc>
