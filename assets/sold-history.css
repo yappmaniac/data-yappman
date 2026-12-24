@@ -1,4 +1,5 @@
 .sh-controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0}
 .sh-controls select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
-#sh-table caption{display:block;text-align:left;font-weight:600;padding:6px 0;max-width:calc(100vw - 32px);white-space:normal;position:sticky;left:0}
+/* The caption stays a caption (display:block squeezed it into the first column); the padding keeps its text on the screen when the table is wider. */
+#sh-table caption,#sa-table caption{text-align:left;font-weight:600;padding:6px max(0px,calc(100% - (100vw - 40px))) 6px 0}
 .method{color:var(--muted);font-size:14px}

@@ -131,6 +131,40 @@
   document.addEventListener('click', trackReferral);
   document.addEventListener('auxclick', function (e) { if (e.button === 1) trackReferral(e); }); // middle click opens a new tab
 
+  // ---------- A table that scrolls sideways can be reached and scrolled with the keyboard, and has a name.
+  // Only while it really is wider than its box: a table that fits adds no tab stop.
+  var tableName = function (box) {
+    var cap = box.querySelector('caption');
+    if (cap && cap.textContent.trim()) return cap.textContent.trim();
+    for (var n = box; n && n.tagName !== 'MAIN'; n = n.parentElement) {
+      for (var p = n.previousElementSibling; p; p = p.previousElementSibling) {
+        if (/^H[1-4]$/.test(p.tagName)) return p.textContent.trim();
+      }
+    }
+    var h1 = document.querySelector('h1');
+    return h1 ? h1.textContent.trim() : '';
+  };
+  var markTable = function (box) {
+    if (box.scrollWidth > box.clientWidth + 1) {
+      box.setAttribute('tabindex', '0');
+      box.setAttribute('role', 'region');
+      box.setAttribute('aria-label', 'Table that scrolls sideways: ' + tableName(box));
+    } else if (box.getAttribute('role') === 'region') {
+      box.removeAttribute('tabindex');
+      box.removeAttribute('role');
+      box.removeAttribute('aria-label');
+    }
+  };
+  if (window.ResizeObserver && document.querySelectorAll) {
+    var tableSizes = new ResizeObserver(function (entries) {
+      entries.forEach(function (en) { var box = en.target.closest('.table-wrap'); if (box) markTable(box); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.table-wrap'), function (box) {
+      tableSizes.observe(box);
+      Array.prototype.forEach.call(box.children, function (t) { tableSizes.observe(t); });
+    });
+  }
+
   // ---------- Old home-page anchors now live on their own pages.
   if (location.pathname === '/' || location.pathname === '/index.html') {
     var moved = { '#demos': '/demos/', '#notices': '/notices/', '#sample': '/methodology/#sample', '#fields': '/methodology/#fields', '#series': '/methodology/#series' };

@@ -223,9 +223,9 @@
 <div class="wrap">
   <div class="foot-grid">
     <div><a class="brand" href="/"><span class="mark" aria-hidden="true">Y</span>Yappman Data</a><p>Price data kept as first published.</p></div>
-    <div><h4>Data</h4><a href="/shelf-price-index/">Shelf-Price Index</a><a href="/au-shelf-price-index/">AU Shelf-Price Index</a><a href="/data-quality/">Data quality</a><a href="/methodology/">Methodology</a><a href="/demos/">Demos</a><a href="/actors/">Our Actors</a></div>
-    <div><h4>Notices</h4><a href="/notices/">All notices</a><a href="/whats-new/">What&rsquo;s new</a><a href="/privacy/">Privacy</a><a href="/ideas/">Ideas we are testing</a></div>
-    <div><h4>Contact</h4><a href="mailto:info@yappman.com">info@yappman.com</a><a href="/#pricing">Pricing</a><a href="/press/">Press</a><a href="https://www.youtube.com/@yappmandata" rel="noopener">YouTube</a><a href="https://bsky.app/profile/yappmandata.bsky.social" rel="noopener">Bluesky</a><a href="https://www.linkedin.com/company/yappman-data" rel="noopener">LinkedIn</a></div>
+    <div><h2>Data</h2><a href="/shelf-price-index/">Shelf-Price Index</a><a href="/au-shelf-price-index/">AU Shelf-Price Index</a><a href="/data-quality/">Data quality</a><a href="/methodology/">Methodology</a><a href="/demos/">Demos</a><a href="/actors/">Our Actors</a></div>
+    <div><h2>Notices</h2><a href="/notices/">All notices</a><a href="/whats-new/">What&rsquo;s new</a><a href="/privacy/">Privacy</a><a href="/ideas/">Ideas we are testing</a></div>
+    <div><h2>Contact</h2><a href="mailto:info@yappman.com">info@yappman.com</a><a href="/#pricing">Pricing</a><a href="/press/">Press</a><a href="https://www.youtube.com/@yappmandata" rel="noopener">YouTube</a><a href="https://bsky.app/profile/yappmandata.bsky.social" rel="noopener">Bluesky</a><a href="https://www.linkedin.com/company/yappman-data" rel="noopener">LinkedIn</a></div>
   </div>
   <div class="foot-legal">
     <p class="co">Yappman Data is a trading name of Abley-Yapp Consulting Limited, registered in England and Wales (company no. 16120444), registered office High Trees Trystings Close, Claygate, Esher, England, KT10 0TF.</p>
@@ -282,7 +282,8 @@ function chart(series) {
   const groups = groupByBase(series);
   const all = series.slice().sort((a, b) => String(a.week).localeCompare(String(b.week)));
   if (all.length < 2) return "";
-  const W = 880, H = 270, pl = 52, pr = 24, pt = 20, pb = 58;
+  const narrow = typeof window !== "undefined" && window.innerWidth < 600;
+  const W = narrow ? 360 : 880, H = narrow ? 240 : 270, pl = narrow ? 34 : 52, pr = narrow ? 8 : 24, pt = 20, pb = 58;
   const i0 = Math.min(...all.map(s => weekIdx(s.week))), i1 = Math.max(...all.map(s => weekIdx(s.week)));
   const x = wk => pl + (i1 === i0 ? 0 : (weekIdx(wk) - i0) * (W - pl - pr) / (i1 - i0));
   const lv = all.map(s => Number(s.level));
@@ -296,7 +297,7 @@ function chart(series) {
     return path + dots;
   };
   const firstWk = all[0].week, lastWk = all[all.length - 1].week;
-  const labelWeeks = all.length <= 8 ? all.map(s => s.week) : groups.flatMap(g => [g.items[0], g.items[g.items.length - 1]]).map(s => s.week).filter((w, i, a) => a.indexOf(w) === i);
+  const labelWeeks = all.length <= (narrow ? 3 : 8) ? all.map(s => s.week) : groups.flatMap(g => [g.items[0], g.items[g.items.length - 1]]).map(s => s.week).filter((w, i, a) => a.indexOf(w) === i);
   const labels = labelWeeks.map(wk => `<text class="axis" x="${x(wk)}" y="${H - pb + 18}" text-anchor="${wk === firstWk ? "start" : wk === lastWk ? "end" : "middle"}">${esc(wk)}</text>`).join("");
   const axisTitle = `<text class="axis" x="${pl}" y="${H - 4}">Index level (like-for-like headline). ${groups.map(g => "Base 100 at " + esc(g.base)).join("; ")}.</text>`;
   const legend = groups.map((g, i) => `<span><i class="sw ${i < groups.length - 1 ? "closed" : "fresh"}"></i>${i < groups.length - 1 ? "Closed series" : "Series"} (${esc(rangeLabel(g.items))}, base 100 at ${esc(g.base)})</span>`).join("");

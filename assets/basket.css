@@ -1,6 +1,9 @@
 /* Basket check page. Uses the site's own colours; no external fonts or images. Mobile first: one column, a bar under the rows, steps one at a time.
    Wider than 900px the product rows and the trolley sit side by side. No animation anywhere. */
 html { scroll-padding-bottom: 5rem; }
+/* Room is kept for the shop choice while the prices load, so the text below does not jump. */
+html.js #bk-root { min-height: 320px; }
+@media (max-width: 599px) { html.js #bk-root { min-height: 540px; } }
 #bk-root [hidden] { display: none !important; }
 #bk-root .bk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 #bk-root .bk-label { font-size: .8rem; margin-top: .2rem; }

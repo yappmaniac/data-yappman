@@ -1,3 +1,5 @@
+/* Stand-in while Inter loads, sized like Inter so text does not re-wrap (less layout shift). */
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%}
 @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("/assets/fonts/inter-latin-400.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("/assets/fonts/inter-latin-600.woff2") format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("/assets/fonts/inter-latin-700.woff2") format("woff2")}
@@ -24,7 +26,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0;font:16px/1.6 Inter,"Inter Fallback",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:var(--accent)}
 h1{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:700}
 h2{font-size:26px;line-height:1.25;margin:0 0 12px;font-weight:700}
@@ -122,6 +124,8 @@ th{color:var(--muted);font-weight:600;background:var(--tint)}
 tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--tint) 55%,transparent)}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .table-wrap{overflow-x:auto}
+/* On a phone the notice banner wraps, so its date is not cut off. */
+@media (max-width:600px){.strip{white-space:normal}.strip span{overflow:visible}}
 
 /* pricing */
 .price{font-size:30px;font-weight:700;line-height:1.2}
@@ -187,7 +191,7 @@ tbody tr.skipped td{color:var(--muted);font-style:italic}
 .site-footer{background:var(--navy);color:var(--on-navy-muted);padding:36px 0 28px;font-size:14px}
 .site-footer a{color:var(--on-navy-muted);text-decoration:none;display:block;padding:2px 0}
 .site-footer a:hover{color:#fff}
-.site-footer h4{color:#fff;font-size:14px;margin:0 0 8px}
+.site-footer h2{color:#fff;font-size:14px;line-height:1.6;margin:0 0 8px}
 .site-footer p{margin:0 0 8px}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:24px}
 .foot-grid .brand{display:flex;margin-bottom:8px}
