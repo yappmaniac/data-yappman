@@ -78,9 +78,9 @@ test("weeks and counts are computed from the index files", () => {
 test("an unconfirmed claim is never printed: Aldi's week 41 and Morrisons' held weeks are dashes", () => {
   const p = page(site());
   assert.match(p, /<td>Aldi<\/td><td>2026-W39<\/td><td class="num">&mdash;<\/td><td class="num">4<\/td><td>&mdash;<\/td>/);
-  assert.match(p, /<td>Morrisons<\/td><td>2026-W44<\/td><td class="num">&mdash;<\/td><td class="num">not in the index yet<\/td><td>&mdash;<\/td>/);
+  assert.match(p, /<td>Morrisons<\/td><td>2026-W44<\/td><td class="num">&mdash;<\/td><td class="num">not in the index<\/td><td>&mdash;<\/td>/);
   assert.match(p, /A dash means this page does not state the figure\./);
-  assert.match(p, /Morrisons is held from week 44 of 2026 and is not yet in the index\./);
+  assert.match(p, /Morrisons is held from week 44 of 2026 and is not in the index\./);
   assert.doesNotMatch(p, /week 45/i);
 });
 
@@ -94,7 +94,7 @@ test("once Aldi's week 41 is confirmed the cell is printed", () => {
 test("once Morrisons' weeks 44 and 45 are confirmed the held count is printed, with the weeks it covers", () => {
   const ref = REFDATA(); ref.claims["morrisons-w44-w45"] = { confirmed: true, source: "dataset metadata" };
   const p = page(site(ref));
-  assert.match(p, /<td>Morrisons<\/td><td>2026-W44<\/td><td class="num">2 \(2026-W44 to 2026-W45\)<\/td><td class="num">not in the index yet<\/td><td>none<\/td>/);
+  assert.match(p, /<td>Morrisons<\/td><td>2026-W44<\/td><td class="num">2 \(2026-W44 to 2026-W45\)<\/td><td class="num">not in the index<\/td><td>none<\/td>/);
   assert.match(p, /<td>Aldi<\/td>[^\n]*&mdash;<\/td><\/tr>/);                         // Aldi is still a dash while its claim is unconfirmed
   const bad = REFDATA(); bad.claims["morrisons-w44-w45"] = { confirmed: true, source: "dataset metadata" }; bad.uk.retailers[4].heldThrough = "2026-W43";
   assert.throws(() => build(site(bad)), /morrisons has a bad heldThrough/);

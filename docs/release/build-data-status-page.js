@@ -66,7 +66,7 @@ function christmas(root) {
   if (!ids.length || !ids.every(r => NAMES[r])) throw new Error("data/christmas-basket.json: a retailer is not named in this script");
   needsOn(root, "christmas-basket", /weekly totals/, "weekly totals");
   needsOn(root, "christmas-basket", /CC BY 4\.0/, "the licence CC BY 4.0");
-  return { label: "UK Christmas dinner basket", page: "christmas-basket", latest: `Week ${w.week}, read on ${longDate(asOf)}`, extra: "", sources: list(ids.map(r => NAMES[r])), rhythm: "Weekly", licence: "CC BY 4.0", extraLicence: "" };
+  return { label: "UK Christmas dinner basket", page: "christmas-basket", latest: `Week ${w.week}, read on ${longDate(asOf)}`, extra: "", sources: list(ids.map(r => NAMES[r])), rhythm: "Ended 24 December 2026", licence: "CC BY 4.0", extraLicence: "" };
 }
 
 function monthly(root, file, pageRel, label, sources, sourceNeedles, release) {

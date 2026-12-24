@@ -131,7 +131,7 @@ function body(d) {
   const heldWeeks = (m, r) => [...(m.rows.get(r.id) || [])].filter(w => w >= r.heldFrom && w <= m.latest.week).length;
   let dash = false;
   const ukRow = r => {
-    const idx = r.inIndex ? String(heldWeeks(uk, r)) : "not in the index yet";
+    const idx = r.inIndex ? String(heldWeeks(uk, r)) : "not in the index";
     let nh = "&mdash;";
     if (r.notHeldClaim && d.confirmed(r.notHeldClaim)) nh = r.notHeld.length ? r.notHeld.map(notice).join(", ") : "none";
     else if (!r.inIndex && r.heldThroughClaim && d.confirmed(r.heldThroughClaim)) nh = "none";
@@ -164,7 +164,7 @@ function body(d) {
   const gapWeeks = [...new Set(ref.uk.retailers.filter(r => r.notHeldClaim && d.confirmed(r.notHeldClaim)).flatMap(r => r.notHeld))].sort();
   const gapSentence = gapWeeks.length ? `The ${gapWeeks.length === 1 ? "gap" : "gaps"} in ${gapWeeks.map(notice).join(" and ")} ${gapWeeks.length === 1 ? "is" : "are"} explained in the linked ${gapWeeks.length === 1 ? "notice" : "notices"}. ` : "";
   const outside = ref.uk.retailers.filter(r => !r.inIndex);
-  const outsideSentence = outside.map(r => `${esc(r.name)} is held from week ${Number(r.heldFrom.slice(6))} of ${esc(r.heldFrom.slice(0, 4))}${r.inIndex ? "" : " and is not yet in the index"}.`).join(" ");
+  const outsideSentence = outside.map(r => `${esc(r.name)} is held from week ${Number(r.heldFrom.slice(6))} of ${esc(r.heldFrom.slice(0, 4))}${r.inIndex ? "" : " and is not in the index"}.`).join(" ");
   const outsideShort = outside.map(r => `${esc(r.name)} is held from week ${Number(r.heldFrom.slice(6))} of ${esc(r.heldFrom.slice(0, 4))}.`).join(" ");
   const outsideSupply = outside.map(r => `${esc(r.name)} is held from week ${Number(r.heldFrom.slice(6))} of ${esc(r.heldFrom.slice(0, 4))} and is not part of the licensed files for now.`).join(" ");
   const actor = `With the includePriceHistory option, the search, category and product rows of our <a href="${AFF.withParam("https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=coverage")}" rel="${AFF.REL}">UK Supermarket &amp; Grocery Prices</a> Actor on the Apify Store carry the product&rsquo;s weekly snapshot prices, newest first, up to 52 weeks, from ISO ${esc(sfWeek)} (there are none for Morrisons). Earlier weeks are not returned: ${whyRecords}. The Actor builds no weekly report.${outside.length ? ` Price history is not offered for ${outside.map(r => esc(r.name)).join(" and ")} yet, so ${outside.length === 1 ? "its rows carry" : "their rows carry"} an empty price history and are never charged for it; the ${outside.map(r => esc(r.name)).join(" and ")} weekly snapshots we hold (from ${outside.map(r => esc(r.heldFrom)).join(" and ")}) are not yet part of that.` : ""} An example Task, <a href="${AFF.withParam("https://apify.com/yappman/uk-supermarket-price-scraper/examples/uk-price-history-demo-milk?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=coverage")}" rel="${AFF.REL}">Milk price history: weekly prices at Tesco and Asda</a>, returns semi-skimmed milk at Tesco and Asda with each product&rsquo;s weekly price history since October 2026.`;

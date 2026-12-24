@@ -31,6 +31,7 @@ test("the page is the rebuild of the data files, and --check agrees", () => {
   assert.match(html, /<h1>Data status<\/h1>/);
   for (const n of ["UK Online Shelf-Price Index", "AU Online Shelf-Price Index", "UK Christmas dinner basket", "Driving test waits", "Median sold prices", "Gross rental yield"]) assert.ok(html.includes(n), n);
   assert.match(html, /10\.5281\/zenodo\.24832805/);
+  assert.match(html, /<td>Ended 24 December 2026<\/td>/);
 });
 
 test("the page has no price figure, no product name and no clock", () => {

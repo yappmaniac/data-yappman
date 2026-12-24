@@ -82,7 +82,7 @@
 <main id="main" tabindex="-1">
 <header>
   <h1>UK Christmas dinner basket 2026</h1>
-  <p class="sub">Posted online shelf prices for a fixed Christmas dinner basket at Tesco, Sainsbury's, Asda and Aldi, read from pinned product pages. Intended daily; gaps are listed in the notes.</p>
+  <p class="sub">Posted online shelf prices for a fixed Christmas dinner basket at Tesco, Sainsbury's, Asda and Aldi, read from pinned product pages. The series ended on 24 December 2026; gaps are listed in the notes.</p>
 </header>
 <p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
 
@@ -92,7 +92,6 @@
 
 <h2 id="totals">Weekly basket total</h2>
 <p id="cb-status" class="meta">Figures load from one small summary file. Until they load, cells show a dash.</p>
-<div class="box notice" id="cb-stale" hidden><p><strong>These figures may be out of date.</strong> The summary was last updated <span id="cb-stale-date"></span>, more than three days ago.</p></div>
 <p>The headline total counts only the items priced at all four retailers that week, so the four totals are comparable. Optional items, and cells whose pack changed, are left out: <strong><span id="cb-common-n">&mdash;</span> of 27 items</strong>, week <span id="cb-week">&mdash;</span>.</p>
 <div class="table-wrap"><table id="cb-headline"><thead><tr><th>Retailer</th><th>Total of the items priced at all four</th></tr></thead>
 <tbody>
@@ -148,7 +147,7 @@
 
 <h2 id="method">Method</h2>
 <ul>
-  <li><strong>27 items, one pinned product each,</strong> at four retailers. Each pinned product page is intended to be read once a day. Item numbers are kept from the original 28-item list, so there is no item 27.</li>
+  <li><strong>27 items, one pinned product each,</strong> at four retailers. Each pinned product page was intended to be read once a day until the series ended on 24 December 2026. The last published week is 2026-W51, with prices read on 20 December. Item numbers are kept from the original 28-item list, so there is no item 27.</li>
   <li><strong>Own-label standard tier.</strong> Premium, value, organic and free-from lines are not used, except the chocolate selection box, where a branded box is normal.</li>
   <li><strong>One pack size per item.</strong> Where a retailer has no product at that size the nearest size is used and the cell is flagged &ldquo;size differs&rdquo;. Prices and totals use the shelf price of the pinned pack, so items sold by weight, such as the turkey and the joints, are not scaled to a common weight. Turkeys carry a fresh or frozen flag.</li>
   <li><strong>Optional items.</strong> Beef roasting joint, gammon joint and orange juice are shown but left out of every total.</li>
@@ -195,7 +194,6 @@ const ITEM_NAMES = {1: "Whole turkey", 2: "Turkey crown", 3: "Beef roasting join
 const FLAG_LABELS = {"fresh": "fresh", "frozen": "frozen", "size-differs": "size differs", "pack-changed": "pack changed",
   "gap:no-line": "no matching product", "gap:held": "held until re-picked", "gap:not-priced": "no price shown", "gap:blocked": "page could not be read", "gap:implausible": "withheld for checking"};
 const REASONS = {"no-line": "no matching product", "held": "held until re-picked", "not-priced": "no price shown", "blocked": "page could not be read", "implausible": "withheld for checking"};
-const STALE_MS = 3 * 24 * 60 * 60 * 1000;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const okNum = (v, max) => typeof v === "number" && isFinite(v) && v >= 0 && v <= max;
 const okPrice = v => okNum(v, 1000);
@@ -278,8 +276,6 @@ function render(data) {
   const up = Date.parse(data.updated);
   const upText = isFinite(up) ? new Date(up).toISOString().slice(0, 10) : "an unknown date";
   set("cb-status", "Last updated " + esc(upText) + (w.asOf ? "; latest prices from " + esc(w.asOf) : "") + ".");
-  const stale = document.getElementById("cb-stale");
-  if (stale) { stale.hidden = isFinite(up) && Date.now() - up <= STALE_MS; set("cb-stale-date", esc(upText)); }
   return true;
 }
 window.renderBasket = render;

@@ -65,3 +65,8 @@ test("the current data file, whatever weeks it holds: the caption and the label 
   }
   assert.doesNotMatch(html, /id="cb-chart" role="img"/);
 });
+
+test("the series has ended: the page says so and never shows an out of date warning", () => {
+  assert.match(html, /The series ended on 24 December 2026; gaps are listed in the notes\./);
+  assert.doesNotMatch(html, /Intended daily|is intended to be read|may be out of date|cb-stale/);
+});
