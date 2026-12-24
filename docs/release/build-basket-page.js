@@ -12,6 +12,7 @@
 const fs = require("fs");
 const { setActive } = require("./site-template.js");
 const path = require("path");
+const pageHead = require("./page-head.js");
 
 const OUT = "basket/index.html";
 const LIST = "data/basket-pilot-list.json";
@@ -203,7 +204,7 @@ ${JSON.stringify(ld, null, 2)}
   const head = setActive(lines.join("\n"), "free");
   const tail = foot.replace("</body>", "<script src=\"/assets/basket.js\" defer></script>\n</body>");
   if (tail === foot) throw new Error("template has no </body>");
-  return new Map([[OUT, head + "<main id=\"main\" tabindex=\"-1\">\n" + html + "</main>\n" + tail]]);
+  return new Map([[OUT, pageHead.apply(root, OUT, head + "<main id=\"main\" tabindex=\"-1\">\n" + html + "</main>\n" + tail)]]);
 }
 
 function check(root) {

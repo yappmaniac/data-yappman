@@ -16,6 +16,7 @@ const fs = require("fs");
 const { setActive } = require("./site-template.js");
 const AFF = require("./affiliate.js");
 const path = require("path");
+const pageHead = require("./page-head.js");
 
 const DIR = "shelf-price-index/categories";
 const SRC = "data/uk-shelf-price-index.json";
@@ -176,6 +177,7 @@ function build(root) {
     const name = LABELS[c];
     out.set(`${DIR}/${c}/index.html`, page(tpl, `UK shelf prices: ${name}`, `How the posted online shelf prices of ${PHRASES[c]} moved at Tesco, Sainsbury's, Asda and Aldi, by week, from the free UK Online Shelf-Price Index. Not CPI.`, `${SITE}/${DIR}/${c}/`, categoryBody(d, c), name));
   }
+  for (const [f, s] of out) out.set(f, pageHead.apply(root, f, s));
   return out;
 }
 

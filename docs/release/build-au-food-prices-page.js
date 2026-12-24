@@ -15,6 +15,7 @@
 // the Orchestrator's wording of 21 Dec 2026: confirm both are true on the day of the push.
 const fs = require("fs");
 const path = require("path");
+const pageHead = require("./page-head.js");
 const { setActive } = require("./site-template.js");
 
 const OUT = "au-food-prices/index.html";
@@ -248,7 +249,7 @@ function build(root) {
   if (at < 0) throw new Error("template line missing: the analytics script");
   lines.splice(at, 0, ...(jsonLd(L) + STYLE).trimEnd().split("\n"));
   const head = setActive(lines.join("\n"), "free");
-  return new Map([[OUT, head + "<main id=\"main\" tabindex=\"-1\">\n" + body(L) + "</main>\n" + foot]]);
+  return new Map([[OUT, pageHead.apply(root, OUT, head + "<main id=\"main\" tabindex=\"-1\">\n" + body(L) + "</main>\n" + foot)]]);
 }
 
 function check(root) {

@@ -84,11 +84,11 @@ test("the committed page and reference file agree (when the site has them)", () 
   assert.deepStrictEqual(check(top), []);
 });
 
-test("the script uses only fs, path and the shared site template: no network, eval or child process", () => {
+test("the script uses only fs, path and the shared modules: no network, eval or child process", () => {
   const src = fs.readFileSync(SCRIPT, "utf8");
   assert.doesNotMatch(src, /require\(["'](https?|net|dgram|dns|tls|child_process|vm|worker_threads)["']\)/);
   assert.doesNotMatch(src, /\beval\s*\(|new Function|fetch\s*\(|process\.env/);
-  assert.deepStrictEqual([...src.matchAll(/require\(["']([^"']+)["']\)/g)].map(m => m[1]).sort(), ["./affiliate.js", "./site-template.js", "fs", "path"]);
+  assert.deepStrictEqual([...src.matchAll(/require\(["']([^"']+)["']\)/g)].map(m => m[1]).sort(), ["./affiliate.js", "./page-head.js", "./site-template.js", "fs", "path"]);
 });
 
 test("the ABS rows come from the ABS data copy when the site has it, with the ONS rows from the reference file", () => {

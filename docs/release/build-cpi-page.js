@@ -17,6 +17,7 @@ const fs = require("fs");
 const { setActive } = require("./site-template.js");
 const AFF = require("./affiliate.js");
 const path = require("path");
+const pageHead = require("./page-head.js");
 
 const OUT = "shelf-price-index/vs-cpi/index.html";
 const CPI = "data/cpi-reference.json";
@@ -135,7 +136,7 @@ function build(root) {
   set("<link rel=\"canonical\"", `<link rel="canonical" href="${SITE}/shelf-price-index/vs-cpi/">`);
   // the menu is the template page's (one source: _template/); this page's own group is marked active
   const head = setActive(lines.join("\n"), "free");
-  return new Map([[OUT, head + "<main id=\"main\" tabindex=\"-1\">\n" + body(d) + "</main>\n" + foot]]);
+  return new Map([[OUT, pageHead.apply(root, OUT, head + "<main id=\"main\" tabindex=\"-1\">\n" + body(d) + "</main>\n" + foot)]]);
 }
 
 function check(root) {

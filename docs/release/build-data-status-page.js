@@ -16,6 +16,7 @@
 // Weekly or monthly resolution, not real time. A date is the day the figures were published or read, never a statement of health.
 const fs = require("fs");
 const path = require("path");
+const pageHead = require("./page-head.js");
 const { setActive } = require("./site-template.js");
 
 const OUT = "data-status/index.html";
@@ -190,7 +191,7 @@ function build(root) {
   set("<meta property=\"og:url\"", `<meta property="og:url" content="${SITE}/data-status/">`);
   set("<link rel=\"canonical\"", `<link rel="canonical" href="${SITE}/data-status/">`);
   const head = setActive(lines.join("\n"), "free");
-  return new Map([[OUT, head + "<main id=\"main\" tabindex=\"-1\">\n" + body(rows, onTimeRecord(root)) + "</main>\n" + foot]]);
+  return new Map([[OUT, pageHead.apply(root, OUT, head + "<main id=\"main\" tabindex=\"-1\">\n" + body(rows, onTimeRecord(root)) + "</main>\n" + foot)]]);
 }
 
 function check(root) {
