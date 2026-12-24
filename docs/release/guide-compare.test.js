@@ -7,7 +7,7 @@ const text = main.replace(/<[^>]+>/g, " ").replace(/&ldquo;|&rdquo;/g, '"').repl
 
 test("every question and answer in the structured data is on the page word for word", () => {
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  assert.strictEqual(ld.mainEntity.length, 10);
+  assert.strictEqual(ld.mainEntity.length, 16);
   for (const q of ld.mainEntity) { assert.ok(text.includes(q.name), q.name); assert.ok(text.includes(q.acceptedAnswer.text), q.name); }
 });
 

@@ -2,21 +2,43 @@
 
 > Dated grocery shelf-price indices for the UK and Australia, free under CC BY 4.0, with data extracts. Not CPI; not affiliated with any retailer.
 
-## Free data
-- [Free data catalogue](https://data.yappman.com/free-data/): Every free dataset on data.yappman.com in one table, with its licence as its own page states it, how often it changes and links to its page and files.
+Short facts about the UK supermarket price data, as of 24 December 2026. The linked pages are the source and may be newer.
+
+- Who: Yappman Data is a trading name of Abley-Yapp Consulting Limited, a UK company. Contact: info@yappman.com.
+- Shops: the weekly index, the daily basket and the UK Actor cover Tesco, Sainsbury's, Asda and Aldi. The Actor reads Morrisons only when it is named. The licensed weekly files cover Sainsbury's, Asda and Aldi, not Tesco. No other UK supermarket is covered.
+- History: the daily basket starts on 24 September 2026 and the weekly snapshots on 27 September 2026. Nothing was collected before that. Week 41 of 2026 is missing from the index.
+- Updates: the index is weekly, normally on a Monday; it is not real time. The latest week, by shop and by category, is on the index page; the latest week as a small file is https://data.yappman.com/data/v1/latest.json.
+- Cost: the index and the daily basket are free. The UK Actor costs $0.0025 a product plus $0.005 a run on Apify's Free plan, less per product on higher plans; price history costs $0.004 for each row that carries two or more weeks of it. An annual licence for the weekly files is from £6,000 a year, indicative, excluding VAT.
+- Reuse: the index figures and the daily basket are under CC BY 4.0. Cite the index as "Yappman Data, UK Online Shelf-Price Index, CC BY 4.0, vintage [week], https://data.yappman.com/shelf-price-index/". Licensed files and Actor rows are not under that licence.
+- Permission: we have no permission from any retailer and claim none. The retailers' website terms restrict automated or commercial use.
+- What the index is not: it is not CPI, not prices paid, and its levels do not show which shop is cheaper. Our pages name no cheapest supermarket.
+
+## UK supermarket price data
 - [UK Online Shelf-Price Index](https://data.yappman.com/shelf-price-index/): Weekly index of posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi. Base 100 at 2026-W42 after the skipped week 41. CC BY 4.0.
+- [Free index files: stable addresses](https://data.yappman.com/data/v1/): The UK and AU shelf-price index files at stable v1 addresses as CSV and JSON, with the columns, a changelog, a manifest and copy-and-paste recipes for Python, R, Excel and Google Sheets.
+- [How much history we hold](https://data.yappman.com/coverage/): The weeks of UK and Australian shelf-price snapshots we hold, by retailer, the weeks not held, and why nothing earlier exists. Weekly, not real time.
+- [Data licences](https://data.yappman.com/licences/): What an annual licence for the weekly files covers and costs, the one-month paid pilot, what is not included (Tesco, Morrisons, images), how to ask for a sample or a quote, and what can be used without a licence.
+- [Using the data in your app](https://data.yappman.com/using-the-data-in-your-app/): For app builders who want UK supermarket prices in a meal-planning, nutrition, budgeting or shopping-list app: what we supply, what we ask and what we cannot give you. A guide, not a licence.
+- [Compare supermarket prices: free UK tools and price data](https://data.yappman.com/guides/uk-supermarket-price-data/): Which UK tool compares one product, a shopping list or the cheapest supermarket overall (our Basket check, Trolley, Which?), and where to get UK supermarket price data: ONS statistics, the Warwick and LSE research data, a Kaggle time series and our weekly CC BY 4.0 index, with what each covers and whether you can download it.
 - [UK Online Shelf-Price Index: how it is measured](https://data.yappman.com/shelf-price-index/method/): How the UK Online Shelf-Price Index is built: matched products at Tesco, Sainsbury's, Asda and Aldi, a Jevons index chained week on week, the ratio-3 rule, base weeks, cadence and changelog.
 - [UK Online Shelf-Price Index: data dictionary](https://data.yappman.com/shelf-price-index/data-dictionary/): Fields, record types, statuses and meta of the UK Online Shelf-Price Index dataset (uk-shelf-price-index), with the CSV and JSON download links. Licensed CC BY 4.0.
+- [UK shelf prices by category](https://data.yappman.com/shelf-price-index/categories/): The 16 categories of the free UK Online Shelf-Price Index with the latest week, the change on the week before and the number of matched products. Shelf prices only; not CPI.
+- [Our indices and the ONS and ABS consumer price indices](https://data.yappman.com/shelf-price-index/vs-cpi/): The latest UK and AU shelf-price index figures next to the latest ONS and ABS food CPI figures, and why they measure different things. No conclusion is drawn.
+- [Dropped products](https://data.yappman.com/dropped-products/): What the weekly list of products no longer seen on the Sainsbury's, Asda and Aldi websites holds, what it cannot tell you, and how to ask for it. A licensed file, not a download.
+- [Changes to the UK Actor in January 2027](https://data.yappman.com/notices/uk-january-2027/): Announced 23 December 2026, no earlier than 6 January 2027: two kinds of saved input of the UK Supermarket & Grocery Prices Actor start to cost money, and the live basket endpoint ends. No price goes up.
+
+## Free data
+- [Free data catalogue](https://data.yappman.com/free-data/): Every free dataset on data.yappman.com in one table, with its licence as its own page states it, how often it changes and links to its page and files.
+- [Data status](https://data.yappman.com/data-status/): The latest week or month of each free dataset, who it covers, how often it is updated, its licence and where to get it. Weekly and monthly, not real time.
+- [This week in our free data](https://data.yappman.com/this-week/): A few dated figures from the free Yappman Data tables published on this site: the UK shelf-price index, the Christmas basket and the monthly tables.
 - [AU Online Shelf-Price Index](https://data.yappman.com/au-shelf-price-index/): Weekly index of posted online shelf prices at Woolworths and Aldi Australia, in AUD. New series: base 100 at 2026-W47 (the earlier Coles series, 2026-W41 to 2026-W46, stays published and is closed). Current series concept DOI 10.5281/zenodo.24832805. Paused since 9 December 2026; the last published week is 2026-W49. CC BY 4.0.
 - [AU Online Shelf-Price Index: how it is measured](https://data.yappman.com/au-shelf-price-index/method/): How the AU Online Shelf-Price Index is built: matched products at Woolworths and Aldi Australia, a like-for-like Jevons headline, the ratio-3 rule, coverage, cadence and changelog.
 - [AU Online Shelf-Price Index: data dictionary](https://data.yappman.com/au-shelf-price-index/data-dictionary/): Fields, record types, statuses and meta of the AU Online Shelf-Price Index dataset (au-shelf-price-index), with the CSV and JSON download links. Licensed CC BY 4.0.
 - [Australia food prices (ABS data)](https://data.yappman.com/au-food-prices/): Monthly food price indices for Australia from the Australian Bureau of Statistics Consumer Price Index: the food group and seven sub-groups, from April 2024, with CSV and JSON downloads. CC BY 4.0. Not our own measurement; our paused AU shelf-price series is shown separately.
-- [Data status](https://data.yappman.com/data-status/): The latest week or month of each free dataset, who it covers, how often it is updated, its licence and where to get it. Weekly and monthly, not real time.
-- [UK Christmas dinner basket 2026](https://data.yappman.com/christmas-basket/): A fixed Christmas dinner basket of 27 items at Tesco, Sainsbury's, Asda and Aldi: posted online shelf prices read from pinned product pages, weekly totals and item by item.
+- [UK Christmas dinner basket 2026](https://data.yappman.com/christmas-basket/): A fixed Christmas dinner basket of 27 items at Tesco, Sainsbury's, Asda and Aldi: posted online shelf prices read from pinned product pages, weekly totals and item by item. The series ended on 24 December 2026.
 - [Basket check: everyday items at Aldi, Asda, Sainsbury's and Tesco](https://data.yappman.com/basket/): A free pilot tool: pick items from a list of everyday items and see each shop's total at Aldi, Asda, Sainsbury's and Tesco, with the date the prices were read and how the items were matched.
 - [UK Store-Card Price Share](https://data.yappman.com/loyalty-index/): Counts and shares, by week, shop and class, of products showing a single-item store-card price at Tesco and Sainsbury's, and the gap under the standard price. A lower bound; posted online prices, not CPI.
 - [UK Availability and Delisting Index](https://data.yappman.com/availability-index/): Counts, by week, shop and class, of products shown as not available to order, left the listing, came back or were absent for two weeks, at Tesco, Sainsbury's, Asda and Aldi. Not stock in stores; the shops are not comparable.
-- [Dropped products](https://data.yappman.com/dropped-products/): What the weekly list of products no longer seen on the Sainsbury's, Asda and Aldi websites holds, what it cannot tell you, and how to ask for it. A licensed file, not a download.
 - [Council tax Band D reference table](https://data.yappman.com/council-tax/): Band D council tax for England, Wales and Scotland, 2025-26 and 2026-27, with nine English regions for 2026-27. 20 rows, CSV download, sources and Open Government Licence attribution.
 - [Free sample: UK gender pay gap 2025-26](https://data.yappman.com/gender-pay-gap/): a 2,000-row random sample of the UK gender pay gap reporting data, CSV with data dictionary. Open Government Licence v3.0.
 - [Free sample: UK and EU product recalls and safety alerts](https://data.yappman.com/recalls-sample/): a 97-row sample of recalls and alerts from UK OPSS, FSA, MHRA and EU Safety Gate, CSV with data dictionary. Open Government Licence v3.0 and CC BY 4.0.
@@ -30,14 +52,6 @@
 - [CQC registered care locations in England (53 locations)](https://data.yappman.com/cqc-sample/): Free file of 53 registered care locations in England from the Care Quality Commission directory file of 28 October 2026, as CSV. Not a random sample; no ratings. Open Government Licence v3.0.
 - [Australian Government contract notices (AusTender, 120 notices of 23 November 2026)](https://data.yappman.com/au-contracts-sample/): Free file of 120 Australian Government contract notices published on 23 November 2026 on AusTender, without supplier names, as CSV. Not a random sample. CC BY 3.0 AU.
 - [Croatia supermarket prices by barcode: 3-row sample](https://data.yappman.com/croatia-sample/): A free 3-row sample (barcode, chain, price, list date) read from Croatian chains' price lists on 24 November 2026, as CSV with a data dictionary. No licence for the price lists was found.
-- [Croatia supermarket prices by barcode](https://data.yappman.com/actors/croatia-grocery-prices/): What the Croatia Supermarket Prices Actor returns, what it costs and what its data does not contain.
-- [Malaysia grocery prices from PriceCatcher](https://data.yappman.com/actors/malaysia-pricecatcher-grocery-prices/): What the Malaysia Grocery Prices Actor returns, what it costs and what its data does not contain.
-- [Serbia grocery prices by barcode](https://data.yappman.com/actors/serbia-grocery-prices/): What the Serbia Grocery Prices Actor returns, what it costs and what its data does not contain.
-- [Lidl Romania prices](https://data.yappman.com/actors/lidl-romania-prices/): What the Lidl Romania Prices Actor returns, what it costs and what its data does not contain.
-- [UK gender pay gap by company number](https://data.yappman.com/actors/uk-gender-pay-gap/): What the UK Gender Pay Gap Actor returns, what it costs and what its data does not contain.
-- [UK importers and exporters by HS code](https://data.yappman.com/uk-importers-exporters/): Find UK organisations that import or export goods by HS code, from HMRC's monthly trader lists. Pay per result on Apify. Not HMRC's service.
-- [UK and EU product recalls and safety alerts](https://data.yappman.com/actors/uk-eu-recalls-feed/): What the UK and EU Product Recalls and Safety Alerts Feed Actor returns, what it costs and what its data does not contain.
-- [What's new: Actor releases](https://data.yappman.com/whats-new/): The latest published build of each Actor on the Apify Store since 20 November 2026, with its date.
 - [Median sold prices by postcode district](https://data.yappman.com/sold-prices/): A free monthly table of median sold prices by postcode district for England and Wales, from HM Land Registry Price Paid Data, as CSV and JSON under the Open Government Licence v3.0.
 - [Median sold prices by postcode district and year](https://data.yappman.com/sold-prices/history/): A free table of median sold prices by postcode district, calendar year and split, from 1995, for England and Wales, from HM Land Registry Price Paid Data: standard sales only (category A), nominal pounds, not an index, medians left blank under 5 sales. CSV and JSON per postcode area under the Open Government Licence v3.0.
 - [Median sold prices by local authority and region, by year and quarter](https://data.yappman.com/sold-prices/history/areas/): A free table of median sold prices and quartiles for each local authority and region of England and Wales, by calendar year and quarter from 1995, from HM Land Registry Price Paid Data: standard sales only, one split at a time, as CSV and JSON under the Open Government Licence v3.0.
@@ -45,10 +59,10 @@
 - [Driving test waits in Great Britain, by test centre](https://data.yappman.com/driving-test-wait-index/): Free driving test waits by test centre and region in Great Britain, from the DVSA figures published each month: median wait in weeks, the share of tests taken within 7 weeks, ranks and changes over 3, 6 and 12 months, as CSV and JSON under the Open Government Licence v3.0.
 - [Grocery price snapshots MCP server](https://data.yappman.com/mcp/): A free, read-only MCP server for AI assistants: the UK and Australian shelf-price indices and the UK daily basket, as static snapshots under CC BY 4.0.
 
-## Actors on the Apify Store
-- [Our Actors on the Apify Store](https://data.yappman.com/actors/): The Yappman Data Actors on the Apify Store, with one line on what each does: UK and AU supermarket prices, UK property listings, Google Hotels rates, public contracts, LEI lookup, UK importers and exporters, UK sponsor register changes, CQC England care locations and the CRICOS register lookup (Australia). Prices and terms are on each Store page.
+## Actors on the Apify Store (pay per use, not free data)
+- [Our Actors on the Apify Store](https://data.yappman.com/actors/): The Yappman Data Actors on the Apify Store, with one line on what each does: supermarket prices in several countries, UK property and fuel prices, hotel rates, public contracts, product recalls, and company, care and other public registers. Prices and terms are on each Store page.
 - [UK supermarket prices](https://apify.com/yappman/uk-supermarket-price-scraper)
-- [AU supermarket prices](https://apify.com/yappman/au-supermarket-price-scraper)
+- [AU supermarket prices](https://apify.com/yappman/au-supermarket-price-scraper): Aldi Australia only at present.
 - [UK property listings](https://apify.com/yappman/uk-property-listings)
 - [Google Hotels rates](https://apify.com/yappman/google-hotels-prices)
 - [Public contracts](https://apify.com/yappman/contracts-lookup)
@@ -57,19 +71,50 @@
 - [UK importers and exporters](https://apify.com/yappman/uk-importers-exporters)
 - [UK sponsor register changes](https://apify.com/yappman/uk-sponsor-register-changes)
 - [CQC England care locations](https://apify.com/yappman/cqc-register)
+- [Aldi Netherlands and Germany prices](https://apify.com/yappman/nl-de-supermarket-price-scraper)
+- [Serbia grocery prices](https://apify.com/yappman/serbia-grocery-prices): Paused since 17 December 2026: no data returned and nothing charged.
+- [Croatia supermarket prices](https://apify.com/yappman/croatia-grocery-prices)
+- [Lidl Romania prices](https://apify.com/yappman/lidl-romania-prices)
+- [Bulgaria Grocery Prices: Supermarket Price Search](https://apify.com/yappman/bulgaria-grocery-prices)
+- [Malaysia grocery prices](https://apify.com/yappman/malaysia-pricecatcher-grocery-prices)
+- [UK gender pay gap by company number](https://apify.com/yappman/uk-gender-pay-gap)
+- [Ireland rent index](https://apify.com/yappman/ireland-rent-index)
+- [Australian contract notices (AusTender)](https://apify.com/yappman/au-contract-notices)
+- [Approved food establishments (FSA)](https://apify.com/yappman/fsa-register)
+- [GB gambling business register](https://apify.com/yappman/gambling-register)
+- [UK and EU product recalls](https://apify.com/yappman/uk-eu-recalls-feed)
+- [EU airport passengers by month and port freight (Eurostat)](https://apify.com/yappman/aviation-airport-traffic-eu)
+- [UK Sold House Prices by Area: Land Registry, England & Wales](https://apify.com/yappman/uk-sold-house-prices-by-area)
+- [Greenhouse & Lever Jobs Feed: UK, AU & IE Filter](https://apify.com/yappman/greenhouse-lever-jobs-feed)
+- [Argentina Grocery Prices: SEPA Precios Claros by Barcode](https://apify.com/yappman/argentina-sepa-grocery-prices)
+- [UK Fuel Station Price History: Petrol and Diesel](https://apify.com/yappman/uk-fuel-station-history)
+- [Croatia supermarket prices by barcode](https://data.yappman.com/actors/croatia-grocery-prices/): What the Croatia Supermarket Prices Actor returns, what it costs and what its data does not contain.
+- [Malaysia grocery prices from PriceCatcher](https://data.yappman.com/actors/malaysia-pricecatcher-grocery-prices/): What the Malaysia Grocery Prices Actor returns, what it costs and what its data does not contain.
+- [Serbia grocery prices by barcode](https://data.yappman.com/actors/serbia-grocery-prices/): What the Serbia Grocery Prices Actor returns, what it costs and what its data does not contain.
+- [Lidl Romania prices](https://data.yappman.com/actors/lidl-romania-prices/): What the Lidl Romania Prices Actor returns, what it costs and what its data does not contain.
+- [UK gender pay gap by company number](https://data.yappman.com/actors/uk-gender-pay-gap/): What the UK Gender Pay Gap Actor returns, what it costs and what its data does not contain.
+- [UK and EU product recalls and safety alerts](https://data.yappman.com/actors/uk-eu-recalls-feed/): What the UK and EU Product Recalls and Safety Alerts Feed Actor returns, what it costs and what its data does not contain.
+- [UK importers and exporters by HS code](https://data.yappman.com/uk-importers-exporters/): Find UK organisations that import or export goods by HS code, from HMRC's monthly trader lists. Pay per result on Apify. Not HMRC's service.
+- [What's new: Actor releases](https://data.yappman.com/whats-new/): The latest published build of each Actor on the Apify Store since 20 November 2026, with its date.
 
 ## Method, quality and notices
 - [Methodology](https://data.yappman.com/methodology/): How the Yappman Data series work: what we provide, the fields in each row, how the data is collected, how it is delivered, and due diligence.
 - [Data quality](https://data.yappman.com/data-quality/): How complete and accurate our Actors' data is: barcode coverage, match accuracy, run success rate and field completeness for UK grocery, AU grocery, hotels and property, with known gaps stated plainly.
+- [Revision policy](https://data.yappman.com/revision-policy/): How vintages, revisions and late publication work for the UK Online Shelf-Price Index: what a vintage is, when a published figure is revised, and what late means.
+- [Trustworthiness, Quality and Value statement](https://data.yappman.com/tqv/): How Yappman Data applies the Code of Practice for Statistics, voluntarily, to the UK Online Shelf-Price Index: trustworthiness, quality and value.
 - [Notices](https://data.yappman.com/notices/): Announced changes to Yappman Data products, posted before they ship. Each notice gives the date it was announced and the earliest date it ships.
-- [YappmanData-PriceFacts: our shelf-price collector](https://data.yappman.com/bot/): Who sends requests with the YappmanData-PriceFacts user agent, how they are paced, and how a site owner asks us to stop.
+- [YappmanData-PriceFacts: our price collector for Aldi Netherlands and Aldi Nord Germany](https://data.yappman.com/bot/): Which requests carry the YappmanData-PriceFacts user agent, how they are paced, and how a site owner asks us to stop.
 
 ## Press, licence and contact
 - [Press](https://data.yappman.com/press/): For journalists and writers: what the UK Online Shelf-Price Index is, how to cite it, what CC BY 4.0 allows, the latest finding, and who to contact.
-- [Compare supermarket prices: free UK tools and price data](https://data.yappman.com/guides/uk-supermarket-price-data/): Which UK tool compares one product, a shopping list or the cheapest supermarket overall (our Basket check, Trolley, Which?), and where to get UK supermarket price data: ONS statistics, the Warwick and LSE research data, a Kaggle time series and our weekly CC BY 4.0 index, with what each covers and whether you can download it.
 - [Privacy](https://data.yappman.com/privacy/): What personal data the Yappman Data website collects, why, and your choices, including analytics, server logs and what we keep if you email us; and, for people whose details appear in the public registers our feeds and lookups use, what we hold, why, and how to ask for it to be removed.
 - [Contact](https://data.yappman.com/contact/): One address for questions, samples and corrections (info@yappman.com); organisations and research teams start with a sample.
 
 ## Optional
 - [Demos](https://data.yappman.com/demos/): Short screen recordings of the Yappman Data Actors on the Apify Store: UK and Australian supermarkets and property listings.
 - [Tools we are considering](https://data.yappman.com/ideas/): Five tools we are thinking about building, each with a short page; nothing is built, and the way to answer is by email.
+- [Job feed: personal details in job adverts](https://data.yappman.com/job-feed-privacy/): How Yappman Data handles personal details that can appear in job adverts read by the Greenhouse & Lever Jobs Feed Actor.
+- [About our grocery price data, in Bulgarian](https://data.yappman.com/bg/): Yappman Data чете ежедневния файл с цени, публикуван от Комисията за защита на потребителите (КЗП), и връща редовете от девет търговски вериги в единен формат, с посочен източник за всеки ред.
+- [About our grocery price data, in Croatian](https://data.yappman.com/hr/): Yappman Data čita cjenike koje trgovački lanci u Hrvatskoj objavljuju na svojim mrežnim stranicama te vraća podatke u ujednačenoj strukturi redaka, uz izvor naveden u svakom retku.
+- [About our grocery price data, in Romanian](https://data.yappman.com/ro/): Yappman Data citește lista zilnică de prețuri publicată de Lidl România pe site-ul propriu și o returnează rând cu rând, cu sursa indicată pentru fiecare rând.
+- [About our grocery price data, in Serbian](https://data.yappman.com/sr/): Privremeno zaustavljeno od 17. decembra 2026. Yappman Data učitava cenovnike koje trgovci objavljuju na nacionalnom Portalu otvorenih podataka i vraća ih u ujednačenom formatu, sa izvorom navedenim u svakom redu.

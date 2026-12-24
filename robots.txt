@@ -2,6 +2,7 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
+# All crawlers are welcome, the crawlers of AI assistants included. A plain-text guide to the site: https://data.yappman.com/llms.txt
 # Voluntary content-use signal. The free index and basket datasets listed on this site are released under CC BY 4.0: credit Yappman Data.
 
 Sitemap: https://data.yappman.com/sitemap.xml

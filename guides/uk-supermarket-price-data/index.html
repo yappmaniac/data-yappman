@@ -65,7 +65,7 @@
     },
     {
       "@type": "Question",
-      "name": "When did it start?",
+      "name": "When did the UK index start?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "First published on 5 October 2026, with weeks 39 and 40. Week 41 was skipped; the week 41 notice on this site explains how the series continues."
@@ -73,7 +73,7 @@
     },
     {
       "@type": "Question",
-      "name": "Is it the same as CPI?",
+      "name": "Is the UK index the same as CPI?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. It is not the consumer prices index and does not show what shoppers paid."
@@ -81,15 +81,15 @@
     },
     {
       "@type": "Question",
-      "name": "Can I reuse the data?",
+      "name": "Can I reuse the index figures?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, under CC BY 4.0. Credit Yappman Data."
+        "text": "Yes. The index figures are released under CC BY 4.0, for commercial use too: credit Yappman Data. The licence covers our calculated index values, not product rows or retailer content."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I cite it?",
+      "name": "How do I cite the UK index?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Use the citation on the index page, which fills in the latest published week: Yappman Data, UK Online Shelf-Price Index, CC BY 4.0, vintage [week], https://data.yappman.com/shelf-price-index/."
@@ -97,10 +97,58 @@
     },
     {
       "@type": "Question",
-      "name": "Where is the method?",
+      "name": "Where is the method of the UK index?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "At https://data.yappman.com/shelf-price-index/method/ and https://data.yappman.com/methodology/."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which UK supermarkets does the data cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The weekly index, the daily basket and the UK Actor cover Tesco, Sainsbury's, Asda and Aldi. The Actor reads Morrisons only when you name it. The licensed weekly files cover Sainsbury's, Asda and Aldi. Our data covers no other UK supermarket."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How far back does the UK price data go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The daily basket starts on 24 September 2026 and the weekly snapshots on 27 September 2026. Nothing was collected before that, and we do not estimate it. The Actor's price history for a product starts at week 42 of 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the UK price data cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The index and the daily basket are free. The UK Actor costs $0.0025 a product plus $0.005 a run on Apify's Free plan, and less per product on higher plans. An annual licence for the weekly files is from £6,000 a year, indicative and excluding VAT; there is a one-month paid pilot. The Data licences page has the terms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does one row of product data hold?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One product at one shop: the shelf price, was-price, loyalty price, unit price, promotion text and barcode, where the shop publishes them. Aldi and Morrisons publish no barcodes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my software read the data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The free index files are CSV and JSON at fixed addresses (see https://data.yappman.com/data/v1/ for the list). The UK Actor can be started, and its rows fetched, through Apify's API. The licensed files are sent as CSV files, by email or to an upload point you host."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the supermarkets supply or approve the data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. We have no permission from any retailer and claim none. The retailers' website terms restrict automated or commercial use, and whether you may use the data for your purpose is for you to judge."
       }
     },
     {
@@ -216,16 +264,30 @@
 <h2 id="index-answers">Questions about our UK index</h2>
 <h3>What is the Yappman Data UK index?</h3>
 <p>An index of posted online shelf prices for matched products at Tesco, Sainsbury's, Asda and Aldi, released under CC BY 4.0 and intended to be published weekly, normally on a Monday.</p>
-<h3>When did it start?</h3>
+<h3>When did the UK index start?</h3>
 <p>First published on 5 October 2026, with weeks 39 and 40. Week 41 was skipped; the week 41 notice on this site explains how the series continues.</p>
-<h3>Is it the same as CPI?</h3>
+<h3>Is the UK index the same as CPI?</h3>
 <p>No. It is not the consumer prices index and does not show what shoppers paid.</p>
-<h3>Can I reuse the data?</h3>
-<p>Yes, under CC BY 4.0. Credit Yappman Data.</p>
-<h3>How do I cite it?</h3>
+<h3>Can I reuse the index figures?</h3>
+<p>Yes. The index figures are released under CC BY 4.0, for commercial use too: credit Yappman Data. The licence covers our calculated index values, not product rows or retailer content.</p>
+<h3>How do I cite the UK index?</h3>
 <p>Use the citation on the index page, which fills in the latest published week: Yappman Data, UK Online Shelf-Price Index, CC BY 4.0, vintage [week], https://data.yappman.com/shelf-price-index/.</p>
-<h3>Where is the method?</h3>
+<h3>Where is the method of the UK index?</h3>
 <p>At https://data.yappman.com/shelf-price-index/method/ and https://data.yappman.com/methodology/.</p>
+
+<h2 id="buyer-answers">Questions about coverage, cost and use</h2>
+<h3>Which UK supermarkets does the data cover?</h3>
+<p>The weekly index, the daily basket and the UK Actor cover Tesco, Sainsbury's, Asda and Aldi. The Actor reads Morrisons only when you name it. The licensed weekly files cover Sainsbury's, Asda and Aldi. Our data covers no other UK supermarket.</p>
+<h3>How far back does the UK price data go?</h3>
+<p>The daily basket starts on 24 September 2026 and the weekly snapshots on 27 September 2026. Nothing was collected before that, and we do not estimate it. The Actor's price history for a product starts at week 42 of 2026.</p>
+<h3>What does the UK price data cost?</h3>
+<p>The index and the daily basket are free. The UK Actor costs $0.0025 a product plus $0.005 a run on Apify's Free plan, and less per product on higher plans. An annual licence for the weekly files is from £6,000 a year, indicative and excluding VAT; there is a one-month paid pilot. The <a href="/licences/">Data licences</a> page has the terms.</p>
+<h3>What does one row of product data hold?</h3>
+<p>One product at one shop: the shelf price, was-price, loyalty price, unit price, promotion text and barcode, where the shop publishes them. Aldi and Morrisons publish no barcodes.</p>
+<h3>Can my software read the data?</h3>
+<p>Yes. The free index files are CSV and JSON at fixed addresses (see <a href="/data/v1/">https://data.yappman.com/data/v1/</a> for the list). The UK Actor can be started, and its rows fetched, through Apify's API. The licensed files are sent as CSV files, by email or to an upload point you host.</p>
+<h3>Do the supermarkets supply or approve the data?</h3>
+<p>No. We have no permission from any retailer and claim none. The retailers' website terms restrict automated or commercial use, and whether you may use the data for your purpose is for you to judge.</p>
 <h3>Who do I contact?</h3>
 <p>info@yappman.com.</p>
 
