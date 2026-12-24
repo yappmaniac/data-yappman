@@ -21,3 +21,8 @@ test("title, share title and heading carry the same words; the description fits 
 test("the page sends shoppers to the basket first and names no cheapest supermarket of its own", () => {
   assert.ok(main.indexOf('href="/basket/"') < main.indexOf("<h2")); assert.match(text, /Our pages do not name a cheapest supermarket overall\./);
 });
+
+test("the source table points down to the sections under it, and the guides list has no broken character", () => {
+  assert.ok(main.indexOf("(see below)") > 0 && main.indexOf("(see below)") < main.indexOf('id="research"')); assert.ok(!text.includes("(see above)"));
+  assert.ok(!fs.readFileSync(path.join(__dirname, "../../guides/index.html"), "utf8").includes("\uFFFD"));
+});
