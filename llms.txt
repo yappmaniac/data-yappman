@@ -8,10 +8,10 @@ Short facts about the UK supermarket price data, as of 24 December 2026. The lin
 - Shops: the weekly index, the daily basket and the UK Actor cover Tesco, Sainsbury's, Asda and Aldi. The Actor reads Morrisons only when it is named. The licensed weekly files cover Sainsbury's, Asda and Aldi, not Tesco. No other UK supermarket is covered.
 - History: the daily basket starts on 24 September 2026 and the weekly snapshots on 27 September 2026. Nothing was collected before that. Week 41 of 2026 is missing from the index.
 - Updates: the index is weekly, normally on a Monday; it is not real time. The latest week, by shop and by category, is on the index page; the latest week as a small file is https://data.yappman.com/data/v1/latest.json.
-- Cost: the index and the daily basket are free. The UK Actor costs $0.0025 a product plus $0.005 a run on Apify's Free plan, less per product on higher plans; price history costs $0.004 for each row that carries two or more weeks of it. An annual licence for the weekly files is from £6,000 a year, indicative, excluding VAT.
+- Cost: the index and the daily basket are free. The UK Actor costs $0.0025 a product plus $0.005 a run on Apify's Free plan (at the default 512 MB of memory), less per product on higher plans; price history costs $0.004 for each row that carries two or more weeks of it. An annual licence for the weekly files is from £6,000 a year, indicative, excluding VAT.
 - Reuse: the index figures and the daily basket are under CC BY 4.0. Cite the index as "Yappman Data, UK Online Shelf-Price Index, CC BY 4.0, vintage [week], https://data.yappman.com/shelf-price-index/". Licensed files and Actor rows are not under that licence.
 - Permission: we have no permission from any retailer and claim none. The retailers' website terms restrict automated or commercial use.
-- What the index is not: it is not CPI, not prices paid, and its levels do not show which shop is cheaper. Our pages name no cheapest supermarket.
+- What the index is not: it is not CPI, not prices paid, and its levels do not show which shop is cheaper. Our pages name no cheapest supermarket overall.
 
 ## UK supermarket price data
 - [UK Online Shelf-Price Index](https://data.yappman.com/shelf-price-index/): Weekly index of posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi. Base 100 at 2026-W42 after the skipped week 41. CC BY 4.0.
@@ -102,7 +102,7 @@ Short facts about the UK supermarket price data, as of 24 December 2026. The lin
 - [Data quality](https://data.yappman.com/data-quality/): How complete and accurate our Actors' data is: barcode coverage, match accuracy, run success rate and field completeness for UK grocery, AU grocery, hotels and property, with known gaps stated plainly.
 - [Revision policy](https://data.yappman.com/revision-policy/): How vintages, revisions and late publication work for the UK Online Shelf-Price Index: what a vintage is, when a published figure is revised, and what late means.
 - [Trustworthiness, Quality and Value statement](https://data.yappman.com/tqv/): How Yappman Data applies the Code of Practice for Statistics, voluntarily, to the UK Online Shelf-Price Index: trustworthiness, quality and value.
-- [Notices](https://data.yappman.com/notices/): Announced changes to Yappman Data products, posted before they ship. Each notice gives the date it was announced and the earliest date it ships.
+- [Notices](https://data.yappman.com/notices/): Announced changes to Yappman Data products, posted before they ship, with the earliest ship date, the corrections log for published index figures, and where to send concerns.
 - [YappmanData-PriceFacts: our price collector for Aldi Netherlands and Aldi Nord Germany](https://data.yappman.com/bot/): Which requests carry the YappmanData-PriceFacts user agent, how they are paced, and how a site owner asks us to stop.
 
 ## Press, licence and contact
