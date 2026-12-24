@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UK supermarket price data: free and paid sources compared — Yappman Data</title>
-<meta name="description" content="Where to get UK supermarket price data: ONS, university research data, a Kaggle series, shopper trackers and our free weekly index. What you can download.">
+<title>Compare supermarket prices: free UK tools and price data — Yappman Data</title>
+<meta name="description" content="How to compare one product, a shopping list or whole supermarkets in the UK with free tools, and where to download supermarket price data.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -16,8 +16,8 @@
 <link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Yappman Data">
-<meta property="og:title" content="UK supermarket price data: free and paid sources compared — Yappman Data">
-<meta property="og:description" content="Where to get UK supermarket price data: ONS, university research data, a Kaggle series, shopper trackers and our free weekly index. What you can download.">
+<meta property="og:title" content="Compare supermarket prices: free UK tools and price data — Yappman Data">
+<meta property="og:description" content="How to compare one product, a shopping list or whole supermarkets in the UK with free tools, and where to download supermarket price data.">
 <meta property="og:url" content="https://data.yappman.com/guides/uk-supermarket-price-data/">
 <meta property="og:image" content="https://data.yappman.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,6 +27,30 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How can I compare supermarket prices in the UK?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For one product, search a comparison site such as Trolley.co.uk. For a list of everyday items at Aldi, Asda, Sainsbury's and Tesco, use our Basket check. To see which supermarket is cheapest overall, Which? publishes a monthly comparison."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which UK supermarket is cheapest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on what you buy, the month and whether you use a loyalty card. Which? publishes a monthly comparison of eight supermarkets on a set list. Our pages do not name a cheapest supermarket overall."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the prices in the Basket check today's prices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are read once a day, early in the morning UK time, and each price shows the date it was read. Shops change prices during the day, so the price at the till or checkout is the one that counts."
+      }
+    },
     {
       "@type": "Question",
       "name": "What is the Yappman Data UK index?",
@@ -107,13 +131,85 @@
 </div></div>
 <main id="main" tabindex="-1">
 <header>
-  <h1>Where to get UK supermarket price data: free and paid, compared</h1>
-  <p class="sub">What each source measures, how fresh it is, and whether you can download and reuse it, as stated on each publisher's page. Checked on 19 October 2026.</p>
+  <h1>Compare supermarket prices: free UK tools and price data</h1>
+  <p class="sub">Four ways to compare, and what each one can and cannot tell you. Need the numbers as a file? Go to <a href="#data">UK supermarket price data</a>.</p>
+  <p class="cta-row"><a class="btn btn-primary" href="/basket/">Compare your list at four shops</a></p>
 </header>
 <p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
 
+<h2 id="tools">Which tool compares what</h2>
+<ul>
+  <li><strong>Your shopping list, at Aldi, Asda, Sainsbury's and Tesco:</strong> our <a href="/basket/">Basket check</a>. Pick everyday items and see each shop's total, with the date the prices were read. Free, no account. It is a pilot: each item on our list is matched to a product at two to four of the shops, and Morrisons is not in it.</li>
+  <li><strong>One product, at many shops:</strong> <a href="https://www.trolley.co.uk/" rel="noopener">Trolley.co.uk</a>. Search for a product and see the price at each shop. It says it is free to use and covers 14 or more shops, and it has shopping lists too.</li>
+  <li><strong>The cheapest supermarket overall:</strong> the <a href="https://www.which.co.uk/reviews/supermarkets/article/supermarket-price-comparison-aPpYp9j1MFin" rel="noopener">Which? monthly comparison</a> of eight supermarkets. Its list changes, so totals from different months cannot be compared.</li>
+  <li><strong>How prices move from week to week:</strong> our <a href="/shelf-price-index/">UK Online Shelf-Price Index</a>, free, as a chart and a file. It shows the change in shelf prices at four supermarkets, not who is cheapest.</li>
+</ul>
+<p class="meta">Trolley.co.uk and Which? pages read on 24 December 2026. We are not affiliated with either.</p>
+
+<h2 id="fair">How to compare fairly</h2>
+<ul>
+  <li><strong>Same size.</strong> Compare the same pack size, or the unit price (per kg, per litre or per 100 g).</li>
+  <li><strong>Same day.</strong> Prices change during the week and even during the day, so check the date on every price.</li>
+  <li><strong>Card price or shelf price.</strong> Clubcard and Nectar prices need the card. Compare with the card at both shops or at neither.</li>
+  <li><strong>Multibuys.</strong> &ldquo;Any 2 for&rdquo; is only a saving if you want two. Compare the price of one.</li>
+  <li><strong>Own label.</strong> Two shops' own-label versions are similar, not the same product.</li>
+</ul>
+
 <h2 id="short-answers">Short answers</h2>
-<p class="meta">Checked against the published pages on 21 October 2026.</p>
+<h3>How can I compare supermarket prices in the UK?</h3>
+<p>For one product, search a comparison site such as Trolley.co.uk. For a list of everyday items at Aldi, Asda, Sainsbury's and Tesco, use our Basket check. To see which supermarket is cheapest overall, Which? publishes a monthly comparison.</p>
+<h3>Which UK supermarket is cheapest?</h3>
+<p>It depends on what you buy, the month and whether you use a loyalty card. Which? publishes a monthly comparison of eight supermarkets on a set list. Our pages do not name a cheapest supermarket overall.</p>
+<h3>Are the prices in the Basket check today's prices?</h3>
+<p>They are read once a day, early in the morning UK time, and each price shows the date it was read. Shops change prices during the day, so the price at the till or checkout is the one that counts.</p>
+
+<h2 id="data">Where to get UK supermarket price data, free and paid</h2>
+<p>If you need UK grocery prices for research, a story or a product, the options split into ONS statistics, research datasets, trackers with no download on their pages, and commercial data. They differ in what they measure (price change or price levels, shelf prices or prices paid), how fresh they are, and whether you can download and reuse them.</p>
+
+<h3 id="compare">Sources compared</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Source</th><th>Measures</th><th>Period</th><th>Frequency</th><th>Download</th><th>Licence</th></tr></thead>
+<tbody>
+  <tr><td>ONS CPI food (D7G8)</td><td>ONS price change</td><td>Ongoing</td><td>Monthly</td><td>CSV, XLS</td><td>OGL v3.0</td></tr>
+  <tr><td>ONS Shopping prices tool</td><td>Average prices, 650+ items</td><td>From Jan 2020</td><td>Monthly</td><td>In the tool</td><td>OGL v3.0</td></tr>
+  <tr><td>Warwick</td><td>Weekly prices, 370 products, anonymised stores</td><td>Oct 2009 to Mar 2012</td><td>Weekly</td><td>UK Data Service, after registration</td><td>Check the copy (see above)</td></tr>
+  <tr><td>LSE (Davies et al.)</td><td>Online prices, 19m to 25m (per LSE and the authors)</td><td>From Jul 2023</td><td>Daily (per LSE listing)</td><td>None found</td><td>None found</td></tr>
+  <tr><td>Kaggle time series</td><td>Scraped prices, 5 retailers</td><td>From Jan 2024</td><td>Daily, most days (per its creator)</td><td>Kaggle</td><td>Apache 2.0</td></tr>
+  <tr><td>Which? tracker</td><td>Weighted inflation, 8 supermarkets</td><td>Ongoing</td><td>Monthly since May 2026 (per Which?)</td><td>None found on its page</td><td>Not stated</td></tr>
+  <tr><td>Trolley index</td><td>Index from its own database</td><td>From May 2020</td><td>Not stated</td><td>None found on its page</td><td>Not stated</td></tr>
+  <tr><td>Yappman UK Shelf-Price Index</td><td>Matched-product shelf-price change, 4 retailers</td><td>Data from late Sep 2026; first published 5 Oct 2026</td><td>Intended weekly</td><td>CSV, JSON</td><td>CC BY 4.0</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="which">Which source to use</h3>
+<ul>
+  <li>The ONS rate of food inflation: series D7G8, monthly.</li>
+  <li>Supermarket by supermarket, week by week, in a file you can reuse and cite: the Yappman Data index, with its method page to check what it does and does not measure.</li>
+  <li>Shelf prices for individual products at Tesco, Sainsbury's, Asda and Aldi, and at Morrisons when you name it, read on demand: our <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=guides-uk-supermarket-price-data&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a> Actor on the Apify Store (pay per event). An example: <a href="https://apify.com/yappman/uk-supermarket-price-scraper/examples/uk-baked-beans-five-shops" rel="noopener">baked beans at five shops</a>.</li>
+  <li>Historical research on 2009 to 2012: the Warwick data.</li>
+  <li>A weighted headline on supermarket inflation: the Which? tracker (to read; no download on its page).</li>
+</ul>
+
+<h3 id="ons">ONS statistics</h3>
+<p>The Office for National Statistics publishes the consumer prices index, including the annual rate for food and non-alcoholic beverages (<a href="https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g8/mm23">series D7G8</a>), monthly, with CSV and XLS downloads. Its <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/articles/shoppingpricescomparisontool/latest">Shopping prices comparison tool</a> gives average prices for more than 650 items from the CPI basket, from January 2020, with a "download all data" button in the tool. Both are published under the Open Government Licence v3.0.</p>
+<p><strong>Best for:</strong> the ONS measure of food inflation, monthly. <strong>Not for:</strong> individual supermarkets or individual products.</p>
+
+<h3 id="research">Research datasets</h3>
+<p><strong>University of Warwick, "Price dynamics in food retailing in Great Britain".</strong> Weekly prices for 370 products from 1 October 2009 to 31 March 2012, with the data collection method recorded as manual collection from weekly website entries, and the supermarkets anonymised. The <a href="https://reshare.ukdataservice.ac.uk/850626">UK Data Service record</a> lists it for registered users only (safeguarded data) under the UK Data Service End User Licence; the <a href="https://wrap.warwick.ac.uk/134726">Warwick repository record</a> describes it as open access under a Creative Commons licence. Check the terms of the copy you use.</p>
+<p><strong>LSE (Richard Davies, Josh Hellings and Finn McEvoy).</strong> A <a href="https://sticerd.lse.ac.uk/_new/events/event/?index=9306">February 2024 seminar listing</a> describes 19 million online grocery prices collected daily since July 2023 from retailers covering over 70% of UK grocery spending, and a later <a href="https://richarddavies.io/autocpi/">page by the same authors (Richard Davies, Josh Hellings and Finn McEvoy)</a> describes 25 million prices from seven supermarkets, July 2023 to April 2024. We found no public release of the underlying prices.</p>
+<p><strong>Kaggle, <a href="https://www.kaggle.com/datasets/declanmcalinden/time-series-uk-supermarket-data">&ldquo;Time Series UK Supermarket Data&rdquo;</a>.</strong> Web-scraped prices from Aldi, Asda, Morrisons, Tesco and Sainsbury's from 9 January 2024, licensed Apache 2.0. Its creator says the scraper is not perfectly reliable, that the data is only available for days on which it was run, that Morrisons data quality was variable until 27 January 2024, and that products show "the lowest price (Nectar, Clubcard etc)" with multi-buy discounts excluded.</p>
+
+<h3 id="trackers">Trackers with no download on their pages</h3>
+<p><strong><a href="https://www.which.co.uk/reviews/supermarkets/article/food-price-inflation-tracker-aU2oV0A46tu3">Which? supermarket food and drink inflation tracker</a>.</strong> Annual inflation at eight supermarkets (Aldi, Asda, Lidl, Morrisons, Ocado, Sainsbury's, Tesco and Waitrose) across 20 categories. Which? says it covers between 23,000 and 28,000 products a month, weighted by supermarket market share and the sales volume of each category, including discounts but not multibuys or loyalty-card offers, and says it moved to once every three months from December 2023 and back to monthly in May 2026. The page offers no data download.</p>
+<p><strong><a href="https://www.trolley.co.uk/grocery-price-index/">Trolley.co.uk Grocery Price Index</a>.</strong> Trolley says its index connects the activity of 850,000+ UK shoppers with its grocery price database, monitoring more than 47,000 products that are typically purchased at least once a month, and runs from May 2020. The page offers no download or API; it points data enquiries to a contact form.</p>
+
+<h3 id="ours">Our data: Yappman Data</h3>
+<p><strong><a href="/shelf-price-index/">UK Online Shelf-Price Index</a> (free, CC BY 4.0).</strong> A weekly index of posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi: the same products matched week on week by the retailer's own product id, a geometric mean (Jevons) of their price ratios, with every product counting the same within a retailer, each of the four retailers then counting a quarter whatever its size, and no spending weights, by retailer and by 16 product classes, with matched counts on every row. The weekly snapshots behind it (kept private; only the aggregates are published) hold over 75,000 UK rows a week from the four retailers, one row per product per retailer; that is a snapshot size, not a fixed figure. The index was first published on 5 October 2026, when the base week and the first changing week were published together, and is intended weekly, normally on Monday, when the week's snapshots pass the method's checks. Published index values are not revised except to correct an error, and a missing week restarts the index at 100 with a notice: week 41 was skipped (see the <a href="/notices/w41-skipped/">notice</a>). The whole series downloads as one CSV or JSON file. It measures asking prices online, not prices paid, and it is not a CPI. See the <a href="/shelf-price-index/method/">method</a> and the <a href="/shelf-price-index/data-dictionary/">data dictionary</a>.</p>
+<p><strong><a href="/au-shelf-price-index/">AU Online Shelf-Price Index</a> (free, CC BY 4.0).</strong> The same approach for Woolworths and Aldi Australia (Coles until 2026-W46), first published on 15 October 2026, normally weekly on Monday (<a href="/au-shelf-price-index/method/">method</a>).</p>
+<p><strong><a href="/basket/">Basket check</a> (free, a pilot).</strong> A shopping-list tool: pick from a list of everyday items and see each shop's total at Aldi, Asda, Sainsbury's and Tesco (each item is matched to a product at two to four of them), with each price as read on the date shown. It is a small pilot list, not the index and not a price promise.</p>
+<p><strong>Product-level data.</strong> The rows behind the index come from our <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=guides-uk-supermarket-price-data&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a> Actor on the Apify Store. Files for Sainsbury's, Asda and Aldi are also available as an annual licence (see <a href="/licences/">Data licences</a> and <a href="/#pricing">pricing</a>); Tesco is not in the licensed files. The daily 212-item basket is a public dataset under CC BY 4.0, and a monthly snapshot of it is on Kaggle.</p>
+
+<h2 id="index-answers">Questions about our UK index</h2>
 <h3>What is the Yappman Data UK index?</h3>
 <p>An index of posted online shelf prices for matched products at Tesco, Sainsbury's, Asda and Aldi, released under CC BY 4.0 and intended to be published weekly, normally on a Monday.</p>
 <h3>When did it start?</h3>
@@ -129,53 +225,7 @@
 <h3>Who do I contact?</h3>
 <p>info@yappman.com.</p>
 
-
-<p>If you need UK grocery prices for research, a story or a product, the options split into ONS statistics, research datasets, trackers with no download on their pages, and commercial data. They differ in what they measure (price change or price levels, shelf prices or prices paid), how fresh they are, and whether you can download and reuse them.</p>
-
-<h2 id="ons">ONS statistics</h2>
-<p>The Office for National Statistics publishes the consumer prices index, including the annual rate for food and non-alcoholic beverages (<a href="https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g8/mm23">series D7G8</a>), monthly, with CSV and XLS downloads. Its <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/articles/shoppingpricescomparisontool/latest">Shopping prices comparison tool</a> gives average prices for more than 650 items from the CPI basket, from January 2020, with a "download all data" button in the tool. Both are published under the Open Government Licence v3.0.</p>
-<p><strong>Best for:</strong> the ONS measure of food inflation, monthly. <strong>Not for:</strong> individual supermarkets or individual products.</p>
-
-<h2 id="research">Research datasets</h2>
-<p><strong>University of Warwick, "Price dynamics in food retailing in Great Britain".</strong> Weekly prices for 370 products from 1 October 2009 to 31 March 2012, with the data collection method recorded as manual collection from weekly website entries, and the supermarkets anonymised. The <a href="https://reshare.ukdataservice.ac.uk/850626">UK Data Service record</a> lists it for registered users only (safeguarded data) under the UK Data Service End User Licence; the <a href="https://wrap.warwick.ac.uk/134726">Warwick repository record</a> describes it as open access under a Creative Commons licence. Check the terms of the copy you use.</p>
-<p><strong>LSE (Richard Davies, Josh Hellings and Finn McEvoy).</strong> A <a href="https://sticerd.lse.ac.uk/_new/events/event/?index=9306">February 2024 seminar listing</a> describes 19 million online grocery prices collected daily since July 2023 from retailers covering over 70% of UK grocery spending, and a later <a href="https://richarddavies.io/autocpi/">page by the same authors (Richard Davies, Josh Hellings and Finn McEvoy)</a> describes 25 million prices from seven supermarkets, July 2023 to April 2024. We found no public release of the underlying prices.</p>
-<p><strong>Kaggle, <a href="https://www.kaggle.com/datasets/declanmcalinden/time-series-uk-supermarket-data">&ldquo;Time Series UK Supermarket Data&rdquo;</a>.</strong> Web-scraped prices from Aldi, Asda, Morrisons, Tesco and Sainsbury's from 9 January 2024, licensed Apache 2.0. Its creator says the scraper is not perfectly reliable, that the data is only available for days on which it was run, that Morrisons data quality was variable until 27 January 2024, and that products show "the lowest price (Nectar, Clubcard etc)" with multi-buy discounts excluded.</p>
-
-<h2 id="trackers">Trackers with no download on their pages</h2>
-<p><strong><a href="https://www.which.co.uk/reviews/supermarkets/article/food-price-inflation-tracker-aU2oV0A46tu3">Which? supermarket food and drink inflation tracker</a>.</strong> Annual inflation at eight supermarkets (Aldi, Asda, Lidl, Morrisons, Ocado, Sainsbury's, Tesco and Waitrose) across 20 categories. Which? says it covers between 23,000 and 28,000 products a month, weighted by supermarket market share and the sales volume of each category, including discounts but not multibuys or loyalty-card offers, and says it moved to once every three months from December 2023. The page offers no data download.</p>
-<p><strong><a href="https://www.trolley.co.uk/grocery-price-index/">Trolley.co.uk Grocery Price Index</a>.</strong> Trolley says its index connects the activity of 850,000+ UK shoppers with its grocery price database, monitoring 47,711 products that are typically purchased at least once a month, and runs from May 2020. The page offers no download or API; it points data enquiries to a contact form.</p>
-
-<h2 id="ours">Our data: Yappman Data</h2>
-<p><strong><a href="/shelf-price-index/">UK Online Shelf-Price Index</a> (free, CC BY 4.0).</strong> A weekly index of posted online shelf prices at Tesco, Sainsbury's, Asda and Aldi: the same products matched week on week by the retailer's own product id, a geometric mean (Jevons) of their price ratios, with every product counting the same within a retailer, each of the four retailers then counting a quarter whatever its size, and no spending weights, by retailer and by 16 product classes, with matched counts on every row. The weekly snapshots behind it (kept private; only the aggregates are published) hold over 75,000 UK rows a week from the four retailers, one row per product per retailer; that is a snapshot size, not a fixed figure. The index was first published on 5 October 2026, when the base week and the first changing week were published together, and is intended weekly, normally on Monday, when the week's snapshots pass the method's checks. Published index values are not revised except to correct an error, and a missing week restarts the index at 100 with a notice: week 41 was skipped (see the <a href="/notices/w41-skipped/">notice</a>). The whole series downloads as one CSV or JSON file. It measures asking prices online, not prices paid, and it is not a CPI. See the <a href="/shelf-price-index/method/">method</a> and the <a href="/shelf-price-index/data-dictionary/">data dictionary</a>.</p>
-<p><strong><a href="/au-shelf-price-index/">AU Online Shelf-Price Index</a> (free, CC BY 4.0).</strong> The same approach for Woolworths and Aldi Australia (Coles until 2026-W46), first published on 15 October 2026, normally weekly on Monday (<a href="/au-shelf-price-index/method/">method</a>).</p>
-<p><strong><a href="/basket/">Basket check</a> (free, a pilot).</strong> A shopping-list tool: pick from a list of everyday items and see each shop's total at Aldi, Asda, Sainsbury's and Tesco (each item is matched to a product at two to four of them), with each price as read on the date shown. It is a small pilot list, not the index and not a price promise.</p>
-<p><strong>Product-level data.</strong> The rows behind the index come from our <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=guides-uk-supermarket-price-data&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a> Actor on the Apify Store. Files for Sainsbury's, Asda and Aldi are also available as an annual licence (see <a href="/licences/">Data licences</a> and <a href="/#pricing">pricing</a>); Tesco is not in the licensed files. The daily 212-item basket is a public dataset under CC BY 4.0, and a monthly snapshot of it is on Kaggle.</p>
-
-<h2 id="compare">Comparison</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Source</th><th>Measures</th><th>Period</th><th>Frequency</th><th>Download</th><th>Licence</th></tr></thead>
-<tbody>
-  <tr><td>ONS CPI food (D7G8)</td><td>ONS price change</td><td>Ongoing</td><td>Monthly</td><td>CSV, XLS</td><td>OGL v3.0</td></tr>
-  <tr><td>ONS Shopping prices tool</td><td>Average prices, 650+ items</td><td>From Jan 2020</td><td>Monthly</td><td>In the tool</td><td>OGL v3.0</td></tr>
-  <tr><td>Warwick</td><td>Weekly prices, 370 products, anonymised stores</td><td>Oct 2009 to Mar 2012</td><td>Weekly</td><td>UK Data Service, after registration</td><td>Check the copy (see above)</td></tr>
-  <tr><td>LSE (Davies et al.)</td><td>Online prices, 19m to 25m (per LSE and the authors)</td><td>From Jul 2023</td><td>Daily (per LSE listing)</td><td>None found</td><td>None found</td></tr>
-  <tr><td>Kaggle time series</td><td>Scraped prices, 5 retailers</td><td>From Jan 2024</td><td>Daily, most days (per its creator)</td><td>Kaggle</td><td>Apache 2.0</td></tr>
-  <tr><td>Which? tracker</td><td>Weighted inflation, 8 supermarkets</td><td>Ongoing</td><td>Every three months (per Which?)</td><td>None found on its page</td><td>Not stated</td></tr>
-  <tr><td>Trolley index</td><td>Index from its own database</td><td>From May 2020</td><td>Not stated</td><td>None found on its page</td><td>Not stated</td></tr>
-  <tr><td>Yappman UK Shelf-Price Index</td><td>Matched-product shelf-price change, 4 retailers</td><td>Data from late Sep 2026; first published 5 Oct 2026</td><td>Intended weekly</td><td>CSV, JSON</td><td>CC BY 4.0</td></tr>
-</tbody>
-</table></div>
-
-<h2 id="which">Which to use</h2>
-<ul>
-  <li>The ONS rate of food inflation.</li>
-  <li>Supermarket by supermarket, week by week, in a file you can reuse and cite: the Yappman Data index, with its method page to check what it does and does not measure.</li>
-  <li>Shelf prices for individual products at Tesco, Sainsbury's, Asda, Aldi and Morrisons, read on demand: our <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=guides-uk-supermarket-price-data&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a> Actor on the Apify Store (pay per event).</li>
-  <li>Historical research on 2009 to 2012: the Warwick data.</li>
-  <li>A weighted headline on supermarket inflation: the Which? tracker (to read; no download on its page).</li>
-</ul>
-
-<p class="meta">The third-party facts on this page are taken from each publisher's own page, as read on 19 October 2026; pages change, so check them before relying on a figure. Yappman Data is not affiliated with, endorsed by or sponsored by any of the organisations or companies named on this page, including the supermarkets.</p>
+<p class="meta">The third-party facts on this page are taken from each publisher's own page: the Which? and Trolley pages as read on 24 December 2026, the others as read on 19 October 2026. Pages change, so check them before relying on a figure. Yappman Data is not affiliated with, endorsed by or sponsored by any of the organisations or companies named on this page, including the supermarkets.</p>
 </main>
 <!-- site:footer -->
 <footer class="site-footer">

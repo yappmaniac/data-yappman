@@ -66,7 +66,7 @@
 
 ## Press, licence and contact
 - [Press](https://data.yappman.com/press/): For journalists and writers: what the UK Online Shelf-Price Index is, how to cite it, what CC BY 4.0 allows, the latest finding, and who to contact.
-- [Where to get UK supermarket price data: free and paid, compared](https://data.yappman.com/guides/uk-supermarket-price-data/): UK supermarket price data compared: ONS statistics, the Warwick and LSE research data, a Kaggle time series, the Which? and Trolley trackers, and our weekly CC BY 4.0 index. What each covers and whether you can download it.
+- [Compare supermarket prices: free UK tools and price data](https://data.yappman.com/guides/uk-supermarket-price-data/): Which UK tool compares one product, a shopping list or the cheapest supermarket overall (our Basket check, Trolley, Which?), and where to get UK supermarket price data: ONS statistics, the Warwick and LSE research data, a Kaggle time series and our weekly CC BY 4.0 index, with what each covers and whether you can download it.
 - [Privacy](https://data.yappman.com/privacy/): What personal data the Yappman Data website collects, why, and your choices, including analytics, server logs and what we keep if you email us; and, for people whose details appear in the public registers our feeds and lookups use, what we hold, why, and how to ask for it to be removed.
 - [Contact](https://data.yappman.com/contact/): One address for questions, samples and corrections (info@yappman.com); organisations and research teams start with a sample.
 
