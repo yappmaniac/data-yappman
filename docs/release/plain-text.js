@@ -46,7 +46,7 @@ const QUESTIONS = [
   { q: "What does your index say now?", page: INDEX, must: f => [rx(`latest published week ${f.week}. Headline level ${f.head.level.toFixed(1)}`)] },
   { q: "What is the figure for each supermarket?", page: INDEX, must: f => f.retailers.map(r => rx(`\n${NAMES[r.retailer]} | ${r.level.toFixed(1)} |`)) },
   { q: "What was it in every week so far?", page: INDEX, must: f => f.heads.map(h => rx(`\n${h.vintage} | ${h.level.toFixed(1)} |`)) },
-  { q: "How far back does the history go, and can you supply earlier years?", page: "coverage/index.html", must: () => [/start with the collection of 27 September 2026/, /Nothing was collected before those dates/, /licensed weekly files start at the same week/] },
+  { q: "How far back does the history go, and can you supply earlier years?", page: "coverage/index.html", must: () => [/start with the collection of 27 September 2026/, /Nothing was collected before those dates/, /licensed weekly files start at week 47 of 2026/] },
   { q: "How often is it updated, and on which day?", page: "data-status/index.html", must: () => [/Monday after the week ends/, /UK Online Shelf-Price Index \| Week 2026-W\d\d|UK Online Shelf-Price Index \[?[^|]*\| Week \d{4}-W\d\d/] },
   { q: "Do you have daily prices?", page: "using-the-data-in-your-app/index.html", must: () => [/212 staple products at Tesco, Sainsbury's, Asda and Aldi, read daily/, /CC BY 4\.0/] },
   { q: "What does the UK Actor cost?", page: "actors/index.html", must: () => [rx(`${PRICES.product} a product plus ${PRICES.start} a run on Apify's Free plan`)] },

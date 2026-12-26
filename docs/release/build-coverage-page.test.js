@@ -27,11 +27,11 @@ const REFDATA = () => ({
   claims: {
     "weekly-start": { confirmed: true, source: "licences" }, "daily-basket-start": { confirmed: true, source: "methodology" },
     "snapshot-rows": { confirmed: true, source: "method" }, "morrisons-from-w44": { confirmed: true, source: "licences" },
-    "w41-three-retailers": { confirmed: true, source: "notice" }, "actor-history-sentence": { confirmed: true, source: "README" }, "morrisons-no-price-history": { confirmed: true, source: "UK session code evidence" }, "supply-floor": { confirmed: true, source: "decision 17 Nov" },
+    "w41-three-retailers": { confirmed: true, source: "notice" }, "actor-history-sentence": { confirmed: true, source: "README" }, "morrisons-no-price-history": { confirmed: true, source: "UK session code evidence" }, "supply-floor": { confirmed: true, source: "decision 17 Nov" }, "licence-start": { confirmed: true, source: "saved run records" },
     "aldi-w41": { confirmed: false, source: "" }, "morrisons-w44-w45": { confirmed: false, source: "" },
   },
   uk: {
-    weeklyStart: { claim: "weekly-start", week: "2026-W39", date: "2026-09-27" }, supplyFrom: { claim: "supply-floor", week: "2026-W42", date: "2026-10-18" }, dailyBasketStart: { claim: "daily-basket-start", date: "2026-09-24" },
+    weeklyStart: { claim: "weekly-start", week: "2026-W39", date: "2026-09-27" }, supplyFrom: { claim: "supply-floor", week: "2026-W42", date: "2026-10-18" }, licenceFrom: { claim: "licence-start", week: "2026-W47", date: "2026-11-22" }, dailyBasketStart: { claim: "daily-basket-start", date: "2026-09-24" },
     snapshotRows: { claim: "snapshot-rows", sentence: "Over 75,000 products a week in the weekly snapshots (75,835 in the week 43 snapshot of 25 October 2026)." },
     retailers: [
       { id: "tesco", name: "Tesco", inIndex: true, heldFrom: "2026-W39", notHeld: ["2026-W41"], notHeldClaim: "w41-three-retailers" },
@@ -106,7 +106,7 @@ test("a claim marked confirmed without a source stops the build", () => {
 });
 
 test("a mandatory claim that is not confirmed stops the build", () => {
-  for (const id of ["weekly-start", "daily-basket-start", "snapshot-rows", "actor-history-sentence", "morrisons-no-price-history", "supply-floor"]) {
+  for (const id of ["weekly-start", "daily-basket-start", "snapshot-rows", "actor-history-sentence", "morrisons-no-price-history", "supply-floor", "licence-start"]) {
     const ref = REFDATA(); ref.claims[id] = { confirmed: false, source: "" };
     assert.throws(() => build(site(ref)), new RegExp(`claim ${id} is used on the page but is not confirmed`));
   }
@@ -142,7 +142,7 @@ test("a confirmed not-held week needs a notice link", () => {
 
 test("the page says nothing earlier exists, makes no forward statement and keeps the rights wording", () => {
   const p = page(site());
-  assert.match(p, /Nothing was collected before those dates, and we do not estimate or backfill them\. The Actor&rsquo;s price history starts at week 42 of 2026 \(the collection of 18 October 2026\) for Tesco, Sainsbury&rsquo;s, Asda and Aldi\. The licensed weekly files start at the same week for Sainsbury&rsquo;s, Asda and Aldi; Tesco is not in them\. The earlier weeks we hold are not supplied: the run records for those weeks no longer exist, so we cannot show whether a proxy was used, and we supply raw files only for retailers read direct\. Morrisons is held from week 44 of 2026 and is not part of the licensed files for now\./);
+  assert.match(p, /Nothing was collected before those dates, and we do not estimate or backfill them\. The Actor&rsquo;s price history starts at week 42 of 2026 \(the collection of 18 October 2026\) for Tesco, Sainsbury&rsquo;s, Asda and Aldi\. The licensed weekly files start at week 47 of 2026 \(the collection of 22 November 2026\) for Sainsbury&rsquo;s, Asda and Aldi, without Sainsbury&rsquo;s week 48; Tesco is not in them\. We send no licensed file whose run record we do not hold, and we supply raw files only for retailers read direct\. The weeks before week 42 are not supplied at all: the run records for those weeks no longer exist, so we cannot show whether a proxy was used\. Morrisons is held from week 44 of 2026 and is not part of the licensed files for now\./);
   assert.doesNotMatch(p, /no earlier weeks to supply|from ISO week 39/);
   assert.match(p, /27 September 2026 and the daily basket on 24 September 2026 \(it has no run on 25 September\)/);
   assert.doesNotMatch(p, /2027/); assert.doesNotMatch(p, /official|cheapest|complete data/i);
@@ -209,6 +209,15 @@ test("the supply floor is checked: a missing claim or a week before collection b
   assert.throws(() => build(site(ref4)), /supplyFrom date 2026-10-12 is not the Sunday of 2026-W42 \(2026-10-18\)/);
   const ref3 = REFDATA(); ref3.uk.supplyFrom = { claim: "supply-floor", week: "2026-W43", date: "2026-10-25" };
   assert.match(page(site(ref3)), /starts at week 43 of 2026 \(the collection of 25 October 2026\)/);
+});
+
+test("the licence start is checked: a missing claim, a wrong Sunday or a week before the supply floor stops the build", () => {
+  const ref = REFDATA(); ref.claims["licence-start"].confirmed = false;
+  assert.throws(() => build(site(ref)), /licence-start/);
+  const ref2 = REFDATA(); ref2.uk.licenceFrom.date = "2026-11-23";
+  assert.throws(() => build(site(ref2)), /licenceFrom date 2026-11-23 is not the Sunday of 2026-W47 \(2026-11-22\)/);
+  const ref3 = REFDATA(); ref3.uk.licenceFrom = { claim: "licence-start", week: "2026-W41", date: "2026-10-11" };
+  assert.throws(() => build(site(ref3)), /licenceFrom 2026-W41 is not a week on or after the supply floor/);
 });
 
 test("AU: a second series (Woolworths and Aldi, new base) is shown as 2 series and the closed Coles row stays at its held weeks", () => {
