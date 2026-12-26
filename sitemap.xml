@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://data.yappman.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/free-data/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/shelf-price-index/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/au-shelf-price-index/</loc>
@@ -78,7 +78,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/methodology/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/demos/</loc>
@@ -114,7 +114,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/coverage/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/data-status/</loc>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/licences/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/using-the-data-in-your-app/</loc>
@@ -214,7 +214,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/shelf-price-index/method/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/shelf-price-index/data-dictionary/</loc>
@@ -354,7 +354,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/christmas-basket/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/loyalty-index/</loc>
@@ -382,6 +382,6 @@
   </url>
   <url>
     <loc>https://data.yappman.com/dropped-products/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>
