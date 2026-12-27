@@ -55,3 +55,17 @@ test("released and stored things are not described as still to come", () => {
 test("the weekly recalls list: the page says that some notices carry our own id, not the publisher's reference", () => {
   assert.match(page, /For each notice the list keeps the publisher, the publisher&rsquo;s reference or our own id for the notice,/);
 });
+
+test("no date is left to fill in: the push day and the day of a signature are real dates", () => {
+  assert.doesNotMatch(page, /\[[^\]<>]*date[^\]<>]*\]/i);
+});
+
+test("the Canadian federal corporations entry is there, with its row, its removal list and what a cut-off run leaves", () => {
+  assert.match(page, /<strong>Canadian federal corporations\.<\/strong> We keep weekly dated copies/);
+  assert.match(page, /If a run is cut off, the file stays in a folder that our nightly backup skips until the next run clears it\./);
+  assert.match(row("Canadian federal corporations"), /^Weekly dated copies with the listed details only\./);
+  assert.match(row("Removal lists"), /Canadian federal corporations: corporation numbers, never names,/);
+  // "Other products: none is in place yet" closes the row, so Canada comes before it, and it is named among the lists in place.
+  assert.match(row("Removal lists"), /Canadian federal corporations: corporation numbers,.*Other products, except /);
+  assert.match(page, /Until a removal list is in place for a product \([^)]*the Canadian federal corporations copies[^)]*\)/);
+});
