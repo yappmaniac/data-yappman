@@ -31,6 +31,17 @@ test("the note at the top names every correction of revision 5 that the history 
   for (const s of ["keyword list", "suspect moves", "a late week was not always announced the same day", "publishing steps", "cannot be worked out again", "where passwords are held", "gaps in our collection records"]) assert.ok(top.includes(s), s);
 });
 
+test("the index and method pages say the same about suspect moves, late weeks and early access", () => {
+  const index = main("shelf-price-index/index.html"), method = main("shelf-price-index/method/index.html");
+  for (const t of [index, method]) {
+    assert.doesNotMatch(t, /listed in the weekly (note|report)/);
+    assert.match(t, /do not publish either at present/);
+    assert.match(t, /may be sent product prices for up to three of the retailers before the index for that week is out/);
+  }
+  assert.doesNotMatch(index, /on Sunday or Monday|late or skipped we say so/);
+  assert.match(index, /Weeks 46, 48 and 49 were late/);
+});
+
 test("the statement names the revisions that OSR was told of", () => {
   assert.match(main("tqv/index.html"), /for revisions 3 and 4 we did so on 22 December 2026/);
 });
