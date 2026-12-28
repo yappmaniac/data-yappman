@@ -21,6 +21,10 @@ test("every page that says where the licensed files start says week 47, without 
   }
 });
 
+test("the licences and coverage pages name week 52 beside week 48 for Sainsbury's", () => {
+  for (const f of ["licences/index.html", "coverage/index.html"]) assert.match(main(f), /Sainsbury's week 48 and week 52/, f);
+});
+
 test("the Actor's price history still starts at week 42", () => {
   assert.match(main("coverage/index.html"), /The Actor's price history starts at week 42 of 2026/);
 });

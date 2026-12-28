@@ -111,6 +111,15 @@
       "base": "2026-W42",
       "rows": 90,
       "sha256": "1fd03175cfca6ee75e6ee91fd66bd98c9045ab4b6935f2096d6851fc95b2841a"
+    },
+    {
+      "vintage": "2026-W52",
+      "revision": 1,
+      "latest": true,
+      "publishedAt": "2026-12-28T09:27:44Z",
+      "base": "2026-W42",
+      "rows": 90,
+      "sha256": "72a69a9391a2110fc699ca859b1f425cd5a5f6256b4732e5e160986ac560947e"
     }
   ]
 }
