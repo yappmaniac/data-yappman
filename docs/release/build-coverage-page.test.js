@@ -32,7 +32,7 @@ const REFDATA = () => ({
   },
   uk: {
     weeklyStart: { claim: "weekly-start", week: "2026-W39", date: "2026-09-27" }, supplyFrom: { claim: "supply-floor", week: "2026-W42", date: "2026-10-18" }, licenceFrom: { claim: "licence-start", week: "2026-W47", date: "2026-11-22" }, dailyBasketStart: { claim: "daily-basket-start", date: "2026-09-24" },
-    snapshotRows: { claim: "snapshot-rows", sentence: "Over 75,000 products a week in the weekly snapshots (75,835 in the week 43 snapshot of 25 October 2026)." },
+    snapshotRows: { claim: "snapshot-rows", sentence: "About 75,000 products a week in the weekly snapshots (75,835 in the week 43 snapshot of 25 October 2026)." },
     retailers: [
       { id: "tesco", name: "Tesco", inIndex: true, heldFrom: "2026-W39", notHeld: ["2026-W41"], notHeldClaim: "w41-three-retailers" },
       { id: "sainsburys", name: "Sainsbury's", inIndex: true, heldFrom: "2026-W39", notHeld: ["2026-W41"], notHeldClaim: "w41-three-retailers" },

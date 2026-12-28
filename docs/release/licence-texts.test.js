@@ -21,8 +21,16 @@ test("every page that says where the licensed files start says week 47, without 
   }
 });
 
-test("the licences and coverage pages name week 52 beside week 48 for Sainsbury's", () => {
-  for (const f of ["licences/index.html", "coverage/index.html"]) assert.match(main(f), /Sainsbury's week 48 and week 52/, f);
+test("the four pages that name week 48 for Sainsbury's name week 52 beside it", () => {
+  for (const f of ["licences/index.html", "coverage/index.html", "methodology/index.html", "dropped-products/index.html"]) assert.match(main(f), /Sainsbury's week 48 and week 52/, f);
+});
+
+// Week 52 of 2026 has 73,017 products (matched 72,382 plus entered 635 in data/uk-shelf-price-index.csv), so "over 75,000" is not true every week.
+// The TQV statement is not in this list: it changes only as a dated revision with an archived copy.
+test("no page says over 75,000 products or rows a week", () => {
+  for (const f of ["index.html", "press/index.html", "shelf-price-index/index.html", "shelf-price-index/method/index.html", "coverage/index.html", "methodology/index.html", "guides/uk-supermarket-price-data/index.html", "demos/index.html", "llms.txt"]) {
+    assert.doesNotMatch(read(f), /(over|more than) 75,000|75,000\+/i, f);
+  }
 });
 
 test("the Actor's price history still starts at week 42", () => {
