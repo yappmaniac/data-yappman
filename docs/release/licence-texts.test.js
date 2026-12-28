@@ -33,6 +33,11 @@ test("no page says over 75,000 products or rows a week", () => {
   }
 });
 
+// Without Sainsbury's (weeks 48 and 52) the licensed files hold about 25,000 products a week.
+test("no page says over 50,000 rows in the licensed files", () => {
+  for (const f of ["licences/index.html", "methodology/index.html"]) assert.doesNotMatch(read(f), /(over|more than) 50,000|50,000\+/i, f);
+});
+
 test("the Actor's price history still starts at week 42", () => {
   assert.match(main("coverage/index.html"), /The Actor's price history starts at week 42 of 2026/);
 });
