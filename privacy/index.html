@@ -92,7 +92,7 @@
   <li>the Office for Students (OfS) Register of English higher education providers;</li>
   <li>the UK public procurement notices used in our Contracts lookup;</li>
   <li>the Global Legal Entity Identifier (LEI) records used in our LEI lookup and our archive;</li>
-  <li>the basic company data file published by Companies House, for our archive and to check company numbers in our contract notices archive;</li>
+  <li>the basic company data file published by Companies House, for our archive, to check company numbers in our contract notices archive, and for one test of how well trader names match companies;</li>
   <li>the Commonwealth Register of Institutions and Courses for Overseas Students (CRICOS), the Australian register of education providers that may enrol overseas students;</li>
   <li>the Gambling Commission&rsquo;s public register of gambling businesses (Great Britain);</li>
   <li>the Food Standards Agency&rsquo;s register of approved establishments for England, Wales and Northern Ireland;</li>
@@ -263,6 +263,7 @@
   <li><strong>Alerts:</strong> the alert mode records unsalted fingerprints of returned organisations only, not names, in a store in the account of the person who runs it. A fingerprint can be reversed by guessing.</li>
   <li><strong>Asking us:</strong> use the route in "Asking us to see, correct or remove an entry" below. We will reply within one month.</li>
   <li><strong>Free sample:</strong> we also publish a file of up to 100 rows from these lists on our website, companies only, for one dated month. You can ask to be left out of it in the same way.</li>
+  <li><strong>One test, December 2026 and January 2027:</strong> on our own computer we compare the names and postcodes of a sample of organisations from these lists with the Companies House file. We check 200 pairs by hand, then delete them, by 31 January 2027 at the latest, and keep only counts. Names that our rule recognises as a person&rsquo;s are left out.</li>
 </ul>
 <p><strong>AusTender Contract Notices.</strong> This Apify Actor reads Australian Government contract notices from the AusTender API, published by the Department of Finance under CC BY 3.0 AU. A notice can name a supplier who is a person, such as a sole trader. The Actor outputs no supplier names, ABNs or other supplier identifiers, and no contact details, addresses or notice descriptions. Each row carries the notice&rsquo;s CN id and a link to the notice&rsquo;s record on the AusTender API, which names the supplier. To have a notice left out, email <a href="mailto:info@yappman.com">info@yappman.com</a> with its CN id. To object to your notices, including future ones, also give your ABN: from the next build after we update our list, the Actor leaves out any notice it reads that carries that ABN. We act within one month. Our list holds an ABN only as a keyed hash; the Actor reads ABNs from AusTender in memory to check them against the list and never stores or outputs them. We keep your request email for as long as your objection stands, an exception to our 24-month email rule below.</p>
 <p><strong>UK and EU product recalls.</strong> This Apify Actor reads product recall and safety-alert notices published by UK and EU regulators and returns one row per notice. Notices name products and the businesses behind them, and can name a person, such as a sole trader.</p>
