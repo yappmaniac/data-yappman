@@ -42,8 +42,11 @@ test("the index and method pages say the same about suspect moves, late weeks an
   assert.match(index, /Weeks 46, 48 and 49 were late/);
 });
 
-test("the statement names the revisions that OSR was told of", () => {
-  assert.match(main("tqv/index.html"), /for revisions 3 and 4 we did so on 22 December 2026/);
+test("the sentence about telling OSR of each revised version is gone, and the revision 5 note and history line say so", () => {
+  const html = read("tqv/index.html"), lines = html.split("\n"), said = "Later the same day we removed the sentence about telling OSR of each revised version.</p>";
+  assert.doesNotMatch(html, /We tell OSR/);
+  assert.match(html, /earlier versions stay available\. We will confirm each year that we continue to apply the Code, as OSR asks of register members\.<\/p>/);
+  for (const start of ["<p><strong>Revision note, 29 December 2026 (revision 5).</strong>", "<p>Revision history:"]) assert.ok((lines.find(l => l.startsWith(start)) || "").endsWith(said), start);
 });
 
 test("weeks published and the size of the weekly moves equal the index file", () => {
