@@ -69,3 +69,21 @@ test("the Canadian federal corporations entry is there, with its row, its remova
   assert.match(row("Removal lists"), /Canadian federal corporations: corporation numbers,.*Other products, except /);
   assert.match(page, /Until a removal list is in place for a product \([^)]*the Canadian federal corporations copies[^)]*\)/);
 });
+
+test("the UK company accounts entry is there and says what the approved rule says: what is kept, never kept, deleted and removed", () => {
+  const entry = (page.match(/<p><strong>UK company accounts figures\.<\/strong>[\s\S]*?<\/ul>/) || [""])[0];
+  assert.match(entry, /We do not offer them as a product, and we do not publish or sell them\./);
+  const point = name => { const m = entry.match(new RegExp(`<li><strong>${name}:</strong> (.*?)</li>`)); assert.ok(m, "point missing: " + name); return m[1]; };
+  for (const kept of ["the year before", "company number", "balance sheet", "revised", "currency", "audited", "accounting standard", "trading status", "legal form", "dormant", "group", "average number of employees"])
+    assert.ok(point("What we keep").includes(kept), "kept, not said: " + kept);
+  for (const never of ["name of the company", "director", "officer", "auditor", "accountant", "addresses", "postcodes", "signing date", "free text", "pay", "pensions", "dividends", "loans or advances to or from directors"])
+    assert.ok(point("Never kept").includes(never), "never kept, not said: " + never);
+  assert.match(entry, /<strong>The files we download<\/strong> do contain names and addresses\. We delete each file at the end of the run, also when the run fails\. If a run is cut off, the file stays in a folder that our nightly backup skips until the next run clears it\./);
+  assert.match(point("Lawful basis"), /^legitimate interests, set out in a written assessment, which includes a data protection impact assessment, signed on /);
+  assert.match(point("Why you were not told directly"), /Article 14\(5\)\(b\) UK GDPR, and this page is the notice\./);
+  assert.match(point("Asking us"), /with the company number\. We reply within one month\./);
+  assert.match(page, /<li>the daily accounts files published by Companies House, of which we keep the figures without names;<\/li>/);
+  assert.match(row("UK company accounts figures"), /No original files, except backup copies of one test file of 4 November 2026, which we delete by 31 January 2027\.$/);
+  assert.match(row("Removal lists"), /UK company accounts figures: company numbers, never names,.*Other products, except /);
+  assert.match(page, /Until a removal list is in place for a product \([^)]*the UK company accounts figures[^)]*\)/);
+});
