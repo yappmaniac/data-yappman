@@ -77,7 +77,7 @@ test("the contract notices archive says that company numbers are kept, supplier 
   assert.match(point("What a copy holds"), /January 2016 for Contracts Finder and from January 2021 for Find a Tender/);
   const numbers = point("Company numbers of suppliers");
   assert.match(numbers, /we keep that number, not the supplier&rsquo;s name\./);
-  assert.match(numbers, /The register copy we use for this is deleted when the older notices are done, on 31 March 2027 at the latest\.$/);
+  assert.match(numbers, /The register copy we use for this is deleted when the older notices are done, on 31 March 2027 at the latest; backup copies follow in the days after\.$/);
   assert.match(point("Not kept"), /the names of suppliers, and any number of a supplier other than a Companies House number\./);
   assert.doesNotMatch(entry, /identifying numbers of suppliers/);
   assert.match(point("Where a person can appear"), /names a person and hints at that person&rsquo;s health or care, we remove the notice from the archive\.$/);
