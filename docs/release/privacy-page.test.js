@@ -70,6 +70,23 @@ test("the Canadian federal corporations entry is there, with its row, its remova
   assert.match(page, /Until a removal list is in place for a product \([^)]*the Canadian federal corporations copies[^)]*\)/);
 });
 
+test("the contract notices archive says that company numbers are kept, supplier names are not, and how a number is removed", () => {
+  const entry = (page.match(/<p><strong>UK contract notices archive\.<\/strong>[\s\S]*?<\/ul>/) || [""])[0];
+  const point = name => { const m = entry.match(new RegExp(`<li><strong>${name}:</strong> (.*?)</li>`)); assert.ok(m, "point missing: " + name); return m[1]; };
+  assert.match(entry, /we do not publish or sell it\./);
+  assert.match(point("What a copy holds"), /January 2016 for Contracts Finder and from January 2021 for Find a Tender/);
+  const numbers = point("Company numbers of suppliers");
+  assert.match(numbers, /we keep that number, not the supplier&rsquo;s name\./);
+  assert.match(numbers, /The register copy we use for this is deleted when the older notices are done, on 31 March 2027 at the latest\.$/);
+  assert.match(point("Not kept"), /the names of suppliers, and any number of a supplier other than a Companies House number\./);
+  assert.doesNotMatch(entry, /identifying numbers of suppliers/);
+  assert.match(point("Where a person can appear"), /names a person and hints at that person&rsquo;s health or care, we remove the notice from the archive\.$/);
+  assert.match(point("Lawful basis"), /which includes a data protection impact assessment, signed on /);
+  assert.match(point("Why you were not told directly"), /Article 14\(5\)\(b\) UK GDPR, and this page is the notice\.$/);
+  assert.match(point("Asking us"), /If we remove a company number, we delete it from every notice in the archive/);
+  assert.match(row("Removal lists"), /each removed notice, and each removed company number, never a name,/);
+});
+
 test("the UK company accounts entry is there and says what the approved rule says: what is kept, never kept, deleted and removed", () => {
   const entry = (page.match(/<p><strong>UK company accounts figures\.<\/strong>[\s\S]*?<\/ul>/) || [""])[0];
   assert.match(entry, /We do not offer them as a product, and we do not publish or sell them\./);
