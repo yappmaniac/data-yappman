@@ -21,6 +21,21 @@
           "sha256": "0d6cf9268dcc4cb56e57420a327890ebb49fe13ffa987894beac4576908177e3"
         }
       ],
+      "allRevisions": {
+        "rows": 1170,
+        "files": [
+          {
+            "path": "/data/v1/uk-shelf-price-index-all-revisions.csv",
+            "bytes": 122078,
+            "sha256": "af2940064d8256e0b36f3fb9bdee5125705b4bb166c5eed08fa4fc8f79bbdda5"
+          },
+          {
+            "path": "/data/v1/uk-shelf-price-index-all-revisions.json",
+            "bytes": 353371,
+            "sha256": "0d6cf9268dcc4cb56e57420a327890ebb49fe13ffa987894beac4576908177e3"
+          }
+        ]
+      },
       "page": "https://data.yappman.com/shelf-price-index/"
     },
     {

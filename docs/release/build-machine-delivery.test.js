@@ -14,11 +14,15 @@ const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 const HDR = "vintage,publishedAt,revision,recordType,retailer,class,level,weekOnWeekPct,fourWeekPct,matched,matchedShare,status,entered,left,relinked,missingPackSize,base";
 const jrow = (v, rev, rt, ret, cls, level, wow) => ({ vintage: v, publishedAt: "2026-12-07T10:00:00Z", revision: rev, recordType: rt, retailer: ret, class: cls, level, weekOnWeekPct: wow, fourWeekPct: null, matched: 5, matchedShare: 0.9, status: wow === null ? "base" : "ok", entered: null, left: null, relinked: null, missingPackSize: null });
 const csvLine = r => [r.vintage, r.publishedAt, r.revision, r.recordType, r.retailer, r.class, r.level, r.weekOnWeekPct ?? "", "", r.matched, r.matchedShare, r.status, "", "", "", "", "2026-W49"].join(",");
-function site(rows) {
+const put = (root, csv, json, rows) => {
+  fs.writeFileSync(path.join(root, csv), HDR + "\n" + rows.map(csvLine).join("\n") + "\n");
+  fs.writeFileSync(path.join(root, json), JSON.stringify([{ vintage: "2026-W49", recordType: "meta", revision: 1 }, ...rows]) + "\n");
+};
+// `rows`: every revision; `used`: the rows of the default files (the same until a figure is corrected)
+function site(rows, used = rows) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "md-"));
   fs.mkdirSync(path.join(root, "data/v1"), { recursive: true });
-  fs.writeFileSync(path.join(root, SRC.csv), HDR + "\n" + rows.map(csvLine).join("\n") + "\n");
-  fs.writeFileSync(path.join(root, SRC.json), JSON.stringify([{ vintage: "2026-W49", recordType: "meta", revision: 1 }, ...rows]) + "\n");
+  put(root, SRC.csv, SRC.json, used); put(root, SRC.allCsv, SRC.allJson, rows);
   return root;
 }
 const FIX = [
@@ -42,13 +46,19 @@ test("fixture: counts of retailers and classes up, down, flat", () => {
   assert.strictEqual(w.retailers.up, 1); assert.strictEqual(w.previous, "2026-W49"); assert.strictEqual(w.weeksSincePrevious, 1);
 });
 
-test("fixture: a revision is its own record and only the latest is flagged", () => {
-  const rows = [...FIX, jrow("2026-W50", 2, "headline", "", "", 100.6, 0.6)];
-  const root = site(rows); write(root, build(root));
-  const v = rd(root, OUT.vintages).vintages.filter(x => x.vintage === "2026-W50");
-  assert.deepStrictEqual(v.map(x => [x.revision, x.latest]), [[1, false], [2, true]]);
-  assert.strictEqual(rd(root, OUT.latest).revision, 2);
-  assert.strictEqual(rd(root, OUT.changes).weeks.length, 2);
+test("fixture: a revision is its own record of the whole week, and only the latest is flagged: the one the default file holds", () => {
+  const second = { ...jrow("2026-W50", 2, "class", "", "meat", 100.2, 0.2), publishedAt: "2027-01-04T10:00:00Z" }; // a corrected class, no headline
+  const used = FIX.map(r => (r.vintage === "2026-W50" && r.class === "meat" ? second : r));
+  const root = site([...FIX, second], used); write(root, build(root));
+  const v = rd(root, OUT.vintages).vintages.filter(x => x.vintage === "2026-W50"), hash = rows => sha(Buffer.from(rows.map(csvLine).join("\n") + "\n"));
+  assert.deepStrictEqual(v.map(x => [x.revision, x.latest, x.rows, x.publishedAt.slice(0, 10)]), [[1, false, 4, "2026-12-07"], [2, true, 4, "2027-01-04"]]);
+  assert.deepStrictEqual(v.map(x => x.sha256), [hash(FIX.slice(3)), hash(used.slice(3))]); // the first hash stays what it was
+  assert.strictEqual(rd(root, OUT.latest).revision, 2); assert.strictEqual(rd(root, OUT.latest).rows, 4);
+  const weeks = rd(root, OUT.changes).weeks;
+  assert.strictEqual(weeks.length, 2); assert.strictEqual(weeks[1].rowsAdded, 4);
+  assert.deepStrictEqual(weeks[1].classes, { count: 2, up: 1, down: 0, flat: 1, unavailable: 0 }); // meat: down as published, up corrected
+  assert.throws(() => build(site([...FIX, second])), /not the newest revision/); // two rows for one figure in the default file
+  assert.throws(() => build(site([...FIX, second], FIX)), /not the newest revision/); // the default file left as it was
 });
 
 test("CRLF checkout gives the same output as LF", () => {
@@ -96,7 +106,7 @@ test("real files: checksums equal the files, the manifest and the per-vintage ro
   }
   assert.strictEqual(latest.latestVintage, uk.latestVintage);
   const vs = rd(REAL, OUT.vintages).vintages;
-  assert.strictEqual(vs.reduce((n, v) => n + v.rows, 0), uk.rows);
+  assert.strictEqual(vs.filter(v => v.latest).reduce((n, v) => n + v.rows, 0), uk.rows);
   const csv = fs.readFileSync(path.join(REAL, SRC.csv), "utf8").replace(/\r\n/g, "\n").split("\n").slice(1, -1);
   const last = vs.filter(v => v.latest).pop();
   assert.strictEqual(sha(Buffer.from(csv.filter(l => l.startsWith(last.vintage + ",")).join("\n") + "\n")), latest.vintageSha256);

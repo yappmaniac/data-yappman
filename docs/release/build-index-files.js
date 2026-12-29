@@ -3,8 +3,14 @@
 //
 //   node docs/release/build-index-files.js --uk FILE --confirm-uk 2026-W45 [--uk FILE --confirm-uk 2026-W46 ...] [--new] [--root DIR]
 //   node docs/release/build-index-files.js --au FILE --confirm-au 2026-W45 [...] [--new] [--root DIR]
-//   node docs/release/build-index-files.js --derive [--root DIR]     (rewrites only the derived headline file from the site JSON)
+//   node docs/release/build-index-files.js --derive [--root DIR]     (rewrites the derived UK files; no week is added)
 //   node docs/release/build-index-files.js --check [--root DIR]
+//
+// Corrections (UK). The two files above hold ONE row per week, record type, retailer and class: the newest revision. Beside them,
+// data/uk-shelf-price-index-all-revisions.csv and .json hold every revision, as the public dataset does; the two files above and
+// the headline file are derived from them. Until a figure is corrected each pair is equal byte for byte.
+// A corrected week: add  --uk-corrected FILE  to the --uk week that carried the correction. FILE is the publish tool's
+// uk-shelf-price-index-<week>-corrected-rows.json, its CSV beside it.
 //
 // The index pages read these files, not the dataset: /shelf-price-index/ reads data/uk-shelf-price-index.json,
 // /au-shelf-price-index/ reads data/au-shelf-price-index.json (the AU index has a site JSON only, no site CSV), and the home
@@ -43,12 +49,14 @@ const TITLE = "UK Online Shelf-Price Index";
 const CSV_OUT = "data/uk-shelf-price-index.csv";
 const JSON_OUT = "data/uk-shelf-price-index.json";
 const HEADLINE_OUT = "data/uk-shelf-price-index-headline.json";
+const CSV_ALL = "data/uk-shelf-price-index-all-revisions.csv";
+const JSON_ALL = "data/uk-shelf-price-index-all-revisions.json";
 const AU_JSON_OUT = "data/au-shelf-price-index.json";
 // One entry per index. csv: null means no site CSV is written (the tool's CSV is still checked against the JSON).
 // headline: a small file holding only the headline rows, for the pages that show just the latest level and the chart.
 // metaText, metaNum, metaLists and recordTypes are that index's own meta keys and record types, beyond the common ones.
 const MARKETS = {
-  uk: { key: "uk", title: TITLE, csv: CSV_OUT, json: JSON_OUT, headline: HEADLINE_OUT, page: "shelf-price-index/index.html", metaText: [], metaNum: [], metaLists: [], recordTypes: [] },
+  uk: { key: "uk", title: TITLE, csv: CSV_OUT, json: JSON_OUT, headline: HEADLINE_OUT, all: { csv: CSV_ALL, json: JSON_ALL }, page: "shelf-price-index/index.html", metaText: [], metaNum: [], metaLists: [], recordTypes: [] },
   au: { key: "au", title: "AU Online Shelf-Price Index", csv: null, json: AU_JSON_OUT, headline: null, page: "au-shelf-price-index/index.html",
     metaText: ["currency", "headlineDefinition", "colesStatus", "woolworthsStore", "classRulesVersion"], metaNum: ["colesProducts", "colesRangeSharePct", "colesRequests"], metaTextNull: ["colesStatus"],
     metaLists: ["headlineClasses"], recordTypes: ["retailer_like_for_like"] },
@@ -57,6 +65,7 @@ const CORE = ["vintage", "publishedAt", "revision", "recordType", "retailer", "c
 const COLUMNS = [...CORE, "entered", "left", "relinked", "missingPackSize"];
 const OUT_COLUMNS = [...COLUMNS, "base"];
 const NUMBERS = new Set(["level", "weekOnWeekPct", "fourWeekPct", "matched", "matchedShare", "entered", "left", "relinked", "missingPackSize"]);
+const CORRECTED = new Set(["publishedAt", "revision", "level", "weekOnWeekPct", "fourWeekPct"]); // the only fields a corrected row may change
 const RECORD_TYPES = new Set(["headline", "retailer", "class", "retailer_class", "subtotal", "retailer_subtotal"]);
 const STATUSES = new Set(["ok", "carried", "insufficient", "base"]);
 const WEEK_RE = /^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/;
@@ -64,7 +73,7 @@ const ISO_RE = /^(\d{4}-\d{2}-\d{2})(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\
 const META_KEYS = new Set(["vintage", "publishedAt", "revision", "recordType", "title", "base", "weighting", "retailers", "classes", "matchedTotal", "coverageWarnings", "headlineRetailers", "methodologyUrl", "notCpi", "measures", "license", "subtotals"]);
 const NUM_RE = /^-?\d+(\.\d+)?([eE][-+]?\d+)?$/;
 const SLUG_RE = /^[a-z][a-z0-9_-]{0,40}$/;
-const KNOWN_FLAGS = new Set(["uk", "confirm-uk", "au", "confirm-au", "new", "derive", "root", "check"]);
+const KNOWN_FLAGS = new Set(["uk", "confirm-uk", "uk-corrected", "au", "confirm-au", "new", "derive", "root", "check"]);
 
 const realDate = d => { const t = new Date(d + "T00:00:00Z"); return /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(t) && t.toISOString().slice(0, 10) === d; };
 const isNum = v => typeof v === "number" && isFinite(v);
@@ -91,12 +100,34 @@ function checkMeta(meta, vintage, today, spec = MARKETS.uk) {
   if (meta.subtotals !== undefined && (!Array.isArray(meta.subtotals) || !meta.subtotals.every(s => SLUG_RE.test(s)))) throw new Error(`${vintage}: meta subtotals is not a list of names`);
 }
 
-function checkRow(r, meta, i, spec = MARKETS.uk) {
+const keyOf = r => [r.vintage, r.recordType, r.retailer, r.class].join("|");
+
+// The rows to use: of every row the highest revision (up to `max`), in the place of the first one; meta items stay. `lines` are
+// the CSV lines of the rows, in the same order. Returns { items, lines }.
+function newest(items, lines = [], max = Infinity) {
+  const best = new Map(); // a Map keeps the place of the first row when a later revision takes it over
+  let n = 0;
+  for (const it of items) {
+    if (it.recordType === "meta") { best.set("meta|" + it.vintage, { it }); continue; }
+    const line = lines[n++], had = best.get(keyOf(it));
+    if (it.revision <= max && (!had || it.revision > had.it.revision)) best.set(keyOf(it), { it, line });
+  }
+  const kept = [...best.values()];
+  return { items: kept.map(k => k.it), lines: kept.filter(k => k.it.recordType !== "meta").map(k => k.line) };
+}
+
+function checkRow(r, meta, i, spec = MARKETS.uk, first = null) {
   const at = `${meta.vintage} row ${i + 1}`;
   if (!r || typeof r !== "object" || Array.isArray(r)) throw new Error(`${at}: not an object`);
   for (const k of Object.keys(r)) if (!COLUMNS.includes(k)) throw new Error(`${at}: unknown field ${k}`);
   for (const k of CORE) if (!(k in r)) throw new Error(`${at}: missing field ${k}`);
-  if (r.vintage !== meta.vintage || r.publishedAt !== meta.publishedAt || r.revision !== 1) throw new Error(`${at}: vintage, publishedAt or revision differs from the meta item`);
+  if (first) {
+    // A corrected row: its week's own meta item stays revision 1; the figures, the revision and the time differ from the first row, nothing else.
+    if (!Number.isInteger(r.revision) || r.revision !== first.revision + 1) throw new Error(`${at}: a corrected row must be one revision above the row it corrects`);
+    const iso = ISO_RE.exec(String(r.publishedAt || ""));
+    if (!iso || !realDate(iso[1]) || !(r.publishedAt > first.publishedAt)) throw new Error(`${at}: a corrected row must have a later publishedAt than the row it corrects`);
+    for (const k of COLUMNS) if (!CORRECTED.has(k) && (r[k] ?? null) !== (first[k] ?? null)) throw new Error(`${at}: a corrected row differs from the row it corrects in ${k}`);
+  } else if (r.vintage !== meta.vintage || r.publishedAt !== meta.publishedAt || r.revision !== 1) throw new Error(`${at}: vintage, publishedAt or revision differs from the meta item`);
   if (!RECORD_TYPES.has(r.recordType) && !spec.recordTypes.includes(r.recordType)) throw new Error(`${at}: unknown record type ${r.recordType}`);
   if (!STATUSES.has(r.status)) throw new Error(`${at}: unknown status ${r.status}`);
   if (r.retailer !== "" && !meta.retailers.includes(r.retailer)) throw new Error(`${at}: retailer ${r.retailer} is not in the meta`);
@@ -150,21 +181,74 @@ function readVintage(file, vintage, today, spec = MARKETS.uk) {
   return { items: [meta, ...data.rows], lines };
 }
 
-// The headline file: the headline rows of the site JSON, one per vintage, in the same item text.
-const headlineText = items => "[\n" + items.filter(it => it && it.recordType === "headline").map(it => JSON.stringify(it)).join(",\n") + "\n]\n";
+// The publish tool's file of corrected rows (uk-shelf-price-index-<week>-corrected-rows.json, its CSV beside it), put into the
+// site's items and lines: each row at the end of its own week, so a week stays one block with its meta item first.
+function addCorrected(file, items, lines, carrying, spec = MARKETS.uk) {
+  const rows = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (!Array.isArray(rows) || !rows.length) throw new Error(`${file}: must be a non-empty list of corrected rows`);
+  const csvFile = file.replace(/\.json$/, ".csv");
+  if (csvFile === file || !fs.existsSync(csvFile)) throw new Error(`${file}: the tool's CSV of the same rows (.csv beside it) is missing`);
+  const fields = parseCsv(fs.readFileSync(csvFile, "utf8"), csvFile);
+  if (fields.length !== rows.length) throw new Error(`${file}: the CSV has ${fields.length} rows, the JSON ${rows.length}`);
+  const metas = new Map(items.filter(it => it.recordType === "meta").map(m => [m.vintage, m]));
+  const held = new Map(newest(items).items.filter(it => it.recordType !== "meta").map(it => [keyOf(it), it]));
+  const extra = new Map(); // week -> { items, lines }
+  rows.forEach((r, i) => {
+    const meta = r && metas.get(r.vintage), first = r && held.get(keyOf(r));
+    if (!meta || !first) throw new Error(`${file} row ${i + 1}: no published row to correct`);
+    checkRow(r, meta, i, spec, first);
+    if (r.publishedAt !== carrying.publishedAt) throw new Error(`${file} row ${i + 1}: not published with ${carrying.vintage}`);
+    held.set(keyOf(r), r);
+    if (!extra.has(r.vintage)) extra.set(r.vintage, { items: [], lines: [] });
+    extra.get(r.vintage).items.push(r);
+    extra.get(r.vintage).lines.push(csvLine(fields[i], r, meta, `${file} row ${i + 1}`));
+  });
+  const outItems = [], outLines = [];
+  let week = null, n = 0;
+  const close = () => { const e = extra.get(week); if (e) { outItems.push(...e.items); outLines.push(...e.lines); } };
+  for (const it of items) {
+    if (it.recordType === "meta") { close(); week = it.vintage; outItems.push(it); continue; }
+    outItems.push(it); outLines.push(lines[n++]);
+  }
+  close();
+  return { items: outItems, lines: outLines };
+}
 
-// The current site files of one index -> { items, lines, last, rows } after checking that they agree.
-function readSite(root, spec = MARKETS.uk, derived = true) {
+const itemsText = items => "[\n" + items.map(it => JSON.stringify(it)).join(",\n") + "\n]\n";
+const linesText = lines => [OUT_COLUMNS.join(","), ...lines].join("\n") + "\n";
+
+// Every file of one index as Map(file -> text), from all its revisions. The headline file holds the headline rows of the site
+// JSON, one per vintage, in the same item text.
+function siteTexts(items, lines, spec = MARKETS.uk) {
+  const use = newest(items, lines), out = new Map();
+  if (spec.csv) out.set(spec.csv, linesText(use.lines));
+  out.set(spec.json, itemsText(use.items));
+  if (spec.headline) out.set(spec.headline, itemsText(use.items.filter(it => it.recordType === "headline")));
+  if (spec.all) { out.set(spec.all.csv, linesText(lines)); out.set(spec.all.json, itemsText(items)); }
+  return out;
+}
+
+// The current site files of one index -> { items, lines, last, rows } after checking that they agree: every revision, from the
+// all-revisions files when the index has them (before they were first made, from the site files, which then hold revision 1 only).
+function readSite(root, site = MARKETS.uk, derived = true) {
+  const have = f => fs.existsSync(path.join(root, f));
+  const both = (json, csv) => {
+    if (csv && have(csv) !== have(json)) throw new Error(`only one of ${csv} and ${json} exists`);
+    return have(json);
+  };
+  const haveAll = site.all ? both(site.all.json, site.all.csv) : false;
+  if (!both(site.json, site.csv)) {
+    if (haveAll) throw new Error(`${site.json} does not exist, but ${site.all.json} does`);
+    return null;
+  }
+  const spec = haveAll ? { ...site, ...site.all } : site; // the pair that is read
   const jp = path.join(root, spec.json), cp = spec.csv ? path.join(root, spec.csv) : null;
-  const haveJ = fs.existsSync(jp), haveC = cp ? fs.existsSync(cp) : haveJ;
-  if (!haveC && !haveJ) return null;
-  if (haveC !== haveJ) throw new Error(`only one of ${spec.csv} and ${spec.json} exists`);
   const items = JSON.parse(fs.readFileSync(jp, "utf8"));
   if (!Array.isArray(items) || !items.length) throw new Error(`${spec.json}: not a non-empty array`);
   const fields = cp ? parseCsv(fs.readFileSync(cp, "utf8"), spec.csv) : null;
   if (cp && !fs.readFileSync(cp, "utf8").replace(/\r\n/g, "\n").startsWith(OUT_COLUMNS.join(",") + "\n")) throw new Error(`${spec.csv}: the header is not the 17 site columns`);
   let meta = null, last = "", n = 0, heads = 0;
-  const lines = [];
+  const lines = [], seen = new Map(); // seen: the newest revision of each row so far
   for (const it of items) {
     if (it && it.recordType === "meta") {
       if (!WEEK_RE.test(String(it.vintage)) || it.vintage <= last) throw new Error(`${spec.json}: vintages are not in increasing order at ${it.vintage}`);
@@ -173,8 +257,10 @@ function readSite(root, spec = MARKETS.uk, derived = true) {
       meta = it; last = it.vintage; heads = 0; continue;
     }
     if (!meta) throw new Error(`${spec.json}: a row before the first meta item`);
-    checkRow(it, meta, n, spec);
-    if (it.recordType === "headline") heads++;
+    checkRow(it, meta, n, spec, it && it.vintage === meta.vintage && it.revision > 1 ? seen.get(keyOf(it)) : null);
+    if (it.revision === 1 && seen.has(keyOf(it))) throw new Error(`${spec.json}: ${it.vintage} holds a row twice`);
+    seen.set(keyOf(it), it);
+    if (it.recordType === "headline" && it.revision === 1) heads++;
     if (fields) {
       const f = fields[n];
       if (!f) throw new Error(`${spec.csv}: fewer rows than ${spec.json}`);
@@ -185,8 +271,9 @@ function readSite(root, spec = MARKETS.uk, derived = true) {
   }
   if (heads !== 1) throw new Error(`${spec.json}: ${last} does not have exactly one headline row`);
   if (fields && fields.length !== n) throw new Error(`${spec.csv}: ${fields.length} rows, ${spec.json} ${n}`);
-  if (derived && spec.headline && fs.existsSync(path.join(root, spec.headline)) && fs.readFileSync(path.join(root, spec.headline), "utf8").replace(/\r\n/g, "\n") !== headlineText(items)) {
-    throw new Error(`${spec.headline}: not the headline rows of ${spec.json}`);
+  if (derived) for (const [f, want] of siteTexts(items, lines, site)) {
+    if (f === spec.json || f === spec.csv || !have(f) || fs.readFileSync(path.join(root, f), "utf8").replace(/\r\n/g, "\n") === want) continue;
+    throw new Error(f === site.headline ? `${f}: not the headline rows of ${site.json}` : `${f}: not the newest revision of every row of ${spec.json}`);
   }
   return { items, lines, last, rows: n };
 }
@@ -199,7 +286,7 @@ function checkAll(root) {
     const pagePath = path.join(root, spec.page), havePage = fs.existsSync(pagePath);
     const s = readSite(root, spec);
     if (!s) { if (spec.key === "uk" || havePage) throw new Error(spec.key === "uk" ? "the site files do not exist" : `${spec.json} does not exist`); continue; }
-    if (spec.headline && !fs.existsSync(path.join(root, spec.headline))) throw new Error(`${spec.headline} does not exist; run --derive`);
+    for (const f of [spec.headline, ...Object.values(spec.all || {})]) if (f && !fs.existsSync(path.join(root, f))) throw new Error(`${f} does not exist; run --derive`);
     if (!havePage) throw new Error(`${spec.page} not found under the root, so its stamped week cannot be checked`);
     const m = fs.readFileSync(pagePath, "utf8").match(/<!--static-latest:start-->[\s\S]*?data-vintage="([^"]*)"[\s\S]*?<!--static-latest:end-->/);
     if (!m) throw new Error(`${spec.page}: no stamped week (data-vintage) found`);
@@ -221,26 +308,29 @@ function build(opts) {
   const wrote = [];
   let fresh = 0, last = "", rows = 0;
   for (const spec of (opts.derive ? Object.values(MARKETS).filter(m => m.headline) : given)) {
-    const site = readSite(root, spec, !opts.derive); // --derive rewrites the headline file, so a wrong one must not stop it
+    const site = readSite(root, spec, !opts.derive); // --derive rewrites the derived files, so a wrong one must not stop it
     const names = spec.csv ? `${spec.csv} and ${spec.json}` : spec.json;
     if (opts.derive) {
       if (!site) throw new Error(`${names} do not exist; nothing to derive`);
-      put(spec.headline, headlineText(site.items)); wrote.push(spec.headline); last = site.last; rows = site.rows;
+      for (const [f, s] of siteTexts(site.items, site.lines, spec)) { put(f, s); wrote.push(f); }
+      last = site.last; rows = site.rows;
       continue;
     }
     if (!site && !opts.new) throw new Error(`${names} do not exist; give --new for the first build`);
     if (!site) fresh++;
-    const items = site ? site.items.slice() : [], lines = site ? site.lines.slice() : [];
+    let items = site ? site.items.slice() : [], lines = site ? site.lines.slice() : [];
     last = site ? site.last : "";
     for (const [file, vintage] of opts[spec.key]) {
       if (vintage <= last) throw new Error(`${vintage} is not newer than ${last}, the last vintage in the site files`);
       const v = readVintage(file, vintage, today, spec);
+      if (opts.corrected && spec.key === "uk") {
+        if (opts.uk.length !== 1) throw new Error("--uk-corrected goes with exactly one --uk week, the one it was published with");
+        ({ items, lines } = addCorrected(opts.corrected, items, lines, v.items[0], spec));
+      }
       items.push(...v.items); lines.push(...v.lines); last = vintage;
     }
-    if (spec.csv) { put(spec.csv, [OUT_COLUMNS.join(","), ...lines].join("\n") + "\n"); wrote.push(spec.csv); }
-    put(spec.json, "[\n" + items.map(it => JSON.stringify(it)).join(",\n") + "\n]\n"); wrote.push(spec.json);
-    if (spec.headline) { put(spec.headline, headlineText(items)); wrote.push(spec.headline); }
-    rows = items.filter(it => it.recordType !== "meta").length;
+    for (const [f, s] of siteTexts(items, lines, spec)) { put(f, s); wrote.push(f); }
+    rows = newest(items).items.filter(it => it.recordType !== "meta").length;
   }
   if (opts.new && !fresh) throw new Error("--new given but the site files already exist");
   return { out, orig, last, rows, wrote };
@@ -286,13 +376,15 @@ function parseArgs(args) {
       if (file === null || market !== m) throw new Error(`--${k} without a --${m} before it`);
       o[m].push([file, v]); file = null;
     }
+    else if (k === "uk-corrected") o.corrected = v;
     else o[k] = v;
   }
+  if (o.corrected && o.uk.length !== 1) throw new Error("--uk-corrected goes with exactly one --uk week, the one it was published with");
   if (file !== null) throw new Error(`--${market} without its --confirm-${market}`);
   return o;
 }
 
-module.exports = { build, commit, readSite, readVintage, checkAll, headlineText, parseArgs, MARKETS, CSV_OUT, JSON_OUT, HEADLINE_OUT, AU_JSON_OUT, OUT_COLUMNS };
+module.exports = { build, commit, readSite, readVintage, checkAll, newest, parseArgs, MARKETS, CSV_OUT, JSON_OUT, HEADLINE_OUT, CSV_ALL, JSON_ALL, AU_JSON_OUT, OUT_COLUMNS };
 
 if (require.main === module) {
   let o;

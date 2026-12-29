@@ -18,6 +18,7 @@ function site(au = [meta("2026-W45"), row("2026-W45", "headline", "", "", 100.14
   fs.writeFileSync(path.join(root, "data/uk-shelf-price-index.csv"), ukCsv);
   fs.writeFileSync(path.join(root, "data/uk-shelf-price-index.json"), JSON.stringify([meta("2026-W45", "2026-W42"), row("2026-W45", "headline", "", "", 99.7347)], null, 0) + "\n");
   fs.writeFileSync(path.join(root, "data/au-shelf-price-index.json"), JSON.stringify(au) + "\n");
+  for (const x of ["csv", "json"]) fs.copyFileSync(path.join(root, `data/uk-shelf-price-index.${x}`), path.join(root, `data/uk-shelf-price-index-all-revisions.${x}`)); // equal until a figure is corrected
   return root;
 }
 const rd = (root, f) => fs.readFileSync(path.join(root, f));
@@ -38,6 +39,20 @@ test("the manifest: latest week, publication date, row counts, and the size and 
   assert.deepStrictEqual(m.datasets.map(d => [d.id, d.latestVintage, d.publishedAt, d.rows]), [["uk-shelf-price-index", "2026-W45", "2026-11-09", 1], ["au-shelf-price-index", "2026-W45", "2026-11-09", 3]]);
   for (const d of m.datasets) for (const f of d.files) { const b = rd(root, f.path.slice(1)); assert.strictEqual(f.bytes, b.length); assert.strictEqual(f.sha256, crypto.createHash("sha256").update(b).digest("hex")); }
   assert.doesNotMatch(JSON.stringify(m), /generatedAt|"time"|token/);
+});
+
+test("a corrected figure: the all-revisions files have their own names and place in the manifest; two rows for one figure in the default file stop the build", () => {
+  const root = site(), file = path.join(root, "data/uk-shelf-price-index.json"), items = JSON.parse(fs.readFileSync(file)), second = { ...items[1], revision: 2, level: 99.7 };
+  fs.writeFileSync(path.join(root, "data/uk-shelf-price-index-all-revisions.json"), JSON.stringify([...items, second]));
+  fs.writeFileSync(file, JSON.stringify([items[0], second]));
+  write(root, build(root));
+  const uk = JSON.parse(rd(root, `${V1}/manifest.json`)).datasets[0];
+  assert.strictEqual(uk.rows, 1); assert.strictEqual(uk.allRevisions.rows, 2);
+  assert.deepStrictEqual(uk.files.map(f => f.path), ["/data/v1/uk-shelf-price-index.csv", "/data/v1/uk-shelf-price-index.json"]);
+  assert.deepStrictEqual(uk.allRevisions.files.map(f => f.path), ["/data/v1/uk-shelf-price-index-all-revisions.csv", "/data/v1/uk-shelf-price-index-all-revisions.json"]);
+  for (const f of uk.allRevisions.files) assert.strictEqual(f.sha256, crypto.createHash("sha256").update(rd(root, f.path.slice(1))).digest("hex"));
+  fs.writeFileSync(file, JSON.stringify([...items, second]));
+  assert.throws(() => build(root), /two rows for 2026-W45\|headline/);
 });
 
 test("deterministic: a rebuild is byte-identical", () => {

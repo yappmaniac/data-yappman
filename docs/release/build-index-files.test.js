@@ -5,7 +5,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const cp = require("child_process");
-const { build, commit, readSite, checkAll, parseArgs, MARKETS, CSV_OUT, JSON_OUT, HEADLINE_OUT, AU_JSON_OUT } = require("./build-index-files.js");
+const { build, commit, readSite, checkAll, parseArgs, newest, MARKETS, CSV_OUT, JSON_OUT, HEADLINE_OUT, CSV_ALL, JSON_ALL, AU_JSON_OUT } = require("./build-index-files.js");
 
 const SCRIPT = path.join(__dirname, "build-index-files.js");
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -29,6 +29,94 @@ function vintage(root, v, { m = {}, rows, flow = true, csv } = {}) {
 const site = () => fs.mkdtempSync(path.join(os.tmpdir(), "idxfiles-"));
 const run = (root, o) => { const r = build({ root, ...o }); commit(r.out, r.orig); return r; };
 const read = (root, f) => fs.readFileSync(path.join(root, f), "utf8");
+
+// --- a corrected week: the publish tool's revision 2 rows, carried by the next week ------------------------------------------
+const NEXT_AT = TODAY + "T09:00:00Z";
+function corrected(root, rows, { csv } = {}) {
+  const jp = path.join(root, "uk-shelf-price-index-2026-W46-corrected-rows.json");
+  fs.writeFileSync(jp, JSON.stringify(rows)); fs.writeFileSync(jp.replace(/\.json$/, ".csv"), csv === undefined ? toCsv(rows) : csv);
+  return jp;
+}
+function twoWeeks() {
+  const root = site();
+  run(root, { uk: [[vintage(root, "2026-W44"), "2026-W44"], [vintage(root, "2026-W45"), "2026-W45"]], new: true });
+  const next = vintage(root, "2026-W46", { m: { publishedAt: NEXT_AT }, rows: rowsFor("2026-W46").map(r => ({ ...r, publishedAt: NEXT_AT })) });
+  return { root, uk: [[next, "2026-W46"]] };
+}
+const fix = (v, type, retailer, level) => row(v, type, retailer, "", level, { revision: 2, publishedAt: NEXT_AT, weekOnWeekPct: -0.4145, fourWeekPct: -1.4 });
+
+const key = r => [r.vintage, r.recordType, r.retailer, r.class].join("|");
+
+test("corrected rows: one row per week, record type, retailer and class in the CSV and the JSON; every revision in the files beside them", () => {
+  const { root, uk } = twoWeeks(), before = JSON.parse(read(root, JSON_OUT)), csvBefore = read(root, CSV_OUT).split("\n");
+  const fixes = [fix("2026-W44", "headline", "", 99.7), fix("2026-W45", "headline", "", 99.6), fix("2026-W45", "retailer", "aldi", 99.5)];
+  const w = run(root, { uk, corrected: corrected(root, fixes) });
+  assert.deepStrictEqual(w.wrote, [CSV_OUT, JSON_OUT, HEADLINE_OUT, CSV_ALL, JSON_ALL]);
+  // the default files: as many rows as before for the old weeks, the corrected ones in the place of the first ones
+  const items = JSON.parse(read(root, JSON_OUT)), csv = read(root, CSV_OUT).split("\n"), rows = items.filter(r => r.recordType !== "meta");
+  assert.strictEqual(new Set(rows.map(key)).size, rows.length);
+  assert.deepStrictEqual(items.filter(r => r.vintage !== "2026-W46").map(key), before.map(key));
+  assert.deepStrictEqual(rows.filter(r => r.revision === 2), fixes);
+  assert.deepStrictEqual(csv.slice(1, -1).map(l => l.split(",")).map(f => [f[0], f[3], f[4], f[5]].join("|")), rows.map(key)); // the CSV has the same rows
+  assert.strictEqual(csv.filter(l => l.includes(",2,")).length, 3);
+  assert.deepStrictEqual(JSON.parse(read(root, HEADLINE_OUT)).map(h => [h.vintage, h.revision, h.level]), [["2026-W44", 2, 99.7], ["2026-W45", 2, 99.6], ["2026-W46", 1, 99.7238]]);
+  // the all-revisions files: the published rows untouched and in order, the corrected ones at the end of their own week
+  const all = JSON.parse(read(root, JSON_ALL)), csvAll = read(root, CSV_ALL).split("\n");
+  assert.deepStrictEqual(all.filter(r => r.revision === 1 && r.vintage !== "2026-W46"), before);
+  assert.deepStrictEqual(csvAll.filter(l => !l.includes(",2,") && !l.startsWith("2026-W46")), csvBefore);
+  assert.deepStrictEqual(all.map(r => r.vintage), [...all.map(r => r.vintage)].sort());
+  assert.deepStrictEqual(all.filter(r => r.revision === 2), fixes); assert.deepStrictEqual(newest(all).items, items);
+  assert.strictEqual(readSite(root).last, "2026-W46"); // read back, and they agree
+  // the next week keeps the correction, and a second correction of a row is revision 3
+  const at = TODAY + "T11:00:00Z", next = vintage(root, "2026-W47", { m: { publishedAt: at }, rows: rowsFor("2026-W47").map(r => ({ ...r, publishedAt: at })) });
+  run(root, { uk: [[next, "2026-W47"]], corrected: corrected(root, [{ ...fixes[0], revision: 3, publishedAt: at, level: 99.65 }]) });
+  const later = JSON.parse(read(root, JSON_OUT));
+  assert.deepStrictEqual(later.filter(r => r.vintage === "2026-W44" && r.recordType === "headline").map(r => [r.revision, r.level]), [[3, 99.65]]);
+  assert.deepStrictEqual(later.filter(r => r.vintage === "2026-W45"), items.filter(r => r.vintage === "2026-W45"));
+  assert.strictEqual(newest(JSON.parse(read(root, JSON_ALL)), [], 2).items.find(r => r.vintage === "2026-W44" && r.recordType === "headline").level, 99.7);
+});
+
+test("the default files must be the newest rows of the all-revisions files; --derive makes the missing pair and mends the others", () => {
+  const { root, uk } = twoWeeks(); run(root, { uk, corrected: corrected(root, [fix("2026-W45", "headline", "", 99.6)]) });
+  const good = [CSV_OUT, JSON_OUT, HEADLINE_OUT, CSV_ALL, JSON_ALL].map(f => [f, read(root, f)]);
+  const derive = () => assert.strictEqual(cp.spawnSync(process.execPath, [SCRIPT, "--derive", "--root", root], { encoding: "utf8" }).status, 0);
+  for (const [f, from] of [[JSON_OUT, JSON_ALL], [CSV_OUT, CSV_ALL]]) {
+    fs.writeFileSync(path.join(root, f), read(root, from)); // the file with two rows for one week
+    assert.throws(() => readSite(root), /not the newest revision of every row/);
+    derive(); for (const [g, text] of good) assert.strictEqual(read(root, g), text, g);
+  }
+  for (const f of [CSV_ALL, JSON_ALL]) fs.unlinkSync(path.join(root, f));
+  assert.throws(() => readSite(root), /differs from the meta item/); // a corrected row without its first one can not be read again
+  const r2 = twoWeeks().root, csv = read(r2, CSV_OUT); // no correction yet: the pair is made from the site files, equal to them
+  for (const f of [CSV_ALL, JSON_ALL]) fs.unlinkSync(path.join(r2, f));
+  assert.throws(() => checkAll(r2), /all-revisions\.csv does not exist; run --derive/);
+  assert.strictEqual(cp.spawnSync(process.execPath, [SCRIPT, "--derive", "--root", r2], { encoding: "utf8" }).status, 0);
+  assert.strictEqual(read(r2, CSV_ALL), csv); assert.strictEqual(read(r2, JSON_ALL), read(r2, JSON_OUT));
+  fs.unlinkSync(path.join(r2, JSON_ALL)); assert.throws(() => readSite(r2), /only one of/);
+});
+
+test("corrected rows: refused unless each corrects a published row and changes only its figures", () => {
+  const bad = {
+    "no published row": [fix("2026-W43", "headline", "", 99)], "no published row ": [fix("2026-W45", "class", "tesco", 99)],
+    "one revision above": [{ ...fix("2026-W45", "headline", "", 99), revision: 3 }],
+    "differs from the row it corrects in matched": [{ ...fix("2026-W45", "headline", "", 99), matched: 1 }],
+    "differs from the row it corrects in status": [{ ...fix("2026-W45", "headline", "", 99), status: "carried" }],
+    "not published with 2026-W46": [{ ...fix("2026-W45", "headline", "", 99), publishedAt: TODAY + "T08:00:00Z" }],
+    "later publishedAt": [{ ...fix("2026-W45", "headline", "", 99), publishedAt: AT }],
+    "non-empty list": [],
+  };
+  for (const [why, rows] of Object.entries(bad)) { const { root, uk } = twoWeeks(); assert.throws(() => build({ root, uk, corrected: corrected(root, rows) }), new RegExp(why.trim()), why); }
+  const { root, uk } = twoWeeks(), good = [fix("2026-W45", "headline", "", 99)];
+  assert.throws(() => build({ root, uk, corrected: corrected(root, good, { csv: toCsv([fix("2026-W45", "headline", "", 98)]) }) }), /differ in level/);
+  assert.throws(() => build({ root, uk, corrected: corrected(root, [...good, ...good]) }), /one revision above/);
+  assert.throws(() => parseArgs(["--uk-corrected", "x.json"]), /exactly one --uk week/);
+  assert.strictEqual(parseArgs(["--uk", "a.json", "--confirm-uk", "2026-W46", "--uk-corrected", "x.json"]).corrected, "x.json");
+});
+
+test("without a correction the all-revisions files are the site files, byte for byte", () => {
+  const { root, uk } = twoWeeks(); run(root, { uk });
+  assert.strictEqual(read(root, JSON_ALL), read(root, JSON_OUT)); assert.strictEqual(read(root, CSV_ALL), read(root, CSV_OUT));
+});
 
 test("first build needs --new and writes both files: 17 columns, base column, meta first in the JSON", () => {
   const root = site(); const f = vintage(root, "2026-W44");
@@ -112,9 +200,12 @@ test("--check fails when the site files disagree, or only one exists", () => {
   assert.strictEqual(noPage.status, 1); assert.match(noPage.stderr, /shelf-price-index\/index\.html not found/);
   pageWith(root, MARKETS.uk.page, "2026-W44");
   assert.strictEqual(cp.spawnSync(process.execPath, [SCRIPT, "--check", "--root", root], { encoding: "utf8" }).status, 0);
-  fs.writeFileSync(path.join(root, CSV_OUT), read(root, CSV_OUT).replace("100.0653", "100.0654"));
-  const r = cp.spawnSync(process.execPath, [SCRIPT, "--check", "--root", root], { encoding: "utf8" });
-  assert.strictEqual(r.status, 1); assert.match(r.stderr, /differ in level/);
+  for (const [f, why] of [[CSV_OUT, /not the newest revision of every row/], [CSV_ALL, /differ in level/]]) {
+    const good = read(root, f); fs.writeFileSync(path.join(root, f), good.replace("100.0653", "100.0654"));
+    const r = cp.spawnSync(process.execPath, [SCRIPT, "--check", "--root", root], { encoding: "utf8" });
+    assert.strictEqual(r.status, 1); assert.match(r.stderr, why);
+    fs.writeFileSync(path.join(root, f), good);
+  }
   fs.unlinkSync(path.join(root, JSON_OUT));
   assert.throws(() => readSite(root), /only one of/);
 });
@@ -252,6 +343,17 @@ test("the pages read the site files and never fetch the dataset", () => {
     assert.ok(html.includes(`"/${file}"`), `${page} should read /${file}`);
     assert.doesNotMatch(html, /fetch\([^)]*api\.apify\.com/);
     assert.doesNotMatch(html, /fetch\(`?\$?\{?BASE\}?\?/); // the old call: fetch(`${BASE}?format=json...`)
+  }
+});
+
+test("the download links of the UK index page lead to the site files, and its script leaves them alone", () => {
+  // The Apify dataset holds every revision; the site files hold the newest one of each figure.
+  const html = fs.readFileSync(path.join(__dirname, "..", "..", "shelf-price-index", "index.html"), "utf8");
+  for (const [id, type] of [["csv-link", "csv"], ["csv-btn", "csv"], ["json-link", "json"], ["json-btn", "json"]]) {
+    const tag = html.match(new RegExp(`<a [^>]*id="${id}"[^>]*>`));
+    assert.ok(tag, `no link ${id}`);
+    assert.match(tag[0], new RegExp(`href="/data/v1/uk-shelf-price-index\\.${type}"`));
+    assert.strictEqual(html.split(id).length, 2, `${id} is named a second time, so a script may change it`);
   }
 });
 

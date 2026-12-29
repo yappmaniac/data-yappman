@@ -5,9 +5,11 @@
 //   node docs/release/build-endpoints.js --check [--root DIR]   fail unless data/v1/* equals a rebuild
 //
 // Inputs (read only), the files the index pages and build-index-files.js already keep:
-//   data/uk-shelf-price-index.csv, data/uk-shelf-price-index.json, data/au-shelf-price-index.json
+//   data/uk-shelf-price-index.csv, data/uk-shelf-price-index.json, data/au-shelf-price-index.json,
+//   data/uk-shelf-price-index-all-revisions.csv, data/uk-shelf-price-index-all-revisions.json
 // Outputs (the v1 contract; the older paths under data/ stay as they are):
-//   data/v1/uk-shelf-price-index.csv and .json   byte copies of the inputs
+//   data/v1/uk-shelf-price-index.csv and .json   byte copies of the inputs: one row per week, record type, retailer and class
+//   data/v1/uk-shelf-price-index-all-revisions.csv and .json   byte copies: every revision of every row
 //   data/v1/au-shelf-price-index.json            a byte copy of the input
 //   data/v1/au-shelf-price-index.csv             derived from the AU JSON: the rows only (no meta items), the 12 core columns in the UK
 //                                                column order plus a last column, base, from the vintage's meta item; empty for null;
@@ -23,7 +25,8 @@ const path = require("path");
 const crypto = require("crypto");
 
 const V1 = "data/v1";
-const SRC = { ukCsv: "data/uk-shelf-price-index.csv", ukJson: "data/uk-shelf-price-index.json", auJson: "data/au-shelf-price-index.json" };
+const SRC = { ukCsv: "data/uk-shelf-price-index.csv", ukJson: "data/uk-shelf-price-index.json", auJson: "data/au-shelf-price-index.json",
+  ukAllCsv: "data/uk-shelf-price-index-all-revisions.csv", ukAllJson: "data/uk-shelf-price-index-all-revisions.json" };
 const AU_COLUMNS = ["vintage", "publishedAt", "revision", "recordType", "retailer", "class", "level", "weekOnWeekPct", "fourWeekPct", "matched", "matchedShare", "status", "base"];
 const NAME_RE = /^[a-z][a-z0-9_-]{0,40}$/;
 const WEEK_RE = /^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/;
@@ -70,14 +73,19 @@ function build(root) {
   const out = new Map([
     [`${V1}/uk-shelf-price-index.csv`, ukCsv], [`${V1}/uk-shelf-price-index.json`, ukJson],
     [`${V1}/au-shelf-price-index.csv`, Buffer.from(auCsvText, "utf8")], [`${V1}/au-shelf-price-index.json`, auJson],
+    [`${V1}/uk-shelf-price-index-all-revisions.csv`, read(root, SRC.ukAllCsv)], [`${V1}/uk-shelf-price-index-all-revisions.json`, read(root, SRC.ukAllJson)],
   ]);
+  const seen = new Set(); // the promise of the default files: one row per week, record type, retailer and class
+  for (const r of uk) { const k = [r.vintage, r.recordType, r.retailer, r.class].join("|"); if (seen.has(k)) throw new Error(`${SRC.ukJson}: two rows for ${k}; run build-index-files.js --derive`); seen.add(k); }
+  const allRows = parse(out.get(`${V1}/uk-shelf-price-index-all-revisions.json`), SRC.ukAllJson).filter(r => r && r.recordType !== "meta").length;
   const fileInfo = ids => ids.map(f => ({ path: "/" + f, bytes: out.get(f).length, sha256: sha(out.get(f)) }));
   const ukRows = uk.filter(r => r.recordType !== "meta").length;
   const manifest = {
     schema: 1, version: "v1",
     note: "Free index files, CC BY 4.0. Rows keep their meaning and column order within v1; new columns are added at the end. A change that would break a reader is announced on https://data.yappman.com/notices/ before it ships and will normally use a new path. Weekly series, not real time.",
     datasets: [
-      { ...summary("uk-shelf-price-index", uk, fileInfo([`${V1}/uk-shelf-price-index.csv`, `${V1}/uk-shelf-price-index.json`])), page: "https://data.yappman.com/shelf-price-index/" },
+      { ...summary("uk-shelf-price-index", uk, fileInfo([`${V1}/uk-shelf-price-index.csv`, `${V1}/uk-shelf-price-index.json`])),
+        allRevisions: { rows: allRows, files: fileInfo([`${V1}/uk-shelf-price-index-all-revisions.csv`, `${V1}/uk-shelf-price-index-all-revisions.json`]) }, page: "https://data.yappman.com/shelf-price-index/" },
       { ...summary("au-shelf-price-index", au, fileInfo([`${V1}/au-shelf-price-index.csv`, `${V1}/au-shelf-price-index.json`])), page: "https://data.yappman.com/au-shelf-price-index/" },
     ],
   };

@@ -23,6 +23,8 @@
   "links": {
     "vintages": "https://data.yappman.com/data/v1/vintages.json",
     "changes": "https://data.yappman.com/data/v1/changes.json",
+    "allRevisionsCsv": "https://data.yappman.com/data/v1/uk-shelf-price-index-all-revisions.csv",
+    "allRevisionsJson": "https://data.yappman.com/data/v1/uk-shelf-price-index-all-revisions.json",
     "manifest": "https://data.yappman.com/data/v1/manifest.json",
     "page": "https://data.yappman.com/shelf-price-index/",
     "dictionary": "https://data.yappman.com/shelf-price-index/data-dictionary/"

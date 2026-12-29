@@ -4,14 +4,18 @@
 //   node docs/release/build-machine-delivery.js [--root DIR]         write data/v1/vintages.json, latest.json, changes.json
 //   node docs/release/build-machine-delivery.js --check [--root DIR] fail unless the committed files equal a rebuild
 //
-// Inputs (read only): data/v1/uk-shelf-price-index.csv and .json (the stable v1 copies, written by build-endpoints.js).
+// Inputs (read only): data/v1/uk-shelf-price-index.csv and .json, and data/v1/uk-shelf-price-index-all-revisions.csv and .json
+// (the stable v1 copies, written by build-endpoints.js).
 // Outputs:
 //   data/v1/vintages.json  one record per vintage AND revision (latest revision flagged): week, revision, publishedAt, base, row count,
-//                          and the SHA-256 of that vintage's rows. Canonical serialisation, so a reader can reproduce it: the vintage's
-//                          lines of uk-shelf-price-index.csv exactly as in the file, the header line left out, each line ended by one LF
-//                          (0x0A), in file order. (The meta item of the JSON file is not in the CSV and is not hashed.)
+//                          and the SHA-256 of that vintage's rows. Every record is a WHOLE week: revision 1 is the week as first
+//                          published, revision 2 the week with its corrected rows, and so on; latest marks the one to use, which is what
+//                          uk-shelf-price-index.csv holds. Canonical serialisation, so a reader can reproduce it: the vintage's lines of
+//                          that file exactly as in it, the header line left out, each line ended by one LF (0x0A), in file order; for an
+//                          earlier revision, the lines of the all-revisions file, of every row the highest revision up to that one, in
+//                          the place of its first line. (The meta item of the JSON file is not in the CSV and is not hashed.)
 //   data/v1/latest.json    a small file to poll: the latest week, when it was published, that week's SHA-256, and the size and SHA-256
-//                          of the two whole files. Whole-file hashes change every week; the vintage hash of an old week never should.
+//                          of the two whole files. Whole-file hashes change every week; the hash of an old week's revision never should.
 //   data/v1/changes.json   week over week, aggregate only: for each week the headline figures already public, how many retailers and
 //                          classes moved up, down or stayed level, rows added by record type, and the files that grew. No product rows,
 //                          no row fields beyond those named here.
@@ -21,9 +25,11 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { newest: newestRows } = require("./build-index-files.js");
 
 const V1 = "data/v1";
-const SRC = { csv: `${V1}/uk-shelf-price-index.csv`, json: `${V1}/uk-shelf-price-index.json` };
+const SRC = { csv: `${V1}/uk-shelf-price-index.csv`, json: `${V1}/uk-shelf-price-index.json`,
+  allCsv: `${V1}/uk-shelf-price-index-all-revisions.csv`, allJson: `${V1}/uk-shelf-price-index-all-revisions.json` };
 const OUT = { vintages: `${V1}/vintages.json`, latest: `${V1}/latest.json`, changes: `${V1}/changes.json` };
 const BASE_URL = "https://data.yappman.com";
 const WEEK_RE = /^(\d{4})-W(0[1-9]|[1-4]\d|5[0-3])$/;
@@ -34,42 +40,44 @@ const read = (root, f) => { try { return fs.readFileSync(path.join(root, f)); } 
 const lf = buf => Buffer.from(buf.toString("utf8").replace(/\r\n/g, "\n"), "utf8");
 const weekNo = v => { const m = WEEK_RE.exec(v); return m ? Number(m[1]) * 53 + Number(m[2]) : NaN; };
 
-function load(root) {
-  const csvBuf = lf(read(root, SRC.csv)), jsonBuf = lf(read(root, SRC.json));
+// One CSV and JSON pair: the CSV lines and the JSON rows, which must be the same rows in the same order.
+function load(root, csv, json) {
+  const csvBuf = lf(read(root, csv)), jsonBuf = lf(read(root, json));
   const lines = csvBuf.toString("utf8").split("\n");
-  if (lines.pop() !== "") throw new Error(`${SRC.csv}: does not end with a line feed`);
+  if (lines.pop() !== "") throw new Error(`${csv}: does not end with a line feed`);
   const header = lines.shift().split(",");
-  const col = n => { const i = header.indexOf(n); if (i < 0) throw new Error(`${SRC.csv}: no ${n} column`); return i; };
-  const iV = col("vintage"), iR = col("revision");
+  const col = n => { const i = header.indexOf(n); if (i < 0) throw new Error(`${csv}: no ${n} column`); return i; };
+  const iV = col("vintage"), iR = col("revision"), iT = col("recordType"), iS = col("retailer"), iC = col("class");
   let rows;
-  try { rows = JSON.parse(jsonBuf.toString("utf8")); } catch (e) { throw new Error(`${SRC.json}: not JSON`); }
-  if (!Array.isArray(rows)) throw new Error(`${SRC.json}: not an array`);
-  return { csvBuf, jsonBuf, lines, iV, iR, rows: rows.filter(r => r && r.recordType !== "meta") };
+  try { rows = JSON.parse(jsonBuf.toString("utf8")); } catch (e) { throw new Error(`${json}: not JSON`); }
+  if (!Array.isArray(rows)) throw new Error(`${json}: not an array`);
+  rows = rows.filter(r => r && r.recordType !== "meta");
+  if (rows.length !== lines.length) throw new Error(`${csv} has ${lines.length} rows, ${json} ${rows.length}`);
+  lines.forEach((l, i) => {
+    const f = l.split(","), r = rows[i];
+    if (!WEEK_RE.test(f[iV]) || !/^[1-9]\d*$/.test(f[iR])) throw new Error(`${csv}: a line has no valid week or revision`);
+    if (f[iV] !== r.vintage || Number(f[iR]) !== r.revision || f[iT] !== r.recordType || f[iS] !== r.retailer || f[iC] !== r.class) throw new Error(`${csv} line ${i + 2} is not the same row as in ${json}`);
+  });
+  return { csvBuf, jsonBuf, lines, rows };
 }
 
 const sign = x => (typeof x !== "number" ? null : x > 0 ? "up" : x < 0 ? "down" : "flat");
 
 function derive(root) {
-  const { csvBuf, jsonBuf, lines, iV, iR, rows } = load(root);
-  const groups = new Map(); // "vintage|revision" -> csv lines
-  for (const l of lines) {
-    const f = l.split(","); const v = f[iV], r = f[iR];
-    if (!WEEK_RE.test(v) || !/^[1-9]\d*$/.test(r)) throw new Error(`${SRC.csv}: a line has no valid week or revision`);
-    const k = v + "|" + r; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(l);
-  }
-  const jr = new Map(); // same key -> JSON rows
-  for (const r of rows) { const k = r.vintage + "|" + r.revision; if (!jr.has(k)) jr.set(k, []); jr.get(k).push(r); }
-  const keys = [...groups.keys()].sort((a, b) => { const [va, ra] = a.split("|"), [vb, rb] = b.split("|"); return va < vb ? -1 : va > vb ? 1 : Number(ra) - Number(rb); });
-  const latestRev = new Map(); for (const k of keys) { const [v, r] = k.split("|"); latestRev.set(v, Number(r)); }
-  const vintages = keys.map(k => {
-    const [v, r] = k.split("|"); const ls = groups.get(k); const js = jr.get(k) || [];
-    const head = js.find(x => x.recordType === "headline");
-    if (!head) throw new Error(`${SRC.json}: ${v} revision ${r} has no headline row`);
-    const lastCol = ls[0].split(",").length - 1; // base is the last CSV column
-    const bases = new Set(ls.map(l => l.split(",")[lastCol]));
-    if (bases.size !== 1) throw new Error(`${SRC.csv}: ${v} has more than one base`);
-    return { vintage: v, revision: Number(r), latest: latestRev.get(v) === Number(r), publishedAt: head.publishedAt, base: [...bases][0],
-      rows: ls.length, jsonRows: js.length, sha256: sha(Buffer.from(ls.join("\n") + "\n", "utf8")), _js: js };
+  const { csvBuf, jsonBuf, lines } = load(root, SRC.csv, SRC.json), all = load(root, SRC.allCsv, SRC.allJson);
+  if (newestRows(all.rows, all.lines).lines.join("\n") !== lines.join("\n")) throw new Error(`${SRC.csv} is not the newest revision of every row of ${SRC.allCsv}`);
+  const weeks = new Map(); // vintage -> its rows and lines, every revision
+  all.rows.forEach((r, i) => { if (!weeks.has(r.vintage)) weeks.set(r.vintage, { rows: [], lines: [] }); weeks.get(r.vintage).rows.push(r); weeks.get(r.vintage).lines.push(all.lines[i]); });
+  const vintages = [...weeks.keys()].sort().flatMap(v => {
+    const w = weeks.get(v), last = Math.max(...w.rows.map(r => r.revision));
+    return Array.from({ length: last }, (_, i) => {
+      const { items: js, lines: ls } = newestRows(w.rows, w.lines, i + 1); // the whole week as it stood after this revision
+      if (!js.some(x => x.recordType === "headline")) throw new Error(`${SRC.allJson}: ${v} revision ${i + 1} has no headline row`);
+      const bases = new Set(ls.map(l => l.slice(l.lastIndexOf(",") + 1))); // base is the last CSV column
+      if (bases.size !== 1) throw new Error(`${SRC.allCsv}: ${v} has more than one base`);
+      return { vintage: v, revision: i + 1, latest: i + 1 === last, publishedAt: js.map(x => x.publishedAt).sort().pop(), base: [...bases][0],
+        rows: ls.length, sha256: sha(Buffer.from(ls.join("\n") + "\n", "utf8")), _js: js };
+    });
   });
   return { csvBuf, jsonBuf, vintages };
 }
@@ -84,14 +92,14 @@ function build(root) {
   ];
   const vintagesFile = {
     schema: 1, version: "v1", note: NOTE,
-    canonicalisation: "sha256 over the vintage's lines of /data/v1/uk-shelf-price-index.csv exactly as in that file, header line excluded, each line ended by one LF, in file order. A revision of a week is its own record; latest marks the revision to use.",
+    canonicalisation: "sha256 over the vintage's lines of /data/v1/uk-shelf-price-index.csv exactly as in that file, header line excluded, each line ended by one LF, in file order. A revision of a week is its own record; latest marks the revision to use. Every record is the whole week. For a record that is not the latest, take the week's lines of /data/v1/uk-shelf-price-index-all-revisions.csv: of every row the highest revision up to that of the record, in the place of the row's first line.",
     vintages: vintages.map(v => ({ vintage: v.vintage, revision: v.revision, latest: v.latest, publishedAt: v.publishedAt, base: v.base, rows: v.rows, sha256: v.sha256 })),
   };
   const latestFile = {
     schema: 1, version: "v1", note: NOTE,
     latestVintage: newest.vintage, revision: newest.revision, publishedAt: newest.publishedAt, base: newest.base, rows: newest.rows, vintageSha256: newest.sha256,
     files,
-    links: { vintages: `${BASE_URL}/${OUT.vintages}`, changes: `${BASE_URL}/${OUT.changes}`, manifest: `${BASE_URL}/${V1}/manifest.json`, page: `${BASE_URL}/shelf-price-index/`, dictionary: `${BASE_URL}/shelf-price-index/data-dictionary/` },
+    links: { vintages: `${BASE_URL}/${OUT.vintages}`, changes: `${BASE_URL}/${OUT.changes}`, allRevisionsCsv: `${BASE_URL}/${SRC.allCsv}`, allRevisionsJson: `${BASE_URL}/${SRC.allJson}`, manifest: `${BASE_URL}/${V1}/manifest.json`, page: `${BASE_URL}/shelf-price-index/`, dictionary: `${BASE_URL}/shelf-price-index/data-dictionary/` },
     licence: "CC BY 4.0",
   };
   const weeks = latestSet.map((v, i) => {

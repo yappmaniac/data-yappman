@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "v1",
   "note": "Weekly series, not real time; no delivery hour is promised. Aggregate figures only, nothing at product level. Free files, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-  "canonicalisation": "sha256 over the vintage's lines of /data/v1/uk-shelf-price-index.csv exactly as in that file, header line excluded, each line ended by one LF, in file order. A revision of a week is its own record; latest marks the revision to use.",
+  "canonicalisation": "sha256 over the vintage's lines of /data/v1/uk-shelf-price-index.csv exactly as in that file, header line excluded, each line ended by one LF, in file order. A revision of a week is its own record; latest marks the revision to use. Every record is the whole week. For a record that is not the latest, take the week's lines of /data/v1/uk-shelf-price-index-all-revisions.csv: of every row the highest revision up to that of the record, in the place of the row's first line.",
   "vintages": [
     {
       "vintage": "2026-W39",
