@@ -35,7 +35,7 @@
   "url": "https://data.yappman.com/revision-policy/",
   "mainEntityOfPage": "https://data.yappman.com/revision-policy/",
   "inLanguage": "en-GB",
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-30",
   "author": {
     "@type": "Organization",
     "name": "Yappman Data",
@@ -79,7 +79,7 @@
 
 <header>
   <h1>Revision policy: UK Online Shelf-Price Index</h1>
-  <p class="sub">How a week&rsquo;s figures are published as a vintage, when a published figure is revised, and what late publication means. Last updated: 15 December 2026.</p>
+  <p class="sub">How a week&rsquo;s figures are published as a vintage, when a published figure is revised, and what late publication means. Last updated: 30 December 2026.</p>
 </header>
 
 <p>This page brings together rules that are already stated on the <a href="/shelf-price-index/method/#revision-policy">method page</a>, the <a href="/data/v1/">free files page</a>, the <a href="/data-status/#on-time">data status page</a> and the <a href="/notices/">notices page</a>. It adds no new rule. It covers the <a href="/shelf-price-index/">UK Online Shelf-Price Index</a>.</p>
@@ -95,7 +95,7 @@
 <p>The files are not split by week. The whole series, every vintage, is in one CSV or JSON file, and a copy on this site (<code>uk-shelf-price-index.csv</code> and <code>uk-shelf-price-index.json</code> at <a href="/data/v1/">/data/v1/</a>) is added to after each weekly publish. In the JSON, each vintage starts with a meta item. The <a href="/data/v1/manifest.json">manifest.json</a> file lists the latest week and the day it was published, the number of rows, and the size and SHA-256 of each file, so you can check a download. The <a href="/shelf-price-index/">index page</a> names the latest published week and the date it was published.</p>
 
 <h2 id="revisions">When a published figure is revised</h2>
-<p><strong>Corrections.</strong> Published index values are not revised except to correct an error. A correction is published as a new, clearly marked revision, with an entry in the <a href="/notices/#corrections">corrections log</a> giving the date and what changed. No correction has been made so far: every published row of the UK and AU shelf-price indices is revision 1.</p>
+<p><strong>Corrections.</strong> Published index values are not revised except to correct an error. A correction is published as a new, clearly marked revision, with an entry in the <a href="/notices/#corrections">corrections log</a> giving the date and what changed. One correction is announced and not yet published: see <a href="/notices/#uk-index-correction">the notice on weeks 2026-W46 to 2026-W52</a>.</p>
 <p><strong>Restarts of the series.</strong> A skipped week is not backfilled or interpolated. When a week has no complete data, the index restarts with a new base of 100 and a public notice. Earlier figures stay as published.</p>
 <ul>
   <li><strong>2026-W42.</strong> The weekly collection of 11 October (ISO week 41) stopped part-way for Tesco, Sainsbury&rsquo;s and Asda because of a platform usage limit on our account, so week 41 has no complete data and is skipped. Week 42 is the new base (100), and the first weekly change is published for week 43. The earlier levels (base W39 = 100, weeks 39 and 40) stay in the dataset as a closed series, there is no level for week 41, and four-week changes are empty across the gap. See the <a href="/notices/w41-skipped/">notice</a>.</li>
