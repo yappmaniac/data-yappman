@@ -104,3 +104,14 @@ test("the UK company accounts entry is there and says what the approved rule say
   assert.match(row("Removal lists"), /UK company accounts figures: company numbers, never names,.*Other products, except /);
   assert.match(page, /Until a removal list is in place for a product \([^)]*the UK company accounts figures[^)]*\)/);
 });
+
+test("the PriceCatcher shop list is named, and the page says that some grocery products return the name or address of a shop", () => {
+  assert.match(page, /<li>the list of shops and markets in PriceCatcher, the open price data of the Malaysian government, which our Malaysia grocery prices Actor returns and of which we may keep dated copies\.<\/li>/);
+  assert.match(page, /hold product and price fields and, for some countries, the name or address of the shop, with no reviewer,/);
+  const at = page.indexOf("<p><strong>PriceCatcher shop list (Malaysia).</strong> We may keep dated copies");
+  assert.ok(at > 0);
+  const entry = page.slice(at, page.indexOf("<h3>", at));
+  for (const said of ["We do not publish or sell our copies.", "Lawful basis: legitimate interests (Article 6(1)(f) UK GDPR)", "Article 14(5)(b) UK GDPR, and this page is the notice.", "Any copies are on the one computer", "We reply within one month.", "There is no removal list for these copies"])
+    assert.ok(entry.includes(said), "not said: " + said);
+  assert.match(row("PriceCatcher shop list \\(Malaysia\\)"), /^Any copies: the publisher&rsquo;s files, one for each changed version\./);
+});
