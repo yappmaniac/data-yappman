@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/privacy/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/job-feed-privacy/</loc>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/actors/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/council-tax/</loc>
@@ -331,6 +331,10 @@
   <url>
     <loc>https://data.yappman.com/uk-importers-exporters/</loc>
     <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://data.yappman.com/actors/tc-operator-licences/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/actors/uk-gender-pay-gap/</loc>

@@ -13,7 +13,9 @@ const EXPECTED = {
   'croatia-grocery-prices': { run: 0.005, storeFile: 0.003, row: 0.002 },
   'lidl-romania-prices': { run: 0.005, priceFile: 0.003, row: 0.002 },
   'uk-gender-pay-gap': { run: 0.005, 'employer-year': 0.002, change: 0.004, compare: 0.005 },
+  'tc-operator-licences': { change: 0.003 },
 };
+const READ_ON = { 'tc-operator-licences': '30 December 2026' };  // the others were read on 10 December 2026
 
 function tableCells(html) {
   const out = {};
@@ -29,6 +31,6 @@ for (const [slug, want] of Object.entries(EXPECTED)) {
       assert.strictEqual(got[event], price, `${slug}: ${event} is ${got[event]} in the table, expected ${price}`);
     }
     assert.deepStrictEqual(Object.keys(got).sort(), Object.keys(want).sort(), `${slug}: table has unexpected or missing events`);
-    assert.match(html, /10 December 2026/, `${slug}: price date not refreshed`);
+    assert.ok(html.includes(READ_ON[slug] || '10 December 2026'), `${slug}: price date not refreshed`);
   });
 }

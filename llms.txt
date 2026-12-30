@@ -71,6 +71,7 @@ Short facts about the UK supermarket price data, as of 24 December 2026. The lin
 - [CRICOS register lookup (Australia)](https://apify.com/yappman/cricos-register)
 - [UK importers and exporters](https://apify.com/yappman/uk-importers-exporters)
 - [UK sponsor register changes](https://apify.com/yappman/uk-sponsor-register-changes)
+- [UK operator licence changes](https://apify.com/yappman/tc-operator-licences)
 - [CQC England care locations](https://apify.com/yappman/cqc-register)
 - [Aldi Netherlands and Germany prices](https://apify.com/yappman/nl-de-supermarket-price-scraper)
 - [Serbia grocery prices](https://apify.com/yappman/serbia-grocery-prices): Paused since 17 December 2026: no data returned and nothing charged.
@@ -94,6 +95,7 @@ Short facts about the UK supermarket price data, as of 24 December 2026. The lin
 - [Malaysia grocery prices from PriceCatcher](https://data.yappman.com/actors/malaysia-pricecatcher-grocery-prices/): What the Malaysia Grocery Prices Actor returns, what it costs and what its data does not contain.
 - [Serbia grocery prices by barcode](https://data.yappman.com/actors/serbia-grocery-prices/): What the Serbia Grocery Prices Actor returns, what it costs and what its data does not contain.
 - [Lidl Romania prices](https://data.yappman.com/actors/lidl-romania-prices/): What the Lidl Romania Prices Actor returns, what it costs and what its data does not contain.
+- [UK operator licence changes](https://data.yappman.com/actors/tc-operator-licences/): What the UK Operator Licence Watchlist Actor returns, what it costs and what its data does not contain. Unofficial.
 - [UK gender pay gap by company number](https://data.yappman.com/actors/uk-gender-pay-gap/): What the UK Gender Pay Gap Actor returns, what it costs and what its data does not contain.
 - [UK and EU product recalls and safety alerts](https://data.yappman.com/actors/uk-eu-recalls-feed/): What the UK and EU Product Recalls and Safety Alerts Feed Actor returns, what it costs and what its data does not contain.
 - [UK importers and exporters by HS code](https://data.yappman.com/uk-importers-exporters/): Find UK organisations that import or export goods by HS code, from HMRC's monthly trader lists. Pay per result on Apify. Not HMRC's service.

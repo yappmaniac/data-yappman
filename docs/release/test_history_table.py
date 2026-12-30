@@ -408,4 +408,4 @@ def test_the_monthly_table_page_and_its_builder_are_unchanged_by_this_work():
     if 'sold-prices/index.html' in changed:
         lines = [l for l in git('diff', '-U0', '--ignore-cr-at-eol', 'origin/main', 'HEAD', '--', 'sold-prices/index.html').splitlines()
                  if l[:1] in '+-' and l[:3] not in ('+++', '---')]
-        assert len(lines) == 2 and all('panel-free' in l for l in lines), lines                # one menu line out, one in
+        assert len(lines) == 2 and all('panel-free' in l or 'panel-actors' in l for l in lines), lines  # one menu line out, one in
