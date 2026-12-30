@@ -11,7 +11,7 @@
 // No network, no clock. The two series are never combined: no common axis, no ratio, no overlay.
 //
 // FOR REVIEW (Orchestrator / Russell): the attribution sentence ATTRIBUTION below is our wording, not an ABS-mandated string, and the
-// two reasons in the paused panel (Woolworths' website down after a cyber attack; Coles refusing access from outside Australia) are
+// two reasons in the paused panel (Woolworths temporarily unavailable to our collection; Coles not available) are
 // the Orchestrator's wording of 21 Dec 2026: confirm both are true on the day of the push.
 const fs = require("fs");
 const path = require("path");
@@ -165,7 +165,7 @@ ${hist.join("\n")}
 
 <h2 id="shelf">Our own AU shelf-price series (a different measure, paused)</h2>
 <div class="box notice">
-  <p>The ABS figures above are the national Consumer Price Index. Our AU Online Shelf-Price Index is something else: posted online shelf prices at Woolworths and Aldi Australia, matched product by product. It is paused. No new week has been published since ${esc(longDate(auLast.published))} (week ${esc(auLast.week)}), because Woolworths&rsquo; website is down after a cyber attack and Coles refuses access from outside Australia.</p>
+  <p>The ABS figures above are the national Consumer Price Index. Our AU Online Shelf-Price Index is something else: posted online shelf prices at Woolworths and Aldi Australia, matched product by product. It is paused. No new week has been published since ${esc(longDate(auLast.published))} (week ${esc(auLast.week)}), because Woolworths is temporarily unavailable to our collection and Coles is not available.</p>
   <div class="table-wrap"><table><thead><tr><th scope="col">Week</th><th scope="col" class="num">Level (base 100 at ${esc(au.base)})</th><th scope="col">Published</th></tr></thead><tbody>
 ${auRows}
 </tbody></table></div>
