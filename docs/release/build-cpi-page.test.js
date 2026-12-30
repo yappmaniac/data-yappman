@@ -37,7 +37,9 @@ test("our figures come from the index files and the official figures from the re
 
 test("the page draws no conclusion and makes no accuracy or tracking claim", () => {
   const p = build(site()).get(OUT);
-  assert.match(p, /draws no conclusion/); assert.match(p, /not comparable/); assert.match(p, /a week of ours is not the same period as a CPI month/); assert.match(p, /current UK series \(base 100 at 2026-W42\) runs to 2026-W45/);
+  assert.match(p, /draws no conclusion/); assert.match(p, /not comparable/); assert.match(p, /a week of ours is not the same period as a CPI month/);
+  assert.match(p, /till data from its first three full weeks for about half of the market, and prices collected on or around one day for the rest/); assert.doesNotMatch(p, /whole calendar month/);
+  assert.match(p, /current UK series \(base 100 at 2026-W42\) runs to 2026-W45/);
   assert.match(p, /The ABS figures shown are the original series, not seasonally adjusted\./);
   assert.match(p, /Open Government Licence v3\.0/); assert.match(p, /Australian Bureau of Statistics, <a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/">CC BY 4\.0/);
   assert.doesNotMatch(p, /\b(accurate|accuracy|tracks|predict|leading indicator|ahead of|confirms|matches CPI|nowcast|official)\b/i);
