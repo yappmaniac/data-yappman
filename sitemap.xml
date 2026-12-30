@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://data.yappman.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/free-data/</loc>
@@ -126,7 +126,11 @@
   </url>
   <url>
     <loc>https://data.yappman.com/using-the-data-in-your-app/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://data.yappman.com/uk-supermarket-prices-api/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/press/</loc>
@@ -234,7 +238,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/guides/uk-supermarket-price-data/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/mcp/</loc>
