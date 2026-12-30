@@ -27,7 +27,7 @@ const PICTURES = {
   actors: { file: "assets/og-actors.png", alt: "Yappman Data. Pay-per-use data Actors on the Apify Store." },
 };
 const TABLES = /^(?:au-food-prices|council-tax|driving-test-wait-index|free-data|gender-pay-gap|rental-yield|sold-prices|uk-chargepoint-counts-2024|[a-z0-9-]+-sample)\//;
-const ACTORS = /^(?:actors|bg|demos|hr|ro|sr|uk-importers-exporters|whats-new)\//;
+const ACTORS = /^(?:actors|bg|demos|hr|ro|sr|uk-cbam-importers|uk-importers-exporters|whats-new)\//;
 const LOCALES = { "en-GB": "en_GB", "bg-BG": "bg_BG", "hr-HR": "hr_HR", "ro-RO": "ro_RO", "sr-Latn-RS": "sr_RS" };
 const LD_START = "<!-- site:ld -->\n", LD_END = "<!-- /site:ld -->\n";
 const LD_BLOCK = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;

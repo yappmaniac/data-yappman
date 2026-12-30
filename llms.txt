@@ -102,6 +102,7 @@ Short facts about the UK supermarket price data, as of 24 December 2026. The lin
 - [UK gender pay gap by company number](https://data.yappman.com/actors/uk-gender-pay-gap/): What the UK Gender Pay Gap Actor returns, what it costs and what its data does not contain.
 - [UK and EU product recalls and safety alerts](https://data.yappman.com/actors/uk-eu-recalls-feed/): What the UK and EU Product Recalls and Safety Alerts Feed Actor returns, what it costs and what its data does not contain.
 - [UK importers and exporters by HS code](https://data.yappman.com/uk-importers-exporters/): Find UK organisations that import or export goods by HS code, from HMRC's monthly trader lists. Pay per result on Apify. Not HMRC's service.
+- [Who imports CBAM goods into the UK: importers by sector](https://data.yappman.com/uk-cbam-importers/): What the UK Carbon Border Adjustment Mechanism is from 1 January 2027, the commodity codes of each sector, how many organisations HMRC lists as importing them, how to get the list and what it does not show. Not a register of who must pay.
 - [What's new: Actor releases](https://data.yappman.com/whats-new/): The latest published build of each Actor on the Apify Store since 20 November 2026, with its date.
 
 ## Method, quality and notices
