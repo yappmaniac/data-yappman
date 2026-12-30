@@ -14,8 +14,9 @@ const EXPECTED = {
   'lidl-romania-prices': { run: 0.005, priceFile: 0.003, row: 0.002 },
   'uk-gender-pay-gap': { run: 0.005, 'employer-year': 0.002, change: 0.004, compare: 0.005 },
   'tc-operator-licences': { change: 0.003 },
+  'oscr-charity-changes': { run: 0.005, change: 0.003 },
 };
-const READ_ON = { 'tc-operator-licences': '30 December 2026' };  // the others were read on 10 December 2026
+const READ_ON = { 'tc-operator-licences': '30 December 2026', 'oscr-charity-changes': '30 December 2026' };  // the others were read on 10 December 2026
 
 function tableCells(html) {
   const out = {};
