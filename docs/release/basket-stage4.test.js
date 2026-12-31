@@ -80,5 +80,5 @@ test("the privacy line on the same branch names what is stored: the date of the 
   const p = read("privacy/index.html");
   assert.match(p, /the total of your list at each shop and the date of those prices;/); assert.doesNotMatch(p, /amounts, counts and a date only, no product names/);
   assert.match(p, /\(20 at most\), it also keeps which list is open and, for each list, the name you give it, the names, quantities and place on our list of its items, and the prices on up to two days with the shop, the product number, the pack size, whether it was a member price or an offer was listed, and the price settings that applied/);
-  assert.match(p, /takes the part after the # out of the address before the analytics script starts/); assert.match(p, /list totals and their date from your last visit/);
+  assert.match(p, /a link copied under &ldquo;My lists&rdquo; also holds the name of the list\./); assert.match(p, /list totals and their date from your last visit/);
 });

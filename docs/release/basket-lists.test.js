@@ -107,8 +107,20 @@ test("links: a named link carries the list and the name; old links read as befor
   assert.strictEqual(B.decodeNamed("#v3.v1.012~000~%zz", L1).name, ""); assert.strictEqual(B.decodeNamed("#v3.v9.012~000~x", L1), null); assert.strictEqual(B.decodeShare(h, L1), null);
   assert.ok(B.decodeNamed(B.encodeNamed({ 1: 1 }, O(), "\ud83c\udf4e".repeat(40)), L1).name.length === 80);
 });
-test("the name in a link never reaches the page counter: it leaves the address before any other script, and the counter's script comes after", () => {
+test("the name in a link leaves the address before any other script, and the counter's script comes after", () => {
   const i = HTML.indexOf('location.hash.slice(0,4)==="#v3."'); assert.ok(i > 0 && i < HTML.indexOf("cloud.umami.is") && i < HTML.indexOf("/assets/basket.js"));
+});
+test("the counter leaves out the part of the address after the #: on the shop page only, put there by the builder, and the privacy page says so for as long as the tag does", () => {
+  const { build, OUT, FILES } = require("./build-basket-page.js"), tag = h => h.match(/<script[^>]*cloud\.umami\.is[^>]*>/g) || [], files = build(ROOT), on = / data-exclude-hash="true"/;
+  for (const f of FILES) for (const h of [files.get(f), read(f)]) { assert.strictEqual(tag(h).length, 1, f); assert.strictEqual(on.test(tag(h)[0]), f === OUT, f); }
+  assert.match(tag(HTML)[0], /data-website-id="[0-9a-f-]{36}" data-domains="data\.yappman\.com" data-exclude-hash="true" data-do-not-track="true"/, "the rest of the tag is the site's own");
+  const p = read("privacy/index.html"), entry = p.match(/<li><strong>The basket check\.<\/strong>.*<\/li>/)[0], says = /our analytics is set to leave it out of the addresses it records on the Basket check page/;
+  assert.strictEqual(says.test(entry), on.test(tag(HTML)[0]), "the sentence and the tag go together"); assert.doesNotMatch(entry, /analytics may record/);
+  const since = entry.match(/A copy of the page from before this change \((\d{1,2} \w+ \d{4})\) did not do this/); assert.ok(since, "what an older copy of the page does is said");
+  assert.ok(p.includes(`<li>${since[1]}: the basket check: what the page keeps in your browser when you keep several lists`), "the date is the one of the change log");
+});
+test("a list from a link that was just kept is also the remembered trolley, so a reload shows that list and not the one before it", () => {
+  assert.match(JS.match(/function keepNew\(name\) \{[\s\S]*?\n  \}\n/)[0], /if \(!putKept\(st\)\) return FULL;\n    ui\.list = l\.id; ui\.off = \{\}; dropLink\(\); save\(\);/);
 });
 test("consent: nothing is written without the box; unticking and Forget take the lists away; the one list of the old page keeps its key and its form", () => {
   assert.match(JS, /function putKept\(st\) \{ if \(!remember\(\)/); assert.strictEqual((JS.match(/localStorage\.setItem\(LKEY/g) || []).length, 2, "putKept, and the undo of unticking"); assert.match(JS, /localStorage\.setItem\(KEY, JSON\.stringify\(\{ picks: picks, opts: opts, seen: seenNow\(\) \}\)\)/);

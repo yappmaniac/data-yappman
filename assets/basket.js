@@ -1229,7 +1229,7 @@
     if (st.lists.length >= B.LISTS.max) return 'You have ' + B.LISTS.max + ' lists, which is the most this page keeps. Delete one first.';
     var l = { id: newId(), name: n, items: it, last: null, prev: null }; refresh(l); st.lists.push(l); st.open = l.id;
     if (!putKept(st)) return FULL;
-    ui.list = l.id; ui.off = {}; dropLink(); return 'Kept on this device: "' + n + '".';
+    ui.list = l.id; ui.off = {}; dropLink(); save(); return 'Kept on this device: "' + n + '".';
   }
   function keepChanges(st) {   // changes st; the caller writes it and offers Undo
     var k;
