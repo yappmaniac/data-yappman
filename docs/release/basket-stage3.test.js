@@ -160,7 +160,7 @@ test("the page skeleton: steps, search form, trolley, compare, hand-off, a live 
   for (const id of ["bk-steps", "bk-searchform", "bk-search", "bk-aisles", "bk-list", "bk-trolley", "bk-remember", "bk-compare", "bk-handoff", "bk-bar", "bk-announce", "bk-printsheet", "bk-results-status"]) assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /<form id="bk-searchform" role="search">/); assert.match(html, /<p id="bk-announce" class="bk-sr" role="status">/);
   assert.match(html, /<nav aria-label="Shopping steps" id="bk-steps">/);
-  for (const h of ["bk-h-shop", "bk-h-trolley", "bk-h-compare", "bk-h-list"]) assert.match(html, new RegExp(`<h2 id="${h}" tabindex="-1">`), h);
+  for (const h of ["bk-h-shop", "bk-h-trolley", "bk-h-compare", "bk-h-list"]) assert.match(html, new RegExp(`<h2 id="${h}" tabindex="-1"[^>]*>`), h);
   assert.deepStrictEqual(pageBuilder.check(ROOT), []);
   const js = read("assets/basket.js");
   assert.strictEqual((js.match(/fetch\(/g) || []).length, 1); assert.strictEqual((js.match(/localStorage/g) || []).length, 4);
@@ -191,8 +191,8 @@ test("the new page text and script strings contain no banned word and no promise
 
 test("size: the script, the styles and the page stay small; the two data files are unchanged in shape and under the existing limits", () => {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length, raw = f => fs.statSync(path.join(ROOT, f)).size;
-  assert.ok(raw("assets/basket.js") < 108000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 30000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged)
-  assert.ok(raw("assets/basket.css") < 12000); assert.ok(raw("basket/index.html") < 64000);
+  assert.ok(raw("assets/basket.js") < 130000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 37000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged). Shop front, 31 December 2026: 108000 -> 130000 and 30000 -> 37000, styles 12000 -> 24000
+  assert.ok(raw("assets/basket.css") < 24000); assert.ok(raw("basket/index.html") < 64000);
   assert.ok(raw("data/basket-pilot-list.json") < 600000); assert.ok(raw("data/basket-pilot.json") < 60000);
   // first paint needs the page, the script, the styles and the two files: gzip total in KB, kept visible here
   // (after the aisle split the page reads the index and the aisle files, not the single file)

@@ -39,17 +39,16 @@ test("offer shelf: counts come from the data (the offer flag on a priced cell), 
   assert.ok(got.aldi > 0 && got.aldi < got.tesco, "Aldi's shelf is the small one");
 });
 
-test("the choice: nothing is chosen until the visitor chooses; Compare all four is a choice of its own; an unknown value is not a choice", () => {
+test("the shop switch: no gate; until the visitor picks a shop all shops are compared; an unknown value is not a choice", () => {
   assert.strictEqual(B.isChoice(null), false); assert.strictEqual(B.isChoice(undefined), false); assert.strictEqual(B.isChoice("morrisons"), false);
   assert.ok(B.isChoice("tesco")); assert.ok(B.isChoice(B.ALL));
   const js = read("assets/basket.js"), html = read("basket/index.html");
   assert.match(js, /opts = \{ shop: null, schemes/);                              // the starting state has no shop
-  assert.match(js, /if \(opts\.shop === s\) b\.setAttribute\('aria-pressed', 'true'\)/);   // only a shop already chosen is marked, and only when the visitor is changing it
-  assert.match(html, /<section id="bk-v-choose" aria-labelledby="bk-h-choose" hidden>\s*<h2 id="bk-h-choose" tabindex="-1">Where do you shop\?<\/h2>/);
-  assert.match(js, /S\.concat\(\[B\.ALL\]\)/); assert.match(js, /'Compare all ' \+ B\.WORD\[S\.length\]/);
-  assert.ok(html.indexOf('id="bk-v-choose"') < html.indexOf('id="bk-searchform"'), "the choice comes before the search");
+  assert.match(js, /\(s === B\.ALL \? !shopMode\(\) : opts\.shop === s\) \? 'true' : 'false'/);   // "All four" is the pressed button until a shop is chosen; no shop is preselected
+  assert.match(html, /<div id="bk-shops" role="group" aria-labelledby="bk-shops-l"><\/div>/); assert.doesNotMatch(html, /bk-v-choose/);
+  assert.match(js, /\[B\.ALL\]\.concat\(S\)/); assert.match(js, /'All ' \+ B\.WORD\[S\.length\]/);
   assert.doesNotMatch(html, /type="radio"[^>]*checked|<input[^>]*checked/);
-  // a shared link or an old saved list with no shop shows the choice, and "all" shares as no shop
+  // a shared link or an old saved list with no shop compares all shops, and "all" shares as no shop
   assert.strictEqual(B.decodeShare(B.encodeShare({ 0: 1 }, { shop: B.ALL, schemes: {}, includeDiff: false }), LIVE).opts.shop, null);
 });
 
@@ -88,7 +87,7 @@ test("trolley: the chosen shop's total leads, the other shops follow quietly on 
   // the page keeps the existing rules (every-item rule, stale withdrawal, partial totals, Totals by shop) in the same file
   const js = read("assets/basket.js");
   assert.match(js, /dt\.appendChild\(el\('summary', 'Totals by shop'\)\)/); assert.match(js, /markLine\(r, date, B\.basisText\(opts\)\)/);
-  assert.match(js, /trolleyText\(r\)/); assert.match(js, /' at ' \+ N\[opts\.shop\]/);
+  assert.match(js, /B\.quietTotals\(r, opts\.shop, Date\.now\(\), data\.prices\)/);
 });
 
 test("the last-week shelf is on and data-driven (18 Dec): no data means no shelf; it needs a last-week price, a fresh read and a date 5 to 9 days back", () => {
@@ -126,7 +125,7 @@ test("words: no discount, save, cheapest, bargain, deal or was-price claim anywh
 test("the first screen: one short line and a link; every claims-bearing sentence of the old intro and disclaimer is still on the page, in the About section or the trolley", () => {
   const html = read("basket/index.html"), js = read("assets/basket.js");
   assert.match(html, /<p id="bk-head"><\/p>/);
-  assert.match(js, /' shops, ' \+ n \+ ' items\. '/); assert.match(js, /a\.href = '#about-these-prices'/);
+  assert.match(js, /'Prices read ' \+ B\.dateText\(p\.readTo\)/); assert.match(js, /a\.href = '#about-these-prices'/);
   assert.match(html, /<h2 id="about-these-prices" tabindex="-1">About these prices<\/h2>/);
   const about = html.slice(html.indexOf('id="about-these-prices"'), html.indexOf('id="how-this-works"'));
   assert.match(about, /id="bk-about-head"/); assert.match(about, /id="bk-fresh"/); assert.match(about, /id="bk-about-disclaimer"/);
@@ -139,25 +138,25 @@ test("the first screen: one short line and a link; every claims-bearing sentence
   assert.deepStrictEqual(pageBuilder.check(ROOT), []);
 });
 
-test("the shelves: a front-page shelf for the chosen shop (six shown, the rest one button away), a combined shelf with per-shop filters for Compare all four, rows without images", () => {
+test("the shelves: a front-page shelf for the chosen shop (six shown, the rest one button away), one combined shelf when all shops are compared, no image from anywhere else", () => {
   const js = read("assets/basket.js"), css = read("assets/basket.css");
-  assert.match(js, /SHELF = 6/); assert.match(js, /'On offer at ' \+ N\[shop\]/); assert.match(js, /title = 'On offer today'/);
-  assert.match(js, /'Any shop \(' \+ counts\.any \+ '\)'/); assert.match(js, /B\.offerCounts\(data\.list, p\)/);
+  assert.match(js, /SHELF = 6/); assert.match(js, /'On offer at ' \+ N\[shop\]/); assert.match(js, /: 'On offer today', 'bk-h-offers'/);
+  assert.match(js, /B\.offerItems\(data\.list, p, shop\) : B\.offerAny\(data\.list, p\)/);
   assert.doesNotMatch(js, /el\('img'|<img|imageUrl/); assert.strictEqual((js.match(/createElement\('img'\)/g) || []).length, 2);   // the aisle icon in icon() and the self-hosted thumbnail in thumbNode(); never a hotlinked or retailer image assert.doesNotMatch(css, /url\(|background-image/);
-  assert.match(js, /B\.lastWeekItems\(data\.list, p, shop, B\.FLAGS, Date\.now\(\)\)/);
+  assert.match(js, /B\.lastWeekItems\(data\.list, p, s, B\.FLAGS, Date\.now\(\)\)/);
   assert.match(js, /'Show all ' \+ items\.length \+ ' on offer'/);
   assert.doesNotMatch(js, /if \(S\.indexOf\(opts\.shop\) >= 0\) return opts\.shop;/, "the hand-off list does not start with a shop"); assert.match(js, /function defaultHand\(r\) \{\r?\n    if \(ui\.hand && S\.indexOf\(ui\.hand\) >= 0\) return ui\.hand;\r?\n    return null;/, "no shop is preselected in the hand-off");
 });
 
-test("accessibility of the new parts: the choice is a labelled section with buttons, the shop bar and trolley button have names, targets are 44px, no horizontal scroll rule is broken, contrast uses the existing pairs", () => {
+test("accessibility of the new parts: the shop switch is a labelled group of buttons, targets are 44px, colours come from the named sets only (basket-shop-front.test.js measures them)", () => {
   const css = read("assets/basket.css").replace(/\/\*[\s\S]*?\*\//g, "");
-  assert.match(css, /\.bk-choice \{[^}]*min-height: 56px/);
+  assert.match(css, /\.bk-seg, \.bk-sub, \.bk-aisle, \.bk-step \{[^}]*min-height: 44px/);
   assert.doesNotMatch(css, /transition|animation|@keyframes/);
   const colours = [...css.matchAll(/(?:color|background|border(?:-color)?):[^;]*?(#[0-9a-f]{3,8})\b/gi)].map(m => m[1].toLowerCase());
-  assert.deepStrictEqual(colours.filter(c => c !== "#fff"), [], "no new colours beyond white on the brand green (4.53)");
+  assert.deepStrictEqual(colours.filter(c => c !== "#fff"), [], "no colour outside the named sets, white apart");
   const js = read("assets/basket.js");
-  assert.match(js, /announce\(s === B\.ALL \? 'Comparing all '/); assert.match(js, /var h = \$\('bk-h-shop'\); if \(h\) h\.focus\(\)/);
-  assert.match(js, /sec\.setAttribute\('aria-labelledby', 'bk-h-offers'\)/); assert.match(js, /b\.setAttribute\('aria-pressed', \(ui\.offerShop \|\| 'any'\)/);
+  assert.match(js, /announce\(s === B\.ALL \? 'Comparing all '/); assert.match(js, /refocus\('shop-' \+ s\)/);
+  assert.match(js, /sec\.setAttribute\('aria-labelledby', id\)/);
 });
 
 test("member-price rule: an offer cell that carries a member price reads 'Offer: may need Clubcard' or 'may need Nectar', never plain 'On offer'", () => {
@@ -178,7 +177,7 @@ test("member-price rule: an offer cell that carries a member price reads 'Offer:
   assert.deepStrictEqual(B.cellFlags(ci, it, "tesco", { cells: { 0: { tesco: { p: 1, f: 1 } } } }), ["offer listed"]);
   const js = read("assets/basket.js");
   assert.match(js, /'Offer at ' \+ N\[s\] \+ ': may need '/);            // Compare all four rows
-  assert.match(js, /may need Clubcard\\' or \\'may need Nectar\\' also shows a member price/);   // filter note
+  assert.match(js, /Offer: may need Clubcard or Nectar: a member price is also shown\./);   // the note above the cards of one shop; the About text says it for all shops
 });
 
 // ---- on tranche 3: 297 items, retired number 163, unread cells, last-week fields ----
@@ -245,7 +244,7 @@ test("claims review fixes: 'matched to a product at', the no-price-read count is
   assert.strictEqual(none, 387);
   assert.match(js, /none === 1 \? 'One has no price read today\. ' : none > 1 \? none \+ ' have no price read today\. ' : ''/);
   assert.match(html, /we can&rsquo;t tell whether the offer needs a loyalty card, so the item says &lsquo;may need Clubcard&rsquo; or &lsquo;may need Nectar&rsquo;\./);
-  assert.match(html, /Comparable own-label pack sizes can differ a little between shops; each row shows the pack size\./); assert.doesNotMatch(html, /same stated size/);
+  assert.match(html, /Comparable own-label pack sizes can differ a little between shops; each item&rsquo;s panel shows the pack size\./); assert.doesNotMatch(html, /same stated size/);
 });
 
 test("the home page, the free-data catalogue, the shelf-price index and the supermarket-data guide no longer say the basket items are 'priced at two to four'; every item is matched at two to four shops", () => {

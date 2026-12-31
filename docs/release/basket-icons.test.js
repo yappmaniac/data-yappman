@@ -83,7 +83,7 @@ test("the page shows the icon beside each aisle and sub-aisle heading: decorativ
   const js = read("assets/basket.js"), css = read("assets/basket.css");
   assert.match(js, /i\.src = '\/assets\/icons\/basket\/' \+ id \+ '\.svg'; i\.width = 24; i\.height = 24; i\.alt = ''; i\.setAttribute\('aria-hidden', 'true'\)/);
   assert.match(js, /\/\^\[a-z\]\+\(-\[a-z\]\+\)\*\$\/\.test\(id\)/);
-  assert.match(js, /withIcon\(b, a\.id\)/); assert.match(js, /withIcon\(b, id === '\*' \? g\.id : id\)/); assert.match(js, /withIcon\(el\(sec\.sub \? 'h4' : 'h3'/);
+  assert.match(js, /if \(icon\(id\)\) withIcon\(b, id\)/); assert.match(js, /withIcon\(el\('h4', p\.t\), p\.id\)/);
   assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|outerHTML/);
   assert.doesNotMatch(js, /https?:\/\/[^'" ]*\.svg/);
   assert.match(css, /\.bk-ico \{ width: 24px; height: 24px;/); assert.match(css, /\.bk-aisle\[aria-pressed=true\] \.bk-ico \{ background: #fff;/);

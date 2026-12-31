@@ -34,7 +34,7 @@ test("(c) never-read items are counted apart: the live list's 319 never-read ite
   const after = Object.assign({}, PRICES, { readTo: "2026-12-21T05:50Z" });
   assert.strictEqual(B.newItems(LIVE, after).n, 0);
   const js = read("assets/basket.js");
-  assert.match(js, /var fresh = B\.newItems\(data\.list, p\), lost = [^;]*; none = |var fresh = B\.newItems\(data\.list, p\), lost = [\s\S]*?none = n - c\[4\] - c\[3\] - c\[2\] - c\[1\] - fresh\.n - lost;/);
+  assert.match(js, /var fresh = B\.newItems\(data\.list, p\), lost = [^;]*; none = |var fresh = B\.newItems\(data\.list, p\), lost = [\s\S]*?none = n - priced - fresh\.n - lost;/);
   assert.match(js, /after the next daily read\. '/);
 });
 
@@ -49,7 +49,7 @@ test("(c) a trolley holding only new items shows 'not priced', never £0.00, and
 
 test("(b) return visit: opens on the trolley, one line, only the totals are kept, the same single storage key, a Forget button, no network", () => {
   const js = read("assets/basket.js");
-  assert.match(js, /remember\(\) && B\.isChoice\(opts\.shop\)\) \{ ui\.view = 'trolley'; ui\.returned = true; \}/);
+  assert.match(js, /if \(!shared && B\.units\(picks\) && remember\(\)\) \{ ui\.view = 'trolley'; ui\.returned = true; \}/);
   assert.match(js, /'Your list from your last visit: '/);
   assert.match(js, /seen: seenNow\(\)/);
   assert.match(js, /function seenNow\(\) \{ if \(!data \|\| !B\.units\(picks\)\) return null;/);

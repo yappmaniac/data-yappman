@@ -32,5 +32,6 @@ test("the block is built from the page's own shop list (a removed shop is not na
   assert.ok(zlib.gzipSync(html).length < 18000, "page gzip " + zlib.gzipSync(html).length);
   // the size of the committed file: line endings are LF in the repository, so a Windows working copy with CRLF is measured as LF
   const base = Buffer.from(fs.readFileSync(path.join(ROOT, "assets/basket.js"), "utf8").replace(/\r\n/g, "\n"));
-  assert.ok(zlib.gzipSync(base).length < 30000, "script gzip " + zlib.gzipSync(base).length);
+  assert.ok(zlib.gzipSync(base).length < 37000,   // raised on 31 December 2026 (from 30,000) for the shop front
+    "script gzip " + zlib.gzipSync(base).length);
 });
