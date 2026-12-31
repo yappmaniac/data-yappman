@@ -484,12 +484,6 @@
     return out.join('\n') + '\n';
   }
 
-  // THE THREE CHOICES of the shop front, one line each; run build-basket-page.js after a change.
-  var SITE = {
-    ownPhoto: 'drawing',   // an own-label item while all shops are compared: 'drawing' = our own drawing, 'pack' = one shop's pack, named on the card. With one shop chosen: that shop's pack.
-    scheme: 'a',           // the colours: 'a' green and navy, 'b' warm paper, brick and olive
-    theme: 'auto'          // light or dark until the visitor picks one: 'auto' = as the device, 'light', 'dark'
-  };
   // ---- the shop front: brand names, filters, sorting, similar items, starter lists. They choose and order what is shown; no price, total or rule above depends on them.
   // 39 "same product" items have a general name ("Whole milk, 2 litres") although every shop's match is one brand: the brand is the first word of the product's own name.
   var BRAND2 = { "Ben's": "Ben's Original", Filippo: 'Filippo Berio' };
@@ -576,7 +570,7 @@
     try { win.umami.track(name, { path: path }); return true; } catch (e) { return false; }
   }
 
-  return { SITE: SITE, brandOf: brandOf, nameParts: nameParts, keepers: keepers, sortItems: sortItems, unitRange: unitRange, similar: similar, suggest: suggest, STARTERS: STARTERS, starterItems: starterItems, offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, lastWeekDates: lastWeekDates, lastWeekRow: lastWeekRow, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
+  return { brandOf: brandOf, nameParts: nameParts, keepers: keepers, sortItems: sortItems, unitRange: unitRange, similar: similar, suggest: suggest, STARTERS: STARTERS, starterItems: starterItems, offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, lastWeekDates: lastWeekDates, lastWeekRow: lastWeekRow, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
     itemsWord: itemsWord, splitBaseNote: splitBaseNote, SPLIT: SPLIT, splitPlan: splitPlan, toSplitText: toSplitText, subLabel: subLabel, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, NOT_COMPARED: NOT_COMPARED, SHARE_ORDER: SHARE_ORDER, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
@@ -621,19 +615,18 @@
   // Product photos (Open Food Facts contributors, CC BY-SA 3.0).
   // Nothing is requested from Open Food Facts by the page.
   var PHOTO_BOX = 112;
-  // An item can have several photos ({ b: barcode, s: [shops] }): the chosen shop's, else the first. An own-label item shows the chosen shop's own pack or none; when all shops are
-  // compared SITE.ownPhoto decides. A pack of a shop that was taken off the page is never shown.
+  // An item can have several photos ({ b: barcode, s: [shops] }): the chosen shop's, else the first. An own-label item shows a pack only when a shop is chosen, and then that
+  // shop's own; while all shops are compared, or when that shop's pack is missing, it shows our own drawing. So no pack of a shop that was taken off the page can appear.
   // The file name and the Open Food Facts link are built from the barcode alone.
   function photoOf(it) {
     var m = data.photos, l = m && m.items && m.items[it.id];
     if (!Array.isArray(l)) return null;
     var ok = l.filter(function (e) { return e && typeof e.b === 'string' && /^\d{8,14}$/.test(e.b); });
-    if (it.kind === 'o') ok = ok.filter(function (e) { return Array.isArray(e.s) && e.s.some(function (s) { return S.indexOf(s) >= 0; }); });
     if (!ok.length) return null;
     var mine = ok.filter(function (e) { return Array.isArray(e.s) && e.s.indexOf(opts.shop) >= 0; })[0];
-    if (!mine && it.kind === 'o' && (S.indexOf(opts.shop) >= 0 || B.SITE.ownPhoto !== 'pack')) return null;
+    if (it.kind === 'o' && !(mine && S.indexOf(opts.shop) >= 0)) return null;
     mine = mine || ok[0];
-    return { file: mine.b + '.webp', barcode: mine.b, shops: mine.s, product_url: 'https://world.openfoodfacts.org/product/' + mine.b };
+    return { file: mine.b + '.webp', barcode: mine.b, product_url: 'https://world.openfoodfacts.org/product/' + mine.b };
   }
   function thumbNode(it) {
     var box = el('div', null, 'bk-thumb'), e = photoOf(it);
@@ -641,11 +634,6 @@
       var i = document.createElement('img'); i.src = '/assets/basket-photos/' + e.file; i.width = PHOTO_BOX; i.height = PHOTO_BOX; i.alt = it.name; i.loading = 'lazy'; i.decoding = 'async'; i.className = 'bk-photo'; box.appendChild(i);
     } else { var ic = icon(it.s || it.g); if (ic) { ic.className = 'bk-ico bk-fallback'; box.appendChild(ic); } }
     return box;
-  }
-  // Whose pack the photo shows, for an own-label item: each shop's pack looks different.
-  function packNote(it) {
-    var e = it.kind === 'o' ? photoOf(it) : null, s = e && Array.isArray(e.shops) ? e.shops.filter(function (x) { return S.indexOf(x) >= 0; })[0] : null;
-    return s && !shopMode() ? 'Photo: ' + N[s] + ' pack' : '';
   }
   // The credit for a photo (the licence needs one).
   function creditNode(it) {
@@ -662,7 +650,7 @@
 
   // ---- display settings: theme, text size, cards or rows. Kept with the list, only when the visitor has ticked the "Remember" box.
   var LOOK = { theme: ['auto', 'light', 'dark'], text: ['normal', 'large'], view: ['auto', 'cards', 'rows'] }, SMALL = window.matchMedia('(max-width: 599px)');
-  function look() { var l = opts.look || {}, o = {}; Object.keys(LOOK).forEach(function (k) { o[k] = LOOK[k].indexOf(l[k]) >= 0 ? l[k] : k === 'theme' ? B.SITE.theme : LOOK[k][0]; }); return o; }
+  function look() { var l = opts.look || {}, o = {}; Object.keys(LOOK).forEach(function (k) { o[k] = LOOK[k].indexOf(l[k]) >= 0 ? l[k] : LOOK[k][0]; }); return o; }
   function applyLook() {
     var l = look(), d = document.documentElement.dataset;
     if (l.theme === 'auto') delete d.bkTheme; else d.bkTheme = l.theme;
@@ -910,10 +898,10 @@
     b.addEventListener('click', function () { openItem(it); }); return b;
   }
   function cardNode(it, ctx, extra) {
-    var v = B.itemView(it, data.prices, opts, Date.now()), li = el('li', null, 'bk-card'), pic = thumbNode(it), body = el('div', null, 'bk-body'), brand = B.brandOf(it), pn = packNote(it), rows = $('bk-app').dataset.look === 'rows', pr = el('div', null, 'bk-pr'), foot = el('div', null, 'bk-foot');
+    var v = B.itemView(it, data.prices, opts, Date.now()), li = el('li', null, 'bk-card'), pic = thumbNode(it), body = el('div', null, 'bk-body'), brand = B.brandOf(it), rows = $('bk-app').dataset.look === 'rows', pr = el('div', null, 'bk-pr'), foot = el('div', null, 'bk-foot');
     pic.addEventListener('click', function () { openItem(it); }); li.appendChild(pic);
     body.appendChild(nameNode(it, ctx));
-    (rows ? foot : body).appendChild(el('div', (brand ? 'Brand: ' + brand : it.kind === 'o' ? 'Own label' : '') + (pn ? (brand || it.kind === 'o' ? '. ' : '') + pn : ''), 'bk-kind'));
+    (rows ? foot : body).appendChild(el('div', brand ? 'Brand: ' + brand : it.kind === 'o' ? 'Own label' : '', 'bk-kind'));
     li.appendChild(body);
     if (shopMode()) pr.appendChild(leadNode(it, v));
     else {
@@ -936,9 +924,9 @@
   }
   function openItem(it) {
     openSheet(it.name, function (box) {
-      var v = B.itemView(it, data.prices, opts, Date.now()), top = el('div', null, 'bk-sheetmain'), side = el('div'), brand = B.brandOf(it), pn = packNote(it);
+      var v = B.itemView(it, data.prices, opts, Date.now()), top = el('div', null, 'bk-sheetmain'), side = el('div'), brand = B.brandOf(it);
       top.appendChild(thumbNode(it));
-      side.appendChild(el('p', (it.kind === 'o' ? 'Each shop\'s own label: a comparable product, not the same one.' : (brand ? 'Brand: ' + brand + '. ' : '') + 'The same branded product at each shop that has it.') + (pn ? ' ' + pn + '; the other shops\' packs look different.' : '')));
+      side.appendChild(el('p', (it.kind === 'o' ? 'Each shop\'s own label: a comparable product, not the same one.' : (brand ? 'Brand: ' + brand + '. ' : '') + 'The same branded product at each shop that has it.')));
       side.appendChild(el('p', groupName(it.g) + (it.s ? ': ' + subName(it) : ''), 'meta')); side.appendChild(stepper(it, 's')); top.appendChild(side); box.appendChild(top);
       if (shopMode()) box.appendChild(leadNode(it, v));
       box.appendChild(el('h3', 'Price at each shop, ' + B.shortDate(data.prices.readTo))); box.appendChild(priceList(v.cells, v.low, it, 1));

@@ -1,17 +1,10 @@
 /* Basket check page: a shop front of our own. Only this page loads this file. No external fonts or images, no movement anywhere.
-   Two colour schemes, chosen by data-bk-scheme on <html>: a (green and navy), b (warm paper, brick and olive). Each has a light and a dark set.
-   The device's setting decides, unless the visitor picks one under "Display" (data-bk-theme). */
+   One light and one dark set of colours: the device's setting decides, unless the visitor picks one under "Display" (data-bk-theme). */
 :root {
   color-scheme: light;
   --bg: #f4f8f5; --card: #ffffff; --tint: #e6f1ea; --ink: #14233a; --muted: #4c5c6b; --line: #d3dfd8; --edge: #6b8074;
   --brand: #14693f; --brand-hover: #0f5231; --accent: #0f6338; --on: #ffffff;
   --down-ink: #0b5a38; --down-bg: #d9f0e2; --offer: #ffedbd; --offer-ink: #573800;
-}
-:root[data-bk-scheme=b] {
-  --bg: #fbf5ec; --card: #fffdf9; --tint: #f3e8d8; --ink: #35241a; --muted: #675446; --line: #e4d6c3; --edge: #8c7462;
-  --brand: #93381b; --brand-hover: #762b13; --accent: #873216;
-  --down-ink: #3a5712; --down-bg: #e4eecf; --offer: #ffe4b0; --offer-ink: #573300;
-  --navy: #38261c; --navy-2: #513828; --on-navy-muted: #e0d1c1; --mint: #d8b45c;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-bk-theme=light]) {
@@ -19,21 +12,11 @@
     --bg: #0e1621; --card: #172434; --tint: #1f3043; --ink: #e9eff6; --muted: #adbac8; --line: #2d3f54; --edge: #7a8ea4;
     --brand: #1a8754; --brand-hover: #157347; --accent: #67d5a2; --down-ink: #c4f2da; --down-bg: #134530; --offer: #4d3608; --offer-ink: #ffdd9b;
   }
-  :root[data-bk-scheme=b]:not([data-bk-theme=light]) {
-    --bg: #1a1411; --card: #271d17; --tint: #35291f; --ink: #f5ebe1; --muted: #cab8a8; --line: #46372c; --edge: #988270;
-    --brand: #b04d2a; --brand-hover: #953e1f; --accent: #f2a886; --down-ink: #d9ebae; --down-bg: #3a481d; --offer: #533a0c; --offer-ink: #ffdf9f;
-    --navy: #2a1c14; --navy-2: #463123;
-  }
 }
 :root[data-bk-theme=dark] {
   color-scheme: dark;
   --bg: #0e1621; --card: #172434; --tint: #1f3043; --ink: #e9eff6; --muted: #adbac8; --line: #2d3f54; --edge: #7a8ea4;
   --brand: #1a8754; --brand-hover: #157347; --accent: #67d5a2; --down-ink: #c4f2da; --down-bg: #134530; --offer: #4d3608; --offer-ink: #ffdd9b;
-}
-:root[data-bk-scheme=b][data-bk-theme=dark] {
-  --bg: #1a1411; --card: #271d17; --tint: #35291f; --ink: #f5ebe1; --muted: #cab8a8; --line: #46372c; --edge: #988270;
-  --brand: #b04d2a; --brand-hover: #953e1f; --accent: #f2a886; --down-ink: #d9ebae; --down-bg: #3a481d; --offer: #533a0c; --offer-ink: #ffdf9f;
-  --navy: #2a1c14; --navy-2: #463123;
 }
 
 /* page frame: wider than the other pages, with a readable measure for the text under the shop */

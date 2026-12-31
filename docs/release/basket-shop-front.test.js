@@ -1,6 +1,6 @@
 "use strict";
-// The shop front of /basket/ (31 December 2026): brand names, filters, sorting, similar items, suggestions, starter lists, whose pack a photo shows, the display
-// settings, and the contrast of both colour schemes.   node --test docs/release/basket-shop-front.test.js
+// The shop front of /basket/ (31 December 2026): brand names, filters, sorting, similar items, suggestions, starter lists, which photo an own-label item shows, the display
+// settings, and the contrast of the light and the dark colours.   node --test docs/release/basket-shop-front.test.js
 const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("fs");
@@ -65,25 +65,22 @@ test("starter lists: 4 to 12 of our own items each, no item twice, all in the li
 test("a fifth shop: the counts by number of shops hold one more", () => {
   assert.deepStrictEqual(Object.keys(B.coverage(L, P)), ["1", "2", "3", "4"]); assert.match(JS, /for \(var k = Math\.max\(4, SHOPS\.length\); k > 0; k--\) out\[k\] = 0;/);
 });
-const photoOf = (photos, shop, shops, ownPhoto) => new Function("data", "opts", "S", "B", JS.match(/  function photoOf\(it\) \{[\s\S]*?\n  \}\n/)[0] + JS.match(/  function packNote\(it\) \{[\s\S]*?\n  \}\n/)[0] +
-  "var N = B.NAME, shopMode = function () { return S.indexOf(opts.shop) >= 0; }; return function (it) { var e = photoOf(it); return e && { file: e.file, shops: e.shops, note: packNote(it) }; };")({ photos }, { shop }, shops, { SITE: { ownPhoto }, NAME: B.NAME });
-test("photos: one shop chosen: an own-label item shows that shop's pack or none; all shops compared: our drawing, or with the other setting one shop's pack, named; a brand's photo stays", () => {
-  const ph = { items: { x: [{ b: "12345678", s: ["tesco"] }] } }, get = (kind, shop, own) => photoOf(ph, shop, B.ALL_SHOPS, own)({ id: "x", kind });
-  for (const own of ["drawing", "pack"]) { assert.strictEqual(get("o", "aldi", own), null); assert.strictEqual(get("o", "tesco", own).file, "12345678.webp"); assert.ok(get("s", "aldi", own)); assert.ok(get("s", null, own)); }
-  assert.strictEqual(get("o", null, "drawing"), null); assert.strictEqual(get("o", "all", "drawing"), null); assert.strictEqual(get("o", null, "pack").note, "Photo: Tesco pack");
-  assert.ok(["drawing", "pack"].includes(B.SITE.ownPhoto));
+const photoOf = (photos, shop, shops) => new Function("data", "opts", "S", JS.match(/  function photoOf\(it\) \{[\s\S]*?\n  \}\n/)[0] + "return photoOf;")({ photos }, { shop }, shops);
+test("photos: an own-label item shows our own drawing while all shops are compared, and the chosen shop's own pack or none once a shop is chosen; a brand's photo stays", () => {
+  const ph = { items: { x: [{ b: "12345678", s: ["tesco"] }] } }, get = (kind, shop) => photoOf(ph, shop, B.ALL_SHOPS)({ id: "x", kind });
+  assert.strictEqual(get("o", null), null); assert.strictEqual(get("o", "all"), null); assert.strictEqual(get("o", "aldi"), null); assert.strictEqual(get("o", "tesco").file, "12345678.webp");
+  for (const s of [null, "all", "aldi", "tesco"]) assert.ok(get("s", s), String(s));
 });
-test("each shop removed in turn, with both photo settings: no own-label item shows a pack of that shop, and no pack stands without the words that say whose it is", () => {
+test("each shop removed in turn: no own-label item shows a pack that is not the chosen shop's own, and none of the removed shop", () => {
   const photos = JSON.parse(read("data/basket-photos.json")), own = LIST.items.filter(i => i.kind === "o"); let packs = 0;
-  for (const gone of [null, ...B.ALL_SHOPS]) for (const setting of ["drawing", "pack"]) {
+  for (const gone of [null, ...B.ALL_SHOPS]) {
     const shops = B.ALL_SHOPS.filter(s => s !== gone);
-    for (const shop of [null, "all", ...shops, gone]) { const f = photoOf(photos, shop, shops, setting); for (const it of own) {
-      const e = f(it); if (!e) continue; packs++;
-      const live = e.shops.filter(s => shops.includes(s)); assert.ok(live.length, `${it.id}: only a removed shop's pack (${gone})`);
-      if (shops.includes(shop)) assert.ok(e.shops.includes(shop), `${it.id}: another shop's pack at ${shop}`); else assert.strictEqual(e.note, `Photo: ${B.NAME[live[0]]} pack`);
-    } }
+    for (const shop of [null, "all", ...shops, gone]) for (const it of own) {
+      const e = photoOf(photos, shop, shops)(it); if (!e) continue; packs++;
+      assert.ok(shops.includes(shop), `${it.id}: a pack without a chosen shop (${gone})`); assert.ok(photos.items[it.id].some(x => x.b === e.barcode && x.s.includes(shop)), `${it.id}: another shop's pack at ${shop}`);
+    }
   }
-  assert.ok(packs > 500);
+  assert.ok(packs > 500); assert.doesNotMatch(JS, /packNote|'Photo: '/);
 });
 test("the headline box: the short sentence and the words of the mark are two paragraphs with the link to the matching rule; it stands only on the existing rule and on fresh prices of every shop", () => {
   const head = JS.match(/  function headLine\(r\) \{[\s\S]*?\n  \}\n/)[0];
@@ -104,28 +101,24 @@ test("the Back button: history entries hold a number and no address and nothing 
   assert.strictEqual((JS.match(/history\.pushState\(/g) || []).length, 1); assert.strictEqual((JS.match(/history\.replaceState\(/g) || []).length, 1);
   assert.match(JS, /function entry\(more\) \{ return Object\.assign\(\{ bk: ui\.view, visit: visit, p: here \}, more\); \}/); assert.match(JS, /history\.replaceState\(entry\(\), ''\)/);
 });
-test("the three choices stand on one line each; the page follows them", () => {
-  for (const k of ["ownPhoto", "scheme", "theme"]) assert.strictEqual((JS.match(new RegExp(`^    ${k}: '`, "gm")) || []).length, 1, k);
-  assert.ok(HTML.includes(`<html lang="en-GB" data-bk-scheme="${B.SITE.scheme}"${B.SITE.theme === "auto" ? "" : ` data-bk-theme="${B.SITE.theme}"`}>`));
-});
 test("display settings travel with the remembered list only: never in a shared link, never stored without the box", () => {
   assert.strictEqual(B.encodeShare({ 1: 1 }, O(null, { look: { theme: "dark" } })), B.encodeShare({ 1: 1 }, O()));
-  assert.strictEqual((JS.match(/localStorage\.setItem/g) || []).length, 1); assert.match(JS, /if \(remember\(\)\) localStorage\.setItem/); assert.match(JS, /LOOK\[k\]\.indexOf\(l\[k\]\) >= 0 \? l\[k\] : k === 'theme' \? B\.SITE\.theme : LOOK\[k\]\[0\]/);
+  assert.strictEqual((JS.match(/localStorage\.setItem/g) || []).length, 1); assert.match(JS, /if \(remember\(\)\) localStorage\.setItem/); assert.match(JS, /LOOK\[k\]\.indexOf\(l\[k\]\) >= 0 \? l\[k\] : LOOK\[k\]\[0\]/);
 });
 test("the page: a labelled search box with a listbox, a labelled panel, the aisles as navigation, the shop switch, the date and the affiliate line still there", () => {
   assert.match(HTML, /<label for="bk-search"/); assert.match(HTML, /role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="bk-suggest"/); assert.match(HTML, /<ul id="bk-suggest" role="listbox" aria-label="Suggestions" hidden>/);
   assert.match(HTML, /<dialog id="bk-sheet" aria-labelledby="bk-sheet-h">/); assert.match(HTML, /<nav aria-label="Aisles" id="bk-aisles">/); assert.match(HTML, /<p id="bk-head"><\/p>/); assert.match(HTML, /id="affiliate-disclosure"/);
 });
-test("contrast of both schemes, light and dark: text 4.5 or more, the edges of controls and the focus ring 3 or more", () => {
+test("contrast of the light and the dark colours: text 4.5 or more, the edges of controls and the focus ring 3 or more", () => {
   const vars = sel => { const i = CSS.indexOf(sel + " {"); assert.ok(i >= 0, sel); return Object.fromEntries([...CSS.slice(i, CSS.indexOf("}", i)).matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})/g)].map(m => [m[1], m[2]])); };
   const base = vars(":root"), lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
-  const sets = { "a light": base, "b light": { ...base, ...vars(":root[data-bk-scheme=b]") }, "a dark": { ...base, ...vars(":root[data-bk-theme=dark]") }, "b dark": { ...base, ...vars(":root[data-bk-scheme=b]"), ...vars(":root[data-bk-scheme=b][data-bk-theme=dark]") } };
+  const sets = { light: base, dark: { ...base, ...vars(":root[data-bk-theme=dark]") } };
   for (const [name, v] of Object.entries(sets)) {
     for (const [f, bs] of [["--ink", ["--bg", "--card", "--tint"]], ["--muted", ["--bg", "--card", "--tint"]], ["--accent", ["--bg", "--card", "--tint"]], ["--on", ["--brand", "--brand-hover"]], ["--down-ink", ["--down-bg", "--card"]], ["--offer-ink", ["--offer"]]])
       for (const b of bs) assert.ok(ratio(v[f], v[b]) >= 4.5, `${name}: ${f} on ${b} ${ratio(v[f], v[b]).toFixed(2)}`);
     for (const [f, b] of [["--edge", "--bg"], ["--edge", "--card"], ["--brand", "--bg"], ["--accent", "--card"]]) assert.ok(ratio(v[f], v[b]) >= 3, `${name}: ${f} against ${b} ${ratio(v[f], v[b]).toFixed(2)}`);
   }
   // the device's own dark setting and the visitor's choice give the same colours
-  assert.deepStrictEqual(vars(":root:not([data-bk-theme=light])"), vars(":root[data-bk-theme=dark]")); assert.deepStrictEqual(vars(":root[data-bk-scheme=b]:not([data-bk-theme=light])"), vars(":root[data-bk-scheme=b][data-bk-theme=dark]"));
+  assert.deepStrictEqual(vars(":root:not([data-bk-theme=light])"), vars(":root[data-bk-theme=dark]"));
 });
