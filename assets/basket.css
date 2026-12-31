@@ -187,8 +187,10 @@ html.js #bk-root { min-height: 100vh; }
 
 /* trolley */
 #bk-v-trolley { padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
-.bk-win { margin: 0 0 .6rem; padding: .6rem .8rem; border-radius: 10px; background: var(--down-bg); color: var(--down-ink); font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
-.bk-win span { display: block; font-size: .85rem; font-weight: 400; }
+.bk-win { margin: 0 0 .6rem; padding: .6rem .8rem; border-radius: 10px; background: var(--down-bg); color: var(--down-ink); font-size: .875rem; line-height: 1.4; }
+.bk-win p { margin: 0; }
+.bk-win a { color: inherit; }
+.bk-win .bk-wintop { margin-bottom: .2rem; font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
 .bk-mark { font-size: .9rem; }
 #bk-root #bk-trolley th, #bk-root #bk-trolley td { padding: .35rem .3rem; font-size: .88rem; line-height: 1.35; }
 .bk-tlines li, .bk-cmp > li, .bk-hand > li, .bk-swaps li { padding: .6rem 0; border-top: 1px solid var(--line); }
@@ -275,8 +277,8 @@ html.js #bk-root { min-height: 100vh; }
   .bk-aisle .bk-num { display: inline; margin-left: auto; font-size: .85rem; }
   #bk-root .bk-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: .8rem; }
   .bk-card { padding: .8rem; }
-  .bk-thumb { height: 104px; }
-  .bk-photo { width: 104px; height: 104px; }
+  .bk-thumb { height: 112px; }
+  .bk-photo { width: 112px; height: 112px; }
 }
 @media (min-width: 1000px) and (max-width: 1179px) { #bk-shopping { grid-template-columns: 11.5rem minmax(0, 1fr) 17rem; gap: 1rem; } }
 

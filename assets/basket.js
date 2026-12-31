@@ -484,6 +484,12 @@
     return out.join('\n') + '\n';
   }
 
+  // THE THREE CHOICES of the shop front, one line each; run build-basket-page.js after a change.
+  var SITE = {
+    ownPhoto: 'drawing',   // an own-label item while all shops are compared: 'drawing' = our own drawing, 'pack' = one shop's pack, named on the card. With one shop chosen: that shop's pack.
+    scheme: 'a',           // the colours: 'a' green and navy, 'b' warm paper, brick and olive
+    theme: 'auto'          // light or dark until the visitor picks one: 'auto' = as the device, 'light', 'dark'
+  };
   // ---- the shop front: brand names, filters, sorting, similar items, starter lists. They choose and order what is shown; no price, total or rule above depends on them.
   // 39 "same product" items have a general name ("Whole milk, 2 litres") although every shop's match is one brand: the brand is the first word of the product's own name.
   var BRAND2 = { "Ben's": "Ben's Original", Filippo: 'Filippo Berio' };
@@ -570,7 +576,7 @@
     try { win.umami.track(name, { path: path }); return true; } catch (e) { return false; }
   }
 
-  return { brandOf: brandOf, nameParts: nameParts, keepers: keepers, sortItems: sortItems, unitRange: unitRange, similar: similar, suggest: suggest, STARTERS: STARTERS, starterItems: starterItems, offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, lastWeekDates: lastWeekDates, lastWeekRow: lastWeekRow, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
+  return { SITE: SITE, brandOf: brandOf, nameParts: nameParts, keepers: keepers, sortItems: sortItems, unitRange: unitRange, similar: similar, suggest: suggest, STARTERS: STARTERS, starterItems: starterItems, offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, lastWeekDates: lastWeekDates, lastWeekRow: lastWeekRow, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
     itemsWord: itemsWord, splitBaseNote: splitBaseNote, SPLIT: SPLIT, splitPlan: splitPlan, toSplitText: toSplitText, subLabel: subLabel, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, NOT_COMPARED: NOT_COMPARED, SHARE_ORDER: SHARE_ORDER, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
@@ -615,15 +621,17 @@
   // Product photos (Open Food Facts contributors, CC BY-SA 3.0).
   // Nothing is requested from Open Food Facts by the page.
   var PHOTO_BOX = 112;
-  // An item can have several photos ({ b: barcode, s: [shops] }): the chosen shop's, else the first. An own-label item never shows another shop's pack once a shop is chosen.
+  // An item can have several photos ({ b: barcode, s: [shops] }): the chosen shop's, else the first. An own-label item shows the chosen shop's own pack or none; when all shops are
+  // compared SITE.ownPhoto decides. A pack of a shop that was taken off the page is never shown.
   // The file name and the Open Food Facts link are built from the barcode alone.
   function photoOf(it) {
     var m = data.photos, l = m && m.items && m.items[it.id];
     if (!Array.isArray(l)) return null;
     var ok = l.filter(function (e) { return e && typeof e.b === 'string' && /^\d{8,14}$/.test(e.b); });
+    if (it.kind === 'o') ok = ok.filter(function (e) { return Array.isArray(e.s) && e.s.some(function (s) { return S.indexOf(s) >= 0; }); });
     if (!ok.length) return null;
     var mine = ok.filter(function (e) { return Array.isArray(e.s) && e.s.indexOf(opts.shop) >= 0; })[0];
-    if (!mine && it.kind === 'o' && opts.shop && opts.shop !== 'all') return null;
+    if (!mine && it.kind === 'o' && (S.indexOf(opts.shop) >= 0 || B.SITE.ownPhoto !== 'pack')) return null;
     mine = mine || ok[0];
     return { file: mine.b + '.webp', barcode: mine.b, shops: mine.s, product_url: 'https://world.openfoodfacts.org/product/' + mine.b };
   }
@@ -654,7 +662,7 @@
 
   // ---- display settings: theme, text size, cards or rows. Kept with the list, only when the visitor has ticked the "Remember" box.
   var LOOK = { theme: ['auto', 'light', 'dark'], text: ['normal', 'large'], view: ['auto', 'cards', 'rows'] }, SMALL = window.matchMedia('(max-width: 599px)');
-  function look() { var l = opts.look || {}, o = {}; Object.keys(LOOK).forEach(function (k) { o[k] = LOOK[k].indexOf(l[k]) >= 0 ? l[k] : LOOK[k][0]; }); return o; }
+  function look() { var l = opts.look || {}, o = {}; Object.keys(LOOK).forEach(function (k) { o[k] = LOOK[k].indexOf(l[k]) >= 0 ? l[k] : k === 'theme' ? B.SITE.theme : LOOK[k][0]; }); return o; }
   function applyLook() {
     var l = look(), d = document.documentElement.dataset;
     if (l.theme === 'auto') delete d.bkTheme; else d.bkTheme = l.theme;
@@ -672,7 +680,7 @@
       });
       box.appendChild(fs);
     });
-    box.appendChild(el('p', 'Kept for this visit. To keep it for next time, tick "Remember my list and settings on this device" in your trolley.', 'meta'));
+    box.appendChild(el('p', remember() ? 'Kept on this device with your list.' : 'Kept for this visit. To keep it for next time, tick "Remember my list and settings on this device" in your trolley.', 'meta'));
   }
 
   // The first screen carries one short line and a link.
@@ -725,7 +733,7 @@
     u.hidden = !ui.undo || ui.view === 'compare' || ui.view === 'list';
     if (ui.undo) {
       u.appendChild(el('span', ui.undo.text));
-      var ub = btn('Undo', 'btn-outline', function () { var x = ui.undo; ui.undo = null; picks = x.picks; save(); renderAll(); announce('Undone. ' + plural(picked(), 'item') + ' in your trolley.'); var h = $(ui.view === 'shop' ? 'bk-search' : 'bk-h-' + ui.view); if (h) h.focus(); }); ub.dataset.k = 'undo'; u.appendChild(ub);
+      var ub = btn('Undo', 'btn-outline', function () { var x = ui.undo; ui.undo = null; picks = x.picks; changed(); announce('Undone. ' + plural(picked(), 'item') + ' in your trolley.'); stay(x.keys); }); ub.dataset.k = 'undo'; u.appendChild(ub);
       var x = btn('×', 'btn-outline bk-sq', function () { ui.undo = null; renderDock(); }); x.setAttribute('aria-label', 'Close this message'); u.appendChild(x);
     }
     bar.hidden = !(ui.view === 'shop' && n > 0);
@@ -735,10 +743,29 @@
     bar.appendChild(ul);
     var vb = btn('Trolley', 'btn-primary', function () { go('trolley'); }), c = el('span', String(n), 'bk-count'); vb.appendChild(c); vb.setAttribute('aria-label', 'Trolley: ' + plural(n, 'item')); bar.appendChild(vb);
   }
+  // ---- the browser's Back button: one step back closes a panel, then leaves an aisle, a search or a step, and only then the page.
+  // A history entry holds a number and no address, so a shared link after the # is never touched; what was open is kept in this page's memory only.
+  var visit = String(Date.now()), places = [], here = 0;
+  function place() { return { view: ui.view, aisle: ui.aisle, sub: ui.sub, query: ui.query, all: ui.all, sort: ui.sort, shown: ui.shown, f: Object.assign({}, ui.f) }; }
+  function entry(more) { return Object.assign({ bk: ui.view, visit: visit, p: here }, more); }
+  function step(more) { here++; places[here] = place(); places.length = here + 1; try { history.pushState(entry(more), ''); } catch (e) { /* no history: everything still works */ } }
+  // After a change of what the shop shows: a first step away from the front page is a new entry, a change within the results is not, and "Start" goes back the step.
+  function moved(front) {
+    if (front && !onFront()) step({ away: 1 });
+    else { places[here] = place(); if (!front && onFront() && history.state && history.state.away) history.back(); }
+  }
+  function goBack(e) {
+    var s = e.state, d = $('bk-sheet'), k = document.activeElement && document.activeElement.dataset.k, p;
+    if (!s || !s.bk) return;                                          // an anchor on this page
+    if (d.open && !s.sheet) d.close();
+    here = s.visit === visit ? s.p : 0; p = s.visit === visit && places[s.p] ? places[s.p] : { view: s.bk, aisle: null, sub: null, query: '', all: false, sort: '', shown: PAGE, f: {} };
+    if (JSON.stringify(p) === JSON.stringify(place())) return;
+    Object.keys(p).forEach(function (x) { ui[x] = p[x]; }); ui.f = Object.assign({}, p.f); $('bk-search').value = ui.query; renderAll();
+    if (k && !document.activeElement.dataset.k) stay([k]);
+  }
   function go(v, noPush) {
     if (v === 'trolley') ev('basket-view-trolley'); else if (v === 'compare') ev('basket-view-compare'); else if (v === 'list') ev('basket-view-handoff');
-    if (!noPush) { try { history.pushState({ bk: v }, ''); } catch (e) { /* no history: the steps still work */ } }
-    ui.view = v; renderAll();
+    ui.view = v; if (!noPush) step(); renderAll();
     var h = $('bk-h-' + v); if (h) { h.focus(); if (h.scrollIntoView) h.scrollIntoView(); }
   }
   function renderViews() {
@@ -751,7 +778,7 @@
 
   // ---- find items: aisles, search, filters, cards ----
   var onFront = function () { return !ui.query && !ui.aisle && !ui.all && !ui.sort && !Object.keys(ui.f).length; };
-  function show(change) { ui.query = ''; $('bk-search').value = ''; ui.aisle = null; ui.sub = null; ui.all = false; ui.f = {}; ui.sort = ''; ui.shown = PAGE; Object.keys(change || {}).forEach(function (k) { ui[k] = change[k]; }); renderShop(); toTop(); }
+  function show(change) { var front = onFront(); ui.query = ''; $('bk-search').value = ''; ui.aisle = null; ui.sub = null; ui.all = false; ui.f = {}; ui.sort = ''; ui.shown = PAGE; Object.keys(change || {}).forEach(function (k) { ui[k] = change[k]; }); renderShop(); toTop(); moved(front); }
   function toTop() { var m = $('bk-results-top'); if (m && m.scrollIntoView && m.getBoundingClientRect().top < 0) m.scrollIntoView(); }
   function toResults() { var h = $('bk-results-h'); h.scrollIntoView(); h.focus({ preventScroll: true }); }
   function openAisle(g, s) { ev('basket-aisle-opened'); show({ aisle: g, sub: s || null }); if (window.innerWidth < 1000) toResults(); announce((s ? subName({ g: g, s: s }) : groupName(g)) + ': ' + plural(baseItems().length, 'item') + '.'); }
@@ -764,9 +791,9 @@
       b.addEventListener('click', function () { fn(); if (id === 'home' || id === 'wrap' || window.innerWidth >= 1000) refocus('aisle-' + id); }); if (icon(id)) withIcon(b, id); li.appendChild(b); ul.appendChild(li); return b;
     };
     put('home', 'Start', 0, onFront(), function () { show(); });
+    var w = put('wrap', ui.wrap ? 'Aisles in one line' : 'See every aisle', 0, ui.wrap, function () { ui.wrap = !ui.wrap; renderAisles(); renderSubs(); }); w.parentNode.className = 'bk-small-only';
     B.aisles(data.list).forEach(function (a) { put(a.id, a.name, a.count, ui.aisle === a.id, function () { openAisle(a.id); }); });
     put('all', 'All items', data.list.items.length, ui.all, function () { show({ all: true }); if (window.innerWidth < 1000) toResults(); });
-    var w = put('wrap', ui.wrap ? 'Aisles in one line' : 'See every aisle', 0, ui.wrap, function () { ui.wrap = !ui.wrap; renderAisles(); renderSubs(); }); w.parentNode.className = 'bk-small-only';
     ul.scrollLeft = x;
   }
   function renderSubs() {
@@ -905,13 +932,13 @@
   function openSheet(title, fill) {
     var d = $('bk-sheet'), box = clear(d), h = el('h2', title), top = el('div', null, 'bk-sheettop'); h.id = 'bk-sheet-h'; h.tabIndex = -1;
     var x = btn('Close', 'btn-outline', function () { d.close(); }); top.appendChild(h); top.appendChild(x); box.appendChild(top);
-    fill(box, function () { d.close(); }); if (!d.open) d.showModal(); d.scrollTop = 0; h.focus();
+    fill(box, function () { d.close(); }); if (!d.open) { step({ sheet: 1 }); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); } d.scrollTop = 0; h.focus();
   }
   function openItem(it) {
     openSheet(it.name, function (box) {
       var v = B.itemView(it, data.prices, opts, Date.now()), top = el('div', null, 'bk-sheetmain'), side = el('div'), brand = B.brandOf(it), pn = packNote(it);
       top.appendChild(thumbNode(it));
-      side.appendChild(el('p', (it.kind === 'o' ? 'Each shop\'s own label: a comparable product, not the same one.' : (brand ? 'Brand: ' + brand + '. ' : '') + 'The same branded product at each shop.') + (pn ? ' ' + pn + '; the other shops\' packs look different.' : '')));
+      side.appendChild(el('p', (it.kind === 'o' ? 'Each shop\'s own label: a comparable product, not the same one.' : (brand ? 'Brand: ' + brand + '. ' : '') + 'The same branded product at each shop that has it.') + (pn ? ' ' + pn + '; the other shops\' packs look different.' : '')));
       side.appendChild(el('p', groupName(it.g) + (it.s ? ': ' + subName(it) : ''), 'meta')); side.appendChild(stepper(it, 's')); top.appendChild(side); box.appendChild(top);
       if (shopMode()) box.appendChild(leadNode(it, v));
       box.appendChild(el('h3', 'Price at each shop, ' + B.shortDate(data.prices.readTo))); box.appendChild(priceList(v.cells, v.low, it, 1));
@@ -926,7 +953,7 @@
       swapFor(it).slice(0, 6).forEach(function (x) {
         var li = el('li'), v = B.itemView(x, data.prices, opts, Date.now()), m = el('div', null, 'bk-body'); li.appendChild(thumbNode(x)); m.appendChild(el('strong', x.name));
         m.appendChild(el('div', v.priced.map(function (s) { return N[s] + ' ' + B.fmt(v.cells[s].price); }).join(', ') + '.', 'meta')); li.appendChild(m);
-        var b = btn('Swap', 'btn-primary', function () { undoable(it.name + ' swapped for ' + x.name + '.'); picks[x.n] = Math.min(B.MAX_QTY, (picks[x.n] || 0) + picks[it.n]); delete picks[it.n]; close(); changed(); $('bk-h-trolley').focus(); });
+        var b = btn('Swap', 'btn-primary', function () { undoable(it.name + ' swapped for ' + x.name + '.', ['nt' + it.n]); picks[x.n] = Math.min(B.MAX_QTY, (picks[x.n] || 0) + picks[it.n]); delete picks[it.n]; close(); changed(); stay(['nt' + x.n]); });
         b.setAttribute('aria-label', 'Swap for ' + x.name); li.appendChild(b); ul.appendChild(li);
       });
       box.appendChild(ul);
@@ -944,12 +971,12 @@
     var p = data.prices, shop = shopMode() ? opts.shop : null, n = data.list.items.length, items = shop ? B.offerItems(data.list, p, shop) : B.offerAny(data.list, p), at = shop ? 'at ' + N[shop] : 'at one or more shops', mc = shop ? B.offerMemberCount(data.list, p, shop) : 0;
     shelf(box, shop ? 'On offer at ' + N[shop] : 'On offer today', 'bk-h-offers', items.length ? items.length + ' of our ' + n + ' items show an offer ' + at + ' today' + (mc && B.SCHEME[shop] ? '; ' + mc + ' of them also show a member price (' + B.SCHEME[shop] + ')' : '') + '. The price is for one item; multibuy and card terms are not applied.' : 'No item on our list shows an offer ' + (shop ? at : 'at any shop') + ' today.', items, 'o', null, ['Show all ' + items.length + ' on offer', { offer: true }]);
     var s3 = el('section', null, 'bk-shelf'), h3 = el('h3', 'Start with a list'), ul = el('ul', null, 'bk-starters'); h3.id = 'bk-h-starters'; s3.setAttribute('aria-labelledby', 'bk-h-starters'); s3.appendChild(h3);
-    s3.appendChild(el('p', 'Short lists of our own items, chosen by kind and never by price. Add one, then change what you like.', 'meta'));
-    B.STARTERS.forEach(function (st) {
+    s3.appendChild(el('p', 'Short lists of our own items, chosen by kind and never by price. On 31 December 2026 all four shops priced every item in them. Most items are shops\' own label. Add one, then change what you like.', 'meta'));
+    B.STARTERS.forEach(function (st, i) {
       var xs = B.starterItems(data.list, st), li = el('li'); if (!xs.length) return;
       li.appendChild(el('h4', st.name)); li.appendChild(el('p', xs.map(function (it) { return B.nameParts(it.name)[0]; }).join(', ') + '.', 'meta'));
-      var b = btn('Add ' + plural(xs.length, 'item'), 'btn-outline', function () { var add = xs.filter(function (it) { return !picks[it.n]; }); if (!add.length) { announce('All of these are in your trolley already.'); return; } undoable(plural(add.length, 'item') + ' added from ' + st.name + '.'); ev('basket-item-added'); add.forEach(function (it) { picks[it.n] = 1; }); changed(); });
-      b.setAttribute('aria-label', 'Add ' + plural(xs.length, 'item') + ': ' + st.name); li.appendChild(b); ul.appendChild(li);
+      var b = btn('Add ' + plural(xs.length, 'item'), 'btn-outline', function () { var add = xs.filter(function (it) { return !picks[it.n]; }); if (!add.length) { announce('All of these are in your trolley already.'); return; } undoable(plural(add.length, 'item') + ' added from ' + st.name + '.', ['st' + i]); ev('basket-item-added'); add.forEach(function (it) { picks[it.n] = 1; }); changed(); });
+      b.dataset.k = 'st' + i; b.setAttribute('aria-label', 'Add ' + plural(xs.length, 'item') + ': ' + st.name); li.appendChild(b); ul.appendChild(li);
     });
     s3.appendChild(ul); box.appendChild(s3);
     // the last-week shelf: on (B.FLAGS.lastWeekShelf).
@@ -974,13 +1001,13 @@
     FILTERS.forEach(function (f) {
       var n = base.filter(keep[f[0]]).length, b; if (!n && !ui.f[f[0]]) return;
       b = el('button', (f[0] === 'every' ? 'Priced at ' + B.allWord(S.length) + ' shops' : f[1]) + ' (' + n + ')', 'bk-sub'); b.type = 'button'; b.dataset.k = 'f-' + f[0]; b.setAttribute('aria-pressed', ui.f[f[0]] ? 'true' : 'false');
-      b.addEventListener('click', function () { if (ui.f[f[0]]) delete ui.f[f[0]]; else { ui.f[f[0]] = true; if (f[0] === 'own') delete ui.f.brand; if (f[0] === 'brand') delete ui.f.own; } if (onFront()) ui.all = true; ui.filtersOpen = true; ui.shown = PAGE; renderShop(); refocus('f-' + f[0]); });
+      b.addEventListener('click', function () { if (ui.f[f[0]]) delete ui.f[f[0]]; else { ui.f[f[0]] = true; if (f[0] === 'own') delete ui.f.brand; if (f[0] === 'brand') delete ui.f.own; } if (onFront()) ui.all = true; ui.filtersOpen = true; ui.shown = PAGE; renderShop(); refocus('f-' + f[0]); moved(false); });
       row.appendChild(b);
     });
     d.appendChild(row);
     var lab = el('label', 'Sort by ', 'bk-sort'), sel = el('select'); sel.dataset.k = 'sort';
     SORTS.forEach(function (s) { var o = el('option', s[1]); o.value = s[0]; o.selected = ui.sort === s[0]; sel.appendChild(o); });
-    sel.addEventListener('change', function () { ui.sort = sel.value; if (onFront()) ui.all = true; ui.shown = PAGE; renderShop(); refocus('sort'); });
+    sel.addEventListener('change', function () { ui.sort = sel.value; if (onFront()) ui.all = true; ui.shown = PAGE; renderShop(); refocus('sort'); moved(false); });
     lab.appendChild(sel); d.appendChild(lab);
     if (ui.sort === 'price' || ui.sort === 'unit') d.appendChild(el('p', (shopMode() ? 'Ordered by the price at ' + N[opts.shop] : 'Ordered by the lowest price among the shops that price the item') + (ui.sort === 'unit' ? ': first items priced per kg, then per litre, then each' : '') + '. Items without a price come last.', 'meta'));
     box.appendChild(d);
@@ -998,7 +1025,7 @@
     var parts = [], heads = !ui.sort && !ui.query && !ui.sub;                 // headings only in our own order
     items.slice(0, ui.shown).forEach(function (it) { var t = !heads ? '' : ui.aisle ? subName(it) : groupName(it.g), l = parts[parts.length - 1]; if (heads && ui.aisle) { l = parts.filter(function (p) { return p.t === t; })[0]; } if (!l || l.t !== t) parts.push(l = { t: t, id: ui.aisle ? it.s : it.g, x: [] }); l.x.push(it); });
     parts.forEach(function (p) { if (p.t) box.appendChild(withIcon(el('h4', p.t), p.id)); box.appendChild(grid(p.x, 'r')); });
-    if (items.length > ui.shown) { var next = items[ui.shown], m = btn('Show ' + Math.min(PAGE, items.length - ui.shown) + ' more (' + (items.length - ui.shown) + ' left)', 'btn-outline bk-showmore', function () { ui.shown += PAGE; renderList(); refocus('nr' + next.n); }); box.appendChild(m); }
+    if (items.length > ui.shown) { var next = items[ui.shown], m = btn('Show ' + Math.min(PAGE, items.length - ui.shown) + ' more (' + (items.length - ui.shown) + ' left)', 'btn-outline bk-showmore', function () { ui.shown += PAGE; moved(false); renderList(); refocus('nr' + next.n); }); box.appendChild(m); }
   }
 
   // ---- the search box: suggestions while typing (a listbox the arrow keys move through); Enter or the button shows the results ----
@@ -1022,10 +1049,16 @@
     box.hidden = false; $('bk-search').setAttribute('aria-expanded', 'true'); $('bk-search').removeAttribute('aria-activedescendant');
     $('bk-results-status').textContent = plural(ui.sug.length, 'suggestion') + '. Use the arrow keys, or press Enter for all results.';
   }
-  function searchNow() { var q = $('bk-search').value.trim(); closeSuggest(); if (!q) return; ev('basket-search-used'); ui.query = q; ui.aisle = null; ui.sub = null; ui.all = false; ui.f = {}; ui.shown = PAGE; if (ui.view !== 'shop') go('shop'); else renderShop(); toTop(); $('bk-results-h').focus(); }
+  function searchNow() { var q = $('bk-search').value.trim(), front = onFront(); closeSuggest(); if (!q) return; ev('basket-search-used'); ui.query = q; ui.aisle = null; ui.sub = null; ui.all = false; ui.f = {}; ui.shown = PAGE; if (ui.view !== 'shop') go('shop'); else { renderShop(); moved(front); } toTop(); $('bk-results-h').focus(); }
 
   // ---- changing the trolley ----
-  function undoable(text) { ui.undo = { picks: Object.assign({}, picks), text: text }; }
+  // keys: the controls that take the focus after "Undo", the first one that is on the screen; it is never the search box, and the page does not move.
+  function undoable(text, keys) { ui.undo = { picks: Object.assign({}, picks), text: text, keys: keys || [] }; }
+  function stay(keys) {
+    var seen = function (e) { return e && e.getClientRects().length ? e : null; }, f = null;
+    keys.forEach(function (k) { f = f || seen(document.querySelector('[data-k="' + k + '"]')); });
+    f = f || seen($('bk-h-trolley')) || $('bk-h-shop'); if (f) f.focus({ preventScroll: true });
+  }
   function changed() {   // the trolley changed in one or more places: every quantity control on the page is redrawn, the cards are not
     save(); Array.prototype.forEach.call(document.querySelectorAll('.bk-qty'), function (w) { var it = itemOf(w.dataset.st); if (it) w.parentNode.replaceChild(stepper(it, w.dataset.ctx), w); });
     renderTrolley(); renderDock(); renderSteps(); if (ui.undo) announce(ui.undo.text + ' You can undo this.');
@@ -1035,12 +1068,12 @@
     var it = itemOf(n), old = picks[n] || 0;
     v = Math.max(0, Math.min(B.MAX_QTY, v)); ui.undo = null;
     if (v && !old) ev('basket-item-added');            // an item going from none to some: counted once per item.
-    if (!v && old) { ev('basket-item-removed'); undoable(it.name + ' removed.'); }
+    if (!v && old) { ev('basket-item-removed'); undoable(it.name + ' removed.', ['m' + ctx + n, 'n' + ctx + n]); }
     if (v) picks[n] = v; else delete picks[n];
     changed();
     if (v) announce(it.name + ': ' + v + ' in your trolley.');
     var k = ctx + n;                                    // the focus stays on the button that was pressed
-    if (!refocus((v < old || v === B.MAX_QTY ? 'm' : 'p') + k) && !refocus('a' + k) && ctx === 't') $('bk-h-trolley').focus();
+    if (!refocus((v < old || v === B.MAX_QTY ? 'm' : 'p') + k) && !refocus('a' + k) && ctx === 't') stay([]);
   }
   function clearList() { ev('basket-clear-list'); undoable('Your list was cleared.'); picks = {}; save(); ui.view = 'shop'; renderAll(); announce('Your list was cleared. You can undo this.'); }
   function renderShop() { $('bk-app').dataset.front = onFront() ? 'yes' : 'no'; renderFront(); renderAisles(); renderList(); }
@@ -1069,8 +1102,16 @@
   }
   // The short headline above the rule: only when the rule gives a lowest total and the prices are fresh.
   function headLine(r) {
-    if (r.stale || r.mark.kind !== 'lowest') return null;
-    var p = el('p', 'Your list costs least at ' + B.joinNames(r.mark.shops.map(function (s) { return N[s]; })) + ': ' + B.fmt(r.per[r.mark.shops[0]].total), 'bk-win'); p.appendChild(el('span', 'of the ' + r.mark.count + ' shops that price every item on it, ' + B.shortDate(data.prices.readTo) + ', ' + B.basisText(opts) + '.' + (r.split.o ? ' ' + r.split.o + ' of ' + plural(r.chosen.length, 'item') + ' comparable own-label.' : ''))); return p;
+    if (r.stale || r.mark.kind !== 'lowest' || S.some(function (s) { return B.shopStale(data.prices, s, Date.now()); })) return null;
+    var box = el('div', null, 'bk-win'), p, a = el('a', 'How items are matched.'); a.href = '#matching';
+    box.appendChild(el('p', 'Your list costs least at ' + B.joinNames(r.mark.shops.map(function (s) { return N[s]; })) + ': ' + B.fmt(r.per[r.mark.shops[0]].total) + '.', 'bk-wintop'));
+    p = el('p', 'Lowest total among the ' + r.mark.count + ' shops that price every item on it. Prices read ' + B.shortDate(data.prices.readTo) + '. Basis: ' + B.basisText(opts) + '. Your list: ' + r.split.s + ' same product, ' + r.split.o + ' comparable own-label. ');
+    p.appendChild(a); box.appendChild(p); return box;
+  }
+  // Member prices that are lower and not in the totals: said beside the totals too, not only on the compare page.
+  function memberLine(r) {
+    var m = ['tesco', 'sainsburys'].filter(function (s) { return S.indexOf(s) >= 0 && r.memberNotUsed[s] > 0; }), n = m.reduce(function (t, s) { return t + r.memberNotUsed[s]; }, 0);
+    return n ? el('p', m.map(function (s, i) { return r.memberNotUsed[s] + (i ? '' : ' of your items showed') + ' a lower ' + B.SCHEME[s]; }).join(' and ') + '. ' + (n === 1 ? 'It is' : 'They are') + ' not in these totals.', 'meta') : null;
   }
   function disclaimer() { return el('p', disclaimerText(), 'meta'); }
   function disclaimerText() {
@@ -1103,8 +1144,9 @@
       var dt = el('details', null, 'bk-more'); dt.appendChild(el('summary', 'Totals by shop')); dt.appendChild(totalsTable(r, false)); dt.appendChild(markLine(r, date, B.basisText(opts))); box.appendChild(dt);
     } else {
       if (hl) box.appendChild(hl);
+      var mm = memberLine(r); if (mm) box.appendChild(mm);
       box.appendChild(totalsTable(r, false));
-      box.appendChild(markLine(r, date, B.basisText(opts)));
+      if (!hl) box.appendChild(markLine(r, date, B.basisText(opts)));      // the box above holds the same words
     }
     var row = el('div', null, 'bk-actions');
     row.appendChild(btn('Compare shops', 'btn-primary', function () { go('compare'); }));
@@ -1313,12 +1355,13 @@
     });
     q.addEventListener('blur', closeSuggest);
     $('bk-searchform').addEventListener('submit', function (e) { e.preventDefault(); searchNow(); });
-    if ($('bk-remember')) $('bk-remember').addEventListener('change', save);
+    if ($('bk-remember')) { $('bk-remember').addEventListener('change', save); $('bk-remember').addEventListener('change', renderDisplay); }
     $('bk-sheet').addEventListener('click', function (e) { if (e.target === $('bk-sheet')) $('bk-sheet').close(); });          // a click beside the panel closes it, as Escape does
     document.addEventListener('click', function (e) { var d = $('bk-display'); if (d.open && !d.contains(e.target)) d.open = false; });
     $('bk-display').addEventListener('keydown', function (e) { if (e.key === 'Escape') { $('bk-display').open = false; $('bk-display').querySelector('summary').focus(); } });
-    window.addEventListener('popstate', function (e) { ui.view = (e.state && e.state.bk) || 'shop'; if ($('bk-sheet').open) $('bk-sheet').close(); renderAll(); });
-    try { history.replaceState({ bk: 'shop' }, ''); } catch (e) { /* no history */ }
+    $('bk-sheet').addEventListener('close', function () { if (history.state && history.state.sheet) history.back(); });                 // closed by hand: its history step goes too
+    window.addEventListener('popstate', goBack);
+    places[0] = place(); try { history.replaceState(entry(), ''); } catch (e) { /* no history */ }
     q.placeholder = 'Search ' + list.items.length + ' items'; renderDisplay();
     $('bk-app').hidden = false;
     renderAll();

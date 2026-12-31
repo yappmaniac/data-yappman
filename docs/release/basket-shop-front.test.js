@@ -58,22 +58,59 @@ test("suggestions: parts of the list first, then items, never more than asked", 
 test("starter lists: 4 to 12 of our own items each, no item twice, all in the list; the page says how they were chosen", () => {
   assert.ok(B.STARTERS.length >= 3);
   for (const s of B.STARTERS) { assert.strictEqual(new Set(s.ids).size, s.ids.length); assert.strictEqual(B.starterItems(LIST, s).length, s.ids.length, s.name); assert.ok(s.ids.length >= 4 && s.ids.length <= 12); }
-  assert.match(JS, /chosen by kind and never by price/);
+  assert.match(JS, /chosen by kind and never by price\. On 31 December 2026 all four shops priced every item in them\. Most items are shops\\' own label\./);
+  const shops = B.ALL_SHOPS.filter(x => !(LIST.removedShops || []).includes(x));
+  for (const s of B.STARTERS) { const xs = B.starterItems(LIST, s); assert.ok(xs.filter(i => i.kind === "o").length * 2 > xs.length, s.name); for (const i of xs) assert.ok(shops.every(x => i.cells[x]), `${i.id} has a product at every shop`); }
 });
 test("a fifth shop: the counts by number of shops hold one more", () => {
   assert.deepStrictEqual(Object.keys(B.coverage(L, P)), ["1", "2", "3", "4"]); assert.match(JS, /for \(var k = Math\.max\(4, SHOPS\.length\); k > 0; k--\) out\[k\] = 0;/);
 });
-test("photos: with one shop chosen an own-label item never shows another shop's pack; when all shops are compared the card says whose pack it is; a brand's photo stays", () => {
-  const src = JS.match(/  function photoOf\(it\) \{[\s\S]*?\n  \}\n/)[0], photo = (kind, shop) => new Function("data", "opts", src + "; return photoOf;")({ photos: { items: { x: [{ b: "12345678", s: ["tesco"] }] } } }, { shop })({ id: "x", kind });
-  assert.strictEqual(photo("o", "aldi"), null); assert.strictEqual(photo("o", "tesco").file, "12345678.webp"); assert.deepStrictEqual(photo("o", null).shops, ["tesco"]); assert.ok(photo("o", "all")); assert.ok(photo("s", "aldi"));
-  assert.match(JS, /'Photo: ' \+ N\[s\] \+ ' pack'/);
+const photoOf = (photos, shop, shops, ownPhoto) => new Function("data", "opts", "S", "B", JS.match(/  function photoOf\(it\) \{[\s\S]*?\n  \}\n/)[0] + JS.match(/  function packNote\(it\) \{[\s\S]*?\n  \}\n/)[0] +
+  "var N = B.NAME, shopMode = function () { return S.indexOf(opts.shop) >= 0; }; return function (it) { var e = photoOf(it); return e && { file: e.file, shops: e.shops, note: packNote(it) }; };")({ photos }, { shop }, shops, { SITE: { ownPhoto }, NAME: B.NAME });
+test("photos: one shop chosen: an own-label item shows that shop's pack or none; all shops compared: our drawing, or with the other setting one shop's pack, named; a brand's photo stays", () => {
+  const ph = { items: { x: [{ b: "12345678", s: ["tesco"] }] } }, get = (kind, shop, own) => photoOf(ph, shop, B.ALL_SHOPS, own)({ id: "x", kind });
+  for (const own of ["drawing", "pack"]) { assert.strictEqual(get("o", "aldi", own), null); assert.strictEqual(get("o", "tesco", own).file, "12345678.webp"); assert.ok(get("s", "aldi", own)); assert.ok(get("s", null, own)); }
+  assert.strictEqual(get("o", null, "drawing"), null); assert.strictEqual(get("o", "all", "drawing"), null); assert.strictEqual(get("o", null, "pack").note, "Photo: Tesco pack");
+  assert.ok(["drawing", "pack"].includes(B.SITE.ownPhoto));
 });
-test("the short headline stands only on the existing rule: a lowest total among shops that price every item, and fresh prices", () => {
-  assert.match(JS, /if \(r\.stale \|\| r\.mark\.kind !== 'lowest'\) return null;\n    var p = el\('p', 'Your list costs least at '/); assert.strictEqual((JS.match(/costs least/g) || []).length, 1);
+test("each shop removed in turn, with both photo settings: no own-label item shows a pack of that shop, and no pack stands without the words that say whose it is", () => {
+  const photos = JSON.parse(read("data/basket-photos.json")), own = LIST.items.filter(i => i.kind === "o"); let packs = 0;
+  for (const gone of [null, ...B.ALL_SHOPS]) for (const setting of ["drawing", "pack"]) {
+    const shops = B.ALL_SHOPS.filter(s => s !== gone);
+    for (const shop of [null, "all", ...shops, gone]) { const f = photoOf(photos, shop, shops, setting); for (const it of own) {
+      const e = f(it); if (!e) continue; packs++;
+      const live = e.shops.filter(s => shops.includes(s)); assert.ok(live.length, `${it.id}: only a removed shop's pack (${gone})`);
+      if (shops.includes(shop)) assert.ok(e.shops.includes(shop), `${it.id}: another shop's pack at ${shop}`); else assert.strictEqual(e.note, `Photo: ${B.NAME[live[0]]} pack`);
+    } }
+  }
+  assert.ok(packs > 500);
+});
+test("the headline box: the short sentence and the words of the mark are two paragraphs with the link to the matching rule; it stands only on the existing rule and on fresh prices of every shop", () => {
+  const head = JS.match(/  function headLine\(r\) \{[\s\S]*?\n  \}\n/)[0];
+  assert.match(head, /if \(r\.stale \|\| r\.mark\.kind !== 'lowest' \|\| S\.some\(function \(s\) \{ return B\.shopStale\(data\.prices, s, Date\.now\(\)\); \}\)\) return null;/);
+  assert.match(head, /\.total\) \+ '\.', 'bk-wintop'\)/); assert.match(head, /'How items are matched\.'\); a\.href = '#matching'/); assert.match(head, /' shops that price every item on it\. Prices read '/); assert.match(head, /' same product, '/);
+  assert.strictEqual((JS.match(/costs least/g) || []).length, 1); assert.match(JS, /if \(!hl\) box\.appendChild\(markLine\(r, date, B\.basisText\(opts\)\)\);/);
+});
+test("beside the totals: lower member prices that are not counted are said, one or both, in the singular too", () => {
+  const src = JS.match(/  function memberLine\(r\) \{[\s\S]*?\n  \}\n/)[0], line = (t, s, S = B.ALL_SHOPS) => new Function("S", "B", "el", src + "; return memberLine;")(S, B, (tag, text) => text)({ memberNotUsed: { tesco: t, sainsburys: s } });
+  assert.strictEqual(line(0, 0), null); assert.strictEqual(line(0, 1), "1 of your items showed a lower Nectar Price. It is not in these totals.");
+  assert.strictEqual(line(2, 1), "2 of your items showed a lower Clubcard Price and 1 a lower Nectar Price. They are not in these totals."); assert.strictEqual(line(2, 1, ["aldi", "asda"]), null);
+});
+test("undo: the focus goes to the control in use or a heading, never to the search box, and the page does not move", () => {
+  const undo = JS.slice(JS.indexOf("btn('Undo'"), JS.indexOf("ub.dataset.k = 'undo'")); assert.doesNotMatch(undo, /bk-search|renderAll/); assert.match(undo, /changed\(\);[\s\S]*stay\(x\.keys\)/);
+  const st = JS.match(/  function stay\(keys\) \{[\s\S]*?\n  \}\n/)[0]; assert.match(st, /focus\(\{ preventScroll: true \}\)/); assert.doesNotMatch(st, /bk-search/);
+});
+test("the Back button: history entries hold a number and no address and nothing about the list or the search; the first entry is the view shown", () => {
+  assert.strictEqual((JS.match(/history\.pushState\(/g) || []).length, 1); assert.strictEqual((JS.match(/history\.replaceState\(/g) || []).length, 1);
+  assert.match(JS, /function entry\(more\) \{ return Object\.assign\(\{ bk: ui\.view, visit: visit, p: here \}, more\); \}/); assert.match(JS, /history\.replaceState\(entry\(\), ''\)/);
+});
+test("the three choices stand on one line each; the page follows them", () => {
+  for (const k of ["ownPhoto", "scheme", "theme"]) assert.strictEqual((JS.match(new RegExp(`^    ${k}: '`, "gm")) || []).length, 1, k);
+  assert.ok(HTML.includes(`<html lang="en-GB" data-bk-scheme="${B.SITE.scheme}"${B.SITE.theme === "auto" ? "" : ` data-bk-theme="${B.SITE.theme}"`}>`));
 });
 test("display settings travel with the remembered list only: never in a shared link, never stored without the box", () => {
   assert.strictEqual(B.encodeShare({ 1: 1 }, O(null, { look: { theme: "dark" } })), B.encodeShare({ 1: 1 }, O()));
-  assert.strictEqual((JS.match(/localStorage\.setItem/g) || []).length, 1); assert.match(JS, /if \(remember\(\)\) localStorage\.setItem/); assert.match(JS, /LOOK\[k\]\.indexOf\(l\[k\]\) >= 0 \? l\[k\] : LOOK\[k\]\[0\]/);
+  assert.strictEqual((JS.match(/localStorage\.setItem/g) || []).length, 1); assert.match(JS, /if \(remember\(\)\) localStorage\.setItem/); assert.match(JS, /LOOK\[k\]\.indexOf\(l\[k\]\) >= 0 \? l\[k\] : k === 'theme' \? B\.SITE\.theme : LOOK\[k\]\[0\]/);
 });
 test("the page: a labelled search box with a listbox, a labelled panel, the aisles as navigation, the shop switch, the date and the affiliate line still there", () => {
   assert.match(HTML, /<label for="bk-search"/); assert.match(HTML, /role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="bk-suggest"/); assert.match(HTML, /<ul id="bk-suggest" role="listbox" aria-label="Suggestions" hidden>/);

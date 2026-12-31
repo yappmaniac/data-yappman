@@ -22,7 +22,7 @@ const TEMPLATE = "notices/w41-skipped/index.html";
 const SITE = "https://data.yappman.com";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 // The words of the page's title and heading: what people type, and what the tool does.
-const SCHEME = "a";                                                       // the colours of assets/basket.css: "a" (green and navy) or "b" (warm)
+const LOOKS = require("../../assets/basket.js").SITE;                       // colours, light or dark, and own-label photos: one line each in assets/basket.js
 const HEADING = "Compare supermarket prices for your shopping list";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const longDate = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new Error(`bad date "${d}"`); const [y, m, dd] = d.split("-").map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
@@ -81,7 +81,7 @@ function body(list, ex) {
   const schemes = [has("tesco") ? "Clubcard Prices" : "", has("sainsburys") ? "Nectar Prices" : ""].filter(Boolean);
   return `<header>
   <h1>${H(HEADING)}</h1>
-  <p class="sub">${n} everyday items: see what your own list comes to at ${names}. Free, no account.</p>
+  <p class="sub">Basket check: ${n} everyday items. See what your own list comes to at ${names}. Free, no account.</p>
 </header>
 
 <div id="bk-root">
@@ -150,7 +150,7 @@ ${ex ? example.html(ex, list) + "\n" : ""}<h2 id="about-these-prices" tabindex="
 <p id="bk-about-disclaimer" class="meta"></p>
 <section id="bk-photo-credits" hidden>
 <h3>Product photos</h3>
-<p class="meta">Product photos: Open Food Facts contributors, shared under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Each photo&rsquo;s credit, in the item&rsquo;s product details, links to its page on <a href="https://world.openfoodfacts.org/" rel="noopener">Open Food Facts</a>. We resize the photos and host the small copies ourselves; our resized copies are shared under the same licence, CC BY-SA 3.0. A photo shows one product of the kind listed and is only there to help you recognise the item; for own-label items the card says whose pack it is. Prices and matches are our own. Pack designs and brand names belong to their owners.</p>
+<p class="meta">Product photos: Open Food Facts contributors, shared under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Each photo&rsquo;s credit, in the item&rsquo;s product details, links to its page on <a href="https://world.openfoodfacts.org/" rel="noopener">Open Food Facts</a>. We resize the photos and host the small copies ourselves; our resized copies are shared under the same licence, CC BY-SA 3.0. A photo shows one product of the kind listed and is only there to help you recognise the item; ${LOOKS.ownPhoto === "pack" ? "for own-label items the card says whose pack it is" : "for an own-label item we show one only when you have chosen a shop, and then it is that shop&rsquo;s pack"}. Prices and matches are our own. Pack designs and brand names belong to their owners.</p>
 </section>
 
 <section id="bk-data" aria-labelledby="bk-data-h">
@@ -211,7 +211,7 @@ ${JSON.stringify(ld, null, 2)}
   // the menu is the template page's (one source: _template/); this page's own group is marked active
   const hl = lines.findIndex(l => l.startsWith("<html"));
   if (hl < 0) throw new Error("template has no <html> line");
-  lines[hl] = lines[hl].replace(/>$/, ` data-bk-scheme="${SCHEME}">`);
+  lines[hl] = lines[hl].replace(/>$/, ` data-bk-scheme="${LOOKS.scheme}"${LOOKS.theme === "auto" ? "" : ` data-bk-theme="${LOOKS.theme}"`}>`);
   const head = setActive(lines.join("\n"), "free");
   const tail = foot.replace("</body>", "<script src=\"/assets/basket.js\" defer></script>\n</body>");
   if (tail === foot) throw new Error("template has no </body>");
