@@ -82,7 +82,7 @@ test("the contract notices archive says that company numbers are kept, supplier 
   assert.doesNotMatch(entry, /identifying numbers of suppliers/);
   assert.match(point("Where a person can appear"), /names a person and hints at that person&rsquo;s health or care, we remove the notice from the archive\.$/);
   assert.match(point("Lawful basis"), /which includes a data protection impact assessment, signed on /);
-  assert.match(point("Why you were not told directly"), /Article 14\(5\)\(b\) UK GDPR, and this page is the notice\.$/);
+  assert.match(point("Why you were not told directly"), /Article 14\(5\)\(e\) UK GDPR, and this page is the notice\.$/);
   assert.match(point("Asking us"), /If we remove a company number, we delete it from every notice in the archive/);
   assert.match(row("Removal lists"), /each removed notice, and each removed company number, never a name,/);
 });
@@ -97,7 +97,7 @@ test("the UK company accounts entry is there and says what the approved rule say
     assert.ok(point("Never kept").includes(never), "never kept, not said: " + never);
   assert.match(entry, /<strong>The files we download<\/strong> do contain names and addresses\. We delete each file at the end of the run, also when the run fails\. If a run is cut off, the file stays in a folder that our nightly backup skips until the next run clears it\./);
   assert.match(point("Lawful basis"), /^legitimate interests, set out in a written assessment, which includes a data protection impact assessment, signed on /);
-  assert.match(point("Why you were not told directly"), /Article 14\(5\)\(b\) UK GDPR, and this page is the notice\./);
+  assert.match(point("Why you were not told directly"), /Article 14\(5\)\(e\) UK GDPR, and this page is the notice\./);
   assert.match(point("Asking us"), /with the company number\. We reply within one month\./);
   assert.match(page, /<li>the daily accounts files published by Companies House, of which we keep the figures without names;<\/li>/);
   assert.match(row("UK company accounts figures"), /No original files, except backup copies of one test file of 4 November 2026, which we delete by 31 January 2027\.$/);
@@ -111,7 +111,7 @@ test("the PriceCatcher shop list is named, and the page says that some grocery p
   const at = page.indexOf("<p><strong>PriceCatcher shop list (Malaysia).</strong> We may keep dated copies");
   assert.ok(at > 0);
   const entry = page.slice(at, page.indexOf("<h3>", at));
-  for (const said of ["We do not publish or sell our copies.", "Lawful basis: legitimate interests (Article 6(1)(f) UK GDPR)", "Article 14(5)(b) UK GDPR, and this page is the notice.", "Any copies are on the one computer", "We reply within one month.", "There is no removal list for these copies"])
+  for (const said of ["We do not publish or sell our copies.", "Lawful basis: legitimate interests (Article 6(1)(f) UK GDPR)", "Article 14(5)(e) UK GDPR, and this page is the notice.", "Any copies are on the one computer", "We reply within one month.", "There is no removal list for these copies"])
     assert.ok(entry.includes(said), "not said: " + said);
   assert.match(row("PriceCatcher shop list \\(Malaysia\\)"), /^Any copies: the publisher&rsquo;s files, one for each changed version\./);
 });
@@ -127,10 +127,23 @@ test("the UK property listings and sold prices entry is there: phone numbers, wh
   assert.match(point("What a removal does"), /not a name, address or reason/);
   // Until the deletion step runs on our private copy, the page must say that a removed sale is still in it.
   assert.match(point("What a removal does not reach"), /our private copy still holds it\./);
-  assert.match(point("Why you were not told directly"), /Article 14\(5\)\(b\) UK GDPR, and this page is the notice\.$/);
+  assert.match(point("Why you were not told directly"), /Article 14\(5\)\(e\) UK GDPR, and this page is the notice\.$/);
   row("UK sale records \\(HM Land Registry\\)");
   row("UK planning applications \\(PlanIt copy\\)");
   assert.match(row("Removal lists"), /UK property listings and sold prices: the website&rsquo;s own number.*never a name, address or reason,.*Other products, except /);
   assert.match(page, /the listing link shown in a property listings row, the date, price and postcode of a property sale,/);
   assert.match(page, /Until a removal list is in place for a product \([^)]*the UK property listings and sold prices[^)]*\)/);
+});
+
+test("the UK GDPR's disproportionate effort exception is cited as 14(5)(e), the EU GDPR's as 14(5)(b)", () => {
+  // Point (b) left the UK GDPR on 5 February 2026 (Data (Use and Access) Act 2025, section 77); it still stands in the EU GDPR.
+  assert.strictEqual(page.split("Article 14(5)(e) UK GDPR").length - 1, 10);
+  assert.match(page, /Article 14\(5\)\(e\) of the UK GDPR and Article 14\(5\)\(b\) of the EU GDPR/);
+  assert.strictEqual(page.split("14(5)(b)").length - 1, 1);
+});
+
+test("both places that say how to complain to us promise an acknowledgement within 30 days and the outcome without undue delay", () => {
+  const said = /in the subject[;.] [Ww]e will acknowledge your complaint within 30 days of getting it and tell you the outcome without undue delay\./g;
+  assert.strictEqual([...page.matchAll(said)].length, 2);
+  assert.doesNotMatch(page, /Complaint(&rdquo;|") in the subject[;.] [Ww]e (will )?reply within one month/);
 });
