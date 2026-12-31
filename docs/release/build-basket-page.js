@@ -163,11 +163,11 @@ function pricesBody(list, photos) {
 <p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
 <h2 id="about-these-prices" tabindex="-1">About these prices</h2>
 <noscript><p class="meta">With JavaScript this page also shows how many items are priced today and when each shop was read.</p></noscript>
-<p>Pick from ${n} everyday items and see what your list comes to at ${names}, with the date the prices were read. This is our Basket check, a pilot. ${cov.short(sh) ? "Not every item is at every shop; the page shows what is missing. " : ""}</p>
+<p>Pick from ${n} everyday items and see what your list comes to at ${names}, with the date the prices were read. This is our Basket check, a pilot. ${cov.short(sh) ? "Not every item is at every shop; the Basket check shows what is missing. " : ""}</p>
 <p id="bk-about-head"></p>
 <p class="meta" id="bk-fresh"></p>
 <p>${names} are listed in alphabetical order; the order is not a ranking. <a href="#how-this-works">How this works</a> explains how we compare; each item&rsquo;s own panel in the Basket check shows its products and sizes. ${out} ${many ? "are" : "is"} not in this comparison.</p>
-<p>Your trolley is a list: nothing is ordered here. Where a shop lists an offer for an item we say &ldquo;On offer&rdquo;. The price shown is for one item; multibuy and card terms are not applied.${schemes.length ? ` Where a shop shows both an offer and a member price, we can&rsquo;t tell whether the offer needs a loyalty card, so the item says ${[has("tesco") ? "&lsquo;may need Clubcard&rsquo;" : "", has("sainsburys") ? "&lsquo;may need Nectar&rsquo;" : ""].filter(Boolean).join(" or ")}.` : ""}${schemes.length ? ` A member price (${schemes.join(" or ")}) is labelled as a member price.` : ""}</p>
+<p>Your trolley is a list: nothing is ordered in the Basket check. Where a shop lists an offer for an item we say &ldquo;On offer&rdquo;. The price shown is for one item; multibuy and card terms are not applied.${schemes.length ? ` Where a shop shows both an offer and a member price, we can&rsquo;t tell whether the offer needs a loyalty card, so the item says ${[has("tesco") ? "&lsquo;may need Clubcard&rsquo;" : "", has("sainsburys") ? "&lsquo;may need Nectar&rsquo;" : ""].filter(Boolean).join(" or ")}.` : ""}${schemes.length ? ` A member price (${schemes.join(" or ")}) is labelled as a member price.` : ""}</p>
 <p>Where we have read an item&rsquo;s regular price on earlier days at a shop, the panel that opens from its name has a price history for that shop: the regular prices on those days, newest first, with &ldquo;no read&rdquo; for a day we did not read. Member prices are not in it, and a shop&rsquo;s earlier prices say nothing about what it will charge.</p>
 <p id="bk-about-disclaimer" class="meta"></p>
 ${photos ? `<section id="bk-photo-credits">
@@ -189,7 +189,7 @@ ${list.statements && list.statements.storeSetting ? `<p><strong>Where.</strong> 
 <p><strong>When.</strong> ${list.statements && list.statements.dailyRead ? "Prices are read once a day, early morning UK time. Every price shows the date it was read. " : ""}Shops change prices during the day. The shop&rsquo;s own price at the till or checkout is the one that counts.</p>
 <p><strong>Comparing with your usual shop.</strong> Your total covers the items your shop prices. Another shop is compared only on the items both shops price, and the number left out is shown. A shop is named as cheaper only if it prices every item your shop prices, for your list on the date shown. Items may be the same product or each shop&rsquo;s comparable own-label.</p>
 <p><strong>Sizes.</strong> Same-product packs are within 3% in size. Comparable own-label pack sizes can differ a little between shops; each item&rsquo;s panel shows the pack size. Where we mark a size as differing, the cell says so and is left out of totals unless you choose to include it.</p>
-<p><strong>Changes.</strong> If a product disappears we show &ldquo;no matching product&rdquo; until a person picks a replacement; replacements and corrections are listed here with dates. 22 December 2026: item names and sizes corrected, one Tesco product replaced, and a number of matches corrected or held.</p>
+<p><strong>Changes.</strong> If a product disappears we show &ldquo;no matching product&rdquo; until a person picks a replacement; replacements and corrections are listed here with dates. 22 December 2026: item names and sizes corrected, one ${has("tesco") ? "Tesco " : ""}product replaced, and a number of matches corrected or held.</p>
 <p><strong>Who we are and how this is paid for.</strong> We are Yappman Data; the company name, number and registered office are in the footer of every page, and our email address is info@yappman.com. The page is free. No shop pays us or supplies us, and there are no shop affiliate links here. We sell data tools and data licences, described on the <a href="/licences/">licences page</a>; one of them, <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=basket&amp;fpr=wy5pu7" target="_blank" rel="noopener sponsored">UK Supermarket &amp; Grocery Prices</a> on the Apify Store, prices a shopping list at these shops too.</p>
 <p>Not advice, not a government statistic, not a measure of what people paid.</p>
 
@@ -199,11 +199,13 @@ ${list.statements && list.statements.storeSetting ? `<p><strong>Where.</strong> 
 }
 // /basket/week-by-week/: the fixed example list, only while its data file is there.
 function weeksBody(list, ex) {
+  const { names } = facts(list);
   return `<header>
   <h1>${H(example.HEADING)}</h1>
   <p class="sub">A record of one fixed list, not a tool: to price your own list, use the <a href="/basket/">Basket check</a>.</p>
 </header>
-${example.html(ex, list)}`;
+${example.html(ex, list)}<p class="meta">${names} are named only to say where each price was read. We are not affiliated with, endorsed by or supplied by any of them, and we do not have their permission. To correct a price or match, write to <a href="mailto:info@yappman.com">info@yappman.com</a>.</p>
+`;
 }
 
 // The words a visitor reads, checked against the banned list; the photo credits against all of it but the three words their licence needs.

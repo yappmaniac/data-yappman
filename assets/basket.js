@@ -21,6 +21,9 @@
   // A product link is used only if it is an https address on that shop's own site.
   var HOST = { aldi: 'www.aldi.co.uk', asda: 'www.asda.com', sainsburys: 'www.sainsburys.co.uk', tesco: 'www.tesco.com' };
   function shopUrl(shop, url) { var m = /^https:\/\/([^\/?#@:]+)\//.exec(String(url || '')); return m && HOST[shop] && m[1].toLowerCase() === HOST[shop] ? String(url) : ''; }
+  // The shops whose prices are read for one fixed store or service area; the others are read with no store chosen. Only shops still shown are named.
+  var FIXED_STORE = ['asda', 'aldi'];
+  function fixedNote() { var a = FIXED_STORE.filter(function (s) { return SHOPS.indexOf(s) >= 0; }).map(function (s) { return NAME[s]; }); return a.length ? joinNames(a) + ' prices are read for one fixed store or service area. ' : ''; }
   function allWord(k) { return k === 2 ? 'both' : 'all ' + WORD[k]; }
   function joinNames(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   var NAME ={ aldi: 'Aldi', asda: 'Asda', sainsburys: "Sainsbury's", tesco: 'Tesco' };
@@ -570,7 +573,7 @@
     try { win.umami.track(name, { path: path }); return true; } catch (e) { return false; }
   }
 
-  return { brandOf: brandOf, nameParts: nameParts, keepers: keepers, sortItems: sortItems, unitRange: unitRange, similar: similar, suggest: suggest, STARTERS: STARTERS, starterItems: starterItems, offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, lastWeekDates: lastWeekDates, lastWeekRow: lastWeekRow, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
+  return { FIXED_STORE: FIXED_STORE, fixedNote: fixedNote, brandOf: brandOf, nameParts: nameParts, keepers: keepers, sortItems: sortItems, unitRange: unitRange, similar: similar, suggest: suggest, STARTERS: STARTERS, starterItems: starterItems, offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, lastWeekDates: lastWeekDates, lastWeekRow: lastWeekRow, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
     itemsWord: itemsWord, splitBaseNote: splitBaseNote, SPLIT: SPLIT, splitPlan: splitPlan, toSplitText: toSplitText, subLabel: subLabel, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, NOT_COMPARED: NOT_COMPARED, SHARE_ORDER: SHARE_ORDER, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
@@ -586,6 +589,7 @@
   // Texts that stood on this page until 31 December 2026: an old link to one of them goes on to where it stands now.
   var MOVED = { '#about-these-prices': '/basket/prices/', '#how-this-works': '/basket/prices/#how-this-works', '#matching': '/basket/prices/#matching', '#bk-photo-credits': '/basket/prices/#bk-photo-credits', '#bk-data': '/basket/prices/#bk-data', '#bk-example': '/basket/week-by-week/' };
   if (SHOP && Object.prototype.hasOwnProperty.call(MOVED, location.hash)) { location.replace(MOVED[location.hash]); return; }
+  if (SHOP) window.addEventListener('hashchange', function () { if (Object.prototype.hasOwnProperty.call(MOVED, location.hash)) location.replace(MOVED[location.hash]); });   // the same when the page is open already
   var B = this.Basket || window.Basket, S = B.SHOPS, N = B.NAME;
   var data = null, index = null, picks = {}, opts = { shop: null, schemes: { tesco: false, sainsburys: false }, includeDiff: false }, KEY = 'yd-basket-v1';
   var PAGE = 48, SHELF = 6;                       // cards drawn at a time; cards on a front-page shelf: both until the visitor chooses a number
@@ -1127,7 +1131,7 @@
   function disclaimer() { return el('p', disclaimerText(), 'meta'); }
   function disclaimerText() {
     return ('These are regular shelf prices as read without signing in and without a loyalty card' + (opts.schemes.tesco || opts.schemes.sainsburys ? ', with the member price where one was shown without signing in and you have ticked that card\'s box' : '') +
-      '. Asda and Aldi prices are read for one fixed store or service area. Prices may differ in store, by postcode, and for delivery or click and collect. Offers and multibuys are not applied. This is not shopping or financial advice. We are not affiliated with, endorsed by or supplied by any of the shops, and we do not have their permission. Corrections or removal: info@yappman.com. ' + B.checkedNote(data.list));
+      '. ' + B.fixedNote() + 'Prices may differ in store, by postcode, and for delivery or click and collect. Offers and multibuys are not applied. This is not shopping or financial advice. We are not affiliated with, endorsed by or supplied by any of the shops, and we do not have their permission. Corrections or removal: info@yappman.com. ' + B.checkedNote(data.list));
   }
   // The one line shown on a return visit: the remembered list.
   function returnLine(n, r, date) {

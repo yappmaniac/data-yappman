@@ -14,7 +14,7 @@ const path = require("path");
 const B = require("../../assets/basket.js");
 
 // How each shop is read: "none" = no store chosen, "fixed" = one fixed store or service area.
-const READ = { tesco: "none", sainsburys: "none", asda: "fixed", aldi: "fixed" };
+const READ = { tesco: "none", sainsburys: "none", ...Object.fromEntries(B.FIXED_STORE.map(s => [s, "fixed"])) };   // the fixed ones stand in assets/basket.js, which says so on the page too
 const ALL = B.ALL_SHOPS, NAME = B.NAME, SCHEME = B.SCHEME, NOT_COMPARED = B.NOT_COMPARED;
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 const join = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];

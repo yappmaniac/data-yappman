@@ -129,7 +129,7 @@ test("the first screen: one short line and a link; every claims-bearing sentence
   assert.match(html, /<h2 id="about-these-prices" tabindex="-1">About these prices<\/h2>/);
   const prices = read(pageBuilder.PRICES), about = prices.slice(prices.indexOf('id="about-these-prices"'), prices.indexOf('id="how-this-works"'));
   assert.match(about, /id="bk-about-head"/); assert.match(about, /id="bk-fresh"/); assert.match(about, /id="bk-about-disclaimer"/);
-  assert.match(about, /the order is not a ranking/); assert.match(about, /Your trolley is a list: nothing is ordered here\./); assert.match(about, /is not in this comparison/);
+  assert.match(about, /the order is not a ranking/); assert.match(about, /Your trolley is a list: nothing is ordered in the Basket check\./); assert.match(about, /is not in this comparison/);
   assert.match(js, /\$\('bk-about-disclaimer'\)\.textContent = disclaimerText\(\)/); assert.match(js, /B\.checkedNote\(data\.list\)/);
   assert.match(js, /not the whole market and not everything a shop sells/);
   assert.match(js, /were read more than two days ago and may be out of date/);          // the stale warning stays on the first screen
