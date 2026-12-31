@@ -24,6 +24,7 @@ const cells = items.map((it, k) => { const c = { n: it.n, item: it.id, id: Strin
 const given = c => ({ shop: "morrisons", cells: c || cells });
 const run = (t, args, file = given()) => { const f = path.join(t, "cells.json"); fs.writeFileSync(f, JSON.stringify(file)); return cp.spawnSync(process.execPath, ["docs/release/basket-add-shop.js", ...args.map(a => a === "CELLS" ? f : a), "--root", t], { cwd: t, encoding: "utf8" }); };
 const all = t => { const o = {}; const walk = d => { for (const e of fs.readdirSync(path.join(t, d), { withFileTypes: true })) e.isDirectory() ? walk(path.join(d, e.name)) : e.name !== "cells.json" && e.name !== "rows.json" && (o[path.join(d, e.name)] = read(t, path.join(d, e.name))); }; walk("."); return o; };
+const changed0 = t => ["assets/basket.js", "basket/index.html", "basket/prices/index.html", "basket/week-by-week/index.html", ...SENT.map(s => s.file)];
 const row = (c, more) => ({ retailer: "morrisons", retailerProductId: c.id, name: c.name, price: 1.5, ...more });
 
 test("the products go on the list, the price files get 'not read' cells and no price, the page and the sentences name five shops, and the four shops' cells are untouched", { skip }, () => {
@@ -40,8 +41,14 @@ test("the products go on the list, the price files get 'not read' cells and no p
   assert.ok(!read(t, "data/basket-pilot.json").includes("morrisons"), "the old single file stays at four shops");
   for (const s of SENT) assert.ok(read(t, s.file).includes(s.to) && !read(t, s.file).includes(s.from), s.file);
   for (const f of ["basket/index.html", "basket/prices/index.html"]) assert.match(read(t, f), /Aldi, Asda, Morrisons, Sainsbury&rsquo;s and Tesco/, f);
-  const why = read(t, "basket/prices/index.html"); assert.match(why, /Morrisons 12,/); assert.match(why, /Morrisons on every day but Sunday/); assert.match(why, /Morrisons joined in January 2027\. It shows no barcodes, so its products were matched later, by software/); assert.doesNotMatch(why, /not in this comparison|not included/);
-  const week = read(t, "basket/week-by-week/index.html"); assert.match(week, /Morrisons joined the Basket check after the list was fixed and is not part of it\./); assert.match(week, /Aldi, Asda, Sainsbury&rsquo;s and Tesco are named only to say where each price was read/); assert.doesNotMatch(week, /<th scope="col">Morrisons|no total/);
+  const why = read(t, "basket/prices/index.html"); assert.match(why, /Morrisons 12,/); assert.doesNotMatch(why, /not in this comparison|not included/);
+  for (const s of ["We added Morrisons in January 2027. Morrisons shows no barcodes, so software matched its products by name, brand and size, and a second software read checked each match. A person has not checked the Morrisons matches line by line.",
+    "A person checked the original 98 matches at Aldi, Asda, Sainsbury&rsquo;s and Tesco on 17 November 2026.", "Loyalty-card prices are left out unless you switch them on in the Basket check. Morrisons More Card prices are always left out.",
+    "Morrisons is not read on Sundays. If we did not read a shop on a day, its prices say so and it has no total. Every price shows the date it was read.", "Morrisons, Sainsbury&rsquo;s and Tesco: prices are read with no store chosen. Aldi and Asda: prices are read for one fixed store"]) assert.ok(why.includes(s), s);
+  const desc = /name="description" content="([^"]*)/.exec(read(t, "basket/index.html"))[1]; assert.ok(desc.length <= 160 && desc.includes("pick items, see the total at Aldi, Asda, Morrisons, Sainsbury's and Tesco"), desc);
+  for (const f of changed0(t)) assert.doesNotMatch(read(t, f), /Morrisons (has )?joined/, f + ": it did not join, we added it");
+  const week = read(t, "basket/week-by-week/index.html"); for (const s of ["We added Morrisons to the Basket check after this list was fixed, so it is not on this list.", "It covers Aldi, Asda, Sainsbury&rsquo;s and Tesco; Morrisons is not on this list.</p>",
+    "Aldi, Asda, Sainsbury&rsquo;s and Tesco are named only to say where each price was read. Morrisons is named only to say it is not on this list. We are not affiliated with, endorsed by or supplied by any of them, and we do not have their permission."]) assert.ok(week.includes(s), s); assert.doesNotMatch(week, /<th scope="col">Morrisons|no total/);
   const changed = Object.keys(before).filter(f => all(t)[f] !== before[f]).map(f => f.replace(/\\/g, "/"));
   for (const f of changed) assert.ok([LIST, "basket/index.html", "basket/prices/index.html", "basket/week-by-week/index.html", ...SENT.map(s => s.file)].includes(f) || f.startsWith("data/basket-pilot/"), f);
 });
@@ -50,7 +57,7 @@ test("the example list keeps its shops and its weeks: a shop that joined later i
   const t = site(), r = run(t, ["morrisons", "CELLS"]); assert.strictEqual(r.status, 0, r.stderr);
   const E = require(path.join(t, "docs/release/build-basket-example.js")), ex = E.load(t), h = E.html(ex, JSON.parse(read(t, LIST)));
   assert.deepStrictEqual(E.shopsIn(ex, JSON.parse(read(t, LIST))), ["aldi", "asda", "sainsburys", "tesco"]);
-  assert.match(h, /Morrisons joined the Basket check after the list was fixed and is not part of it\./); assert.ok(!/no total|<th scope="col">Morrisons/.test(h));
+  assert.ok(h.includes("We added Morrisons to the Basket check after this list was fixed, so it is not on this list.")); assert.ok(!/no total|<th scope="col">Morrisons/.test(h));
 });
 
 test("with a proof read only products that were found, priced and carry the listed name go on; the others are named", { skip }, () => {

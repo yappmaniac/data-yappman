@@ -110,7 +110,7 @@ test("shop names stand in one place: assets/basket.js; the page's scripts hold n
 
 test("a sentence on another page that links to /basket/ and lists its shops names every shop compared, and none that was taken off (basket-shops.js --places shows them)", () => {
   const all = shops.places(ROOT, LIST);
-  assert.ok(all.length <= 6, all.map(p => p.where).join(", "));
+  assert.ok(all.length <= 8, all.map(p => p.where).join(", "));
   const never = [...shops.NOT_COMPARED, ...["morrisons"].filter(s => !shops.shown(LIST).includes(s)).map(s => shops.NAME[s])], stray = p => p.extra.filter(n => !never.includes(n));          // the guide says that Morrisons is not in it
   for (const p of all) { assert.deepStrictEqual(p.missing, [], p.where); assert.deepStrictEqual(stray(p), [], `${p.where} still names a shop that is not compared`); }
   const off = shops.places(ROOT, { ...LIST, removedShops: ["asda"] });               // so the gates fail on the day a shop is taken off, until these sentences are changed

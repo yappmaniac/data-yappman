@@ -65,7 +65,7 @@ test("links and files from before: a list, a shop and a name copied with four sh
 // the sentences of the panel, from the page code itself
 test("the panel: a new shop, and a shop not read today, have a dash and one sentence of their own, and are not listed item by item", () => {
   const js = read("assets/basket.js"), src = js.match(/  function shopThenNow\(c, then, today\) \{[\s\S]*?\n  \}\n/)[0], f = new Function("B", "moreLess", src + "return shopThenNow;")(B, (a, b) => b > a ? "more" : "the same");
-  assert.deepStrictEqual(f({ used: 0, fresh: true }, "6 Jan 2027", "8 Jan 2027"), [["-"], ["-", "nothing to compare: no price from 6 Jan 2027"]]); assert.deepStrictEqual(f({ used: 0, unread: true, fresh: false }, "9 Jan 2027", "10 Jan 2027"), [["-"], ["-", "not read on 10 Jan 2027"]]);
+  assert.deepStrictEqual(f({ used: 0, fresh: true }, "6 Jan 2027", "8 Jan 2027"), [["-"], ["-", "nothing to compare: no price kept from 6 Jan 2027"]]); assert.deepStrictEqual(f({ used: 0, unread: true, fresh: false }, "9 Jan 2027", "10 Jan 2027"), [["-"], ["-", "not read on 10 Jan 2027"]]);
   assert.deepStrictEqual(f({ used: 0, stale: true }, "a", "b"), [["-"], ["-", "not shown: prices more than two days old"]]); assert.deepStrictEqual(f({ used: 0 }, "a", "b"), [["-"], ["-", "nothing to compare"]]); assert.deepStrictEqual(f({ used: 2, then: 100, now: 120 }, "a", "b"), [["£1.00"], ["£1.20", "more"]]);
   assert.match(js, /shopThenNow\(c, then, today\)/); assert.match(js, /r\.shops\[s\]\.left\.length && !r\.shops\[s\]\.stale && !r\.shops\[s\]\.unread && !r\.shops\[s\]\.fresh/);
 });

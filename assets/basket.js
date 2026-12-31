@@ -375,8 +375,9 @@
     var n = list.items.length, k = Number.isInteger(list.checkedItems) && list.checkedItems < n ? list.checkedItems : n;
     if (k >= n) return 'A person checked every match.';
     var d = new Date(list.checkedOn);
-    return 'A person checked the original ' + k + ' matches on ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + '. The other ' + (n - k) + ' were matched by a script' + (list.sampleCheckedOn ? ', and a sample of them was checked by a person.' : '; a person has not yet checked them line by line.') +
-      (SHOPS.indexOf('morrisons') >= 0 ? ' Morrisons joined later: its products were matched by software, and a person has not checked them line by line.' : '');
+    var five = SHOPS.indexOf('morrisons') >= 0;                  // its matches were made later, and no person has checked them
+    return 'A person checked the original ' + k + ' matches ' + (five ? 'at ' + joinNames(SHOPS.filter(function (s) { return s !== 'morrisons'; }).map(function (s) { return NAME[s]; })) + ' ' : '') + 'on ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + '. The other ' + (n - k) + ' were matched by a script' + (list.sampleCheckedOn ? ', and a sample of them was checked by a person.' : '; a person has not yet checked them line by line.') +
+      (five ? ' We added Morrisons later: software matched its products, and a person has not checked them line by line.' : '');
   }
   function units(picks) { return Object.keys(picks).reduce(function (t, n) { return t + (picks[n] > 0 ? picks[n] : 0); }, 0); }
   // The list for one chosen shop: each line, its price and link.
@@ -812,7 +813,8 @@
     var p = data.prices, c = B.coverage(data.list, p), n = data.list.items.length, k = S.length, W = B.WORD, fewer = [], priced = 0, none;
     for (var j = k; j >= 1; j--) { priced += c[j]; if (j >= 2 && j < k) fewer.push(c[j] + ' at ' + W[j]); }
     var fresh = B.newItems(data.list, p), lost = p.missing ? data.list.items.filter(function (it) { return p.missing[it.g]; }).length : 0; none = n - priced - fresh.n - lost;
-    $('bk-about-head').textContent = 'Pick items from our list of ' + n + ' and see each shop\'s total. Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. Today ' +
+    var gap = S.filter(function (s) { return B.unread(p, s); }).map(function (s) { return N[s]; });
+    $('bk-about-head').textContent = 'Pick items from our list of ' + n + ' and see each shop\'s total. Prices were read by our software, without signing in, on ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '. ' + (gap.length ? B.joinNames(gap) + (gap.length > 1 ? ' were' : ' was') + ' not read today. ' : '') + 'Today ' +
       c[k] + ' items are priced at ' + B.allWord(k) + ' shops' + (fewer.length ? ', ' + B.joinNames(fewer) : '') + (c[1] ? ' (and ' + c[1] + ' at one shop only, which cannot be compared)' : '') + '. ' + (none === 1 ? 'One has no price read today. ' : none > 1 ? none + ' have no price read today. ' : '') + (lost ? 'Prices for ' + plural(Object.keys(p.missing).length, 'aisle') + ' (' + plural(lost, 'item') + ') could not be loaded just now; reload the page to try again. ' : '') + (fresh.n ? plural(fresh.n, 'item') + (fresh.n === 1 ? ' was' : ' were') + ' added on ' + B.dateText(fresh.a + 'T00:00Z') + '; ' + (fresh.n === 1 ? 'its first price appears' : 'their first prices appear') + ' after the next daily read. ' : '') + 'This is ' + W[k] + ' shops and ' + n + ' items, not the whole market and not everything a shop sells.';
     var fr = B.freshness(p, Date.now());
     $('bk-fresh').textContent = p.asOf ? fr.map(function (f) { return f.text; }).join(' ') : 'All shops: prices read ' + B.dateText(p.readTo) + ', ' + B.timeWindow(p.readFrom, p.readTo) + '.';
@@ -1274,7 +1276,7 @@
   var moreLess = function (a, b) { return a === b ? 'the same' : B.fmt(Math.abs(b - a)) + (b > a ? ' more' : ' less'); };
   // One shop's two cells in 'then and now': the totals, or a dash and why.
   function shopThenNow(c, then, today) {
-    if (c.stale || !c.used) return [['-'], ['-', c.stale ? 'not shown: prices more than two days old' : c.unread ? 'not read on ' + today : c.fresh ? 'nothing to compare: no price from ' + then : 'nothing to compare']];
+    if (c.stale || !c.used) return [['-'], ['-', c.stale ? 'not shown: prices more than two days old' : c.unread ? 'not read on ' + today : c.fresh ? 'nothing to compare: no price kept from ' + then : 'nothing to compare']];
     return [[B.fmt(c.then)], [B.fmt(c.now), moreLess(c.then, c.now)]];
   }
   function openReport() {
@@ -1444,7 +1446,7 @@
   function disclaimer() { return el('p', disclaimerText(), 'meta'); }
   function disclaimerText() {
     return ('These are regular shelf prices as read without signing in and without a loyalty card' + (opts.schemes.tesco || opts.schemes.sainsburys ? ', with the member price where one was shown without signing in and you have ticked that card\'s box' : '') +
-      '. ' + B.fixedNote() + 'Prices may differ in store, by postcode, and for delivery or click and collect. Offers and multibuys are not applied. This is not shopping or financial advice. We are not affiliated with, endorsed by or supplied by any of the shops, and we do not have their permission. Corrections or removal: info@yappman.com. ' + B.checkedNote(data.list));
+      ((opts.schemes.tesco || opts.schemes.sainsburys) && S.indexOf('morrisons') >= 0 ? '. Morrisons More Card prices are not counted' : '') + '. ' + B.fixedNote() + 'Prices may differ in store, by postcode, and for delivery or click and collect. Offers and multibuys are not applied. This is not shopping or financial advice. We are not affiliated with, endorsed by or supplied by any of the shops, and we do not have their permission. Corrections or removal: info@yappman.com. ' + B.checkedNote(data.list));
   }
   // The one line shown on a return visit: the remembered list.
   function returnLine(n, r, date) {
@@ -1513,8 +1515,8 @@
     var chk = function (id, label, checked, fn) { var l = el('label'), i = el('input'); i.type = 'checkbox'; i.id = id; i.checked = checked; i.addEventListener('change', function () { fn(i.checked); save(); renderAll(); $(id).focus(); }); l.appendChild(i); l.appendChild(document.createTextNode(' ' + label)); o.appendChild(l); o.appendChild(el('br')); };
     if (S.indexOf('tesco') >= 0) chk('bk-club', 'I have a Clubcard: use Clubcard Prices.', opts.schemes.tesco, function (v) { opts.schemes.tesco = v; });
     if (S.indexOf('sainsburys') >= 0) chk('bk-nectar', 'I have a Nectar card: use Nectar Prices.', opts.schemes.sainsburys, function (v) { opts.schemes.sainsburys = v; });
-    var plain = S.filter(function (s) { return !B.SCHEME[s]; }).map(function (s) { return N[s]; });
-    o.appendChild(el('p', (plain.length ? B.joinNames(plain) + ': no member price in our data. ' : '') + 'Member prices are counted only where one was shown without signing in. We never sign in. Offers personal to you are not included. Schemes change.', 'meta'));
+    var plain = S.filter(function (s) { return !B.SCHEME[s] && s !== 'morrisons'; }).map(function (s) { return N[s]; });
+    o.appendChild(el('p', (plain.length ? B.joinNames(plain) + ': no member price in our data. ' : '') + (S.indexOf('morrisons') >= 0 ? 'Morrisons: More Card prices are not shown or counted here, so a More Card holder may pay less than the total shown. ' : '') + 'Member prices are counted only where one was shown without signing in. We never sign in. Offers personal to you are not included. Schemes change.', 'meta'));
     chk('bk-diff', 'Include items whose pack size differs or that are a value-range product (shown with a note; left out by default).', opts.includeDiff, function (v) { opts.includeDiff = v; });
     o.appendChild(btn('Reset to regular prices', 'btn-outline', function () { opts = { shop: opts.shop, schemes: { tesco: false, sainsburys: false }, includeDiff: false, look: opts.look }; save(); renderAll(); }));
   }

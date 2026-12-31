@@ -319,7 +319,7 @@ test("the Where sentence appears only when the list file says the store setting 
   const off = pageBuilder.all(pageBuilder.build(site()));
   assert.doesNotMatch(off, /Asda and Aldi: prices are read/);
   const on = pageBuilder.all(pageBuilder.build(site({ ...LIST, statements: { storeSetting: true, dailyRead: false } })));
-  assert.match(on, /Tesco and Sainsbury&rsquo;s: prices are read with no store chosen\. Asda and Aldi: prices are read for one fixed store or service area, so they may differ from the price at your local store\./);
+  assert.match(on, /Sainsbury&rsquo;s and Tesco: prices are read with no store chosen\. Aldi and Asda: prices are read for one fixed store or service area, so they may differ from the price at your local store\./);
 });
 
 // ---- taking one shop off the page (removedShops in the list file; docs/release/basket-remove-shop.js) -------------------------------
@@ -349,7 +349,7 @@ test("a removed shop is named nowhere on the page except as not included", () =>
   assert.match(t, /Aldi, Sainsbury&rsquo;s and Tesco are listed in alphabetical order/);
   assert.match(t, /Asda and Morrisons are not in this comparison\./);
   assert.match(t, /each matched to a product at (two|three) to three of Aldi, Sainsbury(&#39;|&rsquo;|')s and Tesco|at three shops\./);
-  assert.match(t, /Tesco and Sainsbury&rsquo;s: prices are read with no store chosen\. Aldi: prices are read for one fixed store or service area/);
+  assert.match(t, /Sainsbury&rsquo;s and Tesco: prices are read with no store chosen\. Aldi: prices are read for one fixed store or service area/);
   assert.match(t, /Aldi, Sainsbury&rsquo;s and Tesco are named only to say where each price was read\. Asda and Morrisons are named only to say they are not included\./);
   assert.strictEqual((t.match(/Asda/g) || []).length, 2, "Asda appears only in the two not-included sentences");
   assert.doesNotMatch(p.match(/<meta name="description"[^>]*>/)[0], /Asda/);
@@ -359,7 +359,7 @@ test("a removed shop is named nowhere on the page except as not included", () =>
 test("removing a scheme shop drops its scheme name; removing Aldi drops the Aldi-only notes", () => {
   const noTesco = textOf(pageBuilder.all(pageBuilder.build(site(LISTR(["tesco"])))));
   assert.match(noTesco, /Nectar Prices is the shop&rsquo;s own scheme name\./); assert.doesNotMatch(noTesco, /Clubcard/);
-  assert.match(noTesco, /Sainsbury&rsquo;s: prices are read with no store chosen\. Asda and Aldi: prices are read/);
+  assert.match(noTesco, /Sainsbury&rsquo;s: prices are read with no store chosen\. Aldi and Asda: prices are read/);
   const noAldi = textOf(pageBuilder.all(pageBuilder.build(site(LISTR(["aldi"])))));
   assert.doesNotMatch(noAldi, /An Aldi price may be a cut|Aldi stock is not shown/);
   assert.match(noAldi, /Asda: prices are read for one fixed store or service area/);

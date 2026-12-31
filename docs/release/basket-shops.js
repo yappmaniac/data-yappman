@@ -3,7 +3,7 @@
 // The one place that says which shops /basket/ compares and what they are called. The names, the order, the card schemes and the shops named as NOT compared stand in
 // assets/basket.js (the browser needs them there); everything that builds text for the page reads them from here, so no script has its own list of names.
 //
-//   node docs/release/basket-shops.js --places [--root DIR]   every line of the site outside /basket/ that links to /basket/ and names shops (the lines to look at when a
+//   node docs/release/basket-shops.js --places [--root DIR]   every line of the site outside /basket/ that links to /basket/ or says Basket check, and names shops (the lines to look at when a
 //                                                            shop joins or leaves), and which of them do not name the shops compared today
 //
 // A shop that joins: 1. assets/basket.js (ALL_SHOPS and NAME in the order of the alphabet, SHARE_ORDER at the END, HOST, SCHEME if we show its card price) and the
@@ -36,7 +36,7 @@ function pages(root, dir = "") {
 function places(root, list) {
   const want = shown(list).map(s => NAME[s]), known = [...new Set([...Object.values(NAME), ...NOT_COMPARED])], out = [];
   for (const f of pages(root)) fs.readFileSync(path.join(root, f), "utf8").split("\n").forEach((l, i) => {
-    if (!/(href="\/basket\/"|data\.yappman\.com\/basket\/)/.test(l) || /class="mi"/.test(l)) return;                         // the menu entry names no shop
+    if (!/(href="\/basket\/"|data\.yappman\.com\/basket\/|Basket check)/.test(l) || /class="mi"/.test(l)) return;                         // the menu entry names no shop
     const t = l.replace(/&rsquo;|\u2019/g, "'").replace(/<a [^>]*apify\.com[\s\S]*?<\/a>/g, " ").replace(/<[^>]*>/g, " "), named = known.filter(n => t.includes(n));
     if (named.length) out.push({ where: `${f}:${i + 1}`, named, missing: want.filter(n => !named.includes(n)), extra: named.filter(n => !want.includes(n)), text: t.trim() });
   });

@@ -26,7 +26,7 @@ async function visit(list, skip = []) {
     fetch: async u => { const t = served[String(u).split("?")[0]]; return { ok: t !== undefined, status: t === undefined ? 404 : 200, text: async () => t, json: async () => JSON.parse(t), arrayBuffer: async () => new TextEncoder().encode(t).buffer }; } };
   win.window = win; win.self = win; vm.runInNewContext(read("assets/basket.js"), win);
   for (let i = 0; i < 200 && !el["bk-about-disclaimer"].textContent; i++) await new Promise(r => setTimeout(r, 10));
-  return { head: el["bk-about-head"].textContent, fresh: el["bk-fresh"].textContent };
+  return { head: el["bk-about-head"].textContent, fresh: el["bk-fresh"].textContent, note: el["bk-about-disclaimer"].textContent };
 }
 
 for (const [what, five, removed, skip, word, names] of [
@@ -36,7 +36,9 @@ for (const [what, five, removed, skip, word, names] of [
     const v = await visit(withShops(five, removed), skip);
     assert.match(v.head, new RegExp(`items are priced at all ${word} shops`)); assert.match(v.head, new RegExp(`This is ${word} shops and 542 items`));
     assert.deepStrictEqual(Object.keys(NAME).filter(s => v.fresh.includes(NAME[s] + ": ")), names, v.fresh);
-    if (skip.length) assert.match(v.fresh, /Morrisons: no prices read on Friday 8 January 2027\./);
+    if (skip.length) { assert.match(v.fresh, /Morrisons: no prices read on Friday 8 January 2027\./); assert.match(v.head, /UTC\. Morrisons was not read today\. Today 0 items are priced at all five shops, /); } else assert.doesNotMatch(v.head, /not read today/);
+    const note = /A person checked the original 98 matches (.*?)on 17 November 2026\./.exec(v.note); assert.ok(note, v.note); assert.strictEqual(note[1], names.includes("morrisons") ? "at Aldi, Asda, Sainsbury's and Tesco " : "");
+    assert.strictEqual(v.note.includes(" We added Morrisons later: software matched its products, and a person has not checked them line by line."), names.includes("morrisons"));
   });
 }
 
@@ -47,4 +49,9 @@ test("the week page's title lines and text name the shops of the example list, n
   const h = page.build(t).get(page.WEEKS), head = h.slice(0, h.indexOf("</head>"));
   assert.ok(!head.includes("Morrisons"), "the description would promise weekly totals at Morrisons"); assert.match(head, /everyday items at Aldi, Asda, Sainsbury's and Tesco, one row/);
   assert.match(page.build(t).get(page.OUT).split("</head>")[0], /Aldi, Asda, Morrisons, Sainsbury's and Tesco/);
+});
+test("More Card prices: said beside the card boxes and, with a box ticked, under the totals, only while Morrisons is shown; Morrisons is not called a shop without member prices", () => {
+  const js = read("assets/basket.js"), src = js.match(/  function disclaimerText\(\) \{[\s\S]*?\n  \}\n/)[0], say = (S, tick) => new Function("S", "B", "opts", "data", src + "return disclaimerText();")(S, { fixedNote: () => "", checkedNote: () => "" }, { schemes: { tesco: tick, sainsburys: false } }, {});
+  const line = "Morrisons More Card prices are not counted. "; assert.ok(say(pilot.SHOPS, true).includes(line)); assert.ok(!say(pilot.SHOPS, false).includes(line)); assert.ok(!say(pilot.MAIN, true).includes(line));
+  assert.ok(js.includes("S.indexOf('morrisons') >= 0 ? 'Morrisons: More Card prices are not shown or counted here, so a More Card holder may pay less than the total shown. '")); assert.match(js, /var plain = S\.filter\(function \(s\) \{ return !B\.SCHEME\[s\] && s !== 'morrisons'; \}\)/);
 });
