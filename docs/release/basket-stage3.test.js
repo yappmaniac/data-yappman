@@ -163,7 +163,7 @@ test("the page skeleton: steps, search form, trolley, compare, hand-off, a live 
   for (const h of ["bk-h-shop", "bk-h-trolley", "bk-h-compare", "bk-h-list"]) assert.match(html, new RegExp(`<h2 id="${h}" tabindex="-1"[^>]*>`), h);
   assert.deepStrictEqual(pageBuilder.check(ROOT), []);
   const js = read("assets/basket.js");
-  assert.strictEqual((js.match(/fetch\(/g) || []).length, 1); assert.strictEqual((js.match(/localStorage/g) || []).length, 4);
+  assert.strictEqual((js.match(/fetch\(/g) || []).length, 1); assert.strictEqual((js.match(/localStorage/g) || []).length, 10);
   assert.doesNotMatch(js, /history\.(pushState|replaceState)\([^)]*,[^)]*,\s*[^)]/, "the history entries carry no address, so the share link and the list never leave the hash");
 });
 
@@ -191,14 +191,15 @@ test("the new page text and script strings contain no banned word and no promise
 
 test("size: the script, the styles and the page stay small; the two data files are unchanged in shape and under the existing limits", () => {
   const gz = f => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length, raw = f => fs.statSync(path.join(ROOT, f)).size;
-  assert.ok(raw("assets/basket.js") < 135000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 39000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged). Shop front, 31 December 2026: 108000 -> 130000 and 30000 -> 37000, styles 12000 -> 21000. Number shown, moved texts, same day: 135000, 39000
-  assert.ok(raw("assets/basket.css") < 21000); assert.ok(raw("basket/index.html") < 52000);
+  assert.ok(raw("assets/basket.js") < 175000, `script ${raw("assets/basket.js")}`); assert.ok(gz("assets/basket.js") < 50000, `script gzip ${gz("assets/basket.js")}`);   // Stage 3.1: 20000 -> 24000 (shop-first page code added; first-load total below is unchanged). Shop front, 31 December 2026: 108000 -> 130000 and 30000 -> 37000, styles 12000 -> 21000. Number shown and moved texts: 135000, 39000. My lists, same day: 175000, 50000, 23000
+  assert.ok(raw("assets/basket.css") < 23000); assert.ok(raw("basket/index.html") < 52000);
   assert.ok(raw("data/basket-pilot-list.json") < 600000); assert.ok(raw("data/basket-pilot.json") < 60000);
   // first paint needs the page, the script, the styles and the two files: gzip total in KB, kept visible here
   // (after the aisle split the page reads the index and the aisle files, not the single file)
   const aisles = fs.readdirSync(path.join(ROOT, "data/basket-pilot")).map(f => "data/basket-pilot/" + f);
   const total = ["basket/index.html", "assets/basket.js", "assets/basket.css", "data/basket-pilot-list.json"].concat(aisles).reduce((n, f) => n + gz(f), 0);
-  assert.ok(total < 160000, `first-load gzip ${total}`);
+  assert.ok(total < 170000,   // 160000 before My lists
+    `first-load gzip ${total}`);
 });
 
 // ---- sub-aisles (display grouping only) and the claims-review changes --------------------------------------------------------------------

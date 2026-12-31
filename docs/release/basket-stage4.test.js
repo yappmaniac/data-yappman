@@ -73,7 +73,7 @@ test("(b) security read notes: stored totals are validated on load (a malformed 
   for (const bad of [null, undefined, "x", 5, {}, { at: "garbage", t: good.t }, { at: "2026-13-45T99:99Z", t: good.t }, { at: good.at }, { at: good.at, t: "x" },
     { at: good.at, t: { aldi: [0, 0, 1] } }, { at: good.at, t: { ...good.t, asda: [1, 2] } }, { at: good.at, t: { ...good.t, asda: ["1", 1, 1] } }, { at: good.at, t: { ...good.t, asda: [-1, 1, 1] } },
     { at: good.at, t: { ...good.t, asda: [NaN, 1, 1] } }, { at: good.at, t: { ...good.t, asda: [1e999, 1, 1] } }]) assert.strictEqual(validSeen(bad), null, JSON.stringify(bad));
-  assert.match(js, /if \(!L\.length\) \{[\s\S]{0,400}remember\(\) && Object\.keys\(picks\)\.length[\s\S]{0,200}'Forget my list on this device'/);
+  assert.match(js, /if \(!L\.length\) \{[\s\S]{0,400}remember\(\) && \(Object\.keys\(picks\)\.length \|\| kept\(\)\.lists\.length[\s\S]{0,200}forgetButton\(\)/);
 });
 
 test("the privacy line on the same branch names the date of the prices that are stored", () => {

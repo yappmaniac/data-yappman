@@ -97,13 +97,13 @@ test("undo: the focus goes to the control in use or a heading, never to the sear
   const undo = JS.slice(JS.indexOf("btn('Undo'"), JS.indexOf("ub.dataset.k = 'undo'")); assert.doesNotMatch(undo, /bk-search|renderAll/); assert.match(undo, /changed\(\);[\s\S]*stay\(x\.keys\)/);
   const st = JS.match(/  function stay\(keys\) \{[\s\S]*?\n  \}\n/)[0]; assert.match(st, /focus\(\{ preventScroll: true \}\)/); assert.doesNotMatch(st, /bk-search/);
 });
-test("the Back button: history entries hold a number and no address and nothing about the list or the search; the first entry is the view shown", () => {
+test("the Back button: history entries hold a number and no address and nothing about the list or the search (a tab opened by a named link also holds that link, so a reload finds it); the first entry is the view shown", () => {
   assert.strictEqual((JS.match(/history\.pushState\(/g) || []).length, 1); assert.strictEqual((JS.match(/history\.replaceState\(/g) || []).length, 1);
-  assert.match(JS, /function entry\(more\) \{ return Object\.assign\(\{ bk: ui\.view, visit: visit, p: here \}, more\); \}/); assert.match(JS, /history\.replaceState\(entry\(\), ''\)/);
+  assert.match(JS, /function entry\(more\) \{ return Object\.assign\(\{ bk: ui\.view, visit: visit, p: here \}, link \? \{ link: link \} : null, more\); \}/); assert.match(JS, /history\.replaceState\(entry\(\), ''\)/);
 });
 test("display settings travel with the remembered list only: never in a shared link, never stored without the box", () => {
   assert.strictEqual(B.encodeShare({ 1: 1 }, O(null, { look: { theme: "dark" } })), B.encodeShare({ 1: 1 }, O()));
-  assert.strictEqual((JS.match(/localStorage\.setItem/g) || []).length, 1); assert.match(JS, /if \(remember\(\)\) localStorage\.setItem/); assert.match(JS, /LOOK\[k\]\.indexOf\(l\[k\]\) >= 0 \? l\[k\] : LOOK\[k\]\[0\]/);
+  assert.strictEqual((JS.match(/localStorage\.setItem\(KEY/g) || []).length, 1); assert.match(JS, /if \(remember\(\)\) localStorage\.setItem/); assert.match(JS, /LOOK\[k\]\.indexOf\(l\[k\]\) >= 0 \? l\[k\] : LOOK\[k\]\[0\]/);
 });
 test("the page: a labelled search box with a listbox, a labelled panel, the aisles as navigation, the shop switch, the date and the affiliate line still there", () => {
   assert.match(HTML, /<label for="bk-search"/); assert.match(HTML, /role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="bk-suggest"/); assert.match(HTML, /<ul id="bk-suggest" role="listbox" aria-label="Suggestions" hidden>/);

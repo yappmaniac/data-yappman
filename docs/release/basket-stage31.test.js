@@ -55,7 +55,7 @@ test("the shop switch: no gate; until the visitor picks a shop all shops are com
 test("the remembered shop: kept only through the one existing storage key and only while the box is ticked; nothing new is stored", () => {
   const js = read("assets/basket.js").replace(/\/\*[\s\S]*?\*\//g, "");
   assert.match(js, /function save\(keep\) \{ if \(keep !== true\) ui\.returned = false; try \{ if \(remember\(\)\) localStorage\.setItem\(KEY, JSON\.stringify\(\{ picks: picks, opts: opts, seen: seenNow\(\) \}\)\); else localStorage\.removeItem\(KEY\); \}/);
-  assert.strictEqual((js.match(/localStorage/g) || []).length, 4); assert.strictEqual((js.match(/KEY = 'yd-basket-v1'/g) || []).length, 1);
+  assert.strictEqual((js.match(/localStorage/g) || []).length, 10); assert.strictEqual((js.match(/KEY = 'yd-basket-v1'/g) || []).length, 1);
   assert.doesNotMatch(js, /sessionStorage|indexedDB|document\.cookie/);
   const choose = /function chooseShop\(s\) \{[\s\S]*?\n  \}/.exec(js)[0];
   assert.match(choose, /opts\.shop = s;[^]*save\(\)/);                             // choosing goes through save(), which stores nothing unless the box is ticked

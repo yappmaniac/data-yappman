@@ -311,7 +311,7 @@ test("the script sends nothing: no cookie, no beacon, no network beyond the same
   assert.match(code, /win\.umami\.track\(name, \{ path: path \}\)/);
   assert.deepStrictEqual([...src.matchAll(/get\('(\/[^']+)'\)/g)].map(m => m[1]).sort(), ["/data/basket-photos.json", "/data/basket-pilot-list.json", "/data/basket-pilot.json", "/data/basket-pilot/index.json"]);   // three same-site files; the photo manifest is optional (the page falls back to the aisle icons)
   assert.strictEqual((src.match(/fetch\(/g) || []).length, 1);
-  assert.deepStrictEqual([...new Set([...src.matchAll(/localStorage\.\w+\(([A-Za-z']+)/g)].map(m => m[1]))], ["KEY"]);
+  assert.deepStrictEqual([...new Set([...src.matchAll(/localStorage\.\w+\(([A-Za-z']+)/g)].map(m => m[1]))], ["KEY", "LKEY"]);   // the one list and settings, and My lists (basket-lists.test.js)
   assert.match(src, /KEY = 'yd-basket-v1'/);
 });
 

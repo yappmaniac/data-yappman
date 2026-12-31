@@ -192,9 +192,30 @@ html.js #bk-root { min-height: 100vh; }
 .bk-tline .bk-nm { padding: 0; }
 .bk-tctl { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; margin-top: .2rem; }
 .bk-tctl .bk-qty { margin: 0; }
-.bk-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+.bk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0; }
 .bk-hero { font-size: 1.15rem; font-weight: 700; margin: .4rem 0 .1rem; }
 .bk-quiet li { margin: .15rem 0 !important; }
+
+/* My lists */
+.bk-listline { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin: .4rem 0 .6rem; padding: .4rem .6rem; border-radius: 10px; background: var(--tint); }
+.bk-listline p { margin: 0; flex: 1 1 10rem; font-weight: 700; overflow-wrap: anywhere; }
+.bk-say { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.bk-say p { margin: 0; font-weight: 700; }
+.bk-sheettop .btn { flex: none; }
+.bk-sheettop h2 { overflow-wrap: anywhere; min-width: 0; }
+.bk-keepform { flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0 1rem; }
+.bk-keepform label { flex: 1 1 100%; }
+#bk-root .bk-keepform input { flex: 1 1 8rem; width: 100%; min-width: 0; max-width: 100%; min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--edge); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; }
+#bk-root .bk-allow, #bk-root .bk-file { display: block; min-height: 44px; padding: .5rem 0; }
+.bk-file input { display: block; width: 100%; max-width: 100%; min-height: 44px; font: inherit; color: inherit; }
+.bk-kept > li { display: flex; flex-wrap: wrap; gap: .4rem .75rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+.bk-kept .bk-body { flex: 1 1 12rem; overflow-wrap: anywhere; }
+.bk-kept .bk-tctl { align-items: flex-start; }
+#bk-root .bk-keptmore[open] { flex: 1 1 100%; }
+#bk-root .bk-keptmore .bk-tctl { gap: .4rem; }
+#bk-root .bk-addto { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; min-width: 0; }
+#bk-root .bk-addto select { max-width: 100%; margin: 0; }
+#bk-sheet .btn { white-space: normal; }
 
 /* the dock: undo, and on a small screen the totals and the way to the trolley */
 #bk-dock { position: sticky; bottom: 0; z-index: 4; }
