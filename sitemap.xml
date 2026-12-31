@@ -412,4 +412,12 @@
     <loc>https://data.yappman.com/institutions/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
+  <url>
+    <loc>https://data.yappman.com/research/uk-supermarket-price-changes/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://data.yappman.com/research/uk-supermarket-price-reductions/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
 </urlset>
