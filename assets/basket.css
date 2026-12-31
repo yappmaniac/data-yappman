@@ -255,7 +255,7 @@ html.js #bk-root { min-height: 100vh; }
   #bk-bar, .bk-small-only { display: none !important; }
   #bk-shopping { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 20rem; gap: 1.25rem; align-items: start; }
   #bk-aisles, #bk-v-trolley { position: sticky; top: 4.5rem; max-height: calc(100vh - 5.5rem); overflow-y: auto; }
-  .bk-aislelist { flex-direction: column; gap: .1rem; }
+  .bk-aislelist { flex-direction: column; gap: .1rem; margin: 0 0 .6rem !important; }
   .bk-aisle { flex-direction: row; justify-content: flex-start; gap: .6rem; width: 100%; min-height: 44px; padding: .3rem .6rem; border: 2px solid transparent; border-radius: 10px; background: transparent; font-size: .95rem; text-align: left; }
   .bk-aisle .bk-num { display: inline; margin-left: auto; font-size: .85rem; }
   #bk-root .bk-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: .8rem; }
