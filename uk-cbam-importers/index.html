@@ -79,7 +79,7 @@
 <tr><th scope="row">Hydrogen</th><td>2804 10</td></tr>
 </tbody></table></div>
 <p>Do not add the counts up: one organisation can import goods of several rows. Within a row, an organisation that HMRC lists under two names or two postcode areas counts twice.</p>
-<p>The codes follow GOV.UK&rsquo;s list of 16 July 2026. Scrap (7204 and 7602) and household articles of aluminium (7615) are not on it. The counts come from our own runs of the tool: aluminium on 27 December 2026, the others on 30 December 2026.</p>
+<p>The codes follow GOV.UK&rsquo;s list of 16 July 2026. Scrap (7204 and 7602) and household articles of aluminium (7615) are not on it. From 1 January 2027 the government plans to leave out code 7202 29, a ferro-silicon (<a href="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar" rel="noopener">GOV.UK: Budget 2026, point 1.73</a>). The counts come from our own runs of the tool: aluminium on 27 December 2026, the others on 30 December 2026.</p>
 
 <h2 id="list">How to get the list</h2>
 <p>Four example Tasks are ready on the Apify Store, with the codes already filled in:</p>
@@ -108,7 +108,7 @@
 <ul>
   <li><strong>Who owes the tax.</strong> That an organisation is listed does not mean that it has to register or pay. HMRC&rsquo;s lists of traders are not a register of CBAM importers, and neither is ours.</li>
   <li><strong>No value or quantity.</strong> HMRC does not publish these per trader, so nobody can see from the list who passes &pound;50,000.</li>
-  <li><strong>No country of origin.</strong> This matters, because GOV.UK says that the tax will not apply to goods that originate in the EU, the EEA or Switzerland (<a href="https://www.gov.uk/guidance/imported-carbon-border-adjustment-cbam-goods-that-may-not-contribute-towards-the-registration-threshold" rel="noopener">GOV.UK: goods that may not count</a>).</li>
+  <li><strong>No country of origin.</strong> This matters, because GOV.UK says that the tax will not apply to goods that originate in the EU, the EEA or Switzerland (<a href="https://www.gov.uk/guidance/imported-carbon-border-adjustment-cbam-goods-that-may-not-contribute-towards-the-registration-threshold" rel="noopener">GOV.UK: goods that may not count</a>). This is still <a href="https://www.gov.uk/government/publications/draft-legislation-exemption-for-eu-eea-and-swiss-origin-goods-from-cbam" rel="noopener">draft law</a>: it is expected to pass after 1 January 2027 and then to apply from that date.</li>
   <li><strong>No sole traders or other people.</strong> We return a name only when it is clearly an organisation&rsquo;s, so some real businesses are missing.</li>
   <li><strong>Rarely imported goods.</strong> HMRC does not name traders under a code that fewer than three of them had in the month. Hydrogen can therefore come back empty.</li>
   <li><strong>Imports under CBAM, for now.</strong> HMRC&rsquo;s lists come out about 5 to 7 weeks after the month ends, so until lists for 2027 are out every row is from before the tax.</li>

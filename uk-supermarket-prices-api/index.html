@@ -109,8 +109,8 @@ for row in rows:
     print(row["retailer"], row["name"], row["price"])</code></pre>
 <p><code>maxItems</code> is one limit for the whole run. In a search it is split between the shops, and each shop&rsquo;s share between the searches, so set it to about the number of searches times the rows you want for each. The first run above costs at most $0.255 on the Free plan.</p>
 <p><strong>Limits.</strong> A run that reads the shops takes up to 50 searches or 500 product links. Add <code>"source": "snapshot"</code> for up to 1,000 searches, or 5,000 products in product mode, answered from our latest weekly read: those prices are normally up to a week old (never more than 14 days), not today&rsquo;s, and Morrisons is not included.</p>
-<p><strong>Time.</strong> We timed single searches only. On 28 December 2026 one search over four shops, up to 40 rows, took 3.8, 4.3 and 4.0 seconds from the start to the end of the run (build 0.2.72, 512 MB). We have not timed one long run against many short ones, so we give no figure for time saved.</p>
-<p>The call used above waits at most 300 seconds, then answers with status 408. For a longer job use the next form.</p>
+<p><strong>Time.</strong> On 28 December 2026 one search over four shops, up to 40 rows, took 3.8, 4.3 and 4.0 seconds from the start to the end of the run (build 0.2.72, 512 MB). On 30 December 2026 one run with ten searches over the same shops, 80 rows, took 65 seconds (build 0.2.73). So with Sainsbury&rsquo;s in the list, a long run saves start fees, not time.</p>
+<p>The call used above waits at most 300 seconds, then answers with status 408. Send it at most 30 live searches with Sainsbury&rsquo;s in the list, or 30 Sainsbury&rsquo;s product links, because the Actor waits 5 seconds between two Sainsbury&rsquo;s pages. For a longer job use the next form.</p>
 
 <h2 id="rows">3. Read the rows as JSON and CSV (Node)</h2>
 <p>Start the run, wait for it, then read its dataset as often as you need. Node 18 or later; save the file as <code>prices.mjs</code>.</p>

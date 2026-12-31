@@ -55,7 +55,7 @@ test("the four facts about the tax each have their GOV.UK page", () => {
 
 test("what the list does not show stands on the page", () => {
   const t = text(mainOf(read(FILE)));
-  for (const re of [/No value or quantity/, /No country of origin/, /does not mean that it has to register or pay/, /No sole traders or other people/, /from before the tax/, /not a register of CBAM importers/,
+  for (const re of [/No value or quantity/, /No country of origin/, /does not mean that it has to register or pay/, /No sole traders or other people/, /still draft law ?: it is expected to pass after 1 January 2027 and then to apply from that date/, /plans to leave out code 7202 29/, /from before the tax/, /not a register of CBAM importers/,
     /Not affiliated with or endorsed by HMRC/, /not tax advice/, /Open Government Licence v3\.0/]) assert.match(t, re);
   assert.doesNotMatch(t, /\ball (?:UK )?importers\b|complete list|largest|top importers/i);
 });
