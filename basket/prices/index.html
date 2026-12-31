@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Basket check reads and compares prices — Yappman Data</title>
+<meta name="description" content="How the items of our Basket check are chosen and matched, when and where each shop's prices are read, what counts in a total, and what is left out.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yappman Data">
+<meta property="og:title" content="How the Basket check reads and compares prices — Yappman Data">
+<meta property="og:description" content="How the items of our Basket check are chosen and matched, when and where each shop's prices are read, what counts in a total, and what is left out.">
+<meta property="og:url" content="https://data.yappman.com/basket/prices/">
+<meta property="og:image" content="https://data.yappman.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yappman Data. Supermarket shelf prices and public-register data. Once published, revised only to correct errors.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://data.yappman.com/basket/prices/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c00190ad-2f7f-4304-881a-34c7e1e2b0dc" data-domains="data.yappman.com" data-do-not-track="true"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://data.yappman.com/basket/prices/",
+      "url": "https://data.yappman.com/basket/prices/",
+      "name": "How the Basket check reads and compares prices",
+      "description": "How the items of our Basket check are chosen and matched, when and where each shop's prices are read, what counts in a total, and what is left out.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Yappman Data",
+        "url": "https://data.yappman.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Yappman Data",
+        "url": "https://data.yappman.com/"
+      },
+      "breadcrumb": {
+        "@id": "https://data.yappman.com/basket/prices/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://data.yappman.com/basket/prices/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Yappman Data",
+          "item": "https://data.yappman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compare supermarket prices for your shopping list",
+          "item": "https://data.yappman.com/basket/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How the Basket check reads and compares prices",
+          "item": "https://data.yappman.com/basket/prices/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+<!-- site:nav active=free -->
+<nav aria-label="Main" class="mainnav">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">Y</span>Yappman Data</a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <ul class="nav-list" id="site-menu">
+    <li class="nav-group"><button type="button" class="nav-top active" aria-current="true" aria-expanded="false" aria-controls="panel-free" aria-haspopup="true">Free data<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-free"><ul><li><a class="mi" href="/free-data/"><span class="mi-top"><span class="mi-name">Free data catalogue</span></span></a></li><li><a class="mi" href="/this-week/"><span class="mi-top"><span class="mi-name">This week in our free data</span></span></a></li><li><a class="mi" href="/data-status/"><span class="mi-top"><span class="mi-name">Data status</span></span></a></li><li><a class="mi" href="/shelf-price-index/"><span class="mi-top"><span class="mi-name">UK Online Shelf-Price Index</span></span></a></li><li><a class="mi" href="/au-shelf-price-index/"><span class="mi-top"><span class="mi-name">AU Online Shelf-Price Index</span></span></a></li><li><a class="mi" href="/au-food-prices/"><span class="mi-top"><span class="mi-name">Australia food prices (ABS CPI)</span></span></a></li><li><a class="mi" href="/shelf-price-index/vs-cpi/"><span class="mi-top"><span class="mi-name">Our indices and the ONS and ABS price indices</span></span></a></li><li><a class="mi" href="/loyalty-index/"><span class="mi-top"><span class="mi-name">UK Store-Card Price Share</span></span></a></li><li><a class="mi" href="/availability-index/"><span class="mi-top"><span class="mi-name">UK Availability and Delisting Index</span></span></a></li><li><a class="mi" href="/basket/"><span class="mi-top"><span class="mi-name">Basket check: everyday items</span></span></a></li><li><a class="mi" href="/christmas-basket/"><span class="mi-top"><span class="mi-name">UK Christmas dinner basket</span></span></a></li><li><a class="mi" href="/council-tax/"><span class="mi-top"><span class="mi-name">Council tax Band D table</span></span></a></li><li><a class="mi" href="/sold-prices/"><span class="mi-top"><span class="mi-name">Median sold prices by postcode district</span></span></a></li><li><a class="mi" href="/sold-prices/history/"><span class="mi-top"><span class="mi-name">Median sold prices since 1995</span></span></a></li><li><a class="mi" href="/sold-prices/history/areas/"><span class="mi-top"><span class="mi-name">Median sold prices by local authority and region</span></span></a></li><li><a class="mi" href="/rental-yield/"><span class="mi-top"><span class="mi-name">Gross rental yield by local authority</span></span></a></li><li><a class="mi" href="/driving-test-wait-index/"><span class="mi-top"><span class="mi-name">Driving test waits by test centre</span></span></a></li><li><a class="mi" href="/gender-pay-gap/"><span class="mi-top"><span class="mi-name">UK gender pay gap sample</span></span></a></li><li><a class="mi" href="/recalls-sample/"><span class="mi-top"><span class="mi-name">Product recalls sample</span></span></a></li><li><a class="mi" href="/eu-air-sea-traffic-sample/"><span class="mi-top"><span class="mi-name">EU airport and port traffic sample</span></span></a></li><li><a class="mi" href="/360giving-grants-sample/"><span class="mi-top"><span class="mi-name">Charity grants sample (360Giving)</span></span></a></li><li><a class="mi" href="/contracts-sample/"><span class="mi-top"><span class="mi-name">UK public contracts sample</span></span></a></li><li><a class="mi" href="/lei-sample/"><span class="mi-top"><span class="mi-name">LEI sample (GB organisations)</span></span></a></li><li><a class="mi" href="/fsa-sample/"><span class="mi-top"><span class="mi-name">FSA approved food establishments sample</span></span></a></li><li><a class="mi" href="/sponsor-changes-sample/"><span class="mi-top"><span class="mi-name">UK sponsor register changes sample</span></span></a></li><li><a class="mi" href="/cqc-sample/"><span class="mi-top"><span class="mi-name">CQC care locations sample</span></span></a></li><li><a class="mi" href="/au-contracts-sample/"><span class="mi-top"><span class="mi-name">Australian contract notices sample</span></span></a></li><li><a class="mi" href="/croatia-sample/"><span class="mi-top"><span class="mi-name">Croatia supermarket prices sample</span></span></a></li></ul></div></li>
+    <li class="nav-group mega"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-actors" aria-haspopup="true">Actors<span class="caret" aria-hidden="true"></span></button><div class="panel panel-mega" id="panel-actors"><p class="panel-note">Pay-per-use Actors on the Apify Store.</p><div class="panel-cols"><div class="panel-col"><h3 class="panel-h">Price data</h3><ul><li><a class="mi" href="https://apify.com/yappman/uk-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK supermarket prices</span><span class="badge live">Latest</span></span><span class="mi-desc">Shelf prices at Tesco, Sainsbury&rsquo;s, Asda and Aldi, on demand.</span></a></li><li><a class="mi" href="https://apify.com/yappman/au-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">AU supermarket prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Aldi Australia shelf prices by keyword, category or product page.</span></a></li><li><a class="mi" href="https://apify.com/yappman/nl-de-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Aldi Netherlands and Germany prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Aldi, Hofer, Continente and Auchan prices in the Netherlands, Germany, Belgium, France, Italy, Portugal, Poland (promotions only) and Austria.</span></a></li><li><a class="mi" href="https://apify.com/yappman/serbia-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Serbia grocery prices</span><span class="badge soon">Paused</span></span><span class="mi-desc">Paused since 17 December 2026: no data returned and nothing charged.</span></a></li><li><a class="mi" href="https://apify.com/yappman/croatia-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Croatia supermarket prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Croatian supermarket prices by barcode, product name or category, from price lists chains publish on their own websites.</span></a></li><li><a class="mi" href="https://apify.com/yappman/lidl-romania-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Lidl Romania prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search the daily price list Lidl Romania publishes on its own website.</span></a></li><li><a class="mi" href="https://apify.com/yappman/malaysia-pricecatcher-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Malaysia grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Malaysian grocery prices by item, state and shop, from the PriceCatcher open dataset.</span></a></li><li><a class="mi" href="https://apify.com/yappman/argentina-sepa-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Argentina grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Argentine supermarket prices by barcode, store, banner and province, from the daily SEPA Precios Claros open data files.</span></a></li><li><a class="mi" href="https://apify.com/yappman/hungary-arfigyelo-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Hungary grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Hungarian grocery and drugstore prices by chain, from the daily file of the GVH &Aacute;rfigyel&#337;. Not a GVH product.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-fuel-station-history" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK fuel station price history</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">UK petrol and diesel forecourt price changes by station and day, with weekly area statistics, from Fuel Finder data. Past weeks, not current prices.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-property-listings" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK property listings</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Rightmove and OnTheMarket listings, plus HM Land Registry sold prices (England and Wales).</span></a></li><li><a class="mi" href="https://apify.com/yappman/ireland-rent-index" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Ireland rent index</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Average rents by place, bedrooms and quarter (CSO table RIQ02), and the CSO residential property price index (HPM09).</span></a></li><li><a class="mi" href="https://apify.com/yappman/google-hotels-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Google Hotels rates</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Google Hotels results and per-booking-site rates, by city or hotel.</span></a></li></ul></div><div class="panel-col"><h3 class="panel-h">Open data</h3><ul><li><a class="mi" href="https://apify.com/yappman/contracts-lookup" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Public contracts</span><span class="badge live">Latest</span></span><span class="mi-desc">Search UK public procurement notices. $0.005 a notice ($5.00 per 1,000) plus $0.005 a run.</span></a></li><li><a class="mi" href="https://apify.com/yappman/au-contract-notices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Australian contract notices (AusTender)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Look up, search and monitor Australian Government contract awards, read from the AusTender API.</span></a></li><li><a class="mi" href="https://apify.com/yappman/lei-lookup" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">LEI lookup</span><span class="badge live">Latest</span></span><span class="mi-desc">Legal Entity Identifier records by LEI, name or registration status. $0.002 an entity ($2.00 per 1,000), no start fee.</span></a></li><li><a class="mi" href="https://apify.com/yappman/cricos-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">CRICOS register lookup (Australia)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Australian education providers registered to enrol overseas students: one row each with type, state, postcode, city, capacity and course counts. $0.002 a row ($2.00 per 1,000), no start fee. Not affiliated with the Department of Education.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-importers-exporters" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK importers and exporters</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">HMRC trade lists by month, under the Open Government Licence. $0.005 a run plus $0.003 a trader row. Not affiliated with HMRC.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-sponsor-register-changes" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK sponsor register changes</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Dated changes to the UK register of licensed sponsors, one row per change. $0.003 a change row ($3.00 per 1,000), no start fee. Not affiliated with the Home Office or UK Visas and Immigration.</span></a></li><li><a class="mi" href="https://apify.com/yappman/tc-operator-licences" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK operator licence changes</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Haulage and bus licences: new, no longer listed, changed. Not endorsed by the DVSA.</span></a></li><li><a class="mi" href="https://apify.com/yappman/oscr-charity-changes" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Scottish charity changes</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">New, removed and renamed charities. Not endorsed by OSCR.</span></a></li><li><a class="mi" href="https://apify.com/yappman/cqc-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">CQC England care locations</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search and look up care locations in the CQC directory for England, and list what changed between its files. $0.005 a run plus $0.004 a location or $0.003 a change. Not affiliated with the Care Quality Commission.</span></a></li><li><a class="mi" href="https://apify.com/yappman/fsa-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Approved food establishments (FSA)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Approved food establishments in England, Wales and Northern Ireland from the Food Standards Agency daily file: lookup, search and changes. Scotland is not covered. Not affiliated with the Food Standards Agency.</span></a></li><li><a class="mi" href="https://apify.com/yappman/gambling-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">GB gambling business register</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Look up and watch the Gambling Commission register of gambling businesses for Great Britain, with dated changes. Not affiliated with the Gambling Commission.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-eu-recalls-feed" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK and EU product recalls</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search and monitor product recalls and safety alerts from UK OPSS, FSA and MHRA and from EU Safety Gate, in one row schema.</span></a></li><li><a class="mi" href="https://apify.com/yappman/aviation-airport-traffic-eu" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">EU airport passengers by month and port freight (Eurostat)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Eurostat airport passengers, flights and freight, route pairs and port traffic for EU and EFTA countries.</span></a></li></ul></div></div><div class="panel-foot"><a href="/actors/">Our Actors page: every Actor, what it returns and how to try it</a><a href="https://www.kaggle.com/datasets/russellyapp/uk-supermarket-prices-daily-212-item-basket" target="_blank" rel="noopener">Free basket snapshot, monthly (Kaggle)</a><a href="/methodology/#delivery">Delivery &amp; formats</a></div></div></li>
+    <li class="nav-group"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-institutions" aria-haspopup="true">For institutions<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-institutions"><ul><li><a class="mi" href="/contact/#sample"><span class="mi-top"><span class="mi-name">Start with a sample</span></span></a></li><li><a class="mi" href="/methodology/"><span class="mi-top"><span class="mi-name">Methodology</span></span></a></li><li><a class="mi" href="/data-quality/"><span class="mi-top"><span class="mi-name">Data quality</span></span></a></li><li><a class="mi" href="/coverage/"><span class="mi-top"><span class="mi-name">How much history we hold</span></span></a></li><li><a class="mi" href="/licences/"><span class="mi-top"><span class="mi-name">Data licences</span></span></a></li><li><a class="mi" href="/notices/"><span class="mi-top"><span class="mi-name">Notices (change log)</span></span></a></li><li><a class="mi" href="/#trust"><span class="mi-top"><span class="mi-name">Check schedule</span></span></a></li></ul></div></li>
+    <li class="nav-group"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-resources" aria-haspopup="true">Resources<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-resources"><ul><li><a class="mi" href="/using-the-data-in-your-app/"><span class="mi-top"><span class="mi-name">Using the data in your app</span></span></a></li><li><a class="mi" href="/guides/uk-supermarket-price-data/"><span class="mi-top"><span class="mi-name">Where to get UK supermarket price data</span></span></a></li><li><a class="mi" href="/mcp/"><span class="mi-top"><span class="mi-name">Grocery price snapshots MCP server</span></span></a></li><li><a class="mi" href="/demos/"><span class="mi-top"><span class="mi-name">Demos</span></span></a></li><li><a class="mi" href="https://github.com/yappmaniac/yappman-examples" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Examples (GitHub)</span></span></a></li><li><a class="mi" href="https://www.kaggle.com/datasets/russellyapp/uk-supermarket-prices-daily-212-item-basket" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Kaggle dataset</span></span></a></li><li><a class="mi" href="https://yappman.substack.com/" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Newsletter (Substack)</span></span></a></li><li><a class="mi" href="https://dev.to/yappman" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Articles (dev.to)</span></span></a></li><li><a class="mi" href="/press/"><span class="mi-top"><span class="mi-name">Press</span></span></a></li></ul></div></li>
+    <li class="nav-cta"><a class="btn btn-primary" href="/contact/">Contact</a></li>
+  </ul>
+</nav>
+<!-- /site:nav -->
+</div></div>
+<main id="main" tabindex="-1">
+<header>
+  <h1>How the Basket check reads and compares prices</h1>
+  <p class="sub">Which products we compare, when their prices are read, what counts in a total and what is left out. The tool itself: <a href="/basket/">Basket check</a>.</p>
+</header>
+<p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
+<h2 id="about-these-prices" tabindex="-1">About these prices</h2>
+<noscript><p class="meta">With JavaScript this page also shows how many items are priced today and when each shop was read.</p></noscript>
+<p>Pick from 542 everyday items and see what your list comes to at Aldi, Asda, Sainsbury&rsquo;s and Tesco, with the date the prices were read. This is our Basket check, a pilot. Not every item is at every shop; the page shows what is missing. </p>
+<p id="bk-about-head"></p>
+<p class="meta" id="bk-fresh"></p>
+<p>Aldi, Asda, Sainsbury&rsquo;s and Tesco are listed in alphabetical order; the order is not a ranking. <a href="#how-this-works">How this works</a> explains how we compare; each item&rsquo;s own panel in the Basket check shows its products and sizes. Morrisons is not in this comparison.</p>
+<p>Your trolley is a list: nothing is ordered here. Where a shop lists an offer for an item we say &ldquo;On offer&rdquo;. The price shown is for one item; multibuy and card terms are not applied. Where a shop shows both an offer and a member price, we can&rsquo;t tell whether the offer needs a loyalty card, so the item says &lsquo;may need Clubcard&rsquo; or &lsquo;may need Nectar&rsquo;. A member price (Clubcard Prices or Nectar Prices) is labelled as a member price.</p>
+<p>Where we have read an item&rsquo;s regular price on earlier days at a shop, the panel that opens from its name has a price history for that shop: the regular prices on those days, newest first, with &ldquo;no read&rdquo; for a day we did not read. Member prices are not in it, and a shop&rsquo;s earlier prices say nothing about what it will charge.</p>
+<p id="bk-about-disclaimer" class="meta"></p>
+<section id="bk-photo-credits">
+<h3>Product photos</h3>
+<p class="meta">Product photos: Open Food Facts contributors, shared under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>. Each photo&rsquo;s credit, in the item&rsquo;s product details, links to its page on <a href="https://world.openfoodfacts.org/" rel="noopener">Open Food Facts</a>. We resize the photos and host the small copies ourselves; our resized copies are shared under the same licence, CC BY-SA 3.0. A photo shows one product of the kind listed and is only there to help you recognise the item; for an own-label item we show one only when you have chosen a shop, and then it is that shop&rsquo;s pack. Prices and matches are our own. Pack designs and brand names belong to their owners.</p>
+</section>
+
+<section id="bk-data" aria-labelledby="bk-data-h">
+<h3 id="bk-data-h">Prices as data</h3>
+<p>Want prices as data rather than on a page? Our <a href="https://apify.com/yappman/uk-supermarket-price-scraper" rel="noopener">UK Supermarket &amp; Grocery Prices</a> Actor on the Apify Store reads shelf prices for individual products at Aldi, Asda, Sainsbury&rsquo;s and Tesco on demand. An example Task, <a href="https://apify.com/yappman/uk-supermarket-price-scraper/examples/uk-basket-10-items-three-shops" rel="noopener">A 10-item basket at Tesco, Sainsbury&rsquo;s and Asda</a>, prices the same ten branded staples at those three shops. It is charged per event on Apify.</p>
+</section>
+
+<h2 id="how-this-works">How this works</h2>
+<p><strong>What this is.</strong> A like-for-like check of 542 everyday items that we chose, each matched to a product at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco (Aldi 186, Asda 440, Sainsbury&rsquo;s 478, Tesco 504). It is not a survey of every product and it does not show which shop is lowest overall.</p>
+<p id="matching"><strong>How items were chosen.</strong> We chose the original 98 items by hand; the other 444 were picked by a script from product types we named by hand. All are common staples at common sizes. Premium, organic and free-from lines are left out where we could tell. Products were never chosen by price. Each item is either the same branded product at each shop (&ldquo;same product&rdquo;) or each shop&rsquo;s own standard product of the same kind and size (&ldquo;comparable own-label&rdquo;). Comparable own-label is our judgement about the kind of product, not its quality or recipe. A person checked the original 98 matches on 17 November 2026. The other 444 were matched by a script; a person has not yet checked them line by line. Each product&rsquo;s name and pack size at each shop is shown when you open an item.</p>
+<p><strong>Prices.</strong> Each price is for one item without a loyalty card, as read without signing in. A temporary price cut is already included. Multi-buy offers, vouchers and personal offers are never applied. Loyalty-card prices are left out unless you switch them on in the Basket check. An Aldi price may be a cut that is not marked. Where an offer is listed for an item, the cell says so. Totals are for goods only: no delivery, collection or bag charges and no minimum spend. Unit prices are worked out by us from the price and the pack size shown.</p>
+<p><strong>Where.</strong> Tesco and Sainsbury&rsquo;s: prices are read with no store chosen. Asda and Aldi: prices are read for one fixed store or service area, so they may differ from the price at your local store. Prices in smaller-format stores or for your address can differ. Aldi stock is not shown in our data.</p>
+
+<p><strong>When.</strong> Prices are read once a day, early morning UK time. Every price shows the date it was read. Shops change prices during the day. The shop&rsquo;s own price at the till or checkout is the one that counts.</p>
+<p><strong>Comparing with your usual shop.</strong> Your total covers the items your shop prices. Another shop is compared only on the items both shops price, and the number left out is shown. A shop is named as cheaper only if it prices every item your shop prices, for your list on the date shown. Items may be the same product or each shop&rsquo;s comparable own-label.</p>
+<p><strong>Sizes.</strong> Same-product packs are within 3% in size. Comparable own-label pack sizes can differ a little between shops; each item&rsquo;s panel shows the pack size. Where we mark a size as differing, the cell says so and is left out of totals unless you choose to include it.</p>
+<p><strong>Changes.</strong> If a product disappears we show &ldquo;no matching product&rdquo; until a person picks a replacement; replacements and corrections are listed here with dates. 22 December 2026: item names and sizes corrected, one Tesco product replaced, and a number of matches corrected or held.</p>
+<p><strong>Who we are and how this is paid for.</strong> We are Yappman Data; the company name, number and registered office are in the footer of every page, and our email address is info@yappman.com. The page is free. No shop pays us or supplies us, and there are no shop affiliate links here. We sell data tools and data licences, described on the <a href="/licences/">licences page</a>; one of them, <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=basket&amp;fpr=wy5pu7" target="_blank" rel="noopener sponsored">UK Supermarket &amp; Grocery Prices</a> on the Apify Store, prices a shopping list at these shops too.</p>
+<p>Not advice, not a government statistic, not a measure of what people paid.</p>
+
+<p class="meta">Aldi, Asda, Sainsbury&rsquo;s and Tesco are named only to say where each price was read. Morrisons is named only to say it is not included. We are not affiliated with, endorsed by or supplied by any of them, and we do not have their permission. Clubcard Prices and Nectar Prices are the shops&rsquo; own scheme names. Product and brand names belong to their owners.</p>
+<p class="meta">To correct a price or match, write to <a href="mailto:info@yappman.com">info@yappman.com</a>; we normally reply within one working day. If a shop asks us in writing to stop, we stop collecting and showing its prices the day we read the message.</p>
+</main>
+<!-- site:footer -->
+<footer class="site-footer">
+<div class="wrap">
+  <div class="foot-grid">
+    <div><a class="brand" href="/"><span class="mark" aria-hidden="true">Y</span>Yappman Data</a><p>Price data kept as first published.</p></div>
+    <div><h2>Data</h2><a href="/shelf-price-index/">Shelf-Price Index</a><a href="/au-shelf-price-index/">AU Shelf-Price Index</a><a href="/data-quality/">Data quality</a><a href="/methodology/">Methodology</a><a href="/demos/">Demos</a><a href="/actors/">Our Actors</a></div>
+    <div><h2>Notices</h2><a href="/notices/">All notices</a><a href="/whats-new/">What&rsquo;s new</a><a href="/privacy/">Privacy</a><a href="/ideas/">Ideas we are testing</a></div>
+    <div><h2>Contact</h2><a href="mailto:info@yappman.com">info@yappman.com</a><a href="/#pricing">Pricing</a><a href="/press/">Press</a><a href="https://www.youtube.com/@yappmandata" rel="noopener">YouTube</a><a href="https://bsky.app/profile/yappmandata.bsky.social" rel="noopener">Bluesky</a><a href="https://www.linkedin.com/company/yappman-data" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="foot-legal">
+    <p class="co">Yappman Data is a trading name of Abley-Yapp Consulting Limited, registered in England and Wales (company no. 16120444), registered office High Trees Trystings Close, Claygate, Esher, England, KT10 0TF.</p>
+<!-- site:notes -->
+<!-- /site:notes -->
+    <p><a href="#top">Back to top &uarr;</a></p>
+  </div>
+</div>
+</footer>
+<!-- /site:footer -->
+<script src="/assets/site.js" defer></script>
+<script src="/assets/basket.js" defer></script>
+</body>
+</html>

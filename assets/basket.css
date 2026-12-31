@@ -28,9 +28,6 @@ main { padding-top: 1rem; }
 main > header { border: 0; margin: 0; padding: 0; }
 main > header h1 { font-size: 1.6rem; margin: 0 0 .2rem; }
 main > header .sub { margin: 0 0 .2rem; }
-main > p, main > section > p, main > h2 { max-width: 50rem; }
-main > h2 { margin-top: 2rem; }
-#affiliate-disclosure { margin-top: 2rem; }
 
 /* Room is kept while the prices load, so the text below does not jump. */
 html.js #bk-root { min-height: 100vh; }
@@ -97,6 +94,16 @@ html.js #bk-root { min-height: 100vh; }
 .bk-step { padding: .4rem .9rem; font-weight: 600; }
 .bk-step:disabled { color: var(--muted); cursor: default; }
 
+/* under the shop: one closed box and one line of links */
+#bk-more { margin-top: 2rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+#bk-more details { margin: 0; }
+#bk-more summary { min-height: 44px; padding: .6rem 0; }
+#bk-more h3 { font-size: 1rem; margin: .8rem 0 .2rem; }
+#bk-more ul { columns: 15rem; margin: 0; }
+.bk-links a { display: inline-block; min-height: 44px; padding: .6rem 1.2rem .6rem 0; }
+#bk-more p { margin: 0; }
+#bk-more .meta { max-width: 60rem; font-size: .875rem; }
+
 /* aisles: a column beside the shop on a wide screen, one sideways line on a small one */
 #bk-aisles { display: block; padding: 0; }
 .bk-aislelist { display: flex; gap: .4rem; overflow-x: auto; padding: 4px !important; margin: 0 -4px .6rem !important; }
@@ -109,6 +116,8 @@ html.js #bk-root { min-height: 100vh; }
 .bk-aisle[aria-pressed=true] .bk-ico { background: #fff; border-radius: 5px; }
 #bk-root .bk-sublist, .bk-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
 .bk-sort select { margin-left: .4rem; }
+.bk-count-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; }
+#bk-root .bk-many { margin: 0; font-size: .95rem; }
 
 /* cards */
 #bk-root .bk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.6rem), 1fr)); gap: .6rem; margin: .6rem 0 1rem; }

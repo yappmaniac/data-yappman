@@ -123,11 +123,11 @@ test("words: no discount, save, cheapest, bargain, deal or was-price claim anywh
 });
 
 test("the first screen: one short line and a link; every claims-bearing sentence of the old intro and disclaimer is still on the page, in the About section or the trolley", () => {
-  const html = read("basket/index.html"), js = read("assets/basket.js");
+  const html = pageBuilder.all(pageBuilder.build(ROOT)), js = read("assets/basket.js");
   assert.match(html, /<p id="bk-head"><\/p>/);
-  assert.match(js, /'Prices read ' \+ B\.dateText\(p\.readTo\)/); assert.match(js, /a\.href = '#about-these-prices'/);
+  assert.match(js, /'Prices read ' \+ B\.dateText\(p\.readTo\)/); assert.match(js, /a\.href = '\/basket\/prices\/'; newTab\(a\)/);
   assert.match(html, /<h2 id="about-these-prices" tabindex="-1">About these prices<\/h2>/);
-  const about = html.slice(html.indexOf('id="about-these-prices"'), html.indexOf('id="how-this-works"'));
+  const prices = read(pageBuilder.PRICES), about = prices.slice(prices.indexOf('id="about-these-prices"'), prices.indexOf('id="how-this-works"'));
   assert.match(about, /id="bk-about-head"/); assert.match(about, /id="bk-fresh"/); assert.match(about, /id="bk-about-disclaimer"/);
   assert.match(about, /the order is not a ranking/); assert.match(about, /Your trolley is a list: nothing is ordered here\./); assert.match(about, /is not in this comparison/);
   assert.match(js, /\$\('bk-about-disclaimer'\)\.textContent = disclaimerText\(\)/); assert.match(js, /B\.checkedNote\(data\.list\)/);
@@ -237,7 +237,7 @@ test("unread-cell wording: 'No price read on <date>.' in the detail and 'No pric
 });
 
 test("claims review fixes: 'matched to a product at', the no-price-read count is computed, the offer/member sentence and the size sentence are in the About text", () => {
-  const html = read("basket/index.html"), js = read("assets/basket.js"), c = B.coverage(LIVE, PRICES);
+  const html = pageBuilder.all(pageBuilder.build(ROOT)), js = read("assets/basket.js"), c = B.coverage(LIVE, PRICES);
   assert.doesNotMatch(html, /each priced at/); assert.match(html, /each matched to a product at two to four of Aldi, Asda/);
   const none = LIVE.items.length - c[4] - c[3] - c[2] - c[1];
   assert.strictEqual(none, LIVE.items.filter(it => !B.SHOPS.some(s => B.cellInfo(it, s, PRICES, {}, "x").state === "priced" && B.cellInfo(it, s, PRICES, {}, "x").counts)).length);

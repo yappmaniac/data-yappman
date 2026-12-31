@@ -69,8 +69,8 @@ test("the page never requests anything from Open Food Facts: only self-hosted th
   assert.match(js, /i\.src = '\/assets\/basket-photos\/' \+ e\.file;/); assert.match(js, /product_url: 'https:\/\/world\.openfoodfacts\.org\/product\/' \+ mine\.b/);
 });
 
-test("the credits: hidden until there is a photo, then name Open Food Facts contributors, CC BY-SA 3.0 with the licence link, the share-alike for our resized copies, and say nothing about shops' permission", () => {
-  const html = read(pageBuilder.OUT), m = /<section id="bk-photo-credits" hidden>[\s\S]*?<\/section>/.exec(html);
+test("the credits: on the page about the prices, linked from the shop, only while there is a photo, then name Open Food Facts contributors, CC BY-SA 3.0 with the licence link, the share-alike for our resized copies, and say nothing about shops' permission", () => {
+  const html = read(pageBuilder.PRICES), m = /<section id="bk-photo-credits">[\s\S]*?<\/section>/.exec(html);
   assert.ok(m, "credits block present and hidden by default");
   const t = m[0].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").replace(/ \./g, ".");
   assert.match(t, /Product photos: Open Food Facts contributors, shared under CC BY-SA 3\.0\./);
@@ -79,7 +79,7 @@ test("the credits: hidden until there is a photo, then name Open Food Facts cont
   assert.match(t, /Each photo(?:&rsquo;|.)s credit, in the item(?:&rsquo;|.)s product details, links to its page on Open Food Facts/); assert.match(t, /Pack designs and brand names belong to their owners\./);
   assert.doesNotMatch(t, /permission|permitted|allowed|partner|official|retailer/i);
   assert.strictEqual(html.split("CC BY").length - 1, m[0].split("CC BY").length - 1, "CC BY appears nowhere outside the credits block");
-  assert.match(read("assets/basket.js"), /\$\('bk-photo-credits'\)\.hidden = !\(data\.photos && Object\.keys\(data\.photos\.items\)\.length\)/);
+  assert.match(read("docs/release/build-basket-page.js"), /\$\{photos \? `<section id="bk-photo-credits">/); assert.match(read(pageBuilder.OUT), /href="\/basket\/prices\/#bk-photo-credits"/);
   assert.ok(pageBuilder.build(ROOT).has(pageBuilder.OUT));
 });
 

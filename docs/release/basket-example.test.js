@@ -53,7 +53,7 @@ test("every stored week is what the prices published in this repository give (ne
 });
 
 test("the page shows the newest week in words with its date, every week in the table, and never calls it today's", () => {
-  const s = section(read("basket/index.html")), plain = text(s), w = EX.weeks[0], fmt = p => "£" + (p / 100).toFixed(2);
+  const s = section(read("basket/week-by-week/index.html")), plain = text(s), w = EX.weeks[0], fmt = p => "£" + (p / 100).toFixed(2);
   assert.strictEqual(s + "\n", example.html(EX, LIST)); assert.deepStrictEqual(pageBuilder.check(ROOT), []);
   assert.ok(plain.includes(`Prices read on ${example.longDay(w.date)}:`)); assert.match(plain, /These are not today's prices\./);
   assert.strictEqual((s.match(/<tr><th scope="row">/g) || []).length, Math.min(12, EX.weeks.length));
@@ -62,15 +62,15 @@ test("the page shows the newest week in words with its date, every week in the t
   assert.doesNotMatch(plain, /cheap|this week's prices|\bcurrent\b|\bnow\b/i); assert.match(plain, /do not show which shop is lowest overall/);
   assert.strictEqual((plain.match(/today/gi) || []).length, 1);
   assert.doesNotMatch(s, /<script|hidden/);                                       // plain HTML outside <noscript> and outside the part the script fills
-  assert.ok(read("basket/index.html").indexOf('id="bk-example"') > read("basket/index.html").indexOf('<pre id="bk-printsheet">'));
+  assert.doesNotMatch(read("basket/index.html"), /<table|£\d/, "the shop page carries no totals of the example list"); assert.match(read("basket/index.html"), /<a id="bk-example" href="\/basket\/week-by-week\/"/);
 });
 
 test("the price basis, the own-label share, the way to the products and the true update rhythm stand where a reader meets the totals", () => {
-  const s = section(read("basket/index.html")), lead = text(/<p>[\s\S]*?<\/p>/.exec(s)[0]), caption = text(/<caption[\s\S]*?<\/caption>/.exec(s)[0]);
+  const s = section(read("basket/week-by-week/index.html")), lead = text(/<p>[\s\S]*?<\/p>/.exec(s)[0]), caption = text(/<caption[\s\S]*?<\/caption>/.exec(s)[0]);
   const same = EX.items.filter(n => LIST.items.find(i => i.n === n).kind === "s").length;
   assert.ok(lead.includes(`${same} are the same branded product at each shop and ${EX.items.length - same} are each shop's own comparable own-label. Regular prices, without a loyalty card.`), lead);
   assert.match(caption, /regular prices without a loyalty card, by the date the prices were read/);
-  assert.match(s, /is under <a href="#how-this-works">How this works<\/a>/); assert.match(read("basket/index.html"), /<h2 id="how-this-works">/);
+  assert.match(s, /is under <a href="\/basket\/prices\/#how-this-works">How this works<\/a>/); assert.match(read("basket/prices/index.html"), /<h2 id="how-this-works">/);
   assert.match(text(s), /We add a row when we update this page, at most one a week,/); assert.doesNotMatch(text(s), /We add one row a week/);
 });
 
@@ -96,7 +96,7 @@ test("taking a shop off the page takes it out of the example file and the sectio
   remover.apply(root, "asda", false);
   const ex = JSON.stringify(example.load(root)); assert.doesNotMatch(ex, /asda/);
   for (const p of Object.values(EX.products)) assert.ok(!ex.includes(`"${p.asda}"`));
-  const s = section(fs.readFileSync(path.join(root, "basket/index.html"), "utf8"));
+  const s = section(fs.readFileSync(path.join(root, "basket/week-by-week/index.html"), "utf8"));
   assert.doesNotMatch(s, /Asda/); assert.ok(text(s).includes(`£${(EX.weeks[0].totals.tesco / 100).toFixed(2)} at Tesco`));
 });
 

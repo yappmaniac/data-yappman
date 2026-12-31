@@ -19,7 +19,7 @@ function page(list) {
   fs.mkdirSync(path.join(root, "data")); fs.mkdirSync(path.join(root, "notices/w41-skipped"), { recursive: true });
   fs.writeFileSync(path.join(root, "notices/w41-skipped/index.html"), TPL);
   fs.writeFileSync(path.join(root, pilot.LIST), JSON.stringify(list));
-  return pageBuilder.build(root).get(pageBuilder.OUT);
+  return pageBuilder.all(pageBuilder.build(root)).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
 }
 
 test("a list where every item has the same shops keeps the old sentences", () => {

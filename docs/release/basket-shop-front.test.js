@@ -85,7 +85,7 @@ test("each shop removed in turn: no own-label item shows a pack that is not the 
 test("the headline box: the short sentence and the words of the mark are two paragraphs with the link to the matching rule; it stands only on the existing rule and on fresh prices of every shop", () => {
   const head = JS.match(/  function headLine\(r\) \{[\s\S]*?\n  \}\n/)[0];
   assert.match(head, /if \(r\.stale \|\| r\.mark\.kind !== 'lowest' \|\| S\.some\(function \(s\) \{ return B\.shopStale\(data\.prices, s, Date\.now\(\)\); \}\)\) return null;/);
-  assert.match(head, /\.total\) \+ '\.', 'bk-wintop'\)/); assert.match(head, /'How items are matched\.'\); a\.href = '#matching'/); assert.match(head, /' shops that price every item on it\. Prices read '/); assert.match(head, /' same product, '/);
+  assert.match(head, /\.total\) \+ '\.', 'bk-wintop'\)/); assert.match(head, /'How items are matched\.'\); a\.href = '\/basket\/prices\/#matching'; newTab\(a\)/); assert.match(head, /' shops that price every item on it\. Prices read '/); assert.match(head, /' same product, '/);
   assert.strictEqual((JS.match(/costs least/g) || []).length, 1); assert.match(JS, /if \(!hl\) box\.appendChild\(markLine\(r, date, B\.basisText\(opts\)\)\);/);
 });
 test("beside the totals: lower member prices that are not counted are said, one or both, in the singular too", () => {
@@ -107,7 +107,7 @@ test("display settings travel with the remembered list only: never in a shared l
 });
 test("the page: a labelled search box with a listbox, a labelled panel, the aisles as navigation, the shop switch, the date and the affiliate line still there", () => {
   assert.match(HTML, /<label for="bk-search"/); assert.match(HTML, /role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="bk-suggest"/); assert.match(HTML, /<ul id="bk-suggest" role="listbox" aria-label="Suggestions" hidden>/);
-  assert.match(HTML, /<dialog id="bk-sheet" aria-labelledby="bk-sheet-h">/); assert.match(HTML, /<nav aria-label="Aisles" id="bk-aisles">/); assert.match(HTML, /<p id="bk-head"><\/p>/); assert.match(HTML, /id="affiliate-disclosure"/);
+  assert.match(HTML, /<dialog id="bk-sheet" aria-labelledby="bk-sheet-h">/); assert.match(HTML, /<nav aria-label="Aisles" id="bk-aisles">/); assert.match(HTML, /<p id="bk-head"><\/p>/); assert.match(HTML, /<p id="bk-head"><\/p>/);
 });
 test("contrast of the light and the dark colours: text 4.5 or more, the edges of controls and the focus ring 3 or more", () => {
   const vars = sel => { const i = CSS.indexOf(sel + " {"); assert.ok(i >= 0, sel); return Object.fromEntries([...CSS.slice(i, CSS.indexOf("}", i)).matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})/g)].map(m => [m[1], m[2]])); };

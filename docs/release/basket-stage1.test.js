@@ -188,7 +188,9 @@ test("no JavaScript: the page says so, lists every item name and shows no loadin
   const html = fs.readFileSync(path.join(ROOT, pageBuilder.OUT), "utf8"), list = JSON.parse(fs.readFileSync(path.join(ROOT, pilot.LIST), "utf8"));
   const ns = /<noscript>([\s\S]*?)<\/noscript>/.exec(html)[1];
   assert.match(ns, /needs JavaScript/);
-  for (const it of list.items) assert.ok(ns.includes(it.name.replace(/&/g, "&amp;")), it.name);
+  const box = /<details id="bk-all">([\s\S]*?)<\/details>/.exec(html)[1];                 // a closed box, in the page for everybody
+  for (const it of list.items) assert.ok(box.includes(it.name.replace(/&/g, "&amp;")), it.name);
+  assert.match(ns, /href="#bk-all"/); assert.doesNotMatch(box, /£|pence/);
   assert.doesNotMatch(ns, /£|pence/); assert.match(html, /<p id="bk-status" role="status"><\/p>/);
   assert.doesNotMatch(html, /Loading prices/);
   assert.deepStrictEqual(pageBuilder.check(ROOT), []);

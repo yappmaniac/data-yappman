@@ -133,7 +133,7 @@ test("the command line writes atomically, refuses an older read and leaves the f
 // ---- the page builder ---------------------------------------------------------------------------------------------------------------
 
 test("the page is built from the template, names the four shops alphabetically, holds no prices and has the approved fixed lines", () => {
-  const p = pageBuilder.build(site()).get(pageBuilder.OUT);
+  const p = pageBuilder.all(pageBuilder.build(site()));
   assert.ok(p.includes("<title>Compare supermarket prices for your shopping list — Yappman Data</title>")); assert.match(p, /<h1>Compare supermarket prices for your shopping list<\/h1>/);
   assert.match(p, /what your list comes to at Aldi, Asda, Sainsbury&rsquo;s and Tesco, with the date the prices were read\./);
   assert.match(p, /Morrisons is not in this comparison\./);
@@ -141,7 +141,7 @@ test("the page is built from the template, names the four shops alphabetically, 
   assert.match(p, /A person checked every match on 17 November 2026\./);
   assert.match(p, /write to <a href="mailto:info@yappman\.com">info@yappman\.com<\/a>; we normally reply within one working day\. If a shop asks us in writing to stop, we stop collecting and showing its prices the day we read the message\./);
   assert.match(p, /<link rel="stylesheet" href="\/assets\/basket\.css">/); assert.match(p, /<script src="\/assets\/basket\.js" defer><\/script>/);
-  assert.doesNotMatch(p, /£\d|&pound;\d/); assert.equal((p.match(/nav-top active/g) || []).length, 1); assert.match(p, /nav-top active" aria-current="true" aria-expanded="false" aria-controls="panel-free"/);
+  assert.doesNotMatch(p, /£\d|&pound;\d/); assert.equal((p.match(/nav-top active/g) || []).length, 2, "both pages, once each"); assert.match(p, /nav-top active" aria-current="true" aria-expanded="false" aria-controls="panel-free"/);
   assert.match(p, /like-for-like check of 4 everyday items/);
 });
 
@@ -160,15 +160,15 @@ test("an offer shown by the shop is flagged (multibuy text or a was-price), neve
 });
 
 test("the Prices text says what the price is, that a price cut is included, that card and multibuy are not used, and states the Aldi limit", () => {
-  const p = pageBuilder.build(site()).get(pageBuilder.OUT);
-  assert.match(p, /Each price is for one item without a loyalty card, as read without signing in\. A temporary price cut is already included\. Multi-buy offers, vouchers and personal offers are never applied\. Loyalty-card prices are left out unless you switch them on on this page\. An Aldi price may be a cut that is not marked\./);
+  const p = pageBuilder.all(pageBuilder.build(site()));
+  assert.match(p, /Each price is for one item without a loyalty card, as read without signing in\. A temporary price cut is already included\. Multi-buy offers, vouchers and personal offers are never applied\. Loyalty-card prices are left out unless you switch them on in the Basket check\. An Aldi price may be a cut that is not marked\./);
   assert.doesNotMatch(p, /product information|the shop shows|shop&rsquo;s own product/i);
   assert.doesNotMatch(p, /Tesco and Sainsbury&rsquo;s: prices are read|Prices are read once a day/);  // held back until confirmed (list.statements)
   assert.doesNotMatch(p.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<footer[\s\S]*<\/footer>/, ""), /product page|read this page|shows everyone|shown to everyone|the website set|from each shop's website/i);
 });
 
 test("the page text, script and styles contain none of the banned words", () => {
-  const html = pageBuilder.withoutCredits(pageBuilder.build(site()).get(pageBuilder.OUT)).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<footer[\s\S]*<\/footer>/, " ").replace(/<[^>]*>/g, " ");
+  const html = pageBuilder.withoutCredits(pageBuilder.all(pageBuilder.build(site()))).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<footer[\s\S]*<\/footer>/, " ").replace(/<[^>]*>/g, " ");
   const jsSrc = fs.readFileSync(path.join(ROOT, "assets/basket.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const js = [...jsSrc.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)].map(m => m[1] || m[2] || "").filter(t => /\s/.test(t.trim()) && t.length > 8).join("\n");   // the sentences a visitor can read
   const css = fs.readFileSync(path.join(ROOT, "assets/basket.css"), "utf8");
@@ -287,7 +287,7 @@ test("the CSV has the notice row, the column row, only the visitor's items, and 
   const l2 = JSON.parse(JSON.stringify(LIST)); l2.items[0].cells.aldi.name = '=HYPERLINK("x")';
   const csv = B.toCsv(l2, prices(), { 0: 2 }, opts());
   const lines = csv.split("\r\n");
-  assert.match(lines[0], /^"Prices read by our software, without signing in, Tuesday 17 November 2026 at 08:10 UTC\. Basis: regular prices\. Method: https:\/\/data\.yappman\.com\/basket\/#how-this-works \. Aldi, Asda, Sainsbury's and Tesco are named only/);
+  assert.match(lines[0], /^"Prices read by our software, without signing in, Tuesday 17 November 2026 at 08:10 UTC\. Basis: regular prices\. Method: https:\/\/data\.yappman\.com\/basket\/prices\/#how-this-works \. Aldi, Asda, Sainsbury's and Tesco are named only/);
   assert.match(lines[0], /Morrisons is named only to say it is not included\..*info@yappman\.com/);
   assert.match(lines[1], /^Item,Group,Quantity,Shop,Product,Pack,Match,Price \(GBP\),Unit price,Counted in total,Note,Shop link$/);
   assert.ok(lines.some(l => l.includes("'=HYPERLINK(")));
@@ -316,9 +316,9 @@ test("the script sends nothing: no cookie, no beacon, no network beyond the same
 });
 
 test("the Where sentence appears only when the list file says the store setting is confirmed", () => {
-  const off = pageBuilder.build(site()).get(pageBuilder.OUT);
+  const off = pageBuilder.all(pageBuilder.build(site()));
   assert.doesNotMatch(off, /Asda and Aldi: prices are read/);
-  const on = pageBuilder.build(site({ ...LIST, statements: { storeSetting: true, dailyRead: false } })).get(pageBuilder.OUT);
+  const on = pageBuilder.all(pageBuilder.build(site({ ...LIST, statements: { storeSetting: true, dailyRead: false } })));
   assert.match(on, /Tesco and Sainsbury&rsquo;s: prices are read with no store chosen\. Asda and Aldi: prices are read for one fixed store or service area, so they may differ from the price at your local store\./);
 });
 
@@ -337,13 +337,13 @@ function productStrings(list, shop) {
 }
 
 test("with no shop removed the page and the script behave exactly as before", () => {
-  assert.strictEqual(pageBuilder.build(site(LISTR())).get(pageBuilder.OUT), pageBuilder.build(site({ ...LIST, statements: { storeSetting: true, dailyRead: false } })).get(pageBuilder.OUT));
+  assert.strictEqual(pageBuilder.all(pageBuilder.build(site(LISTR()))), pageBuilder.all(pageBuilder.build(site({ ...LIST, statements: { storeSetting: true, dailyRead: false } }))));
   assert.deepStrictEqual(B.setRemoved([]), ["aldi", "asda", "sainsburys", "tesco"]);
   assert.deepStrictEqual(B.setRemoved(undefined), ["aldi", "asda", "sainsburys", "tesco"]);
 });
 
 test("a removed shop is named nowhere on the page except as not included", () => {
-  const p = pageBuilder.build(site(LISTR(["asda"]))).get(pageBuilder.OUT), t = textOf(p);
+  const p = pageBuilder.all(pageBuilder.build(site(LISTR(["asda"])))), t = textOf(p);
   assert.match(p, /<meta name="description" content="[^"]*see the total at Aldi, Sainsbury(&#39;|')s and Tesco and when/);
   assert.match(p, /comes to at Aldi, Sainsbury&rsquo;s and Tesco, with the date/);
   assert.match(t, /Aldi, Sainsbury&rsquo;s and Tesco are listed in alphabetical order/);
@@ -353,14 +353,14 @@ test("a removed shop is named nowhere on the page except as not included", () =>
   assert.match(t, /Aldi, Sainsbury&rsquo;s and Tesco are named only to say where each price was read\. Asda and Morrisons are named only to say they are not included\./);
   assert.strictEqual((t.match(/Asda/g) || []).length, 2, "Asda appears only in the two not-included sentences");
   assert.doesNotMatch(p.match(/<meta name="description"[^>]*>/)[0], /Asda/);
-  assert.match(p, /shows every product and size\. Asda and Morrisons are not in this comparison\.<\/p>/);   // the sentence gives no reason
+  assert.match(p, /shows its products and sizes\. Asda and Morrisons are not in this comparison\.<\/p>/);   // the sentence gives no reason
 });
 
 test("removing a scheme shop drops its scheme name; removing Aldi drops the Aldi-only notes", () => {
-  const noTesco = textOf(pageBuilder.build(site(LISTR(["tesco"]))).get(pageBuilder.OUT));
+  const noTesco = textOf(pageBuilder.all(pageBuilder.build(site(LISTR(["tesco"])))));
   assert.match(noTesco, /Nectar Prices is the shop&rsquo;s own scheme name\./); assert.doesNotMatch(noTesco, /Clubcard/);
   assert.match(noTesco, /Sainsbury&rsquo;s: prices are read with no store chosen\. Asda and Aldi: prices are read/);
-  const noAldi = textOf(pageBuilder.build(site(LISTR(["aldi"]))).get(pageBuilder.OUT));
+  const noAldi = textOf(pageBuilder.all(pageBuilder.build(site(LISTR(["aldi"])))));
   assert.doesNotMatch(noAldi, /An Aldi price may be a cut|Aldi stock is not shown/);
   assert.match(noAldi, /Asda: prices are read for one fixed store or service area/);
 });
@@ -369,7 +369,7 @@ test("the list file is refused if removedShops is not a list of its own shops, o
   assert.throws(() => pageBuilder.build(site(LISTR(["lidl"]))), /removedShops must name shops from the list/);
   assert.throws(() => pageBuilder.build(site(LISTR(["asda", "asda"]))), /once each/);
   assert.throws(() => pageBuilder.build(site(LISTR(["aldi", "asda", "tesco"]))), /at least two shops must stay/);
-  assert.match(textOf(pageBuilder.build(site(LISTR(["aldi", "asda"]))).get(pageBuilder.OUT)), /at two shops\.|each matched to a product at (one|two) to two of Sainsbury(&#39;|&rsquo;|')s and Tesco/);
+  assert.match(textOf(pageBuilder.all(pageBuilder.build(site(LISTR(["aldi", "asda"]))))), /at two shops\.|each matched to a product at (one|two) to two of Sainsbury(&#39;|&rsquo;|')s and Tesco/);
 });
 
 test("the page script leaves a removed shop out of totals, the lowest-total mark, the CSV and the copied text", () => {
@@ -405,7 +405,7 @@ test("the removal script takes the shop's product entries and cells out, rebuild
   assert.ok(Object.values(d.cells).every(o => !("asda" in o)));
   assert.ok(d.cells[0].tesco.p > 0 && d.cells[0].aldi.p > 0);                                   // the other shops are untouched
   assert.deepStrictEqual(pilot.check(root), []); assert.deepStrictEqual(pageBuilder.check(root), []);
-  assert.match(fs.readFileSync(path.join(root, pageBuilder.OUT), "utf8"), /comes to at Aldi, Sainsbury&rsquo;s and Tesco, with the date/);
+  assert.match(fs.readFileSync(path.join(root, pageBuilder.OUT), "utf8"), /comes to at Aldi, Sainsbury&rsquo;s and Tesco\./); assert.match(fs.readFileSync(path.join(root, pageBuilder.PRICES), "utf8"), /comes to at Aldi, Sainsbury&rsquo;s and Tesco, with the date/);
   const again = remover.apply(root, "asda", false);                                              // a second run changes nothing
   assert.strictEqual(again.changed, false); assert.strictEqual(again.entries, 0);
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(root, pilot.LIST), "utf8")), list);
@@ -438,7 +438,7 @@ test("the removal script refuses an unknown shop or a third removal and changes 
   assert.throws(() => remover.apply(root, "tesco", false), /at least two shops must stay/); assert.strictEqual(snap(), s2);
   const r = remover.apply(root, "asda", true);
   assert.deepStrictEqual(r.after, ["aldi"]);
-  assert.match(fs.readFileSync(path.join(root, pageBuilder.OUT), "utf8"), /comes to at Asda, Sainsbury&rsquo;s and Tesco, with the date/);
+  assert.match(fs.readFileSync(path.join(root, pageBuilder.PRICES), "utf8"), /comes to at Asda, Sainsbury&rsquo;s and Tesco, with the date/);
   const list = JSON.parse(fs.readFileSync(path.join(root, pilot.LIST), "utf8"));
   assert.ok(list.items.every(it => !it.cells.asda), "restore does not put the product entries back: the list is regenerated by a person");
   assert.deepStrictEqual(pilot.check(root), []);

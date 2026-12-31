@@ -63,7 +63,7 @@ test("coverage: how many items are priced at two, three and four shops (the page
 test("the first 98 items are the checked ones and the page says so; no sample-check date is set", () => {
   assert.strictEqual(list.sampleCheckedOn, undefined);
   assert.strictEqual(list.checkedItems, 98);
-  const page = fs.readFileSync(path.join(ROOT, "basket/index.html"), "utf8");
+  const page = fs.readFileSync(path.join(ROOT, "basket/prices/index.html"), "utf8");
   assert.match(page, /We chose the original 98 items by hand; the other 444 were picked by a script from product types we named by hand\./);
   assert.match(page, /each matched to a product at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 186, Asda 440, Sainsbury&rsquo;s 478, Tesco 504\)/);
   assert.doesNotMatch(page, /A person checked every match/);

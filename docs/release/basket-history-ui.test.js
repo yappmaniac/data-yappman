@@ -86,7 +86,7 @@ test("the page code: history is a closed disclosure with text and a list; the li
   assert.ok(hist.length > 300); assert.doesNotMatch(hist, /createElementNS|<svg|\.src\s*=|new Image|https?:/);
   assert.match(css, /\.bk-hist\b/); assert.match(css, /\.bk-spark\b/); assert.doesNotMatch(css, /url\(|@import/);
   assert.strictEqual(B.FLAGS.lastWeekShelf, true);
-  assert.match(fs.readFileSync(path.join(ROOT, "basket/index.html"), "utf8"), /the panel that opens from its name has a price history for that shop/);
+  assert.match(fs.readFileSync(path.join(ROOT, "basket/prices/index.html"), "utf8"), /the panel that opens from its name has a price history for that shop/);
   assert.doesNotMatch(js.match(/function historyText[\s\S]*?\r?\n  }\r?\n/)[0], /cheaper|dearer|saving|rise|rose|fell|drop|increase|discount|bargain/i, "the history says what was read, never a trend or a verdict");
 });
 
