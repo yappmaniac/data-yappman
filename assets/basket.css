@@ -226,6 +226,11 @@ html.js #bk-root { min-height: 100vh; }
 .bk-bartot span, .bk-bartot strong { display: block; white-space: nowrap; }
 .bk-bartot strong { font-size: .9rem; font-variant-numeric: tabular-nums; }
 #bk-root #bk-bar .btn { padding: .5rem .4rem; font-size: .9rem; }
+/* five shops on a narrow phone: three and two, not four and one */
+@media (max-width: 420px) {
+  #bk-app[data-look=rows] .bk-pt:has(li:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #bk-root .bk-bartot:has(li:nth-child(5)) { display: grid; grid-template-columns: repeat(3, auto); }
+}
 .bk-count { display: inline-block; min-width: 1.5rem; margin-left: .35rem; padding: 0 .3rem; border-radius: 1rem; background: var(--on); color: var(--brand); text-align: center; }
 
 /* one item's panel */

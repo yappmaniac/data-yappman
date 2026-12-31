@@ -6,19 +6,22 @@
 //   node docs/release/basket-shops.js --places [--root DIR]   every line of the site outside /basket/ that links to /basket/ and names shops (the lines to look at when a
 //                                                            shop joins or leaves), and which of them do not name the shops compared today
 //
-// A shop that joins: 1. assets/basket.js (ALL_SHOPS, SHARE_ORDER at the END, NAME, HOST, SCHEME if it has a card price, and out of NOT_COMPARED); 2. READ below; 3. the item
-// list and the daily job with its pinned builder (their own reviewed change); 4. data/basket-example.json: a week counts for the shops it was read at, so the example
-// list needs a person's decision; 5. this command for the sentences on other pages. The tests name what is left.
+// A shop that joins: 1. assets/basket.js (ALL_SHOPS and NAME in the order of the alphabet, SHARE_ORDER at the END, HOST, SCHEME if we show its card price) and the
+// page's words for the shops that are not compared; 2. READ below; 3. the daily builder (SHOPS) and the installed daily job, which pins it (their own reviewed change), BEFORE the shop is on the list;
+// 4. basket-shop-sentences.json: the sentences on other pages, found with the command below; 5. basket-add-shop.js SHOP CELLS.json puts the products on the list,
+// turns those sentences and rebuilds the page; 6. data/basket-example.json: its totals stay at the shops it was read at, until a person decides on the example list.
 const fs = require("fs");
 const path = require("path");
 const B = require("../../assets/basket.js");
 
 // How each shop is read: "none" = no store chosen, "fixed" = one fixed store or service area.
-const READ = { tesco: "none", sainsburys: "none", ...Object.fromEntries(B.FIXED_STORE.map(s => [s, "fixed"])) };   // the fixed ones stand in assets/basket.js, which says so on the page too
+// A shop may stand here before it is shown: only the shops of the list file are named on the pages.
+const READ = { tesco: "none", sainsburys: "none", morrisons: "none", ...Object.fromEntries(B.FIXED_STORE.map(s => [s, "fixed"])) };   // the fixed ones stand in assets/basket.js, which says so on the page too
 const ALL = B.ALL_SHOPS, NAME = B.NAME, SCHEME = B.SCHEME, NOT_COMPARED = B.NOT_COMPARED;
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 const join = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
-const shown = list => ALL.filter(s => !(list.removedShops || []).includes(s));
+// the shops of the list file, less those taken off: a shop the script knows is not shown before the list names it
+const shown = list => ALL.filter(s => (!list.shops || list.shops.includes(s)) && !(list.removedShops || []).includes(s));
 
 // Text pages that are not built from this module and name shops in a sentence about the basket page.
 const SKIP = new Set([".git", "docs", "node_modules", "assets", "data", "basket", "_held", "_template"]);

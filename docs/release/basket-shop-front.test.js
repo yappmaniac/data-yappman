@@ -57,10 +57,12 @@ test("suggestions: parts of the list first, then items, never more than asked", 
 });
 test("starter lists: 4 to 12 of our own items each, no item twice, all in the list; the page says how they were chosen", () => {
   assert.ok(B.STARTERS.length >= 3);
-  for (const s of B.STARTERS) { assert.strictEqual(new Set(s.ids).size, s.ids.length); assert.strictEqual(B.starterItems(LIST, s).length, s.ids.length, s.name); assert.ok(s.ids.length >= 4 && s.ids.length <= 12); }
-  assert.match(JS, /chosen by kind and never by price\. On 31 December 2026 all four shops priced every item in them\. Most items are shops\\' own label\./);
-  const shops = B.ALL_SHOPS.filter(x => !(LIST.removedShops || []).includes(x));
-  for (const s of B.STARTERS) { const xs = B.starterItems(LIST, s); assert.ok(xs.filter(i => i.kind === "o").length * 2 > xs.length, s.name); for (const i of xs) assert.ok(shops.every(x => i.cells[x]), `${i.id} has a product at every shop`); }
+  for (const s of B.STARTERS) { assert.strictEqual(new Set(s.ids).size, s.ids.length); assert.ok(s.ids.every(id => LIST.items.some(i => i.id === id)), s.name); assert.ok(s.ids.length <= 12); }
+  B.setRemoved(LIST.removedShops, LIST.shops);
+  assert.match(JS, /chosen by kind and never by price\. Every shop here has a product for every item in them\. Most items are shops\\' own label\./);
+  const shops = [...B.SHOPS]; assert.ok(shops.length >= 4);
+  for (const s of B.STARTERS) { const xs = B.starterItems(LIST, s); assert.ok(xs.length >= 4, s.name); assert.ok(xs.filter(i => i.kind === "o").length * 2 > xs.length, s.name); for (const i of xs) assert.ok(shops.every(x => i.cells[x]), `${i.id} has a product at every shop`); }
+  B.setRemoved([]);
 });
 test("a fifth shop: the counts by number of shops hold one more", () => {
   assert.deepStrictEqual(Object.keys(B.coverage(L, P)), ["1", "2", "3", "4"]); assert.match(JS, /for \(var k = Math\.max\(4, SHOPS\.length\); k > 0; k--\) out\[k\] = 0;/);

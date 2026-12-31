@@ -41,7 +41,7 @@ test("(c) never-read items are counted apart: the live list's 319 never-read ite
 test("(c) a trolley holding only new items shows 'not priced', never £0.00, and the new cells are not on any shelf or 'lowest'", () => {
   const before = Object.assign({}, PRICES, { readTo: "2026-12-16T05:50Z" });
   const it = LIVE.items.find(i => i.a), r = B.compute(LIVE, before, { [it.n]: 1 }, { schemes: {}, includeDiff: false }, Date.parse("2026-12-16T09:00Z"));
-  for (const s of Object.keys(it.cells)) assert.strictEqual(r.per[s].priced, 0);
+  for (const s of Object.keys(it.cells)) if (r.per[s] || s !== "morrisons") assert.strictEqual(r.per[s].priced, 0);
   assert.notStrictEqual(r.mark.kind, "lowest");
   const v = B.itemView(it, before, { schemes: {}, includeDiff: false }, Date.parse("2026-12-16T09:00Z"));
   assert.strictEqual(v.low, null);

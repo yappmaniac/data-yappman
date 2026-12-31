@@ -32,7 +32,7 @@ function bridge(root) {
   if (!prev.ids || typeof prev.ids !== "object" || !Object.keys(prev.ids).length) throw new Error("the single file has no ids: it cannot show the old items are the same products");
   if (!Array.isArray(prev.hd) || !prev.hd.length) throw new Error("the single file has no history (hd): refusing to bridge a file the builder did not write with history");
   const covered = Math.max(...Object.values(prev.ids).map(s => s.length / 3));
-  for (const s of B.SHOPS) {
+  for (const s of B.MAIN) {                               // an optional shop is never in the single file: its cells are new here, with no history
     const a = prev.ids[s] || "".padEnd(3 * covered, "-"), b = (now[s] || "").slice(0, 3 * covered);
     if (a !== b) throw new Error(`${s}: the old file's pinned products differ from the new list's for items 0 to ${covered - 1}; no history is carried`);
   }

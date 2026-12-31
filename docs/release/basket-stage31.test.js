@@ -10,6 +10,7 @@ const pageBuilder = require("./build-basket-page.js");
 const ROOT = path.resolve(__dirname, "../..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const LIVE = JSON.parse(read("data/basket-pilot-list.json")), PRICES = JSON.parse(read("docs/release/fixtures/basket-pilot-16dec-t4-frozen.json"))   /* a frozen copy of the 16 Dec price file: the live data/basket-pilot.json changes every day */;
+const FIVE = LIVE.shops.includes("morrisons") && !LIVE.removedShops.includes("morrisons");
 const NOW = Date.parse("2026-12-16T09:00Z");
 B.setRemoved([]);
 
@@ -129,7 +130,7 @@ test("the first screen: one short line and a link; every claims-bearing sentence
   assert.match(html, /<h2 id="about-these-prices" tabindex="-1">About these prices<\/h2>/);
   const prices = read(pageBuilder.PRICES), about = prices.slice(prices.indexOf('id="about-these-prices"'), prices.indexOf('id="how-this-works"'));
   assert.match(about, /id="bk-about-head"/); assert.match(about, /id="bk-fresh"/); assert.match(about, /id="bk-about-disclaimer"/);
-  assert.match(about, /the order is not a ranking/); assert.match(about, /Your trolley is a list: nothing is ordered in the Basket check\./); assert.match(about, /is not in this comparison/);
+  assert.match(about, /the order is not a ranking/); assert.match(about, /Your trolley is a list: nothing is ordered in the Basket check\./); if (!FIVE) assert.match(about, /is not in this comparison/);
   assert.match(js, /\$\('bk-about-disclaimer'\)\.textContent = disclaimerText\(\)/); assert.match(js, /B\.checkedNote\(data\.list\)/);
   assert.match(js, /not the whole market and not everything a shop sells/);
   assert.match(js, /were read more than two days ago and may be out of date/);          // the stale warning stays on the first screen
@@ -238,7 +239,7 @@ test("unread-cell wording: 'No price read on <date>.' in the detail and 'No pric
 
 test("claims review fixes: 'matched to a product at', the no-price-read count is computed, the offer/member sentence and the size sentence are in the About text", () => {
   const html = pageBuilder.all(pageBuilder.build(ROOT)), js = read("assets/basket.js"), c = B.coverage(LIVE, PRICES);
-  assert.doesNotMatch(html, /each priced at/); assert.match(html, /each matched to a product at two to four of Aldi, Asda/);
+  assert.doesNotMatch(html, /each priced at/); assert.match(html, FIVE ? /each matched to a product at two to five of Aldi, Asda, Morrisons/ : /each matched to a product at two to four of Aldi, Asda/);
   const none = LIVE.items.length - c[4] - c[3] - c[2] - c[1];
   assert.strictEqual(none, LIVE.items.filter(it => !B.SHOPS.some(s => B.cellInfo(it, s, PRICES, {}, "x").state === "priced" && B.cellInfo(it, s, PRICES, {}, "x").counts)).length);
   assert.strictEqual(none, 387);
@@ -247,12 +248,13 @@ test("claims review fixes: 'matched to a product at', the no-price-read count is
   assert.match(html, /Comparable own-label pack sizes can differ a little between shops; each item&rsquo;s panel shows the pack size\./); assert.doesNotMatch(html, /same stated size/);
 });
 
-test("the home page, the free-data catalogue, the shelf-price index and the supermarket-data guide no longer say the basket items are 'priced at two to four'; every item is matched at two to four shops", () => {
+test("the home page, the free-data catalogue, the shelf-price index and the supermarket-data guide no longer say the basket items are 'priced at two to four'; every item is matched at as many shops as they say", () => {
+  const per = LIVE.items.map(i => Object.keys(i.cells).length), most = Math.max(...per);
+  assert.ok(Math.min(...per) === 2 && [4, 5].includes(most), "the wording 'two to four' (or five, with a fifth shop) is true for every item in the list");
   for (const f of ["index.html", "free-data/index.html", "shelf-price-index/index.html", "guides/uk-supermarket-price-data/index.html"]) {
-    const h = read(f); assert.doesNotMatch(h, /priced at two to four/, f); assert.match(h, /matched to a product at two to four/, f);
+    const h = read(f), said = [...h.matchAll(/matched to a product at two to (\w+)/g)].map(m => m[1]);
+    assert.doesNotMatch(h, /priced at two to (four|five)/, f); assert.ok(said.length, f); assert.ok(said.every(w => w === { 4: "four", 5: "five" }[most]), `${f}: ${said}`);
   }
-  const per = LIVE.items.map(i => Object.keys(i.cells).length);
-  assert.ok(Math.min(...per) >= 2 && Math.max(...per) <= 4, "the wording 'two to four' is true for every item in the list");
 });
 
 test("one item reads '1 item', never '1 items': the hand-off radios, totals sentences and text outputs", () => {

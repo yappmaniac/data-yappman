@@ -9,14 +9,22 @@ const pilot = require("./build-basket-pilot.js");
 const ROOT = path.resolve(__dirname, "../..");
 const list = pilot.loadList(ROOT);
 const cells = [];
-for (const it of list.items) for (const [shop, c] of Object.entries(it.cells)) cells.push({ it, shop, c });
+// the four main shops; Morrisons, once basket-add-shop.js has put it on the list, is counted apart (fifth): it has one Task of its own
+const fifth = [];
+for (const it of list.items) for (const [shop, c] of Object.entries(it.cells)) (pilot.OPTIONAL.has(shop) ? fifth : cells).push({ it, shop, c });
 
-test("542 items, 1,608 cells, under the read cap, with the per-shop counts after tranche 4", () => {
+test("542 items, 1,608 cells at the four main shops, under the read cap, with the per-shop counts after tranche 4", () => {
   assert.strictEqual(list.items.length, 542);
   assert.strictEqual(cells.length, 1608);
   assert.ok(cells.length < pilot.CAP);
   const per = {}; for (const x of cells) per[x.shop] = (per[x.shop] || 0) + 1;
   assert.deepStrictEqual(per, { aldi: 186, asda: 440, sainsburys: 478, tesco: 504 });
+});
+
+test("the fifth shop, if it is on the list: its links fit one Task (500), all links together the rule's 2,100 and the read with room for the day before, and every link is a product page of its own", () => {
+  assert.ok(fifth.length <= 500 && cells.length + fifth.length <= 2100 && 2100 < pilot.CAP);
+  assert.strictEqual(new Set(fifth.map(x => x.c.id)).size, fifth.length);
+  for (const x of fifth) { assert.match(x.c.url, new RegExp(`^https://groceries\\.morrisons\\.com/products/[A-Za-z0-9_-]+/${x.c.id}$`)); assert.strictEqual(x.c.ean, undefined); }
 });
 
 test("every item has at least two shops; slot ids and item numbers are unique; numbers 0 to 97 are the original items", () => {
@@ -55,8 +63,8 @@ test("a day that reads 1,608 rows plus the tail of the day before builds one run
   assert.strictEqual(out.ignoredOlder, 150);
 });
 
-test("coverage: how many items are priced at two, three and four shops (the page wording says two to four, never 'four shops')", () => {
-  const cov = {}; for (const it of list.items) { const k = Object.keys(it.cells).length; cov[k] = (cov[k] || 0) + 1; }
+test("coverage: how many items are priced at two, three and four of the main shops (the page wording says two to four, never 'four shops')", () => {
+  const cov = {}; for (const it of list.items) { const k = Object.keys(it.cells).filter(s => pilot.MAIN.includes(s)).length; cov[k] = (cov[k] || 0) + 1; }
   assert.deepStrictEqual(cov, { 2: 106, 3: 348, 4: 88 });
 });
 
@@ -65,7 +73,8 @@ test("the first 98 items are the checked ones and the page says so; no sample-ch
   assert.strictEqual(list.checkedItems, 98);
   const page = fs.readFileSync(path.join(ROOT, "basket/prices/index.html"), "utf8");
   assert.match(page, /We chose the original 98 items by hand; the other 444 were picked by a script from product types we named by hand\./);
-  assert.match(page, /each matched to a product at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 186, Asda 440, Sainsbury&rsquo;s 478, Tesco 504\)/);
+  if (fifth.length) assert.ok(page.includes(`each matched to a product at two to five of Aldi, Asda, Morrisons, Sainsbury&rsquo;s and Tesco (Aldi 186, Asda 440, Morrisons ${fifth.length}, Sainsbury&rsquo;s 478, Tesco 504)`));
+  else assert.match(page, /each matched to a product at two to four of Aldi, Asda, Sainsbury&rsquo;s and Tesco \(Aldi 186, Asda 440, Sainsbury&rsquo;s 478, Tesco 504\)/);
   assert.doesNotMatch(page, /A person checked every match/);
 });
 

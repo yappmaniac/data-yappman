@@ -1,0 +1,14 @@
+{
+ "morrisons": [
+  { "file": "christmas-basket/index.html", "from": "Aldi is left out because it publishes no barcodes.</p>", "to": "Aldi and Morrisons are left out because they publish no barcodes.</p>" },
+  { "file": "data-status/index.html", "from": "see each shop&rsquo;s total at Aldi, Asda, Sainsbury&rsquo;s and Tesco, with the date the prices were read.", "to": "see each shop&rsquo;s total at Aldi, Asda, Morrisons, Sainsbury&rsquo;s and Tesco, with the date the prices were read." },
+  { "file": "docs/release/build-data-status-page.js", "from": "see each shop&rsquo;s total at Aldi, Asda, Sainsbury&rsquo;s and Tesco, with the date the prices were read.", "to": "see each shop&rsquo;s total at Aldi, Asda, Morrisons, Sainsbury&rsquo;s and Tesco, with the date the prices were read." },
+  { "file": "guides/uk-supermarket-price-data/index.html", "from": "<strong>A list of everyday items, at Aldi, Asda, Sainsbury's and Tesco:</strong>", "to": "<strong>A list of everyday items, at Aldi, Asda, Morrisons, Sainsbury's and Tesco:</strong>" },
+  { "file": "guides/uk-supermarket-price-data/index.html", "from": "at two to four of the shops, so a total can leave items out (the page shows how many), and Morrisons is not in it.", "to": "at two to five of the shops, so a total can leave items out (the page shows how many)." },
+  { "file": "guides/uk-supermarket-price-data/index.html", "from": "see each shop's total at Aldi, Asda, Sainsbury's and Tesco (each item is matched to a product at two to four of them)", "to": "see each shop's total at Aldi, Asda, Morrisons, Sainsbury's and Tesco (each item is matched to a product at two to five of them)" },
+  { "file": "llms.txt", "from": "see each shop's total at Aldi, Asda, Sainsbury's and Tesco, with the date the prices were read and how the items were matched.", "to": "see each shop's total at Aldi, Asda, Morrisons, Sainsbury's and Tesco, with the date the prices were read and how the items were matched." },
+  { "file": "index.html", "from": "each matched to a product at two to four shops,", "to": "each matched to a product at two to five shops," },
+  { "file": "shelf-price-index/index.html", "from": "each matched to a product at two to four shops,", "to": "each matched to a product at two to five shops," },
+  { "file": "free-data/index.html", "from": "each matched to a product at two to four shops;", "to": "each matched to a product at two to five shops;", "times": 2 }
+ ]
+}

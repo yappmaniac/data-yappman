@@ -198,7 +198,7 @@ test("size: the script, the styles and the page stay small; the two data files a
   // (after the aisle split the page reads the index and the aisle files, not the single file)
   const aisles = fs.readdirSync(path.join(ROOT, "data/basket-pilot")).map(f => "data/basket-pilot/" + f);
   const total = ["basket/index.html", "assets/basket.js", "assets/basket.css", "data/basket-pilot-list.json"].concat(aisles).reduce((n, f) => n + gz(f), 0);
-  assert.ok(total < 170000,   // 160000 before My lists
+  assert.ok(total < (fs.readFileSync(path.join(ROOT, "data/basket-pilot-list.json"), "utf8").includes("groceries.morrisons.com") ? 190000 : 170000),   // 160000 before My lists; about 14 KB more with a fifth shop
     `first-load gzip ${total}`);
 });
 

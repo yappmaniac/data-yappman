@@ -9,7 +9,9 @@
 // ROWS.json: the array the daily read returns (limit CAP, now 2200; fields retailerProductId, retailer, name, price, loyaltyPrice, wasPrice,
 // promotionText, inStock, scrapedAt). The pinned items and products are in data/basket-pilot-list.json (changed only by a person).
 // Fails closed (writes nothing) if: the read is over the cap, a row is malformed, a price is outside 0 to 1000, the rows span more than
-// one UTC day or 3 hours, more than 5% of rows are not in the list, or fewer than 3 of the 4 shops have any row.
+// one UTC day or 3 hours, more than 5% of rows are not in the list, or fewer than 3 of the 4 main shops have any row.
+// All of that is judged on the four MAIN shops alone. An OPTIONAL shop (Morrisons) can only be left out: a bad, late or missing read of it never refuses the
+// file, its cells then say "x" (not read) and it has no read time. See optionalRows.
 // A cell with no row, or a row for a product whose name no longer matches the pinned one, is NOT guessed: it gets a status
 // (x: not read, h: held while the match is checked, n: no price shown). No network, no clock.
 const fs = require("fs");
@@ -25,12 +27,14 @@ const LEGACY_MAX_N = 297;
 const MAX_FILE = 56000, MAX_INDEX = 16000, MAX_SET = 160000;
 // The cap on one read. It must equal the collector's own read cap (reviewed with it): the tranche 4 list is 543 items and 1,610 cells, and a read also holds the tail of the day before, so 2,200.
 const CAP = 2200;
-const SHOPS = ["aldi", "asda", "sainsburys", "tesco"];
+const SHOPS = ["aldi", "asda", "morrisons", "sainsburys", "tesco"];
+const OPTIONAL = new Set(["morrisons"]), MAIN = SHOPS.filter(s => !OPTIONAL.has(s));
+const NO_EAN = new Set(["aldi", "morrisons"]);                       // these shops show no barcode, so a cell of theirs can never carry one
 const MEMBER_SHOPS = new Set(["sainsburys", "tesco"]);
 const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const readJson = (root, f) => { try { return JSON.parse(fs.readFileSync(path.join(root, f), "utf8")); } catch (e) { throw new Error(`${f}: cannot be read as JSON (${e.code || e.message})`); } };
 const pence = v => Math.round(v * 100);
-// A barcode kept on a pinned product is an audit field for the person matching: 13 digits with a valid GS1 check digit. Never at Aldi.
+// A barcode kept on a pinned product is an audit field for the person matching: 13 digits with a valid GS1 check digit. Never at Aldi or Morrisons.
 const gtin13 = v => {
   if (typeof v !== "string" || !/^\d{13}$/.test(v)) return false;
   let t = 0; for (let i = 0; i < 12; i++) t += Number(v[i]) * (i % 2 === 0 ? 1 : 3);
@@ -45,7 +49,7 @@ function loadList(root) {
     if (!Number.isInteger(it.n) || ns.has(it.n)) throw new Error(`${LIST}: item numbers must be unique integers (${it.id})`);
     ns.add(it.n);
     for (const [shop, c] of Object.entries(it.cells)) if (!SHOPS.includes(shop) || !c.id || !c.name || !/^[soduv]$/.test(c.q)) throw new Error(`${LIST}: bad cell ${it.id}/${shop}`);
-    for (const [shop, c] of Object.entries(it.cells)) if (c.ean !== undefined && (shop === "aldi" || !Array.isArray(c.ean) || !c.ean.length || new Set(c.ean).size !== c.ean.length || !c.ean.every(gtin13))) throw new Error(`${LIST}: bad ean ${it.id}/${shop}`);
+    for (const [shop, c] of Object.entries(it.cells)) if (c.ean !== undefined && (NO_EAN.has(shop) || !Array.isArray(c.ean) || !c.ean.length || new Set(c.ean).size !== c.ean.length || !c.ean.every(gtin13))) throw new Error(`${LIST}: bad ean ${it.id}/${shop}`);
   }
   // an aisle id becomes a file name under data/basket-pilot/: plain lower-case words only (never a path), and every item names a known aisle
   if (!Array.isArray(l.groups) || !l.groups.length) throw new Error(`${LIST}: no aisles`);
@@ -102,6 +106,22 @@ function carryHistory(list, previous, toDay) {
   return { hd, hOf: (n, s) => { const c = pcell(n, s), prevP = c && c.s === undefined && Number.isInteger(c.p) ? c.p : 0; return new Array(gaps.length).fill(0).concat([prevP], padded(c)).slice(0, HIST_DAYS); } };
 }
 
+// The rows of the optional shops that may be used beside this run of the main shops. A shop is left out whole (no row of it is used) when any of its rows of that
+// UTC day is malformed; rows of another day, or more than 3 hours from the main shops' newest row, are never used, and a product that is not on the list is passed over.
+// Returns { rows, unused }: unused is the number of rows set aside.
+const OK_NUM = v => v === null || v === undefined || (typeof v === "number" && v > 0 && v < 1000);
+function optionalRows(list, rows, newest) {
+  const out = [], day = new Date(newest).toISOString().slice(0, 10);
+  for (const s of OPTIONAL) {
+    const ids = new Set(list.items.filter(it => it.cells[s]).map(it => String(it.cells[s].id)));
+    if (!ids.size) continue;                                           // not on the list (yet, or any more): its rows mean nothing here
+    const today = rows.filter(r => r.retailer === s && !(isFinite(Date.parse(r.scrapedAt)) && dayStr(Date.parse(r.scrapedAt)) !== day));
+    if (today.some(r => !r.retailerProductId || !/^\d{4}-\d{2}-\d{2}T/.test(String(r.scrapedAt)) || !isFinite(Date.parse(r.scrapedAt)) || ![r.price, r.loyaltyPrice, r.wasPrice].every(OK_NUM))) continue;
+    out.push(...today.filter(r => ids.has(String(r.retailerProductId)) && Math.abs(Date.parse(r.scrapedAt) - newest) <= 3 * 3600 * 1000));
+  }
+  return { rows: out, unused: rows.length - out.length };
+}
+
 function build(root, rows, previous, listOverride) {
   const list = listOverride || loadList(root);
   if (!Array.isArray(rows)) throw new Error("the read is not a list");
@@ -109,10 +129,16 @@ function build(root, rows, previous, listOverride) {
   if (rows.length > CAP) throw new Error(`the read has ${rows.length} rows, over the cap of ${CAP}`);
   // A capped read of the newest rows can also hold the tail of the day before (the run writes fewer rows than the cap): keep only the
   // newest run, meaning rows read within 3 hours of the newest row. Every row must still have a valid time.
+  // The run is that of the main shops: an optional shop's row never moves it.
+  const isOptional = r => !!r && typeof r === "object" && OPTIONAL.has(r.retailer), set = rows.filter(isOptional);
+  rows = rows.filter(r => !isOptional(r));
+  if (!rows.length) throw new Error("the read has no row of the main shops");
   const times = rows.map(r => (r && typeof r === "object" ? Date.parse(r.scrapedAt) : NaN));
   if (times.some(t => !isFinite(t))) throw new Error("a row has no valid scrapedAt");
   const newest = Math.max(...times);
-  const ignoredOlder = rows.filter((r, i) => newest - times[i] > 3 * 3600 * 1000).length;
+  // An optional shop read on a later day than the main shops: their own read of that day has not landed, and the window may have cut the day before. Nothing is built.
+  if (set.some(r => isFinite(Date.parse(r.scrapedAt)) && dayStr(Date.parse(r.scrapedAt)) > dayStr(newest))) throw new Error("the main shops have no read yet for the newest day in the dataset");
+  let ignoredOlder = rows.filter((r, i) => newest - times[i] > 3 * 3600 * 1000).length;
   rows = rows.filter((r, i) => newest - times[i] <= 3 * 3600 * 1000);
   const want = new Map();                                        // shop|id -> {item, shop, cell}
   for (const it of list.items) for (const [shop, c] of Object.entries(it.cells)) want.set(`${shop}|${c.id}`, { item: it, shop, cell: c });
@@ -120,7 +146,7 @@ function build(root, rows, previous, listOverride) {
   let unknown = 0, from = null, to = null;
   const shopNewest = {};                                         // newest read time per shop, for the page's per-shop "prices read" label
   for (const r of rows) {
-    if (!r || typeof r !== "object" || !SHOPS.includes(r.retailer) || !r.retailerProductId) throw new Error("a row has no valid retailer or product id");
+    if (!r || typeof r !== "object" || !MAIN.includes(r.retailer) || !r.retailerProductId) throw new Error("a row has no valid retailer or product id");
     const t = Date.parse(r.scrapedAt);
     if (!isFinite(t) || !/^\d{4}-\d{2}-\d{2}T/.test(String(r.scrapedAt))) throw new Error("a row has no valid scrapedAt");
     if (r.price !== null && r.price !== undefined && !(typeof r.price === "number" && r.price > 0 && r.price < 1000)) throw new Error(`a price is outside 0 to 1000 (${r.retailerProductId})`);
@@ -136,6 +162,14 @@ function build(root, rows, previous, listOverride) {
   if (unknown / rows.length > 0.05) throw new Error(`${unknown} of ${rows.length} rows are not in the pinned list`);
   const shopsWithRows = new Set([...got.values()].map(r => r.retailer));
   if (shopsWithRows.size < 3) throw new Error(`only ${shopsWithRows.size} shops have rows`);
+  const extra = optionalRows(list, set, newest);                      // after every check on the main shops, so none of them can see these rows
+  ignoredOlder += extra.unused;
+  for (const r of extra.rows) {
+    const t = Date.parse(r.scrapedAt), key = `${r.retailer}|${String(r.retailerProductId)}`, prev = got.get(key);
+    from = Math.min(from, t); to = Math.max(to, t);
+    shopNewest[r.retailer] = Math.max(shopNewest[r.retailer] || 0, t);
+    if (!prev || Date.parse(prev.scrapedAt) < t) got.set(key, r);
+  }
   const toMin = new Date(to).toISOString().slice(0, 16) + "Z";
   if (previous && previous.readTo && toMin < previous.readTo) throw new Error(`the read (${toMin}) is older than the current file (${previous.readTo})`);
 
@@ -158,7 +192,7 @@ function build(root, rows, previous, listOverride) {
   }
   const asOf = {};
   for (const s of SHOPS) if (shopNewest[s]) asOf[s] = new Date(shopNewest[s]).toISOString().slice(0, 16) + "Z";
-  const out = { schema: 1, listVersion: list.version, readFrom: new Date(from).toISOString().slice(0, 16) + "Z", readTo: toMin, rowsRead: rows.length, ignoredOlder, asOf, ids: cellIds(list) };
+  const out = { schema: 1, listVersion: list.version, readFrom: new Date(from).toISOString().slice(0, 16) + "Z", readTo: toMin, rowsRead: rows.length + extra.rows.length, ignoredOlder, asOf, ids: cellIds(list) };
   const hist = carryHistory(list, previous, toMin.slice(0, 10));
   if (hist) {
     out.hd = hist.hd;
@@ -186,8 +220,10 @@ function build(root, rows, previous, listOverride) {
 
 const dump = o => JSON.stringify(o) + "\n";
 
-// The list restricted to the items the old single file still carries.
-const legacyList = list => Object.assign({}, list, { items: list.items.filter(it => it.n <= LEGACY_MAX_N) });
+// The list restricted to what the old single file still carries: the items up to LEGACY_MAX_N, at the main shops. An optional shop is never in that file (its
+// readers know four shops, and its size limit leaves no room for a fifth).
+const mainOnly = o => { const v = {}; for (const [s, c] of Object.entries(o)) if (!OPTIONAL.has(s)) v[s] = c; return v; };
+const legacyList = list => Object.assign({}, list, { items: list.items.filter(it => it.n <= LEGACY_MAX_N).map(it => Object.assign({}, it, { cells: mainOnly(it.cells) })) });
 const AISLE_ID = /^[a-z][a-z-]*$/, RESERVED_AISLE = "index";      // "index" is the name of the index file: no aisle may take it
 const sha = t => crypto.createHash("sha256").update(t).digest("hex");
 
@@ -230,7 +266,8 @@ function legacyView(out, list) {
   const sub = legacyList(list), keep = new Set(sub.items.map(i => i.n)), v = {};
   for (const k of Object.keys(out)) if (k !== "cells" && k !== "ids") v[k] = out[k];
   v.ids = cellIds(sub); v.cells = {};
-  for (const [n, c] of Object.entries(out.cells)) if (keep.has(Number(n))) v.cells[n] = c;
+  for (const [n, c] of Object.entries(out.cells)) if (keep.has(Number(n))) v.cells[n] = mainOnly(c);
+  for (const k of ["asOf", "lastWeek"]) if (v[k]) { v[k] = mainOnly(v[k]); if (k === "lastWeek" && !Object.keys(v[k]).length) delete v[k]; }
   const order = ["schema", "listVersion", "readFrom", "readTo", "rowsRead", "ignoredOlder", "asOf", "ids", "hd", "lastWeek", "cells"];
   const o = {}; for (const k of order) if (v[k] !== undefined) o[k] = v[k]; return o;
 }
@@ -349,7 +386,7 @@ function check(root) {
   return bad;
 }
 
-module.exports = { build, check, checkData, checkSplit, splitOut, readSplit, writeSplit, renameRetry, RENAME_TRIES, legacyView, legacyList, dump, loadList, LIST, OUT, OUT_DIR, INDEX, CAP, SHOPS, HIST_DAYS, MAX_BYTES, MAX_FILE, MAX_INDEX, MAX_SET, LEGACY_MAX_N };
+module.exports = { build, optionalRows, cellIds, check, checkData, checkSplit, splitOut, readSplit, writeSplit, renameRetry, RENAME_TRIES, legacyView, legacyList, dump, loadList, LIST, OUT, OUT_DIR, INDEX, CAP, SHOPS, MAIN, OPTIONAL, NO_EAN, HIST_DAYS, MAX_BYTES, MAX_FILE, MAX_INDEX, MAX_SET, LEGACY_MAX_N };
 
 if (require.main === module) {
   const args = process.argv.slice(2);

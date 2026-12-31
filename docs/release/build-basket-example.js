@@ -96,9 +96,13 @@ function week(ex, d, shown) {
   return { week: w, notCounted };
 }
 
+// The shops of the example list: those shown today that the file names a product at. A shop that joined the page after the list was fixed is not one of them: counting it
+// would leave no item priced at every shop, and no week would ever be added again.
+const shopsIn = (ex, list) => shops.shown(list).filter(s => Object.values(ex.products).some(p => p[s]));
+
 function update(root) {
   const ex = load(root); if (!ex) throw new Error(`${FILE} is missing`);
-  const list = JSON.parse(fs.readFileSync(path.join(root, LIST), "utf8")), shown = shops.shown(list);
+  const list = JSON.parse(fs.readFileSync(path.join(root, LIST), "utf8")), shown = shopsIn(ex, list);
   const found = [...weeksInGit(root, new Set(ex.weeks.map(w => monday(w.date)))).values()].sort((a, b) => a.date < b.date ? 1 : -1);
   const made = found.map(d => week(ex, d, shown)).filter(m => m.week.items > 0);
   if (made.length) {
@@ -134,7 +138,7 @@ function withoutShop(ex, shop) {
 // ---- the section of the page ----------------------------------------------------------------------------------------------------------
 function html(ex, list) {
   const bad = problems(ex, list); if (bad.length) throw new Error(`${FILE}: ${bad.join("; ")}`);
-  const shown = shops.shown(list), N = s => esc(shops.NAME[s]), byN = new Map(list.items.map(i => [i.n, i])), name = n => esc(byN.get(n).name.replace(/^./, c => c.toLowerCase()));
+  const shown = shopsIn(ex, list), later = shops.shown(list).filter(s => !shown.includes(s)), N = s => esc(shops.NAME[s]), byN = new Map(list.items.map(i => [i.n, i])), name = n => esc(byN.get(n).name.replace(/^./, c => c.toLowerCase()));
   const rows = ex.weeks.slice(0, SHOW), w = rows[0], total = ex.items.length, same = ex.items.filter(n => byN.get(n).kind === "s").length, date = longDay(w.date);
   const cell = (x, s) => x.totals[s] ? pounds(x.totals[s]) : "no total";
   const per = (o, f) => shops.join(shown.filter(s => o[s]).map(s => f(s, o[s])));
@@ -158,13 +162,13 @@ ${rows.map(x => `<tr><th scope="row">${longDay(x.date)}</th>${shown.map(s => `<t
 <p class="meta">Which product and size we count at each shop, and where each shop&rsquo;s prices were read, is under <a href="/basket/prices/#how-this-works">How this works</a>.</p>
 <p><strong>These are not today&rsquo;s prices.</strong> We add a row when we update this page, at most one a week, from the Wednesday morning read (or the next read that week if there was none). If the newest date above is old, no newer week has been added. The <a href="/basket/">Basket check</a> uses our newest daily read.</p>
 <p><strong>On the list:</strong> ${ex.items.map(name).join("; ")}.</p>
-<p><strong>How the list was made.</strong> We took the items of our original 98 that we match at every shop in the same pack size: ${ex.items.length + ex.apart.length} items. The ${total} on the list had a price we could count at every shop at every weekly read from ${longDay(ex.from)} to ${longDay(ex.to)}; we fixed the list on ${longDay(ex.fixedOn)}. No item was put on or left off for its price. ${n1(same, "item is", "items are")} the same branded product at each shop; ${n1(total - same, "is", "are")} each shop&rsquo;s own comparable own-label. The list is not a typical week&rsquo;s shop.</p>
+<p><strong>How the list was made.</strong> We took the items of our original 98 that we match at every shop in the same pack size: ${ex.items.length + ex.apart.length} items. The ${total} on the list had a price we could count at every shop at every weekly read from ${longDay(ex.from)} to ${longDay(ex.to)}; we fixed the list on ${longDay(ex.fixedOn)}. No item was put on or left off for its price.${later.length ? ` ${shops.join(later.map(N))} joined the Basket check after the list was fixed and ${later.length > 1 ? "are" : "is"} not part of it.` : ""} ${n1(same, "item is", "items are")} the same branded product at each shop; ${n1(total - same, "is", "are")} each shop&rsquo;s own comparable own-label. The list is not a typical week&rsquo;s shop.</p>
 ${left.length ? `<p><strong>Left out, and the shop where we had no price to count on ${date}</strong> (this does not mean that the shop does not sell it):</p>\n<ul>\n${left.join("\n")}\n</ul>\n` : ""}<p class="meta">Prices are for one item without a loyalty card, and a temporary price cut is included. Multi-buy offers are not applied.${member ? ` On ${date}, ${member}; those are not in the totals.` : ""}${oos ? ` Some products were shown as out of stock that day (${oos}); their prices are counted.` : ""}</p>
 </section>
 `;
 }
 
-module.exports = { HEADING: "Supermarket prices week by week: one example list", FILE, load, problems, update, verify, week, withoutShop, html, dump, longDay, monday, dayAt };
+module.exports = { HEADING: "Supermarket prices week by week: one example list", FILE, load, shopsIn, problems, update, verify, week, withoutShop, html, dump, longDay, monday, dayAt };
 
 if (require.main === module) {
   const args = process.argv.slice(2), i = args.indexOf("--root"), root = i >= 0 ? args.splice(i, 2)[1] : ".";

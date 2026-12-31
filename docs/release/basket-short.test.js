@@ -45,19 +45,19 @@ test("how many items are shown: five steps for lists and for shelves, the first 
 });
 test("each shop taken off in turn: it leaves all three pages, the example list with it; every page still names the shops left, the missing affiliation and permission, and a way to correct", () => {
   const os = require("os"), example = require("./build-basket-example.js"), B = require("../../assets/basket.js"), ex = example.load(ROOT);
-  for (const gone of B.ALL_SHOPS) {
+  for (const gone of LIST.shops) {
     const name = B.NAME[gone], esc = x => x.replace(/'/g, "&rsquo;"), root = fs.mkdtempSync(path.join(os.tmpdir(), "bks-")), l = JSON.parse(JSON.stringify(LIST)); l.removedShops = [gone];
     for (const f of [page.LIST, "notices/w41-skipped/index.html", example.FILE]) { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(root, f)); }
     fs.writeFileSync(path.join(root, page.LIST), JSON.stringify(l)); fs.writeFileSync(path.join(root, example.FILE), example.dump(example.withoutShop(ex, gone)));
     const out = page.build(root); assert.deepStrictEqual([...out.keys()], page.FILES);
     const n = [...out.values()].map(h => text(h).split(esc(name)).length - 1); assert.strictEqual(n[0], 0, `${name}: the shop page`); assert.strictEqual(n[2], 0, `${name}: the week page`); assert.strictEqual(n[1], 2, `${name}: named on the prices page only as not compared`);
-    const left = esc(B.joinNames(B.ALL_SHOPS.filter(s => s !== gone).map(s => B.NAME[s])));
-    for (const h of [out.get(page.PRICES), out.get(page.WEEKS)]) { const t = text(h); assert.ok(t.includes(`${left} are named only to say where each price was read.`), name); assert.match(t, /We are not affiliated with, endorsed by or supplied by any of them, and we do not have their permission\./); assert.match(h, /mailto:info@yappman\.com/); }
+    const left = (list => esc(B.joinNames(list.filter(s => s !== gone).map(s => B.NAME[s]))));
+    for (const [h, of] of [[out.get(page.PRICES), LIST.shops], [out.get(page.WEEKS), example.shopsIn(ex, LIST)]]) { const t = text(h); assert.ok(t.includes(`${left(of)} are named only to say where each price was read.`), name); assert.match(t, /We are not affiliated with, endorsed by or supplied by any of them, and we do not have their permission\./); assert.match(h, /mailto:info@yappman\.com/); }
   }
 });
 test("the sentence on the fixed store names only shops still shown, in the trolley, on Compare shops and on the prices page", () => {
   const B = require("../../assets/basket.js"), S = require("./basket-shops.js"), said = {};
-  for (const gone of [null, ...B.ALL_SHOPS, ["asda", "aldi"]]) { B.setRemoved([].concat(gone || [])); said[String(gone)] = B.fixedNote(); } B.setRemoved([]);
+  for (const gone of [null, ...B.SHOPS, ["asda", "aldi"]]) { B.setRemoved([].concat(gone || [])); said[String(gone)] = B.fixedNote(); } B.setRemoved([]);
   const both = "Asda and Aldi prices are read for one fixed store or service area. ";
   assert.deepStrictEqual(said, { null: both, tesco: both, sainsburys: both, asda: "Aldi prices are read for one fixed store or service area. ", aldi: "Asda prices are read for one fixed store or service area. ", "asda,aldi": "" });
   assert.match(JS, /'\. ' \+ B\.fixedNote\(\) \+ 'Prices may differ in store/); assert.doesNotMatch(JS, /'[^'\n]*Asda and Aldi[^'\n]*'/); assert.deepStrictEqual(Object.keys(S.READ).filter(s => S.READ[s] === "fixed"), B.FIXED_STORE); assert.deepStrictEqual(Object.keys(S.READ).sort(), [...B.ALL_SHOPS].sort());

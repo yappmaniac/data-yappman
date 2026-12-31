@@ -72,7 +72,7 @@ test("a single file with no ids, or with no history, is refused: the bridge neve
   fs.writeFileSync(path.join(tmp, pilot.OUT), pilot.dump(noHd));
   assert.throws(() => bridge(tmp), /no history/);
   assert.ok(!fs.existsSync(path.join(tmp, pilot.INDEX)), "nothing is written");
-  assert.deepStrictEqual(Object.keys(cellIds(FULL)).sort(), ["aldi", "asda", "sainsburys", "tesco"]);
+  assert.deepStrictEqual(Object.keys(cellIds(FULL)).filter(s => pilot.MAIN.includes(s)).sort(), ["aldi", "asda", "sainsburys", "tesco"]);
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
