@@ -6,7 +6,7 @@
 //
 // READ ONLY. The Store side is the public endpoint https://api.apify.com/v2/store?username=yappman&limit=100 (anonymous: no token is read, sent or
 // printed). The page side is actors/index.html in this checkout, or the live page with --live-page; --store-json reads a saved copy of the
-// Store response (used by the tests). It prints the mismatches as a table in the same columns as drafts/listing-accuracy/2026-12-14-early.md:
+// Store response (used by the tests). It prints the mismatches as a table in these columns:
 //   | Platform | Listing | Claim | Live fact | Match? | Proposed fix |
 // Checks: (1) the count of public Actors against the entries on the page, with the missing and extra ones named; (2) the dollar amounts an entry
 // states against the Store event prices (free-tier or flat price; "$X per 1,000" is accepted as 1,000 times an event price); (3) countries the Store

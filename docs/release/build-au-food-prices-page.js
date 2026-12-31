@@ -10,9 +10,9 @@
 // is static: tiles, tables and SVG charts are written here, so it works without a script and the page never calls the ABS.
 // No network, no clock. The two series are never combined: no common axis, no ratio, no overlay.
 //
-// FOR REVIEW (Orchestrator / Russell): the attribution sentence ATTRIBUTION below is our wording, not an ABS-mandated string, and the
+// Note: the attribution sentence ATTRIBUTION below is our wording, not an ABS-mandated string, and the
 // two reasons in the paused panel (Woolworths temporarily unavailable to our collection; Coles not available) are
-// the Orchestrator's wording of 21 Dec 2026: confirm both are true on the day of the push.
+// our wording of 21 Dec 2026: confirm both are true on the day of the push.
 const fs = require("fs");
 const path = require("path");
 const pageHead = require("./page-head.js");

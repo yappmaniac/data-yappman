@@ -7,7 +7,7 @@ anywhere (paths are anchored to this repo):
     python -I -B docs/release/history_table_site.py --check                    # the checks only, writes nothing
     python -I -B docs/release/history_table_site.py --publish [--first-publish]
 
-Source and checks: Orchestrator drafts/sessions/property/history-table-gates-19-nov.md, gate 3, and the Actor's own
+Source and checks: our design note of 19 Nov 2026 and the Actor's own
 format (price_paid/src/district_history.py, HISTORY_VERSION 1). The separate monthly table (/sold-prices/, its files and
 docs/release/district_table_site.py) is NOT touched; this module only imports that file's helpers.
 

@@ -1,5 +1,5 @@
 "use strict";
-// Aisle and sub-aisle icons (Russell's chosen filled set, 28 files): node --test docs/release/basket-icons.test.js
+// Aisle and sub-aisle icons (filled set, 28 files): node --test docs/release/basket-icons.test.js
 const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("fs");

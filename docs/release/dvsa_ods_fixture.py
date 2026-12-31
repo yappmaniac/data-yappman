@@ -1,7 +1,7 @@
 """Builds SYNTHETIC .ods files for the tests of dvsa_ods.py and driving_test_waits.py. Invented numbers only.
 
 No real DVSA file is read or copied here. The sheet and column layout the tests use is an ASSUMPTION taken from the
-feasibility note (Orchestrator drafts/feasibility-driving-test-waits-26-nov.md) and is marked in
+feasibility note (26 Nov 2026) and is marked in
 driving_test_waits.py (ASSUMED_LAYOUT); it must be confirmed against the first real file.
 
     make_ods({'Sheet': [['a', 1, 2.5, None], ...]})  ->  bytes of a valid .ods (a zip with mimetype + content.xml)

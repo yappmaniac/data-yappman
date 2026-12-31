@@ -6,7 +6,7 @@ the download files and the page /rental-yield/. Run from anywhere (paths are anc
     python -I -B docs/release/authority_yield_site.py --check [--first-publish]     # the checks only, writes nothing
     python -I -B docs/release/authority_yield_site.py --publish [--first-publish]
 
-Spec: Orchestrator drafts/sessions/property/authority-yield-review-and-promote-6-nov.md, section 3, and the Actor's
+Spec: our design note of 6 Nov 2026 and the Actor's
 own writer (price_paid/src/authority_yield.py at 3e9ee16). It reuses the reviewed helpers of district_table_site.py
 (strict JSON, cell matching, the in-memory plan, whole-file writes) and does not change that table or its files.
 - Reads AY_STATE first and publishes only when every check passes; otherwise it writes nothing and what is live stays
@@ -21,7 +21,7 @@ own writer (price_paid/src/authority_yield.py at 3e9ee16). It reuses the reviewe
 - Rewrites only the marked parts of rental-yield/index.html (summary, downloads, method, attribution, every row) and
   the page's lastmod in sitemap.xml. The files are published as fetched (byte for byte).
 
-Hardening for the monthly runs (Orchestrator review of 40643ca, 6 Nov 2026):
+Hardening for the monthly runs (review of 40643ca, 6 Nov 2026):
 - W1/W2: docs/release/rental-yield-authorities.json is the reviewed list of codes and names (a reviewed commit changes
   it). A code that is not in it, or not in the live table, is held until it is named in --accept-new-codes; a name that
   differs from the list or the live table is held. `--check --list-authorities` prints the checked code/name pairs, so
@@ -111,7 +111,7 @@ MAX_PRICE = 100_000_000
 MAX_SALES = 1_000_000         # more 12-month sales than this in one authority is a fault (review 6)
 CLOCK_SKEW_SECONDS = 3600     # a builtAt this far ahead of our clock is refused (review 6)
 # England and Wales local authorities in PIPR: 316 on 6 Nov 2026 (294 English, 22 Welsh). A table far outside this
-# is a fault, not a reorganisation (Orchestrator review W-a). Tests narrow these to their fixtures.
+# is a fault, not a reorganisation (review note). Tests narrow these to their fixtures.
 MIN_AUTHORITIES = 300
 MAX_AUTHORITIES = 330
 

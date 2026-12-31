@@ -16,5 +16,5 @@
 /uk-importers-exporters/importers-sample-* -text
 /au-contracts-sample/*.csv -text
 /croatia-sample/*.csv -text
-# the aisle icons are served byte for byte as delivered in Russell's chosen set (the test pins each file's sha256)
+# the aisle icons are served byte for byte as delivered (the test pins each file's sha256)
 /assets/icons/basket/*.svg -text

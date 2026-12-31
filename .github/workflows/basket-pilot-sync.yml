@@ -2,7 +2,7 @@
 # The read is ONE request a day: limit 1100 rows (the builder's cap), named fields only. The pilot run writes one row per pinned product (315 until Stage 2, up to about 900 after) at 05:45 UTC; this job runs at 06:40 UTC. This workflow is OFF unless the variable below is set; the daily job is the local collector, not this file.
 # It does nothing unless the repository variable BASKET_PILOT_SYNC_ENABLED is "true" and BASKET_PILOT_DATASET holds the dataset's
 # id (Settings > Secrets and variables > Actions > Variables). If the dataset is private, a READ-ONLY token for that one dataset goes in the
-# repository secret APIFY_BASKET_READ_TOKEN (created by Russell; never typed into a command or printed). Setting the variable to anything
+# repository secret APIFY_BASKET_READ_TOKEN (never typed into a command or printed). Setting the variable to anything
 # else stops the job. docs/release/build-basket-pilot.js refuses a bad read and never replaces newer data with older: a failure here
 # leaves the current file in place, and the page then shows its own "prices may be out of date" notice.
 name: basket-pilot-sync

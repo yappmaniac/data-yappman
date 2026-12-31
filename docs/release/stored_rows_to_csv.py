@@ -3,7 +3,7 @@
     python -I docs/release/stored_rows_to_csv.py --series-dir DIR --out FILE.csv
 
 DIR is one dataset's folder in the local price history, for example
-C:\\Code\\_price-history\\series\\uk-grocery-price-index\\ynAT9NPps2EdjMOJa, holding rows-<start>-<stop>.jsonl.gz files and a
+<price history folder>\\series\\uk-grocery-price-index\\ynAT9NPps2EdjMOJa, holding rows-<start>-<stop>.jsonl.gz files and a
 .manifest.json beside each (written by the price backup tool). The files are checked before anything is written: every
 manifest must belong to its file (name, row count and SHA-256 of the file), the row ranges must run from 0 with no gap and no
 overlap, and each file must hold exactly the rows its manifest says. Then the six columns build_staples.py uses are written

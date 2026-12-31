@@ -2,5 +2,6 @@
 # Folders starting with _ (such as _held/) are never published; docs/ holds review material only.
 exclude:
   - docs
+  - tools
   - README.md
   - CITATION.cff

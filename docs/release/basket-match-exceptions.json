@@ -34,25 +34,25 @@
   "rule": "grade",
   "n": 16,
   "shop": "tesco",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 10%' here, a different fat percentage at another counted cell, and not in the item name"
+  "reason": "Known and open, under review: 'fat 10%' here, a different fat percentage at another counted cell, and not in the item name"
  },
  {
   "rule": "grade",
   "n": 16,
   "shop": "sainsburys",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 5%' here, a different fat percentage at another counted cell, and not in the item name"
+  "reason": "Known and open, under review: 'fat 5%' here, a different fat percentage at another counted cell, and not in the item name"
  },
  {
   "rule": "grade",
   "n": 16,
   "shop": "asda",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 5%' here, a different fat percentage at another counted cell, and not in the item name"
+  "reason": "Known and open, under review: 'fat 5%' here, a different fat percentage at another counted cell, and not in the item name"
  },
  {
   "rule": "grade",
   "n": 16,
   "shop": "aldi",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'fat 10%' here, a different fat percentage at another counted cell, and not in the item name"
+  "reason": "Known and open, under review: 'fat 10%' here, a different fat percentage at another counted cell, and not in the item name"
  },
  {
   "rule": "grade",
@@ -70,7 +70,7 @@
   "rule": "size-cell",
   "n": 24,
   "shop": "tesco",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): counted at 280g, 12.0% from the named 250g (limit 5%)"
+  "reason": "Known and open, under review: counted at 280g, 12.0% from the named 250g (limit 5%)"
  },
  {
   "rule": "grade",
@@ -94,25 +94,25 @@
   "rule": "grade",
   "n": 37,
   "shop": "tesco",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'sliced' here, not in every counted cell, and not in the item name"
+  "reason": "Known and open, under review: 'sliced' here, not in every counted cell, and not in the item name"
  },
  {
   "rule": "grade",
   "n": 37,
   "shop": "sainsburys",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'sliced' here, not in every counted cell, and not in the item name"
+  "reason": "Known and open, under review: 'sliced' here, not in every counted cell, and not in the item name"
  },
  {
   "rule": "grade",
   "n": 37,
   "shop": "aldi",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): 'sliced' here, not in every counted cell, and not in the item name"
+  "reason": "Known and open, under review: 'sliced' here, not in every counted cell, and not in the item name"
  },
  {
   "rule": "size-cell",
   "n": 38,
   "shop": "tesco",
-  "reason": "Known and open (Fable review of 22 Dec, one of the 26 doubtful counted cells; the proposal is with the Orchestrator, no change until decided): counted at 220g, 10.0% from the named 200g (limit 5%)"
+  "reason": "Known and open, under review: counted at 220g, 10.0% from the named 200g (limit 5%)"
  },
  {
   "rule": "size-cell",

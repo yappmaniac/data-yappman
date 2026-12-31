@@ -7,7 +7,7 @@ from anywhere (paths are anchored to this repo):
     python -I -B docs/release/area_history_site.py --check [--from DIR]                    # the checks only, writes nothing
     python -I -B docs/release/area_history_site.py --publish [--first-publish] [--from DIR]
 
-Source and checks: Orchestrator drafts/sessions/property/area-history-gates-20-nov.md, gate 4, and the Actor's own format
+Source and checks: our design note of 20 Nov 2026 and the Actor's own format
 (price_paid/src/area_history.py, AREA_VERSION 1). The postcode-district history (/sold-prices/history/, its files and
 docs/release/history_table_site.py) and the monthly table are NOT touched; this module only imports the monthly build's
 reviewed helpers.
@@ -31,7 +31,7 @@ What it does:
   They go to data/sold-prices/area-history/<month>/ (the dated archive of that build, written once and never rewritten)
   and the latest build's index to data/sold-prices/area-history/index.json (the page reads it to find the newest folder).
   A month whose folder exists and differs is held (exit 3): an archive is never rewritten, so a person decides.
-- Retention (approved by Russell): keep the latest vintage plus ONE year-end vintage (a build whose last quarter is the
+- Retention: keep the latest vintage plus ONE year-end vintage (a build whose last quarter is the
   fourth quarter of its last year) in the tree, no more. This build never deletes: it prints which dated folders break
   the rule (`retention.remove`) and a person removes them.
 - Rewrites only the marked parts of sold-prices/history/areas/index.html (summary, downloads, archive, attribution, method
@@ -428,7 +428,7 @@ def archived_months(root: Path) -> list[dict[str, Any]]:
 
 
 def retention(months: list[dict[str, Any]]) -> dict[str, Any]:
-    """The rule approved by Russell: the latest vintage plus ONE year-end vintage (last quarter = the fourth quarter of its last
+    """The retention rule: the latest vintage plus ONE year-end vintage (last quarter = the fourth quarter of its last
     year), no more. `months` is newest first. Returns what to keep and what a person should delete; nothing is deleted here."""
     keep = [months[0]['month']] if months else []
     for m in months:

@@ -126,6 +126,6 @@ test("consent: nothing is written without the box; unticking and Forget take the
   assert.match(JS, /function putKept\(st\) \{ if \(!remember\(\)/); assert.strictEqual((JS.match(/localStorage\.setItem\(LKEY/g) || []).length, 2, "putKept, and the undo of unticking"); assert.match(JS, /localStorage\.setItem\(KEY, JSON\.stringify\(\{ picks: picks, opts: opts, seen: seenNow\(\) \}\)\)/);
   assert.match(JS.match(/function forget\(\)[^\n]*/)[0], /removeItem\(LKEY\)/); assert.match(JS.match(/function consentChanged\(\) \{[\s\S]*?\n  \}\n/)[0], /localStorage\.removeItem\(LKEY\)/); assert.strictEqual(B.LISTS.key, "yd-basket-lists-v1"); assert.strictEqual(B.LISTS.max, 20);
 });
-test("Russell's no of 31 December: no word and no code that moves a list to a supermarket", () => {
+test("decision of 31 December: no word and no code that moves a list to a supermarket", () => {
   assert.doesNotMatch(JS + HTML, /shop this list|send (it|your list|the list) to|transfer|add to (their|the shop)/i);
 });

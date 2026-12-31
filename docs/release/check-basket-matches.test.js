@@ -88,7 +88,7 @@ test("size-name: an exact name inside the cells' range passes, a range or one-si
   assert.strictEqual(M.nameSize("Cucumber, one"), null);
 });
 
-// ---- 22 Dec (Fable review): size against the item NAME first, and grade words ----
+// ---- 22 Dec: size against the item NAME first, and grade words ----
 test("replay of 0a232a4e: the nine wrong counted cells and the inverted marks are each caught once the old marks are put back", () => {
   const l = clone(), old = [[13, "asda", "o"], [14, "sainsburys", "o"], [19, "asda", "o"], [39, "tesco", "o"], [55, "tesco", "o"], [55, "sainsburys", "o"], [55, "asda", "o"], [245, "tesco", "d"],
     [81, "tesco", "o"], [81, "asda", "o"], [81, "sainsburys", "d"], [245, "asda", "d"], [245, "aldi", "d"], [239, "tesco", "d"], [254, "tesco", "d"], [184, "sainsburys", "d"], [265, "asda", "d"]];

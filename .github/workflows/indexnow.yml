@@ -1,5 +1,5 @@
 # Pings IndexNow with the pages that changed since the last commit this workflow pinged (docs/release/indexnow-base.js), so a push of
-# several commits, or one that follows a missed run, pings every page it changed. DRAFT: does nothing until the repository
+# several commits, or one that follows a missed run, pings every page it changed. It does nothing until the repository
 # variable INDEXNOW_ENABLED is set to "true" (Settings > Secrets and variables > Actions > Variables).
 # The IndexNow key is public by design: it is the name of the .txt file at the site root.
 name: indexnow

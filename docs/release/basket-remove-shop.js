@@ -18,7 +18,7 @@
 // run on the result, and then every public basket file is scanned for anything left of the shop (a key, a product id, link or name). If any
 // step fails, every file is put back as it was and the script says NOTHING CHANGED.
 // After it, the shop's key appears only in removedShops, and its name only in the sentences that say it is not in the comparison.
-// It prints what to do next (review the diff, run the gates, commit, push by commit id on Russell's go). It never commits or pushes,
+// It prints what to do next (review the diff, run the gates, commit, push by commit id once approved). It never commits or pushes,
 // uses no network and no clock.
 //
 // --restore only takes the shop out of removedShops and rebuilds the page. The product entries were removed and are NOT put back by
@@ -160,7 +160,7 @@ if (require.main === module) {
     if (restore) console.log(`${shop} is no longer in removedShops (now [${p.after.join(", ")}]); ${page.OUT} rebuilt. Its product entries are NOT back: regenerate the list from the pinned list with docs/release/make_basket_pilot_list.py; the prices return with the next daily read.`);
     else console.log(`removed ${shop}: removedShops is now [${p.after.join(", ")}]; ${p.entries} product entries taken out of ${pilot.LIST}; ${p.cells} cells taken out of the price files (${pilot.OUT_DIR}/ and ${pilot.OUT}); ${page.OUT} rebuilt.`);
     if (!p.changed) console.log("(the files already said so; nothing was different)");
-    console.log("Next: git diff --stat (expect only data/basket-pilot-list.json, data/basket-pilot.json, the files in data/basket-pilot/, data/basket-example.json and the pages under basket/), commit, run the gates on a clean checkout of that commit, and push that commit id on Russell's go.");
+    console.log("Next: git diff --stat (expect only data/basket-pilot-list.json, data/basket-pilot.json, the files in data/basket-pilot/, data/basket-example.json and the pages under basket/), commit, run the gates on a clean checkout of that commit, and push that commit id once approved.");
     if (!restore) console.log("Also stop the daily collection for this shop today.");
   } catch (e) { console.error("NOTHING CHANGED. " + e.message); process.exit(1); }
 }

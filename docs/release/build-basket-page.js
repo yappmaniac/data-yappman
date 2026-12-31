@@ -6,7 +6,7 @@
 //   node docs/release/build-basket-page.js --check [--root DIR]   fail unless the page equals a rebuild
 //
 // Inputs (read only): data/basket-pilot-list.json (for the item count and the date a person checked the matches), data/basket-example.json
-// (the weekly totals of one fixed example list; without that file the page has no such section) and the site template page. The page text is the wording set in drafts/fable-basket-terms-exposure-16-nov.md section 2.3; the banned words of that
+// (the weekly totals of one fixed example list; without that file the page has no such section) and the site template page. The page text is the wording set in our review of 16 Nov 2026; the banned words of that
 // document are checked here and in the tests. The daily prices are not in the page: they come from data/basket-pilot/ at view
 // time, so the daily refresh changes no HTML. The only figures in it are the dated weekly totals of build-basket-example.js. No network, no clock.
 const fs = require("fs");

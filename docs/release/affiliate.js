@@ -1,6 +1,6 @@
 "use strict";
 // One source for the Apify affiliate parameter, the rel value and the disclosure line, used by the page builders and by
-// docs/release/check-affiliate-disclosure.js. Rules (set by Russell and Apify's affiliate terms, 12 Nov 2026):
+// docs/release/check-affiliate-disclosure.js. Rules (ours and Apify's affiliate terms, 12 Nov 2026):
 //  - only links to our own Actors (https://apify.com/yappman/...) carry the parameter; never the menu, never plain-text or
 //    machine-readable files (llms.txt, data/*.txt), never structured data;
 //  - an existing query (utm tags) is kept as it is; the parameter is added after it;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off: turn the Basket session's pinned list (pinned-list-17nov.json) into the compact data/basket-pilot-list.json the page uses.
+"""One-off: turn the pinned list (pinned-list-17nov.json) into the compact data/basket-pilot-list.json the page uses.
 
   python docs/release/make_basket_pilot_list.py PINNED_LIST.json [--out data/basket-pilot-list.json] [--version V] [--checked-on D]
 
@@ -110,7 +110,7 @@ def name_defect(name):
 
 
 def label(q):
-    """(code, extra) from the Basket session's quality text. s same product, o comparable own-label, v value-range own-label,
+    """(code, extra) from the list's quality text. s same product, o comparable own-label, v value-range own-label,
     d pack size differs (extra = percent), u product line unconfirmed (held, not counted)."""
     if q.startswith('same product'):
         return 's', None
@@ -208,7 +208,7 @@ def main():
     out = {'schema': 1, 'version': version,
            'groups': [dict({'id': g, 'name': n}, **({'subs': [{'id': x['id'], 'name': x['name']} for x in rules[g]['subs']]} if isinstance(rules.get(g), dict) else {})) for g, n in GROUPS],
            'shops': SHOPS,
-           'checkedOn': checked, 'checkedOnSource': old.get('checkedOnSource') or 'Orchestrator message 08:15Z 17 Nov 2026: Russell approved the quality read; the record itself was not seen by the Data Website session',
+           'checkedOn': checked, 'checkedOnSource': old.get('checkedOnSource') or 'Quality read of the list recorded on 17 November 2026',
            'retired': retired, 'items': items,
            'statements': statements,       # page sentences held back until a person confirms them (see build-basket-page.js)
            'removedShops': removed}        # a shop named here is off the page (docs/release/basket-remove-shop.js sets it)

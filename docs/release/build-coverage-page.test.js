@@ -27,7 +27,7 @@ const REFDATA = () => ({
   claims: {
     "weekly-start": { confirmed: true, source: "licences" }, "daily-basket-start": { confirmed: true, source: "methodology" },
     "snapshot-rows": { confirmed: true, source: "method" }, "morrisons-from-w44": { confirmed: true, source: "licences" },
-    "w41-three-retailers": { confirmed: true, source: "notice" }, "actor-history-sentence": { confirmed: true, source: "README" }, "morrisons-no-price-history": { confirmed: true, source: "UK session code evidence" }, "supply-floor": { confirmed: true, source: "decision 17 Nov" }, "licence-start": { confirmed: true, source: "saved run records" },
+    "w41-three-retailers": { confirmed: true, source: "notice" }, "actor-history-sentence": { confirmed: true, source: "README" }, "morrisons-no-price-history": { confirmed: true, source: "Actor code" }, "supply-floor": { confirmed: true, source: "decision 17 Nov" }, "licence-start": { confirmed: true, source: "saved run records" },
     "aldi-w41": { confirmed: false, source: "" }, "morrisons-w44-w45": { confirmed: false, source: "" },
   },
   uk: {
@@ -85,9 +85,9 @@ test("an unconfirmed claim is never printed: Aldi's week 41 and Morrisons' held 
 });
 
 test("once Aldi's week 41 is confirmed the cell is printed", () => {
-  const ref = REFDATA(); ref.claims["aldi-w41"] = { confirmed: true, source: "UK session evidence" }; ref.uk.retailers[3].notHeld = [];
+  const ref = REFDATA(); ref.claims["aldi-w41"] = { confirmed: true, source: "dataset metadata" }; ref.uk.retailers[3].notHeld = [];
   assert.match(page(site(ref)), /<td>Aldi<\/td><td>2026-W39<\/td><td class="num">5<\/td><td class="num">4<\/td><td>none<\/td>/);
-  const ref2 = REFDATA(); ref2.claims["aldi-w41"] = { confirmed: true, source: "UK session evidence" }; ref2.uk.retailers[3].notHeld = ["2026-W41"];
+  const ref2 = REFDATA(); ref2.claims["aldi-w41"] = { confirmed: true, source: "dataset metadata" }; ref2.uk.retailers[3].notHeld = ["2026-W41"];
   assert.match(page(site(ref2)), /<td>Aldi<\/td>[^\n]*<a href="\/notices\/w41-skipped\/">2026-W41<\/a>/);
 });
 

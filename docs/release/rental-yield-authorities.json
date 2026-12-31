@@ -1,5 +1,5 @@
 {
- "note": "The reviewed England and Wales local authority codes and names of the rental-yield table. Seeded from the first published table (data/rental-yield/rental-yield-latest.json, 2026-10, PIPR 2026-10-21; Russell skimmed the names: \"names ok\", 6 Nov 2026). The build holds a table with a code that is not here, or a different name for one that is, unless the code is passed with --accept-new-codes. Changes to this file are reviewed commits.",
+ "note": "The reviewed England and Wales local authority codes and names of the rental-yield table. Seeded from the first published table (data/rental-yield/rental-yield-latest.json, 2026-10, PIPR 2026-10-21; names looked over by a person, 6 Nov 2026). The build holds a table with a code that is not here, or a different name for one that is, unless the code is passed with --accept-new-codes. Changes to this file are reviewed commits.",
  "authorities": {
   "E06000001": "Hartlepool",
   "E06000002": "Middlesbrough",

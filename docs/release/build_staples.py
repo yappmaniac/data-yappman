@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Free staple files for the Data Website: weekly pooled statistics for the 20 staples of the UK daily basket.
+"""Free staple files for the website: weekly pooled statistics for the 20 staples of the UK daily basket.
 
 Writes two static files, from the public daily-basket CSV and the staples definition (tools/basket/uk-staples.json of the Actor repo):
 

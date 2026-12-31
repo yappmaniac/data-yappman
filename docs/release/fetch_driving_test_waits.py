@@ -6,8 +6,8 @@
 
 then the build (no network): python -I -B docs/release/driving_test_waits_site.py --describe | --check | --publish
 
-STATUS (26 Nov 2026): tested on fake responses. Run once for real by the Orchestrator on 26 Nov 2026 at 18:55 UTC (one
---dry-run, then one --fetch: 5 requests), after Russell's typed yes in the Orchestrator chat for the four files (about 4.5 MB,
+STATUS (26 Nov 2026): tested on fake responses. Run once for real on 26 Nov 2026 at 18:55 UTC (one
+--dry-run, then one --fetch: 5 requests), for the four files (about 4.5 MB,
 public, OGL). Downloading stays a gated act: each later monthly fetch is covered only by a go that says so.
 
 Rules (modelled on fetch_authority_yield.py, minus the token):

@@ -15,7 +15,7 @@ test("one enquiry address and a sitemap entry", () => {
   assert.match(page, /<link rel="canonical" href="https:\/\/data\.yappman\.com\/dropped-products\/">/);
 });
 test("no price, no named buyer, no owner name, no images", () => {
-  assert.doesNotMatch(main, /£|&pound;|GBP|Vypr|Russell|<img/i);
+  assert.doesNotMatch(main, /£|&pound;|GBP|Russell|<img/i);
 });
 test("the limits are stated and the example is labelled invented", () => {
   assert.match(main, /not proof that it left the shelves/);

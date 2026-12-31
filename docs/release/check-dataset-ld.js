@@ -15,7 +15,7 @@ const path = require("path");
 const SITE = "https://data.yappman.com";
 const LICENCES = new Set(["https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/", "https://creativecommons.org/licenses/by/4.0/",
   "https://creativecommons.org/publicdomain/zero/1.0/", "https://creativecommons.org/licenses/by/3.0/au/"]);   // CC BY 3.0 AU: AusTender   // CC0: the GLEIF LEI data
-// Eurostat publishes a reuse notice, not a licence: the EU sample page carries exactly the line Russell approved (20 Nov 2026) and that notice.
+// Eurostat publishes a reuse notice, not a licence: the EU sample page carries exactly the line set on 20 Nov 2026 and that notice.
 const EUROSTAT = { page: "eu-air-sea-traffic-sample/index.html", name: "reuse authorised provided the source is acknowledged", url: "https://ec.europa.eu/eurostat/web/main/help/copyright-notice" };
 // The Croatian price lists carry no reuse licence (the Actor README read 19 Nov 2026): the sample page says so, and its block has none.
 const NO_LICENCE = new Set(["croatia-sample/index.html", "uk-chargepoint-counts-2024/index.html"]);   // the chargepoint counts page states no licence name: OZEV said the data can be used with no restrictions
