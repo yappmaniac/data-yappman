@@ -95,6 +95,7 @@ test("the UK company accounts entry is there and says what the approved rule say
     assert.ok(point("What we keep").includes(kept), "kept, not said: " + kept);
   for (const never of ["name of the company", "director", "officer", "auditor", "accountant", "addresses", "postcodes", "signing date", "free text", "pay", "pensions", "dividends", "loans or advances to or from directors"])
     assert.ok(point("Never kept").includes(never), "never kept, not said: " + never);
+  assert.match(point("What we keep"), /for eight of these figures, whether the page of the accounts shows brackets or a minus sign that the data behind the page leaves out\.$/);
   assert.match(entry, /<strong>The files we download<\/strong> do contain names and addresses\. We delete each file at the end of the run, also when the run fails\. If a run is cut off, the file stays in a folder that our nightly backup skips until the next run clears it\./);
   assert.match(point("Lawful basis"), /^legitimate interests, set out in a written assessment, which includes a data protection impact assessment, signed on /);
   assert.match(point("Why you were not told directly"), /Article 14\(5\)\(e\) UK GDPR, and this page is the notice\./);
