@@ -7,7 +7,9 @@
   'use strict';
   var ALL_SHOPS = ['aldi', 'asda', 'sainsburys', 'tesco'];
   var SHOPS = ALL_SHOPS.slice(), REMOVED = [];
-  var WORD = ['no', 'one', 'two', 'three', 'four'];
+  var SHARE_ORDER = ['aldi', 'asda', 'sainsburys', 'tesco'];   // a shop's place in shared links: only ever add at the end
+  var NOT_COMPARED = ['Morrisons'];                            // named on the page only to say it is not in the comparison
+  var WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
   // A shop named in the list file's removedShops is taken out of every column, total, note and download. SHOPS keeps its identity
   // (it is emptied and refilled), so code holding the array sees the change.
   function setRemoved(removed) {
@@ -418,7 +420,7 @@
   // v1 links still decode. A v2 shop that is no longer shown decodes as none.
   var b36 = function (n, w) { var s = n.toString(36); while (s.length < w) s = '0' + s; return s; };
   function encodeShare(picks, opts) {
-    var shop = opts.shop ? ALL_SHOPS.indexOf(opts.shop) : -1;
+    var shop = opts.shop ? SHARE_ORDER.indexOf(opts.shop) : -1;
     var s = opts.shop !== undefined && opts.shop !== null ? '#v2.' + (shop >= 0 ? shop : 'x') : '#v1.';
     Object.keys(picks).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) { var q = Math.min(MAX_QTY, picks[n]); if (q > 0) s += b36(n, 2) + b36(q, 1); });
     return s + '~' + ((opts.schemes && opts.schemes.tesco) ? 1 : 0) + ((opts.schemes && opts.schemes.sainsburys) ? 1 : 0) + (opts.includeDiff ? 1 : 0);
@@ -426,10 +428,10 @@
   function decodeShare(hash, list) {
     var m = /^#v1\.([0-9a-z]*)~([01]{3})$/.exec(hash || ''), shop = null;
     if (!m) {
-      var m2 = /^#v2\.([0-3x])([0-9a-z]*)~([01]{3})$/.exec(hash || '');
-      if (!m2) return null;
+      var m2 = /^#v2\.([0-9x])([0-9a-z]*)~([01]{3})$/.exec(hash || '');
+      if (!m2 || +m2[1] >= SHARE_ORDER.length) return null;
       m = [m2[0], m2[2], m2[3]];
-      if (m2[1] !== 'x' && SHOPS.indexOf(ALL_SHOPS[+m2[1]]) >= 0) shop = ALL_SHOPS[+m2[1]];
+      if (m2[1] !== 'x' && SHOPS.indexOf(SHARE_ORDER[+m2[1]]) >= 0) shop = SHARE_ORDER[+m2[1]];
     }
     var known = {}, picks = {}, unknown = 0, retired = 0;
     list.items.forEach(function (it) { known[it.n] = true; });
@@ -446,7 +448,7 @@
   // CSV of the visitor's own list only: row 1 a notice, row 2 the column names; formula-like cells are neutralised.
   function csvCell(v) { var s = String(v === undefined || v === null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
   function notice(prices, opts) {
-    var out = ['Morrisons'].concat(REMOVED.map(function (s) { return NAME[s]; })).sort();
+    var out = NOT_COMPARED.concat(REMOVED.map(function (s) { return NAME[s]; })).sort();
     return 'Prices read by our software, without signing in, ' + dateText(prices.readTo) + ' ' + timeWindow(prices.readFrom, prices.readTo) + '. Basis: ' + basisText(opts) +
       '. Method: https://data.yappman.com/basket/#how-this-works . ' + joinNames(SHOPS.map(function (s) { return NAME[s]; })) + ' are named only to say where each price was read. ' +
       joinNames(out) + (out.length > 1 ? ' are named only to say they are not included.' : ' is named only to say it is not included.') + ' We are not affiliated with, endorsed by or supplied by any of them, and we do not have their permission. Questions or corrections: info@yappman.com. Not shopping advice.';
@@ -492,7 +494,7 @@
   }
 
   return { offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, lastWeekDates: lastWeekDates, lastWeekRow: lastWeekRow, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
-    itemsWord: itemsWord, splitBaseNote: splitBaseNote, SPLIT: SPLIT, splitPlan: splitPlan, toSplitText: toSplitText, subLabel: subLabel, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
+    itemsWord: itemsWord, splitBaseNote: splitBaseNote, SPLIT: SPLIT, splitPlan: splitPlan, toSplitText: toSplitText, subLabel: subLabel, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, NOT_COMPARED: NOT_COMPARED, SHARE_ORDER: SHARE_ORDER, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
 });
 

@@ -12,7 +12,8 @@
 //   2. data/basket-pilot.json (the old single file, while it exists): every cell of that shop is taken out, so the file holds none of its prices.
 //   3. data/basket-pilot/index.json and every aisle file data/basket-pilot/*.json (the files the page reads): the shop's cells, read time,
 //      product ids and last-week read time are taken out, and the cell counts and sha256 of the aisle files are rewritten, as the builder writes them.
-//   4. basket/index.html: rebuilt, so the title, headings and notes name only the shops still shown.
+//   4. data/basket-example.json (the weekly totals of the example list): the shop's totals, product ids and gaps are taken out.
+//   5. basket/index.html: rebuilt, so the title, headings and notes name only the shops still shown.
 // It is all or nothing: every file touched is remembered first, the builder's own check (build-basket-pilot.js --check) and the page check
 // run on the result, and then every public basket file is scanned for anything left of the shop (a key, a product id, link or name). If any
 // step fails, every file is put back as it was and the script says NOTHING CHANGED.
@@ -29,6 +30,7 @@ const fs = require("fs");
 const path = require("path");
 const pilot = require("./build-basket-pilot.js");
 const page = require("./build-basket-page.js");
+const example = require("./build-basket-example.js");
 
 const TOKEN = /"removedShops":\[[^\]]*\]/g;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -85,7 +87,7 @@ function plan(root, shop, restore) {
 // every public basket file, as { relative path: text }
 function publicFiles(root) {
   const out = {}, put = f => { const p = path.join(root, f); if (fs.existsSync(p)) out[f] = fs.readFileSync(p, "utf8"); };
-  put(pilot.LIST); put(pilot.OUT); put(page.OUT);
+  put(pilot.LIST); put(pilot.OUT); put(page.OUT); put(example.FILE);
   const dir = path.join(root, pilot.OUT_DIR);
   if (fs.existsSync(dir)) for (const e of fs.readdirSync(dir)) if (e.endsWith(".json")) put(`${pilot.OUT_DIR}/${e}`);
   return out;
@@ -124,6 +126,8 @@ function apply(root, shop, restore) {
   try {
     const listPath = path.join(root, pilot.LIST);
     fs.writeFileSync(listPath, p.files.get(pilot.LIST));
+    const ex = example.load(root);
+    if (ex && !restore) fs.writeFileSync(path.join(root, example.FILE), example.dump(example.withoutShop(ex, shop)));
     const pageFiles = page.build(root);                          // the page is built from the new list
     if (p.split) pilot.writeSplit(root, p.split.out, p.split.list);
     else if (p.files.has(pilot.OUT)) fs.writeFileSync(path.join(root, pilot.OUT), p.files.get(pilot.OUT));
@@ -155,7 +159,7 @@ if (require.main === module) {
     if (restore) console.log(`${shop} is no longer in removedShops (now [${p.after.join(", ")}]); ${page.OUT} rebuilt. Its product entries are NOT back: regenerate the list from the pinned list with docs/release/make_basket_pilot_list.py; the prices return with the next daily read.`);
     else console.log(`removed ${shop}: removedShops is now [${p.after.join(", ")}]; ${p.entries} product entries taken out of ${pilot.LIST}; ${p.cells} cells taken out of the price files (${pilot.OUT_DIR}/ and ${pilot.OUT}); ${page.OUT} rebuilt.`);
     if (!p.changed) console.log("(the files already said so; nothing was different)");
-    console.log("Next: git diff --stat (expect only data/basket-pilot-list.json, data/basket-pilot.json, the files in data/basket-pilot/ and basket/index.html), commit, run the gates on a clean checkout of that commit, and push that commit id on Russell's go.");
+    console.log("Next: git diff --stat (expect only data/basket-pilot-list.json, data/basket-pilot.json, the files in data/basket-pilot/, data/basket-example.json and basket/index.html), commit, run the gates on a clean checkout of that commit, and push that commit id on Russell's go.");
     if (!restore) console.log("Also stop the daily collection for this shop today.");
   } catch (e) { console.error("NOTHING CHANGED. " + e.message); process.exit(1); }
 }

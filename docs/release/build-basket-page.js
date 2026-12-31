@@ -5,20 +5,24 @@
 //   node docs/release/build-basket-page.js [--root DIR]         write the page
 //   node docs/release/build-basket-page.js --check [--root DIR]   fail unless the page equals a rebuild
 //
-// Inputs (read only): data/basket-pilot-list.json (for the item count and the date a person checked the matches) and the site template
-// page. The page text is the wording set in drafts/fable-basket-terms-exposure-16-nov.md section 2.3; the banned words of that
-// document are checked here and in the tests. The page itself holds NO prices: they come from data/basket-pilot.json at view time, so
-// the daily refresh changes no HTML. No network, no clock.
+// Inputs (read only): data/basket-pilot-list.json (for the item count and the date a person checked the matches), data/basket-example.json
+// (the weekly totals of one fixed example list; without that file the page has no such section) and the site template page. The page text is the wording set in drafts/fable-basket-terms-exposure-16-nov.md section 2.3; the banned words of that
+// document are checked here and in the tests. The daily prices are not in the page: they come from data/basket-pilot/ at view
+// time, so the daily refresh changes no HTML. The only figures in it are the dated weekly totals of build-basket-example.js. No network, no clock.
 const fs = require("fs");
 const { setActive } = require("./site-template.js");
 const path = require("path");
 const pageHead = require("./page-head.js");
+const shops = require("./basket-shops.js");
+const example = require("./build-basket-example.js");
 
 const OUT = "basket/index.html";
 const LIST = "data/basket-pilot-list.json";
 const TEMPLATE = "notices/w41-skipped/index.html";
 const SITE = "https://data.yappman.com";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// The words of the page's title and heading: what people type, and what the tool does.
+const HEADING = "Compare supermarket prices for your shopping list";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const longDate = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new Error(`bad date "${d}"`); const [y, m, dd] = d.split("-").map(Number); return `${dd} ${MONTHS[m - 1]} ${y}`; };
 // Words the page, its script and its styles must never contain (the terms review, section 2.3).
@@ -32,9 +36,7 @@ const CREDITS_RE = /<section id="bk-photo-credits"[\s\S]*?<\/section>\s*/;
 const CREDITS_ALLOWED = [/\blicensed\b/i, /CC BY/i, /creative commons/i];
 const withoutCredits = s => String(s).replace(CREDITS_RE, " ");
 // The shops shown: the list's shops less any named in removedShops (one line in the list file takes a shop off the page).
-const SHOP_NAMES = { aldi: "Aldi", asda: "Asda", sainsburys: "Sainsbury's", tesco: "Tesco" };
-const WORD = ["no", "one", "two", "three", "four"];
-const join = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const { NAME: SHOP_NAMES, WORD, join } = shops;                        // the names stand in one place, see basket-shops.js
 const H = s => esc(s).replace(/'/g, "&rsquo;");
 function shopsOf(list) {
   const all = Object.keys(SHOP_NAMES), removed = list.removedShops === undefined ? [] : list.removedShops;
@@ -42,7 +44,7 @@ function shopsOf(list) {
   if (!Array.isArray(removed) || removed.some(s => !all.includes(s)) || new Set(removed).size !== removed.length) throw new Error(`${LIST}: removedShops must name shops from the list, once each`);
   const shown = all.filter(s => !removed.includes(s));
   if (shown.length < 2) throw new Error(`${LIST}: at least two shops must stay on the page`);
-  return { shown, removed: all.filter(s => removed.includes(s)), names: shown.map(s => SHOP_NAMES[s]), out: ["Morrisons", ...removed.map(s => SHOP_NAMES[s])].sort() };
+  return { shown, removed: all.filter(s => removed.includes(s)), names: shown.map(s => SHOP_NAMES[s]), out: [...shops.NOT_COMPARED, ...removed.map(s => SHOP_NAMES[s])].sort() };
 }
 
 // The items by group, names only: what a visitor with JavaScript switched off can read. No prices (they change daily and are not in the HTML).
@@ -66,25 +68,25 @@ function coverage(list) {
   };
 }
 
-function body(list) {
+function body(list, ex) {
   const n = list.items.length, checked = longDate(list.checkedOn);
   const nChecked = Number.isInteger(list.checkedItems) && list.checkedItems < n ? list.checkedItems : n;      // items a person checked line by line
   const cov = coverage(list);
   const sh = shopsOf(list), has = s => sh.shown.includes(s), names = H(join(sh.names)), out = H(join(sh.out)), many = sh.out.length > 1;
-  const noStore = ["tesco", "sainsburys"].filter(has).map(s => SHOP_NAMES[s]), fixed = ["asda", "aldi"].filter(has).map(s => SHOP_NAMES[s]);
+  const readAs = how => Object.keys(shops.READ).filter(s => shops.READ[s] === how && has(s)).map(s => SHOP_NAMES[s]), noStore = readAs("none"), fixed = readAs("fixed");
   const where = [noStore.length ? `${H(join(noStore))}: prices are read with no store chosen.` : "",
     fixed.length ? `${H(join(fixed))}: prices are read for one fixed store or service area, so they may differ from the price at your local store.` : "",
     "Prices in smaller-format stores or for your address can differ.", has("aldi") ? "Aldi stock is not shown in our data." : ""].filter(Boolean).join(" ");
   const schemes = [has("tesco") ? "Clubcard Prices" : "", has("sainsburys") ? "Nectar Prices" : ""].filter(Boolean);
   return `<header>
-  <h1>Basket check: everyday items at ${names}</h1>
-  <p class="sub">A pilot. Pick items and see each shop&rsquo;s total for your list.</p>
+  <h1>${H(HEADING)}</h1>
+  <p class="sub">Pick from ${n} everyday items and see what your list comes to at ${names}, with the date the prices were read. ${cov.short(sh) ? "Not every item is at every shop; the page shows what is missing. " : ""}Free, no account. This is our Basket check, a pilot.</p>
 </header>
 <p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
 
 <div id="bk-root">
 <p id="bk-status" role="status"></p>
-<noscript><div class="box notice"><p><strong>This checker needs JavaScript</strong> to show prices and totals. Nothing is sent anywhere and no cookies are set. The daily prices are not part of this page; the items we compare are listed here, and ${H(join(sh.names))} show their own prices on their own websites.</p>
+<noscript><div class="box notice"><p><strong>This checker needs JavaScript</strong> to show prices and totals. Nothing is sent anywhere and no cookies are set. The daily prices are not part of this page${ex ? `, but <a href="#bk-example">one example list with its weekly totals</a> is further down` : ""}. The items we compare are listed here, and ${H(join(sh.names))} show their own prices on their own websites.</p>
 ${noscriptList(list)}</div></noscript>
 <p id="bk-head"></p>
 <div class="box notice" id="bk-stale" hidden></div>
@@ -133,7 +135,7 @@ ${noscriptList(list)}</div></noscript>
 <pre id="bk-printsheet"></pre>
 </div>
 
-<h2 id="about-these-prices" tabindex="-1">About these prices</h2>
+${ex ? example.html(ex, list) + "\n" : ""}<h2 id="about-these-prices" tabindex="-1">About these prices</h2>
 <p id="bk-about-head"></p>
 <p class="meta" id="bk-fresh"></p>
 <p>${names} are listed in alphabetical order; the order is not a ranking. <a href="#how-this-works">How this works</a> explains how we compare and shows every product and size. ${out} ${many ? "are" : "is"} not in this comparison.</p>
@@ -160,7 +162,7 @@ ${list.statements && list.statements.storeSetting ? `<p><strong>Where.</strong> 
 <p><strong>Comparing with your usual shop.</strong> Your total covers the items your shop prices. Another shop is compared only on the items both shops price, and the number left out is shown. A shop is named as cheaper only if it prices every item your shop prices, for your list on the date shown. Items may be the same product or each shop&rsquo;s comparable own-label.</p>
 <p><strong>Sizes.</strong> Same-product packs are within 3% in size. Comparable own-label pack sizes can differ a little between shops; each row shows the pack size. Where we mark a size as differing, the cell says so and is left out of totals unless you choose to include it.</p>
 <p><strong>Changes.</strong> If a product disappears we show &ldquo;no matching product&rdquo; until a person picks a replacement; replacements and corrections are listed here with dates. 22 December 2026: item names and sizes corrected, one Tesco product replaced, and a number of matches corrected or held.</p>
-<p><strong>Who we are and how this is paid for.</strong> We are Yappman Data; the company name, number and registered office are in the footer of every page, and our email address is info@yappman.com. The page is free. No shop pays us or supplies us, and there are no shop affiliate links here. We sell data tools and data licences, described on the <a href="/licences/">licences page</a>; one of them, <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=basket&amp;fpr=wy5pu7" target="_blank" rel="noopener sponsored">UK Supermarket &amp; Grocery Prices</a> on the Apify Store, prices a shopping list at the same four shops.</p>
+<p><strong>Who we are and how this is paid for.</strong> We are Yappman Data; the company name, number and registered office are in the footer of every page, and our email address is info@yappman.com. The page is free. No shop pays us or supplies us, and there are no shop affiliate links here. We sell data tools and data licences, described on the <a href="/licences/">licences page</a>; one of them, <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=basket&amp;fpr=wy5pu7" target="_blank" rel="noopener sponsored">UK Supermarket &amp; Grocery Prices</a> on the Apify Store, prices a shopping list at these shops too.</p>
 <p>Not advice, not a government statistic, not a measure of what people paid.</p>
 
 <p class="meta">${names} are named only to say where each price was read. ${out} ${many ? "are named only to say they are" : "is named only to say it is"} not included. We are not affiliated with, endorsed by or supplied by any of them, and we do not have their permission.${schemes.length ? ` ${schemes.join(" and ")} ${schemes.length > 1 ? "are the shops&rsquo; own scheme names" : "is the shop&rsquo;s own scheme name"}.` : ""} Product and brand names belong to their owners.</p>
@@ -171,7 +173,7 @@ ${list.statements && list.statements.storeSetting ? `<p><strong>Where.</strong> 
 function build(root) {
   const list = JSON.parse(fs.readFileSync(path.join(root, LIST), "utf8"));
   if (list.schema !== 1 || !Array.isArray(list.items) || !list.items.length) throw new Error(`${LIST}: not the expected shape`);
-  const html = body(list);
+  const html = body(list, example.load(root));
   const credits = (CREDITS_RE.exec(html) || [""])[0], text = withoutCredits(html).replace(/<[^>]*>/g, " ");                     // what a visitor reads, not attribute names such as aria-live
   if (!credits) throw new Error("the product-photo credits block is missing");
   for (const re of BANNED) if (!CREDITS_ALLOWED.some(a => a.source === re.source)) { const m = re.exec(credits.replace(/<[^>]*>/g, " ")); if (m) throw new Error(`the photo credits contain a banned word ${re}`); }
@@ -181,8 +183,8 @@ function build(root) {
   if (!rest || !rest.includes("</main>\n")) throw new Error(`${TEMPLATE}: not the expected page shape`);
   const foot = rest.split("</main>\n").slice(1).join("</main>\n");
   const shopNames = join(shopsOf(list).names);
-  const title = `Compare a basket at ${shopNames}`;
-  const desc = `Pick everyday items and see each shop's basket total at ${shopNames}, with the date the prices were read. A free pilot.`;
+  const title = HEADING;
+  const desc = `Compare supermarket prices for your own list: pick everyday items, see the total at ${shopNames} and when the prices were read. Free.`;
   const lines = head0.split("\n");
   const set = (start, v) => { const i = lines.findIndex(l => l.startsWith(start)); if (i < 0) throw new Error("template line missing: " + start); lines[i] = v; };
   set("<title>", `<title>${esc(title)} — Yappman Data</title>`);
@@ -225,7 +227,7 @@ function write(root, files) {
   } finally { for (const [, t] of tmp) { try { if (fs.existsSync(t)) fs.unlinkSync(t); } catch { /* shows in git status */ } } }
 }
 
-module.exports = { build, check, write, shopsOf, BANNED, withoutCredits, CREDITS_ALLOWED, OUT, LIST };
+module.exports = { HEADING, build, check, write, shopsOf, BANNED, withoutCredits, CREDITS_ALLOWED, OUT, LIST };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
