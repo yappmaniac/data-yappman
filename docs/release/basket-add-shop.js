@@ -140,6 +140,6 @@ if (require.main === module) {
     if (report) { const bad = problems(readJson(path.join(root, pilot.LIST)), shop, given); if (bad.length) throw new Error(bad.slice(0, 5).join("; ")); say(proof(shop, given.cells, rows)); process.exit(0); }
     const r = apply(root, shop, given, rows);
     if (r.seen) say(r.seen);
-    console.log(`added ${shop}: ${r.added} products; the list now has ${r.links} links at ${pilot.SHOPS.length} shops. Next: git diff --stat, all tests, commit, and a push only on Russell's go.`);
+    console.log(`added ${shop}: ${r.added} products; the list now has ${r.links} links at ${pilot.SHOPS.length} shops. Next: git diff --stat, all tests, commit, and a push once approved.`);
   } catch (e) { console.error("NOTHING CHANGED. " + e.message); process.exit(1); }
 }

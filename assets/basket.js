@@ -1748,5 +1748,5 @@
   getText('/data/basket-pilot/index.json').then(function (t) { var idx = JSON.parse(t); Object.keys(idx.files).forEach(function (id) { if (/^[a-z][a-z-]*$/.test(id) && id !== 'index' && idx.files[id].file === id + '.json') getText('/data/basket-pilot/' + id + '.json').catch(quiet); }); }).catch(quiet);
   get('/data/basket-pilot-list.json').then(function (list) {
     return Promise.all([list, loadPrices(list), pics]);
-  }).then(function (a) { if (SHOP) { start(a[0], a[1], a[2]); return; } data = { list: a[0], prices: a[1] }; B.setRemoved(a[0].removedShops); if (S.length > 1) fillAbout(); }).catch(fail);
+  }).then(function (a) { if (SHOP) { start(a[0], a[1], a[2]); return; } data = { list: a[0], prices: a[1] }; B.setRemoved(a[0].removedShops, a[0].shops); if (S.length > 1) fillAbout(); }).catch(fail);
 }).call(typeof window !== 'undefined' ? window : this);

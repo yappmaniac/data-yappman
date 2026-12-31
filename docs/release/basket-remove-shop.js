@@ -13,7 +13,9 @@
 //   3. data/basket-pilot/index.json and every aisle file data/basket-pilot/*.json (the files the page reads): the shop's cells, read time,
 //      product ids and last-week read time are taken out, and the cell counts and sha256 of the aisle files are rewritten, as the builder writes them.
 //   4. data/basket-example.json (the weekly totals of the example list): the shop's totals, product ids and gaps are taken out.
-//   5. basket/index.html, basket/prices/index.html and basket/week-by-week/index.html: rebuilt, so the title, headings and notes name only the shops still shown.
+//   5. data/basket-photos.json, tools/basket-photos/photos-full.json and assets/basket-photos/: the photos of products that only this shop sells under that barcode are
+//      deleted, with their records and lookups; a photo whose barcode another shop shares stays, under that shop's name.
+//   6. basket/index.html, basket/prices/index.html and basket/week-by-week/index.html: rebuilt, so the title, headings and notes name only the shops still shown.
 // It is all or nothing: every file touched is remembered first, the builder's own check (build-basket-pilot.js --check) and the page check
 // run on the result, and then every public basket file is scanned for anything left of the shop (a key, a product id, link or name). If any
 // step fails, every file is put back as it was and the script says NOTHING CHANGED.
@@ -84,10 +86,30 @@ function plan(root, shop, restore) {
   return { files, before, after, entries, cells, split, changed: newListText !== listText || !!(split && cells) || (files.has(pilot.OUT) && files.get(pilot.OUT) !== fs.readFileSync(dataPath, "utf8").replace(/\r\n/g, "\n")) };
 }
 
+// ---- the product photos ----
+const SLIM = "data/basket-photos.json", FULL = "tools/basket-photos/photos-full.json", PHOTO_DIR = "assets/basket-photos";
+const photoText = o => JSON.stringify(o, null, 1) + "\n";
+// What goes with a shop: { files: Map(path, new text), gone: [photo files] }. before is the list with the shop still in it.
+function photoPlan(root, shop, before) {
+  const files = new Map(), read = f => { const p = path.join(root, f); if (!fs.existsSync(p)) return null; const t = fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n"), o = JSON.parse(t); if (photoText(o) !== t) throw new Error(`${f}: not the layout the photo tool writes; nothing changed`); return o; };
+  const slim = read(SLIM), full = read(FULL), keep = new Set(), cut = l => l.map(e => ({ ...e, s: e.s.filter(s => s !== shop) })).filter(e => e.s.length), dir = path.join(root, PHOTO_DIR);
+  if (!slim) { if (full || (fs.existsSync(dir) && fs.readdirSync(dir).some(f => f.endsWith(".webp")))) throw new Error(`${SLIM} is missing, but there are photos; nothing changed`); return { files, gone: [] }; }
+  const items = {}; for (const [id, l] of Object.entries(slim.items)) { const k = cut(l); if (k.length) items[id] = k; for (const e of k) keep.add(e.b); }
+  const eans = f => new Set(before.items.flatMap(it => Object.entries(it.cells).filter(([s]) => f(s)).flatMap(([, c]) => c.ean || []))), theirs = eans(s => s !== shop), only = new Set([...eans(s => s === shop)].filter(b => !theirs.has(b)));
+  for (const l of Object.values(slim.items)) for (const e of l) if (!keep.has(e.b)) only.add(e.b);
+  files.set(SLIM, photoText({ ...slim, items }));
+  if (full) {
+    const pick = (o, f) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => f(k, v)));
+    files.set(FULL, photoText({ ...full, photos: pick(full.photos, b => keep.has(b)), items: Object.fromEntries(Object.entries(items).map(([id, l]) => [id, l.map(e => e.b)])), ...(full.lookups ? { lookups: pick(full.lookups, b => !only.has(b)) } : {}) }));
+  }
+  const gone = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith(".webp") && !keep.has(f.slice(0, -5))).map(f => `${PHOTO_DIR}/${f}`) : [];
+  return { files, gone, only };
+}
+
 // every public basket file, as { relative path: text }
 function publicFiles(root) {
   const out = {}, put = f => { const p = path.join(root, f); if (fs.existsSync(p)) out[f] = fs.readFileSync(p, "utf8"); };
-  put(pilot.LIST); put(pilot.OUT); page.FILES.forEach(put); put(example.FILE);
+  put(pilot.LIST); put(pilot.OUT); page.FILES.forEach(put); put(example.FILE); put(SLIM); put(FULL);
   const dir = path.join(root, pilot.OUT_DIR);
   if (fs.existsSync(dir)) for (const e of fs.readdirSync(dir)) if (e.endsWith(".json")) put(`${pilot.OUT_DIR}/${e}`);
   return out;
@@ -115,11 +137,12 @@ function shopStrings(list, shop) {
 function apply(root, shop, restore) {
   const before = JSON.parse(fs.readFileSync(path.join(root, pilot.LIST), "utf8"));
   const strings = restore ? [] : shopStrings(before, shop);
-  const p = plan(root, shop, restore);
+  const p = plan(root, shop, restore), ph = restore ? { files: new Map(), gone: [] } : photoPlan(root, shop, before), pics = ph.gone.map(f => [path.join(root, f), fs.readFileSync(path.join(root, f))]);
   // all or nothing: every public basket file is remembered first and put back if any step fails
   const snap = publicFiles(root), pageNew = page.FILES.filter(f => !(f in snap)).map(f => path.join(root, f));
   const putBack = () => {
     for (const [f, t] of Object.entries(snap)) fs.writeFileSync(path.join(root, f), t);
+    for (const [f, b] of pics) if (!fs.existsSync(f)) fs.writeFileSync(f, b);
     for (const p of pageNew) if (fs.existsSync(p)) fs.unlinkSync(p);
     const dir = path.join(root, pilot.OUT_DIR);
     if (fs.existsSync(dir)) for (const e of fs.readdirSync(dir)) if (e.endsWith(".json") && !(`${pilot.OUT_DIR}/${e}` in snap)) fs.unlinkSync(path.join(dir, e));
@@ -129,6 +152,8 @@ function apply(root, shop, restore) {
     fs.writeFileSync(listPath, p.files.get(pilot.LIST));
     const ex = example.load(root);
     if (ex && !restore) fs.writeFileSync(path.join(root, example.FILE), example.dump(example.withoutShop(ex, shop)));
+    for (const [f, t] of ph.files) fs.writeFileSync(path.join(root, f), t);
+    for (const [f] of pics) fs.unlinkSync(f);
     const pageFiles = page.build(root);                          // the page is built from the new list
     if (p.split) pilot.writeSplit(root, p.split.out, p.split.list);
     else if (p.files.has(pilot.OUT)) fs.writeFileSync(path.join(root, pilot.OUT), p.files.get(pilot.OUT));
@@ -136,14 +161,17 @@ function apply(root, shop, restore) {
     if (!restore) {
       const bad = pilot.check(root).concat(page.check(root));
       if (bad.length) throw new Error("the basket checks fail after the removal: " + bad.slice(0, 3).join("; "));
-      const left = leftOf(root, shop, strings);
+      const left = leftOf(root, shop, strings), again = photoPlan(root, shop, before);
+      for (const [f, t] of again.files) { const now = fs.readFileSync(path.join(root, f), "utf8"); if (now !== t) left.push(`${f}: still holds a photo of the shop`); for (const b of again.only) if (now.includes(b)) left.push(`${f}: still holds the barcode ${b}`); }
+      left.push(...again.gone);
       if (left.length) throw new Error(`${left.length} thing(s) of ${shop} are left in the public files: ` + left.slice(0, 3).join("; "));
     }
   } catch (e) { putBack(); throw e; }
+  p.photos = pics.length; p.changed = p.changed || !!pics.length;
   return p;
 }
 
-module.exports = { plan, apply, leftOf, publicFiles, shopStrings };
+module.exports = { plan, photoPlan, apply, leftOf, publicFiles, shopStrings };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
@@ -158,9 +186,9 @@ if (require.main === module) {
   try {
     const p = apply(root, shop, restore);
     if (restore) console.log(`${shop} is no longer in removedShops (now [${p.after.join(", ")}]); ${page.OUT} rebuilt. Its product entries are NOT back: regenerate the list from the pinned list with docs/release/make_basket_pilot_list.py; the prices return with the next daily read.`);
-    else console.log(`removed ${shop}: removedShops is now [${p.after.join(", ")}]; ${p.entries} product entries taken out of ${pilot.LIST}; ${p.cells} cells taken out of the price files (${pilot.OUT_DIR}/ and ${pilot.OUT}); ${page.OUT} rebuilt.`);
+    else console.log(`removed ${shop}: removedShops is now [${p.after.join(", ")}]; ${p.entries} product entries taken out of ${pilot.LIST}; ${p.cells} cells taken out of the price files (${pilot.OUT_DIR}/ and ${pilot.OUT}); ${p.photos} photos deleted; ${page.OUT} rebuilt.`);
     if (!p.changed) console.log("(the files already said so; nothing was different)");
-    console.log("Next: git diff --stat (expect only data/basket-pilot-list.json, data/basket-pilot.json, the files in data/basket-pilot/, data/basket-example.json and the pages under basket/), commit, run the gates on a clean checkout of that commit, and push that commit id once approved.");
+    console.log("Next: git diff --stat (expect only data/basket-pilot-list.json, data/basket-pilot.json, the files in data/basket-pilot/, data/basket-example.json, data/basket-photos.json, tools/basket-photos/photos-full.json, deleted files in assets/basket-photos/ and the pages under basket/), commit, run the gates on a clean checkout of that commit, and push that commit id once approved.");
     if (!restore) console.log("Also stop the daily collection for this shop today.");
   } catch (e) { console.error("NOTHING CHANGED. " + e.message); process.exit(1); }
 }

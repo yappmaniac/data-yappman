@@ -262,7 +262,7 @@ function build(root) {
   add({ file: OUT, title: HEADING, desc, html: body(list, ex), css: true, js: true,
     ld: { "@context": "https://schema.org", "@type": "WebApplication", name: HEADING, url: SITE + "/basket/", description: desc, applicationCategory: "UtilitiesApplication", operatingSystem: "Any (web browser)", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" }, inLanguage: "en-GB", creator: { "@type": "Organization", name: "Yappman Data", url: SITE + "/" } } });
   add({ file: PRICES, title: PRICES_HEADING, desc: "How the items of our Basket check are chosen and matched, when and where each shop's prices are read, what counts in a total, and what is left out.", html: pricesBody(list, photos), js: true });
-  if (ex) add({ file: WEEKS, title: example.HEADING, desc: `A dated record: the total of the same ${ex.items.length} everyday items at ${shopNames}, one row for each weekly read, with what is counted and what is left out.`, html: weeksBody(list, ex) });
+  if (ex) add({ file: WEEKS, title: example.HEADING, desc: `A dated record: the total of the same ${ex.items.length} everyday items at ${join(example.shopsIn(ex, list).map(s => SHOP_NAMES[s]))}, one row for each weekly read, with what is counted and what is left out.`, html: weeksBody(list, ex) });
   return out;
 }
 // All pages as one text, for the tests and the removal tool.
