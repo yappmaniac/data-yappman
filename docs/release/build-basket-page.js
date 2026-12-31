@@ -233,7 +233,7 @@ function shell(root, raw, p) {
   if (p.ld) lines.splice(hi, 0, `<script type="application/ld+json">\n${JSON.stringify(p.ld, null, 2)}\n</script>`);
   // A link to a named list (#v3.) holds a name the visitor typed. It is taken out of the address before any other script runs, so the page counter never sees it, and
   // kept in this tab's history entry, so a reload still opens the list.
-  if (p.file === OUT) lines.splice(lines.findIndex(l => l.startsWith("<title>")), 0, `<script>if(location.hash.slice(0,4)==="#v3."){window.bkLink=location.hash;try{history.replaceState({link:location.hash},"",location.pathname+location.search)}catch(e){}}</script>`);
+  if (p.file === OUT) lines.splice(lines.findIndex(l => l.startsWith("<title>")), 0, `<script>if(location.hash.slice(0,4)==="#v3."){window.bkLink=location.hash;try{history.replaceState({link:location.hash},"",location.pathname+location.search)}catch(e){location.hash=""}}</script>`);
   if (p.css) { const ci = lines.findIndex(l => l.startsWith("<link rel=\"stylesheet\"")); if (ci < 0) throw new Error("template stylesheet line missing"); lines.splice(ci + 1, 0, "<link rel=\"stylesheet\" href=\"/assets/basket.css\">"); }
   // the menu is the template page's (one source: _template/); this page's own group is marked active
   const head = setActive(lines.join("\n"), "free");

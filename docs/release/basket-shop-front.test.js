@@ -98,7 +98,7 @@ test("undo: the focus goes to the control in use or a heading, never to the sear
   const st = JS.match(/  function stay\(keys\) \{[\s\S]*?\n  \}\n/)[0]; assert.match(st, /focus\(\{ preventScroll: true \}\)/); assert.doesNotMatch(st, /bk-search/);
 });
 test("the Back button: history entries hold a number and no address and nothing about the list or the search (a tab opened by a named link also holds that link, so a reload finds it); the first entry is the view shown", () => {
-  assert.strictEqual((JS.match(/history\.pushState\(/g) || []).length, 1); assert.strictEqual((JS.match(/history\.replaceState\(/g) || []).length, 1);
+  assert.strictEqual((JS.match(/history\.pushState\(/g) || []).length, 1); assert.strictEqual((JS.match(/history\.replaceState\(/g) || []).length, 3);
   assert.match(JS, /function entry\(more\) \{ return Object\.assign\(\{ bk: ui\.view, visit: visit, p: here \}, link \? \{ link: link \} : null, more\); \}/); assert.match(JS, /history\.replaceState\(entry\(\), ''\)/);
 });
 test("display settings travel with the remembered list only: never in a shared link, never stored without the box", () => {

@@ -25,7 +25,7 @@ const K = kept(L1, P1, { 1: 2, 2: 1, 3: 1 }, O(), at("2026-12-31"));
 
 test("a kept list holds number, quantity, name and place of each item, and the counted prices of the day with product and size", () => {
   assert.deepStrictEqual(K.items[0], { n: 1, q: 2, name: "Baked beans, 500 g", g: "cupboard", s: "tins" });
-  assert.deepStrictEqual(K.last.p[1], { aldi: [50, "a1", 500, "g", 0], tesco: [60, "t1", 500, "g", 0] }); assert.deepStrictEqual(K.last.basis, [0, 0, 0]);
+  assert.deepStrictEqual(K.last.p[1], { aldi: [50, "a1", 500, "g", 0, 0], tesco: [60, "t1", 500, "g", 0, 0] }); assert.deepStrictEqual(K.last.basis, [0, 0, 0]);
   const d = B.snapshot(LIST([item(1, "x", { tesco: cell("t", 5, "g", "d") })]), P1, [1], O(), at("2026-12-31")); assert.deepStrictEqual(d.p[1], {}, "a price that does not count is not kept");
   assert.deepStrictEqual(B.snapshot(L1, P1, [1], O(), at("2027-01-04")).p[1], {}, "nothing is kept from prices more than two days old");
 });
@@ -51,8 +51,8 @@ test("every item of the list is in both totals or named as left out, at every sh
   const r = B.compareAgain(LIVE, P2, k, k.last, at("2027-01-07")); for (const s of B.SHOPS) assert.strictEqual(r.shops[s].used + r.shops[s].left.length, 60, s);
 });
 test("the basis of the earlier day is used for both days; a member price on one day only is marked; old prices are not compared", () => {
-  const club = O({ schemes: { tesco: true, sainsburys: false } }), k = kept(L1, P1, { 1: 1 }, club, at("2026-12-31")); assert.deepStrictEqual(k.last.p[1].tesco, [45, "t1", 500, "g", 1]);
-  const P2 = DAY("2027-01-07", { 1: { aldi: { p: 50 }, tesco: { p: 60 } } }), r = B.compareAgain(L1, P2, k, k.last, at("2027-01-07")); assert.deepStrictEqual(r.up[0].at, [{ shop: "tesco", then: 45, now: 60, member: true }]);
+  const club = O({ schemes: { tesco: true, sainsburys: false } }), k = kept(L1, P1, { 1: 1 }, club, at("2026-12-31")); assert.deepStrictEqual(k.last.p[1].tesco, [45, "t1", 500, "g", 1, 0]);
+  const P2 = DAY("2027-01-07", { 1: { aldi: { p: 50 }, tesco: { p: 60 } } }), r = B.compareAgain(L1, P2, k, k.last, at("2027-01-07")); assert.deepStrictEqual(r.up[0].at, [{ shop: "tesco", then: 45, now: 60, member: true, offer: false }]);
   const plain = B.compareAgain(L1, DAY("2027-01-07", { 1: { aldi: { p: 50 }, tesco: { p: 60, m: 40 } } }), K, K.last, at("2027-01-07")); assert.ok(!plain.up.concat(plain.down).some(x => x.item.n === 1), "without the tick a member price changes nothing");
   const old = B.compareAgain(L1, P2, k, k.last, at("2027-01-12")); assert.ok(old.shops.tesco.stale && old.shops.tesco.used === 0);
 });
@@ -65,18 +65,38 @@ test("similar items: at most three, by the swap rule, also for an item that is o
   const x = B.instead(L, P, O(), g, null, at("2027-01-07")); assert.strictEqual(x.length, 3); assert.ok(x.every(i => /beans/.test(i.name)));
   assert.deepStrictEqual(B.instead(L, P, O(), g, "aldi", at("2027-01-07")).map(i => i.n), [4]); assert.deepStrictEqual(B.instead(L, P, O(), { n: 9, q: 1, name: "Zebra", g: "cupboard", s: "tins" }, null, at("2027-01-07")), []);
 });
+test("an offer on one day only is kept with the price and marked; a cell of five values reads as no offer", () => {
+  const P2 = DAY("2027-01-07", { 1: { aldi: { p: 40, f: 1 }, tesco: { p: 60, f: 1 } } }), r = B.compareAgain(L1, P2, K, K.last, at("2027-01-07"));
+  assert.deepStrictEqual(r.down[0].at, [{ shop: "aldi", then: 50, now: 40, member: false, offer: true }]); assert.deepStrictEqual(B.snapshot(L1, P2, [1], O(), at("2027-01-07")).p[1].aldi, [40, "a1", 500, "g", 0, 1]);
+  assert.match(JS, /\(an offer was listed on one of the two days only\)/);
+});
+test("an aisle that could not be loaded: said so, no suggestion, in neither total, and the kept day is not written over", () => {
+  const P2 = { ...DAY("2027-01-07", {}), missing: { cupboard: true } }, r = B.compareAgain(L1, P2, K, K.last, at("2027-01-07"));
+  assert.strictEqual(r.unloaded, 1); assert.ok(r.shops.aldi.left.every(x => x.why === "unloaded")); assert.deepStrictEqual([r.lost, r.gone, r.up, r.down], [[], [], [], []]); assert.strictEqual(r.shops.aldi.used, 0);
+  assert.match(JS.match(/function refresh\(k\) \{[\s\S]*?\n  \}/)[0], /if \(day > today \|\| data\.prices\.missing \|\|/); assert.match(JS, /could not be loaded just now; reload the page to try again\./);
+});
+test("suggestions are of the same kind or there are none", () => {
+  for (const [a, b] of [["Baked beans, 400 g", "Branston baked beans in tomato sauce, 1.64 kg"], ["Spaghetti, 500 g", "Wholewheat spaghetti, 500 g"], ["Hellmann's mayonnaise, 400 g", "Mayonnaise, 500 ml"], ["Extra mature cheddar, 400 g", "Mature cheddar, 400 g"]]) assert.ok(B.sameKind(a, b) && B.sameKind(b, a), a + " / " + b);
+  for (const [a, b] of [["Baked beans, 400 g", "Red kidney beans, 400 g"], ["Baked beans, 400 g", "Butter beans, 400 g tin"], ["Milk chocolate, 100 g", "Milk chocolate digestives, 300 g"], ["Salted butter, 250 g", "Peanut butter, 340 g"], ["Whole milk, 2 litres", "Skimmed milk, 2 litres"], ["", "Penne, 500 g"]]) assert.ok(!B.sameKind(a, b) && !B.sameKind(b, a), a + " / " + b);
+  const live = { ...DAY("2027-01-07", {}), cells: Object.fromEntries(LIVE.items.map(i => [i.n, Object.fromEntries(Object.keys(i.cells).map(s => [s, { p: 100 }]))])) }, beans = LIVE.items.find(i => i.id === "baked-beans-400g"), rest = { ...LIVE, items: LIVE.items.filter(i => i !== beans) };
+  const x = B.instead(rest, live, O(), { n: beans.n, q: 1, name: beans.name, g: beans.g, s: beans.s }, null, at("2027-01-07")); assert.ok(x.every(i => /baked beans/i.test(i.name)), x.map(i => i.name).join());
+});
+test("Keep changes can be undone; a list from a link does not come back after it was cleared, forgotten or kept; one button opens the panel at a time", () => {
+  assert.match(JS, /change\(keepChanges, function/); assert.match(JS, /ui\.undo\.run = function \(\) \{ putKept\(before\); ui\.off = off; \}/); assert.strictEqual((JS.match(/dropLink\(\);/g) || []).length, 4);
+  assert.doesNotMatch(JS, /Keep as a list/); assert.match(JS.replace(/\/\/.*$/gm, ""), /openLists\(\); \}\)\); s3\.appendChild\(t3\);/, "the heading and its button are put on the page"); assert.match(JS, /btn\('My lists', 'btn-outline bk-small-only'/); assert.match(JS, /btn\('All my lists', 'btn-outline bk-small-only'/);
+});
 test("adding one list to another adds the quantities up to the limit and changes neither list it was given", () => {
   const a = [{ n: 1, q: 15 }], b = [{ n: 1, q: 9 }, { n: 2, q: 1 }], r = B.addKept(a, b); assert.deepStrictEqual(r, [{ n: 1, q: 20 }, { n: 2, q: 1 }]); assert.strictEqual(a[0].q, 15);
 });
 test("names: 40 characters, no control, direction or hidden characters; a free name gets a number", () => {
-  assert.strictEqual(B.cleanName("  Weekly\u202e \n shop\u0000 "), "Weekly shop"); assert.strictEqual(Array.from(B.cleanName("\ud83c\udf4e".repeat(60))).length, 40); assert.strictEqual(B.cleanName("a\ud800b"), "ab");
+  assert.strictEqual(B.cleanName("  Weekly\u202e \n shop\u0000 "), "Weekly shop"); assert.strictEqual(Array.from(B.cleanName("\ud83c\udf4e".repeat(60))).length, 40); assert.strictEqual(B.cleanName("a\ud800b"), "ab"); assert.strictEqual(B.cleanName({ toString: 1 }), ""); assert.deepStrictEqual(B.readKept('{"v":1,"lists":[{"name":{"toString":1},"items":[{"n":1,"q":1,"name":{"toString":1}}]}]}').lists, []);
   assert.strictEqual(B.freeName([{ name: "weekly shop" }, { name: "Weekly shop (2)" }], "Weekly shop"), "Weekly shop (3)"); assert.ok(Array.from(B.freeName([{ name: "x".repeat(40) }], "x".repeat(40))).length <= 40);
 });
 test("what is read back is checked piece by piece: a good list comes back the same, a bad one is dropped, unreadable text is never written over", () => {
   assert.deepStrictEqual(B.readKept(JSON.stringify({ v: 1, open: "k1", lists: [K] })), { v: 1, open: "k1", lists: [K] });
   assert.deepStrictEqual(B.readKept(null), { v: 1, open: null, lists: [] }); for (const t of ["{", "[]", '{"v":2,"lists":[]}', '"x"']) assert.strictEqual(B.readKept(t).bad, true, t);
   const evil = B.readKept(JSON.stringify({ v: 1, open: "nope", lists: [null, { name: "", items: K.items }, { name: "A", items: [{ n: -1, q: 1 }, { n: 1, q: 99 }, { n: 2, q: 1, name: "<b>x</b>", g: "../x" }, { n: 2, q: 5 }], last: { at: "yesterday" }, prev: { at: "2026-12-31T06:15Z", basis: [0, 0, 0], p: { 2: { tesco: ["1", "a", 1, "g"], aldi: [5, "a", 1, "g", 7] }, __proto__: 1 } } }] }));
-  assert.strictEqual(evil.lists.length, 1); assert.strictEqual(evil.open, null); assert.deepStrictEqual(evil.lists[0].items, [{ n: 2, q: 1, name: "<b>x</b>", g: "", s: "" }]); assert.strictEqual(evil.lists[0].last, null); assert.deepStrictEqual(evil.lists[0].prev.p[2], { aldi: [5, "a", 1, "g", 0] });
+  assert.strictEqual(evil.lists.length, 1); assert.strictEqual(evil.open, null); assert.deepStrictEqual(evil.lists[0].items, [{ n: 2, q: 1, name: "<b>x</b>", g: "", s: "" }]); assert.strictEqual(evil.lists[0].last, null); assert.deepStrictEqual(evil.lists[0].prev.p[2], { aldi: [5, "a", 1, "g", 0, 0] });
   assert.strictEqual(B.readKept(JSON.stringify({ v: 1, lists: Array.from({ length: 30 }, (_, i) => ({ ...K, id: "k" + i })) })).lists.length, 20);
   assert.match(JS, /if \(!remember\(\) \|\| kept\(\)\.bad\) return false;/);
 });
