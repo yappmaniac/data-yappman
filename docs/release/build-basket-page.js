@@ -184,7 +184,7 @@ function build(root) {
   const foot = rest.split("</main>\n").slice(1).join("</main>\n");
   const shopNames = join(shopsOf(list).names);
   const title = HEADING;
-  const desc = `Compare supermarket prices for your own list: pick everyday items, see the total at ${shopNames} and when the prices were read. Free.`;
+  const desc = `Compare UK supermarket prices for your own list: pick everyday items, see the total at ${shopNames} and when the prices were read. Free.`;
   const lines = head0.split("\n");
   const set = (start, v) => { const i = lines.findIndex(l => l.startsWith(start)); if (i < 0) throw new Error("template line missing: " + start); lines[i] = v; };
   set("<title>", `<title>${esc(title)} — Yappman Data</title>`);

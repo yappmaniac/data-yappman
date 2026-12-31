@@ -65,8 +65,18 @@ test("the page shows the newest week in words with its date, every week in the t
   assert.ok(read("basket/index.html").indexOf('id="bk-example"') > read("basket/index.html").indexOf('<pre id="bk-printsheet">'));
 });
 
+test("the price basis, the own-label share, the way to the products and the true update rhythm stand where a reader meets the totals", () => {
+  const s = section(read("basket/index.html")), lead = text(/<p>[\s\S]*?<\/p>/.exec(s)[0]), caption = text(/<caption[\s\S]*?<\/caption>/.exec(s)[0]);
+  const same = EX.items.filter(n => LIST.items.find(i => i.n === n).kind === "s").length;
+  assert.ok(lead.includes(`${same} are the same branded product at each shop and ${EX.items.length - same} are each shop's own comparable own-label. Regular prices, without a loyalty card.`), lead);
+  assert.match(caption, /regular prices without a loyalty card, by the date the prices were read/);
+  assert.match(s, /is under <a href="#how-this-works">How this works<\/a>/); assert.match(read("basket/index.html"), /<h2 id="how-this-works">/);
+  assert.match(text(s), /We add a row when we update this page, at most one a week,/); assert.doesNotMatch(text(s), /We add one row a week/);
+});
+
 test("a week with fewer items says so; without the file the page has no section and no figure", () => {
   const e = clone(EX); e.weeks[0].items = e.items.length - 1;
+  assert.ok(text(example.html(e, LIST)).includes(`for the ${e.items.length - 1} of these ${e.items.length} items priced at every shop on that date, the total was`)); assert.doesNotMatch(text(example.html(e, LIST)), /for this list, on that date/);
   assert.match(text(example.html(e, LIST)), /A week in which fewer items were counted cannot be compared with the others\./);
   assert.strictEqual(EX.weeks.slice(0, 12).some(w => w.items < EX.items.length), /fewer items were counted/.test(text(example.html(EX, LIST))));
   const long = clone(EX); while (long.weeks.length < 15) { const l = clone(long.weeks[long.weeks.length - 1]); l.date = new Date(Date.parse(l.date) - 7 * 86400000).toISOString().slice(0, 10); long.weeks.push(l); }
@@ -97,10 +107,13 @@ test("shop names stand in one place: assets/basket.js; the page's scripts hold n
   for (const f of ["build-basket-example.js", "build-basket-page.js"]) assert.doesNotMatch(read("docs/release/" + f), /"Aldi"|"Tesco"|"Morrisons"/, f);
 });
 
-test("a sentence on another page that links to /basket/ and lists its shops names every shop compared (basket-shops.js --places shows them)", () => {
+test("a sentence on another page that links to /basket/ and lists its shops names every shop compared, and none that was taken off (basket-shops.js --places shows them)", () => {
   const all = shops.places(ROOT, LIST);
   assert.ok(all.length <= 6, all.map(p => p.where).join(", "));
-  for (const p of all) assert.deepStrictEqual(p.missing, [], p.where);
+  const stray = p => p.extra.filter(n => !shops.NOT_COMPARED.includes(n));          // the guide says that Morrisons is not in it
+  for (const p of all) { assert.deepStrictEqual(p.missing, [], p.where); assert.deepStrictEqual(stray(p), [], `${p.where} still names a shop that is not compared`); }
+  const off = shops.places(ROOT, { ...LIST, removedShops: ["asda"] });               // so the gates fail on the day a shop is taken off, until these sentences are changed
+  assert.ok(off.length && off.every(p => stray(p).includes("Asda")));
 });
 
 test("the pages people do visit link to the basket page with words that say what it does", () => {

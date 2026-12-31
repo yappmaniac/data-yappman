@@ -144,10 +144,10 @@ function html(ex, list) {
   const left = ex.notCounted.map(x => { const at = shown.filter(s => x.at[s]); return `<li>${esc(byN.get(x.n).name)}: ${at.length ? at.map(s => `${N(s)}, ${WHY[x.at[s]]}`).join("; ") : "priced at every shop on that date, but not in every earlier week"}</li>`; });
   return `<section id="bk-example" aria-labelledby="bk-example-h">
 <h2 id="bk-example-h">Supermarket prices week by week: one example list</h2>
-<p>The same ${total} items every week, one of each. <strong>Prices read on ${date}:</strong> for this list, on that date, the total was ${shops.join(shown.map(s => `${cell(w, s)} at ${N(s)}`))}.</p>
+<p>The same ${total} items every week, one of each: ${n1(same, "is", "are")} the same branded product at each shop and ${n1(total - same, "is", "are")} each shop&rsquo;s own comparable own-label. Regular prices, without a loyalty card. <strong>Prices read on ${date}:</strong> ${w.items < total ? `for the ${w.items} of these ${total} items priced at every shop on that date` : "for this list, on that date"}, the total was ${shops.join(shown.map(s => `${cell(w, s)} at ${N(s)}`))}.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bk-example-c">
 <table>
-<caption id="bk-example-c">Total of our fixed list of ${total} items at each shop, by the date the prices were read${ex.weeks.length > SHOW ? ` (the newest ${SHOW} weeks)` : ""}</caption>
+<caption id="bk-example-c">Total of our fixed list of ${total} items at each shop, regular prices without a loyalty card, by the date the prices were read${ex.weeks.length > SHOW ? ` (the newest ${SHOW} weeks)` : ""}</caption>
 <thead><tr><th scope="col">Prices read on</th>${shown.map(s => `<th scope="col">${N(s)}</th>`).join("")}<th scope="col">Items counted</th></tr></thead>
 <tbody>
 ${rows.map(x => `<tr><th scope="row">${longDay(x.date)}</th>${shown.map(s => `<td>${cell(x, s)}</td>`).join("")}<td>${x.items} of ${total}</td></tr>`).join("\n")}
@@ -155,7 +155,8 @@ ${rows.map(x => `<tr><th scope="row">${longDay(x.date)}</th>${shown.map(s => `<t
 </table>
 </div>
 <p class="meta">The shops are in alphabetical order; the order is not a ranking. These totals are for this list on these dates only. Another list can come out differently, so they do not show which shop is lowest overall.${partial.length ? " A week in which fewer items were counted cannot be compared with the others." : ""}</p>
-<p><strong>These are not today&rsquo;s prices.</strong> We add one row a week, from the Wednesday morning read (or the next read that week if there was none). If the newest date above is old, no newer week has been added. The checker at the top of this page uses our newest daily read.</p>
+<p class="meta">Which product and size we count at each shop, and where each shop&rsquo;s prices were read, is under <a href="#how-this-works">How this works</a>.</p>
+<p><strong>These are not today&rsquo;s prices.</strong> We add a row when we update this page, at most one a week, from the Wednesday morning read (or the next read that week if there was none). If the newest date above is old, no newer week has been added. The checker at the top of this page uses our newest daily read.</p>
 <p><strong>On the list:</strong> ${ex.items.map(name).join("; ")}.</p>
 <p><strong>How the list was made.</strong> We took the items of our original 98 that we match at every shop in the same pack size: ${ex.items.length + ex.apart.length} items. The ${total} on the list had a price we could count at every shop at every weekly read from ${longDay(ex.from)} to ${longDay(ex.to)}; we fixed the list on ${longDay(ex.fixedOn)}. No item was put on or left off for its price. ${n1(same, "item is", "items are")} the same branded product at each shop; ${n1(total - same, "is", "are")} each shop&rsquo;s own comparable own-label. The list is not a typical week&rsquo;s shop.</p>
 ${left.length ? `<p><strong>Left out, and the shop where we had no price to count on ${date}</strong> (this does not mean that the shop does not sell it):</p>\n<ul>\n${left.join("\n")}\n</ul>\n` : ""}<p class="meta">Prices are for one item without a loyalty card, and a temporary price cut is included. Multi-buy offers are not applied.${member ? ` On ${date}, ${member}; those are not in the totals.` : ""}${oos ? ` Some products were shown as out of stock that day (${oos}); their prices are counted.` : ""}</p>
