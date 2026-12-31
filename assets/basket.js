@@ -638,12 +638,14 @@
     var by = {}, o = basisOpts(base.basis), out = { at: base.at, basis: base.basis, unloaded: Object.keys(prices.missing || {}).length, of: kept.items.length, gone: [], shops: {}, up: [], down: [], lost: [], other: [] }, now;
     list.items.forEach(function (it) { by[it.n] = it; });
     now = snapshot(list, prices, kept.items.map(function (i) { return i.n; }), o, nowMs).p;
-    SHOPS.forEach(function (s) { out.shops[s] = { stale: shopStale(prices, s, nowMs), then: 0, now: 0, used: 0, left: [] }; });
+    SHOPS.forEach(function (s) { // unread: no row of that shop today. fresh: today's prices, and none kept from the earlier day: a shop that joined since, or was not read then
+      out.shops[s] = { stale: shopStale(prices, s, nowMs), unread: unread(prices, s), fresh: !kept.items.some(function (i) { return (base.p[i.n] || {})[s]; }) && kept.items.some(function (i) { return (now[i.n] || {})[s]; }), then: 0, now: 0, used: 0, left: [] };
+    });
     kept.items.forEach(function (i) {
       var it = by[i.n], a = base.p[i.n] || {}, b = now[i.n] || {}, up = [], down = [], lost = [], other = [];
       if (!it) out.gone.push(i);
       SHOPS.forEach(function (s) {
-        var S = out.shops[s], x = a[s], y = b[s], why = !it ? 'gone' : prices.missing && prices.missing[it.g] ? 'unloaded' : S.stale ? 'stale' : !x && !y ? 'never' : !x ? 'then' : !y ? 'now' : x[1] !== y[1] || x[2] !== y[2] || x[3] !== y[3] ? 'other' : '';
+        var S = out.shops[s], x = a[s], y = b[s], why = !it ? 'gone' : prices.missing && prices.missing[it.g] ? 'unloaded' : S.stale ? 'stale' : S.unread ? 'unread' : !x && !y ? 'never' : !x ? 'then' : !y ? 'now' : x[1] !== y[1] || x[2] !== y[2] || x[3] !== y[3] ? 'other' : '';
         if (why) { S.left.push({ item: i, name: it ? it.name : i.name, why: why }); if (why === 'now') lost.push(s); if (why === 'other') other.push({ shop: s, size: x[1] === y[1] }); return; }
         S.then += x[0] * i.q; S.now += y[0] * i.q; S.used++;
         if (y[0] !== x[0]) (y[0] > x[0] ? up : down).push({ shop: s, then: x[0], now: y[0], member: x[4] !== y[4], offer: x[5] !== y[5] });
@@ -652,6 +654,11 @@
       if (lost.length) out.lost.push({ item: it, q: i.q, shops: lost }); if (other.length) out.other.push({ item: it, at: other });
     });
     return out;
+  }
+  // Today has no row of a shop that the last kept day has prices of (Morrisons on a Sunday): that day stays kept, for two days at most, so the next read is compared with it.
+  function keepsDay(last, prices) {
+    if (!last || Date.parse(String(prices.readTo).slice(0, 10)) - Date.parse(String(last.at).slice(0, 10)) > 2 * 24 * 3600 * 1000) return false;
+    return SHOPS.some(function (s) { return unread(prices, s) && Object.keys(last.p).some(function (n) { return !!last.p[n][s]; }); });
   }
   // Two items of the same kind: the same last word of the name proper ('beans' in 'Branston baked beans in tomato sauce') and every key word of the one in the other.
   // 'Baked beans' and 'Branston baked beans' are, 'Baked beans' and 'Red kidney beans' are not. Rather none than a loose one.
@@ -681,7 +688,7 @@
     try { win.umami.track(name, { path: path }); return true; } catch (e) { return false; }
   }
 
-  return { sameKind: sameKind, LISTS: LISTS, cleanName: cleanName, sameName: sameName, freeName: freeName, snapshot: snapshot, basisOf: basisOpts, readKept: readKept, keptItems: keptItems, addKept: addKept, earlier: earlier, compareAgain: compareAgain, instead: instead, encodeNamed: encodeNamed, decodeNamed: decodeNamed,
+  return { sameKind: sameKind, LISTS: LISTS, cleanName: cleanName, sameName: sameName, freeName: freeName, snapshot: snapshot, basisOf: basisOpts, readKept: readKept, keptItems: keptItems, addKept: addKept, earlier: earlier, keepsDay: keepsDay, compareAgain: compareAgain, instead: instead, encodeNamed: encodeNamed, decodeNamed: decodeNamed,
     FIXED_STORE: FIXED_STORE, fixedNote: fixedNote, brandOf: brandOf, nameParts: nameParts, keepers: keepers, sortItems: sortItems, unitRange: unitRange, similar: similar, suggest: suggest, STARTERS: STARTERS, starterItems: starterItems, offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, lastWeekDates: lastWeekDates, lastWeekRow: lastWeekRow, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
     itemsWord: itemsWord, splitBaseNote: splitBaseNote, SPLIT: SPLIT, splitPlan: splitPlan, toSplitText: toSplitText, subLabel: subLabel, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, NOT_COMPARED: NOT_COMPARED, notCompared: notCompared, unread: unread, SHARE_ORDER: SHARE_ORDER, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
@@ -1246,10 +1253,10 @@
     var it = itemsNow(k); if (!it.length) return 'Your trolley is empty. To remove the list, use Delete in My lists.';
     k.items = it; refresh(k); ui.off = {}; return 'Changes kept in "' + k.name + '".';
   }
-  // Today's prices are kept for the next time and the day before them moves up; when a shop's prices are old, or an aisle could not be loaded, the last good day stays as it is.
+  // Today's prices are kept for the next time and the day before them moves up; when a shop's prices are old, a shop was not read today, or an aisle could not be loaded, the last good day stays as it is.
   function refresh(k) {
     var today = String(data.prices.readTo).slice(0, 10), day = k.last ? k.last.at.slice(0, 10) : '';
-    if (day > today || data.prices.missing || S.some(function (s) { return B.shopStale(data.prices, s, Date.now()); })) return;
+    if (day > today || data.prices.missing || S.some(function (s) { return B.shopStale(data.prices, s, Date.now()); }) || B.keepsDay(k.last, data.prices)) return;
     if (day && day < today) k.prev = k.last; k.last = snapNow(nsOf(k.items));
   }
   function report(k) { var base = B.earlier(k, data.prices); ui.report = { name: k.name, res: base ? B.compareAgain(data.list, data.prices, k, base, Date.now()) : null, gone: goneOf(k.items) }; }
@@ -1265,6 +1272,11 @@
   }
   function endReport(close) { if (ui.view !== 'trolley' && (ui.view !== 'shop' || window.innerWidth < 1000)) ui.next = 'trolley'; close(); if (!ui.next) stay([]); }
   var moreLess = function (a, b) { return a === b ? 'the same' : B.fmt(Math.abs(b - a)) + (b > a ? ' more' : ' less'); };
+  // One shop's two cells in 'then and now': the totals, or a dash and why.
+  function shopThenNow(c, then, today) {
+    if (c.stale || !c.used) return [['-'], ['-', c.stale ? 'not shown: prices more than two days old' : c.unread ? 'not read on ' + today : c.fresh ? 'nothing to compare: no price from ' + then : 'nothing to compare']];
+    return [[B.fmt(c.then)], [B.fmt(c.now), moreLess(c.then, c.now)]];
+  }
   function openReport() {
     var rp = ui.report, r = rp.res, today = B.shortDate(data.prices.readTo);
     openSheet(rp.name + ': then and now', function (box, close) {
@@ -1294,11 +1306,11 @@
       if (r.unloaded) box.appendChild(el('p', 'Prices for ' + plural(r.unloaded, 'aisle') + ' could not be loaded just now; reload the page to try again.', 'bk-mark'));
       box.appendChild(el('p', 'Prices read on ' + then + ' and on ' + today + '. Basis for both days: ' + B.basisText(B.basisOf(r.basis)) + (r.basis[2] ? ', other sizes and value ranges included' : '') + '. Each total is for the quantities on this list.'));
       var tb = el('table', null, 'bk-totals'), th = el('tr'); ['Shop, items in both totals', then, today + ', change'].forEach(function (t) { th.appendChild(el('th', t)); }); tb.appendChild(th);
-      S.forEach(function (s) { var c = r.shops[s], tr = el('tr'), none = c.stale || !c.used; [[N[s], c.used + ' of ' + r.of], none ? ['-'] : [B.fmt(c.then)], none ? ['-', c.stale ? 'not shown: prices more than two days old' : 'nothing to compare'] : [B.fmt(c.now), moreLess(c.then, c.now)]].forEach(function (t) { var td = el('td', t[0]); if (t[1]) td.appendChild(el('div', t[1], 'meta')); tr.appendChild(td); }); tb.appendChild(tr); });
+      S.forEach(function (s) { var c = r.shops[s], tr = el('tr'); [[N[s], c.used + ' of ' + r.of]].concat(shopThenNow(c, then, today)).forEach(function (t) { var td = el('td', t[0]); if (t[1]) td.appendChild(el('div', t[1], 'meta')); tr.appendChild(td); }); tb.appendChild(tr); });
       var w = el('div', null, 'table-wrap'); w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Totals then and now'); w.appendChild(tb); box.appendChild(w);
       box.appendChild(el('p', 'Both totals for a shop count the same items, products and sizes. They cover different items at different shops, so do not compare one shop with another here: use Compare shops for that. Where a price was an offer or a member price on one day only, the item is marked below.', 'meta'));
       var WHY = { gone: 'no longer on our list', unloaded: 'prices for this aisle could not be loaded just now', stale: 'old prices', never: 'no price that counts on either day', then: 'no price that counted then', now: 'no price that counts today', other: 'another product or size' };
-      var some = S.filter(function (s) { return r.shops[s].left.length && !r.shops[s].stale; });
+      var some = S.filter(function (s) { return r.shops[s].left.length && !r.shops[s].stale && !r.shops[s].unread && !r.shops[s].fresh; });
       if (some.length) { var d = el('details'); d.appendChild(el('summary', 'Items left out of both totals')); some.forEach(function (s) { d.appendChild(el('p', N[s] + ': ' + r.shops[s].left.map(function (x) { return x.name + ' (' + WHY[x.why] + ')'; }).join('; ') + '.', 'meta')); }); box.appendChild(d); }
       var moved = function (li, x) { li.appendChild(el('strong', x.item.name)); li.appendChild(el('div', x.at.map(function (a) { return N[a.shop] + ' ' + B.fmt(a.then) + ' then, ' + B.fmt(a.now) + ' now' + (a.member ? ' (a member price on one of the two days only)' : '') + (a.offer ? ' (an offer was listed on one of the two days only)' : ''); }).join('; ') + '.', 'meta')); };
       part('Went up', 'Price of one.', r.up, moved); part('Went down', 'Price of one.', r.down, moved);

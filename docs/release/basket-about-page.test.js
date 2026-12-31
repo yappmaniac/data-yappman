@@ -21,7 +21,7 @@ async function visit(list, skip = []) {
   const { index, files } = pilot.splitOut(pilot.build(ROOT, rows, null, list), list), served = { "/data/basket-pilot-list.json": JSON.stringify(list), "/data/basket-pilot/index.json": pilot.dump(index) };
   for (const [id, f] of Object.entries(files)) served[`/data/basket-pilot/${id}.json`] = pilot.dump(f);
   const el = {}; for (const id of ["bk-about-head", "bk-fresh", "bk-about-disclaimer"]) el[id] = { textContent: "", hidden: false };
-  const win = { console, setTimeout, clearTimeout, URL, TextEncoder, crypto: webcrypto, location: { hash: "", pathname: "/basket/prices/" }, addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }), localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+  const win = { console, history: { state: null, pushState() {}, replaceState() {} }, setTimeout, clearTimeout, URL, TextEncoder, crypto: webcrypto, location: { hash: "", pathname: "/basket/prices/" }, addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }), localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     document: { getElementById: id => el[id] || null, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], documentElement: { classList: { add() {} } } },
     fetch: async u => { const t = served[String(u).split("?")[0]]; return { ok: t !== undefined, status: t === undefined ? 404 : 200, text: async () => t, json: async () => JSON.parse(t), arrayBuffer: async () => new TextEncoder().encode(t).buffer }; } };
   win.window = win; win.self = win; vm.runInNewContext(read("assets/basket.js"), win);
