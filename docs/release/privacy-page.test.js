@@ -115,3 +115,22 @@ test("the PriceCatcher shop list is named, and the page says that some grocery p
     assert.ok(entry.includes(said), "not said: " + said);
   assert.match(row("PriceCatcher shop list \\(Malaysia\\)"), /^Any copies: the publisher&rsquo;s files, one for each changed version\./);
 });
+
+test("the UK property listings and sold prices entry is there: phone numbers, what we keep, the search record, removals and their limits", () => {
+  const entry = (page.match(/<p><strong>UK property listings and sold prices\.<\/strong>[\s\S]*?<\/ul>/) || [""])[0];
+  const point = name => { const m = entry.match(new RegExp(`<li><strong>${name}:</strong> (.*?)</li>`)); assert.ok(m, "point missing: " + name); return m[1]; };
+  assert.match(point("Phone numbers"), /version 0\.4\.0 and later return no phone number for the agent\./);
+  assert.match(point("What a sold-price row holds"), /the postcode only as far as its sector/);
+  assert.match(point("If a customer follows a search"), /up to 5,000 listings.*not seen for 90 days is dropped.*We keep no such record of our own\.$/);
+  assert.match(point("What we keep"), /no street address.*planning copy.*Neither copy has an end date\./);
+  assert.match(point("Lawful basis"), /Article 6\(1\)\(f\) UK GDPR\), set out in a written assessment signed on 23 December 2026\./);
+  assert.match(point("What a removal does"), /not a name, address or reason/);
+  // Until the deletion step runs on our private copy, the page must say that a removed sale is still in it.
+  assert.match(point("What a removal does not reach"), /our private copy still holds it\./);
+  assert.match(point("Why you were not told directly"), /Article 14\(5\)\(b\) UK GDPR, and this page is the notice\.$/);
+  row("UK sale records \\(HM Land Registry\\)");
+  row("UK planning applications \\(PlanIt copy\\)");
+  assert.match(row("Removal lists"), /UK property listings and sold prices: the website&rsquo;s own number.*never a name, address or reason,.*Other products, except /);
+  assert.match(page, /the listing link shown in a property listings row, the date, price and postcode of a property sale,/);
+  assert.match(page, /Until a removal list is in place for a product \([^)]*the UK property listings and sold prices[^)]*\)/);
+});
