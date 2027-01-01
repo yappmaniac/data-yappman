@@ -87,7 +87,7 @@ test("each shop removed in turn: no own-label item shows a pack that is not the 
 test("the headline box: the short sentence and the words of the mark are two paragraphs with the link to the matching rule; it stands only on the existing rule and on fresh prices of every shop", () => {
   const head = JS.match(/  function headLine\(r\) \{[\s\S]*?\n  \}\n/)[0];
   assert.match(head, /if \(r\.stale \|\| r\.mark\.kind !== 'lowest' \|\| S\.some\(function \(s\) \{ return B\.shopStale\(data\.prices, s, Date\.now\(\)\); \}\)\) return null;/);
-  assert.match(head, /\.total\) \+ '\.', 'bk-wintop'\)/); assert.match(head, /'How items are matched\.'\); a\.href = '\/basket\/prices\/#matching'; newTab\(a\)/); assert.match(head, /' shops that price every item on it\. Prices read '/); assert.match(head, /' same product, '/);
+  assert.match(head, /\.total\) \+ \(r\.mark\.count < S\.length \? ', among the ' \+ r\.mark\.count \+ ' shops that price all of it' : ''\) \+ '\.', 'bk-wintop'\)/); assert.match(head, /'How items are matched\.'\); a\.href = '\/basket\/prices\/#matching'; newTab\(a\)/); assert.match(head, /' shops that price every item on it\. Prices read '/); assert.match(head, /' same product, '/);
   assert.strictEqual((JS.match(/costs least/g) || []).length, 1); assert.match(JS, /if \(!hl\) box\.appendChild\(markLine\(r, date, B\.basisText\(opts\)\)\);/);
 });
 test("beside the totals: lower member prices that are not counted are said, one or both, in the singular too", () => {

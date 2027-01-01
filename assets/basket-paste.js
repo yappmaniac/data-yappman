@@ -18,11 +18,15 @@
   function size(n, u) { var x = unit(u); return { a: number(n) * x[1], u: x[0] }; }
   var COUNT = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, dozen: 12 };
   var BOX = '(tins?|cans?|packs?|packets?|pkts?|bottles?|bags?|boxes|box|jars?|cartons?|loaf|loaves|bunch|bunches|punnets?|tubs?|blocks?|heads?|trays?|multipacks?)';
+  // Words for the form of a food. The food without them is another thing: "tinned carrots" are not carrots. plain: also asked when our name says it and the visitor did not.
+  var FORMS = [{ id: 'tin', re: /\b(tins?|tinned|cans?|canned)\b/ }, { id: 'jar', re: /\bjars?\b/ }, { id: 'frozen', re: /\bfrozen\b/, plain: 1 }, { id: 'fresh', re: /\bfresh\b/, plain: 1 }, { id: 'dried', re: /\b(dried|dry)\b/, plain: 1 }, { id: 'powder', re: /\bpowder(ed)?\b/ }];
+  function formsOf(s) { var o = Object.create(null); FORMS.forEach(function (f) { var m = f.re.exec(s); if (m) o[f.id] = m[0]; }); return o; }
   // A piece that is only a size or a number belongs to the piece before the comma: "Feta, 200 g".
   var ONLY_SIZE = new RegExp('^(about |approx\\.? |tin of |pack of |x ?)*(' + NUM + ' ?(x ' + NUM + ' ?)?' + U + '( tin)?( to .*| \\(.*\\))?|\\d+ x|\\d+( bulbs| cans| pack)?|one|one head|each|20% fat)$', 'i');
   function pieces(text) {
     var out = [];
-    String(text || '').slice(0, MAX_TEXT).split(/[\r\n;\u2028\u2029]+/).forEach(function (line) {
+    text = String(text || ''); if (text.length > MAX_TEXT) text = text.slice(0, MAX_TEXT).replace(/[^\r\n;,]*$/, '');      // not half an item at the end
+    text.split(/[\r\n;\u2028\u2029]+/).forEach(function (line) {
       var part = [];
       line.split(/,(?!\d)/).forEach(function (p) { p = p.replace(/\s+/g, ' ').trim(); if (!p) return; if (part.length && ONLY_SIZE.test(p)) part[part.length - 1] += ', ' + p; else part.push(p); });
       out = out.concat(part);
@@ -30,7 +34,7 @@
     return out.filter(function (p) { return /[a-z0-9]/i.test(p) && !/^https?:/i.test(p); });
   }
   function parseLine(raw) {
-    var e = { raw: raw.length > MAX_SHOWN ? raw.slice(0, MAX_SHOWN - 1) + '…' : raw, qty: 1, sure: false, count: 0, size: null, multi: 0, tin: false }, s = ' ' + raw.toLowerCase().replace(/[’‘`]/g, "'") + ' ', m;
+    var e = { raw: raw.length > MAX_SHOWN ? raw.slice(0, MAX_SHOWN - 1) + '…' : raw, qty: 1, sure: false, count: 0, size: null, multi: 0, tin: false, pieces: false, forms: formsOf(raw.toLowerCase()) }, s = ' ' + raw.toLowerCase().replace(/[’‘`]/g, "'") + ' ', m;
     var take = function (re) { m = re.exec(s); if (m) s = s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length) + ' '; return m; };
     take(/^\s*(?:[-*•·–—☐☑✓]+|\[[ x]?\]|\d{1,2}[.)](?=\s))\s*/); take(/^\s*(?:\[[ x]?\]|☐)\s*/); take(/£\s*\d+(?:\.\d+)?/); s = s.replace(/[()\[\]"]/g, ' ');
     take(/,\s*(?:one|each|one head)\s*$/); e.full = s;
@@ -48,9 +52,9 @@
       e.tin = /^(tin|can)/.test(m[1]); if (e.bare) { e.qty = e.bare; e.sure = true; e.bare = 0; }
       if (!e.count && take(/^\s*(?:of )?(\d{1,3})(?=\s)/)) e.count = +m[1];
     }
-    e.name = s.replace(/[\s,]+/g, ' ').trim(); e.qty = Math.max(1, e.qty); return e;
+    e.name = s.replace(/[\s,]+/g, ' ').trim(); e.qty = Math.max(1, e.qty); m = /([a-z]+)$/.exec(e.name); e.pieces = e.bare > 1 && !!m && stem(m[1]) !== m[1]; return e;
   }
-  function parse(text) { var p = pieces(text); return { lines: p.slice(0, MAX_LINES).map(parseLine), left: Math.max(0, p.length - MAX_LINES) }; }
+  function parse(text) { var p = pieces(text); return { lines: p.slice(0, MAX_LINES).map(parseLine), left: Math.max(0, p.length - MAX_LINES), cut: String(text || '').length > MAX_TEXT }; }
 
   // ---- words: one form for singular and plural, and everyday names for what our list calls something else
   var SAME = [['yoghurt', 'yogurt'], ['yoghurts', 'yogurt'], ['hummus', 'houmous'], ['humous', 'houmous'], ['houmus', 'houmous'], ['(?:coke|coca cola) zero(?: sugar)?', 'coca cola zerosugar'], ['coke', 'coca cola'], ['toilet tissue', 'toilet roll'], ['toilet paper', 'toilet roll'], ['loo rolls?', 'toilet roll'], ['bog rolls?', 'toilet roll'],
@@ -64,7 +68,7 @@
   // Close, but not the same thing: the visitor is asked.
   var LOOSE = [['satsumas?|clementines?|mandarins?|tangerines?', 'easy peelers'], ['brown bread', 'wholemeal bread'], ['tinned tomato(es)?', 'chopped tomatoes'], ['tinned tuna', 'tuna chunks'], ['sparkling water|fizzy water', 'mineral water'], ['washing powder|laundry detergent|detergent', 'washing powder']];
   var SKIP = set('and of in with the for a an some please x my any few n about to'.split(' '));
-  var PLAIN = set('sliced original fresh british can bottle multipack taste pack'.split(' '));                                             // words of a name that change nothing
+  var PLAIN = set('sliced original british can bottle multipack taste pack'.split(' '));                                             // words of a name that change nothing
   var EASY = set('free range closed cup wafer thin table clear thick'.split(' '));                                                           // and words that are fine when nothing else fits
   var FORM = set('fillet chunk floret slice baton breast thigh wing drumstick cube pot bag multipack spread can bottle sheet pod capsule'.split(' '));   // the word before these names the food
   function stem(w) {
@@ -95,11 +99,12 @@
   }
   // How many packs of this item the line asks for.
   function amount(B, e, z) {
-    var q = e.qty, r;
+    var q = e.qty, r, per = z && z.can ? (z.u === 'ea' ? z.a : Math.round(z.a / 330)) : 0;
+    if (per > 1 && !e.count && (e.forms.tin || (e.size && e.size.u === 'ml' && e.size.a <= 500))) return Math.max(1, Math.min(B.MAX_QTY, Math.ceil((e.multi || e.qty) / per)));      // the line counts cans, our item is a pack of them
     if (e.multi) q = z && ((z.n === e.multi && near(z.each, e.size.a)) || near(e.size.a * e.multi, z.a)) ? 1 : e.multi;
     if (e.size && z && z.u === e.size.u && !(z.lo && fits(e, z))) { r = e.size.a / z.a; if (Math.round(r) > 1 && near(r, Math.round(r))) q *= Math.round(r); }
     else if (e.count && z && z.u === 'ea') q *= Math.ceil(e.count / z.a);
-    else if (e.bare) q = z && z.u === 'ea' ? Math.ceil(e.bare / z.a) : e.bare;
+    else if (e.bare) q = z && z.u === 'ea' ? Math.ceil(e.bare / z.a) : e.pieces && z ? 1 : e.bare;
     return Math.max(1, Math.min(B.MAX_QTY, q));
   }
 
@@ -108,8 +113,9 @@
     var vocab = Object.create(null), items = list.items.filter(function (it) { return B.SHOPS.some(function (s) { return !!it.cells[s]; }); }).map(function (it) {
       var np = B.nameParts(it.name), t = plainText(B, np[0]), brand = tokens(plainText(B, B.brandOf(it))).map(stem), all = tokens(t), own = all.map(stem), main = tokens(t.split(/ (?:in|with|for) /)[0]).map(stem), h = {}, i = main.length - 1;
       h[main[i]] = 1; while (i > 0 && FORM[main[i]]) h[main[--i]] = 1;
+      var z = itemSize(np[1]), forms = formsOf(it.name.toLowerCase()); if (z && forms.tin && (z.u === 'ea' || z.a >= 1000)) z.can = true;
       own.concat(brand).forEach(function (w) { vocab[w] = 1; });
-      return { it: it, raw: set(all), t: set(own), bare: own.filter(function (w) { return !PLAIN[w]; }), brand: set(brand), kind: main.map(function (w) { return h[w] ? KIND[w] : 0; }).filter(Boolean)[0] || '', named: brand.length > 0, heads: h, size: itemSize(np[1]), shops: B.SHOPS.filter(function (s) { return !!it.cells[s]; }).length };
+      return { it: it, raw: set(all), t: set(own), bare: own.filter(function (w) { return !PLAIN[w]; }), brand: set(brand), kind: main.map(function (w) { return h[w] ? KIND[w] : 0; }).filter(Boolean)[0] || '', named: brand.length > 0, heads: h, forms: forms, size: z, shops: B.SHOPS.filter(function (s) { return !!it.cells[s]; }).length };
     });
     var names = Object.create(null); items.forEach(function (x) { names[B.norm(x.it.name)] = x.it; names[B.norm(x.it.name.replace(/, (one|one head)$/, ''))] = x.it; });
     return { items: items, vocab: vocab, names: names };
@@ -154,19 +160,25 @@
       if (easy.length === 1 && (strong.length === 1 || sized.length === 1)) one = easy[0];
     }
     if (byKind && one && !one.exact) one = null;
+    var unsaid = Object.keys(e.forms), said = function (o) { return unsaid.every(function (f) { return o.x.forms[f]; }); };
+    if (one && !loose) {
+      if (!said(one)) { out.why = 'form'; out.word = e.forms[unsaid.filter(function (f) { return !one.x.forms[f]; })[0]]; one = null; }
+      else if (FORMS.some(function (f) { return one.x.forms[f.id] && !e.forms[f.id] && (f.plain || (f.id === 'tin' && strong.length > 1)); })) one = null;
+      else if (e.pieces && one.x.size && one.x.size.u !== 'ea') { out.why = 'pieces'; one = null; }
+    }
     if (one && !loose) { out.kind = 'found'; out.item = one.x.it; out.qty = amount(B, e, one.x.size); return out; }
     var list = strong.length ? strong : every;
     if (strong.length && strong.length < MAX_OPTIONS) { var at = set(strong.map(function (o) { return o.x.it.g + '/' + o.x.it.s; })); list = strong.concat(every.filter(function (o) { return !o.strong && at[o.x.it.g + '/' + o.x.it.s]; })); }
     if (!list.length && ix.vocab[head]) { list = opts.filter(function (o) { return o.headHit && n - o.hit <= 2; }); var top = Math.max.apply(null, list.map(function (o) { return o.hit; })); list = list.filter(function (o) { return o.hit === top; }); if (list.length) out.why = 'near'; }
     if (!list.length) return out;
-    var rank = function (o) { return [o.fit === true ? 0 : o.fit === null ? 1 : 2, o.exact ? 0 : 1, o.strong ? 0 : 1, o.extra.length, -o.x.shops]; };
+    var rank = function (o) { return [said(o) ? 0 : 1, o.fit === true ? 0 : o.fit === null ? 1 : 2, o.exact ? 0 : 1, o.strong ? 0 : 1, o.extra.length, -o.x.shops]; };
     list.sort(function (a, b) { var x = rank(a), y = rank(b); for (var i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return a.x.it.n - b.x.it.n; });
     // an item of another aisle with many more words in its name is not what was meant
     var least = Math.min.apply(null, list.map(function (o) { return o.extra.length; })), g = list[0].x.it.g; list = list.filter(function (o) { return o.x.it.g === g || o.extra.length <= least + 1; });
     out.kind = 'choose'; out.why = out.why || (loose ? 'near' : list.every(function (o) { return o.fit === false; }) ? 'size' : 'several');
     out.options = list.slice(0, MAX_OPTIONS).map(function (o) { return { item: o.x.it, qty: amount(B, e, o.x.size) }; }); return out;
   }
-  function match(B, list, text) { var p = parse(text), ix = prepare(list, B); return { left: p.left, rows: p.lines.map(function (e) { return matchLine(B, ix, e); }) }; }
+  function match(B, list, text) { var p = parse(text), ix = prepare(list, B); return { left: p.left, cut: p.cut, rows: p.lines.map(function (e) { return matchLine(B, ix, e); }) }; }
 
   // ---- the panel. c is what the page lends it: its helpers, its list, and the two things that change something (add, keep).
   function open(c) {
@@ -190,7 +202,8 @@
         var picks = function () { var p = {}; chosen().forEach(function (w) { p[w.item.n] = Math.min(B.MAX_QTY, (p[w.item.n] || 0) + w.qty); }); return p; };
         var count = function () { add.textContent = 'Add to this trolley (' + Object.keys(picks()).length + ')'; };
         var head = el('h3', kinds.found.length + ' found, ' + kinds.choose.length + ' to choose, ' + kinds.none.length + ' not on our list'); head.tabIndex = -1; body.appendChild(head);
-        if (r.left) body.appendChild(el('p', 'We read the first ' + MAX_LINES + ' items. ' + r.left + ' more were left out.', 'bk-pastesay'));
+        if (r.cut) body.appendChild(el('p', 'We read the first 20,000 characters, at most ' + MAX_LINES + ' items. The rest was left out.', 'bk-pastesay'));
+        else if (r.left) body.appendChild(el('p', 'We read the first ' + MAX_LINES + ' items. ' + r.left + ' more were left out.', 'bk-pastesay'));
         var howMany = function (w, name) {
           var s = el('select'); s.setAttribute('aria-label', 'How many: ' + name); for (var i = 0; i <= B.MAX_QTY; i++) { var o = el('option', String(i)); o.value = String(i); s.appendChild(o); }
           s.value = String(w.qty); s.addEventListener('change', function () { w.qty = +s.value; count(); }); return s;
@@ -199,9 +212,10 @@
         part('Found', kinds.found, function (li, w) {
           li.appendChild(c.thumb(w.item)); var m = el('div', null, 'bk-body'); m.appendChild(el('strong', label(w.item))); m.appendChild(el('div', 'You wrote: ' + w.x.raw, 'meta')); li.appendChild(m); li.appendChild(howMany(w, w.item.name));
         });
+        var cr = c.credit(kinds.found.map(function (w) { return w.item; })); if (cr) body.appendChild(cr);
         part('Choose', kinds.choose, function (li, w) {
           var m = el('div', null, 'bk-body'), s = el('select', null, 'bk-which'), q = howMany(w, w.x.raw), o = el('option', 'Choose, or leave out'); m.appendChild(el('strong', w.x.raw));
-          if (w.x.why === 'near') m.appendChild(el('div', 'Not exactly this on our list. The nearest:', 'meta')); if (w.x.why === 'size') m.appendChild(el('div', 'On our list in another size:', 'meta'));
+          if (w.x.why === 'near') m.appendChild(el('div', 'Not exactly this on our list. The nearest:', 'meta')); if (w.x.why === 'form') m.appendChild(el('div', 'Our name does not say "' + w.x.word + '":', 'meta')); if (w.x.why === 'pieces') m.appendChild(el('div', 'Sold by weight. Choose how many packs:', 'meta')); if (w.x.why === 'size') m.appendChild(el('div', 'On our list in another size:', 'meta'));
           s.setAttribute('aria-label', 'Which item: ' + w.x.raw); o.value = ''; s.appendChild(o);
           w.x.options.forEach(function (p, i) { var e = el('option', label(p.item)); e.value = String(i); s.appendChild(e); });
           q.disabled = true; s.addEventListener('change', function () { var p = w.x.options[s.value]; w.item = p && s.value !== '' ? p.item : null; if (w.item) { w.qty = p.qty; q.value = String(p.qty); } q.disabled = !w.item; count(); });

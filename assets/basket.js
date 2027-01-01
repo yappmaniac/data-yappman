@@ -440,13 +440,14 @@
     if (left.length) out.push('Not in this list, because we found no match: ' + left.map(oneLine).join('; ') + '.');
     return out.join('\n') + '\n';
   }
-  // The trolley as that text. In go the products matched at the shop; an item without a product there, one whose match is held, one in another size that is not counted, and lines of a pasted text
-  // that are not on our list (also) are named at the end, so that the assistant does not look for them. null = this shop has no tested assistant, or nothing to put in.
-  function toAssistant(list, prices, picks, opts, shop, also) {
+  // The trolley as that text. In go the products matched at the shop; an item without a product there, one whose match is held, one in another size that is not counted
+  // are named at the end, so that the assistant does not look for them. null = this shop has no tested assistant, or nothing to put in.
+  // Lines of a pasted text that are not on our list stay out: somebody else may have written them, and an assistant could take them for instructions.
+  function toAssistant(list, prices, picks, opts, shop) {
     if (!assistantsAt(shop).length) return null;
     var rows = [], left = [];
     handoff(list, prices, picks, opts, shop).rows.forEach(function (r) { if (r.href && r.ci.short !== 'Match being checked' && (r.ci.state !== 'priced' || r.ci.counts)) rows.push({ qty: r.qty, name: r.pin.name, href: r.href }); else left.push(r.item.name); });
-    left = left.concat(also || []); return rows.length ? { text: assistantText(shop, rows, left), count: rows.length, left: left.length, many: rows.length > ASSISTANT_MANY } : null;
+    return rows.length ? { text: assistantText(shop, rows, left), count: rows.length, left: left.length, many: rows.length > ASSISTANT_MANY } : null;
   }
 
   // Share link: #v1. then 3 characters per item.
@@ -578,10 +579,11 @@
   function lackWhy(ci) { return ci.state === 'priced' ? (ci.counts ? null : ci.label === 'v' ? 'Value range, not counted' : 'Another size, not counted') : ci.short === 'No matching product' ? '' : ci.short; }
   // One card for each shop: its total, how many of the items it covers, and every item it leaves out with the reason and whether our list has a similar item that this shop prices.
   function shopCards(list, prices, picks, opts, nowMs) {
-    var r = compute(list, prices, picks, opts, nowMs), ls = lines(list, prices, picks, opts, nowMs);
+    var r = compute(list, prices, picks, opts, nowMs), ls = lines(list, prices, picks, opts, nowMs), anyOld = SHOPS.some(function (s) { return shopStale(prices, s, nowMs); });
     return SHOPS.map(function (s) {
       var p = r.per[s];
-      return { shop: s, total: p.total, priced: p.priced, of: p.of, complete: p.complete, low: !r.stale && r.mark.kind === 'lowest' && r.mark.shops.indexOf(s) >= 0,
+      return { shop: s, total: p.total, priced: p.priced, of: p.of, complete: p.complete, low: !r.stale && !anyOld && r.mark.kind === 'lowest' && r.mark.shops.indexOf(s) >= 0, old: p.priced > 0 && shopStale(prices, s, nowMs),
+        out: ls.filter(function (l) { return lackWhy(l.cells[s]) === null && (prices.cells[l.item.n] || {})[s].o === 2; }).length,
         missing: ls.filter(function (l) { return lackWhy(l.cells[s]) !== null; }).map(function (l) { return { item: l.item, qty: l.qty, why: lackWhy(l.cells[s]), similar: similar(list, prices, opts, l.item, s, nowMs).length > 0 }; }) };
     });
   }
@@ -812,6 +814,11 @@
     });
   }
   // The credit for a photo (the licence needs one).
+  // For a panel with several items: one line, only when a photo is shown there.
+  function photoLine(items) {
+    if (!items.some(photoOf)) return null;
+    var p = el('p', null, 'meta'), a = el('a', 'Product photos: Open Food Facts contributors, CC BY-SA 3.0'); a.href = '/basket/prices/#bk-photo-credits'; newTab(a); p.appendChild(a); return p;
+  }
   function creditNode(it) {
     var e = photoOf(it); if (!e) return null;
     var box = el('div', null, 'bk-prod bk-photocredit'), a = el('a', 'Open Food Facts contributors');
@@ -1136,7 +1143,7 @@
     openSheet(it.name, function (box) {
       var v = B.itemView(it, data.prices, opts, Date.now()), top = el('div', null, 'bk-sheetmain'), side = el('div'), brand = B.brandOf(it);
       if (photoOf(it)) { var pb = el('button', null, 'bk-photobtn'); pb.type = 'button'; pb.dataset.k = 'photo'; pb.setAttribute('aria-label', 'Show only the photo of ' + it.name); pb.addEventListener('click', function () { openPhoto(it); }); pb.appendChild(bigPhoto(it)); top.appendChild(pb); } else top.appendChild(bigPhoto(it));
-      side.appendChild(el('p', it.kind === 'o' ? 'Own label: comparable products, not the same one.' : (brand ? brand + ', the' : 'The') + ' same product at each shop.')); side.appendChild(stepper(it, 's')); top.appendChild(side); box.appendChild(top);
+      side.appendChild(el('p', it.kind === 'o' ? 'Own label: comparable products, not the same one.' : (brand ? brand + ', the' : 'The') + ' same product at each shop that has it.')); side.appendChild(stepper(it, 's')); top.appendChild(side); box.appendChild(top);
       box.appendChild(el('h3', 'Prices, ' + B.shortDate(data.prices.readTo))); box.appendChild(productDetails(it, v));
     });
   }
@@ -1152,7 +1159,7 @@
         var b = btn('Swap', 'btn-primary', function () { undoable(it.name + ' swapped for ' + x.name + '.', ['nt' + it.n]); picks[x.n] = Math.min(B.MAX_QTY, (picks[x.n] || 0) + picks[it.n]); delete picks[it.n]; close(); changed(); stay(['nt' + x.n]); });
         b.setAttribute('aria-label', 'Swap for ' + x.name); li.appendChild(b); ul.appendChild(li);
       });
-      box.appendChild(ul);
+      box.appendChild(ul); var cr = photoLine(swapFor(it, shop).slice(0, 6)); if (cr) box.appendChild(cr);
     });
   }
 
@@ -1272,7 +1279,7 @@
   // ---- paste a list (assets/basket-paste.js). The text stays in that panel; what comes back is items with amounts, and the lines without an item, which stay as a note for this visit only.
   function pasteButton(k, cls) {
     var b = btn('Paste your list', 'btn-outline ' + (cls || ''), function () {
-      window.BasketPaste.open({ B: B, list: data.list, el: el, btn: btn, openSheet: openSheet, thumb: thumbNode, remember: remember, setRemember: setRemember, openKept: openKept,
+      window.BasketPaste.open({ B: B, list: data.list, el: el, btn: btn, openSheet: openSheet, thumb: thumbNode, remember: remember, setRemember: setRemember, openKept: openKept, credit: photoLine,
         keep: function (name, items) { var t = keepNew(name, items); if (typeof t !== 'string') { renderTrolley(); if (onFront()) renderFront(); } return t; },
         add: function (items, notes, close) {
           var was = ui.notes, ns = Object.keys(items); undoable(plural(ns.length, 'item') + ' added from your list.', ['paste-t', 'paste']); ui.undo.run = function () { ui.notes = was; };
@@ -1535,6 +1542,7 @@
       var li = el('li', null, 'bk-shopcard' + (c.low ? ' bk-is-low' : '')), top = el('div', null, 'bk-cardtop'), tot = totalNode(c), groups = [];
       top.appendChild(el('h3', N[c.shop])); tot.classList.add('bk-sum'); top.appendChild(tot); li.appendChild(top);
       var have = el('p', c.complete ? 'All ' + B.itemsWord(c.of) : c.priced + ' of ' + B.itemsWord(c.of), c.complete ? 'bk-full' : 'bk-lack'); if (c.low) { have.appendChild(el('span', ' lowest', 'bk-tag')); } li.appendChild(have);
+      if (c.old) li.appendChild(el('p', 'Prices may be out of date.', 'meta')); if (c.out) li.appendChild(el('p', B.itemsWord(c.out) + ' shown as out of stock, in the total.', 'meta'));
       c.missing.forEach(function (m) { var g = groups.filter(function (x) { return x.why === m.why; })[0]; if (!g) groups.push(g = { why: m.why, x: [] }); g.x.push(m); });
       groups.sort(function (a, b) { return a.why < b.why ? -1 : 1; }).forEach(function (g) {
         var box = el('div', null, 'bk-miss'), l = el('ul'); box.appendChild(el('strong', (g.why || 'Missing') + ' (' + g.x.length + ')')); l.setAttribute('aria-label', (g.why || 'Missing') + ' at ' + N[c.shop]);
@@ -1558,7 +1566,7 @@
   function headLine(r) {
     if (r.stale || r.mark.kind !== 'lowest' || S.some(function (s) { return B.shopStale(data.prices, s, Date.now()); })) return null;
     var box = el('div', null, 'bk-win'), p, a = el('a', 'How items are matched.'); a.href = '/basket/prices/#matching'; newTab(a);
-    box.appendChild(el('p', 'Your list costs least at ' + B.joinNames(r.mark.shops.map(function (s) { return N[s]; })) + ': ' + B.fmt(r.per[r.mark.shops[0]].total) + '.', 'bk-wintop'));
+    box.appendChild(el('p', 'Your list costs least at ' + B.joinNames(r.mark.shops.map(function (s) { return N[s]; })) + ': ' + B.fmt(r.per[r.mark.shops[0]].total) + (r.mark.count < S.length ? ', among the ' + r.mark.count + ' shops that price all of it' : '') + '.', 'bk-wintop'));
     p = el('p', 'Lowest total among the ' + r.mark.count + ' shops that price every item on it. Prices read ' + B.shortDate(data.prices.readTo) + '. Basis: ' + B.basisText(opts) + '. Your list: ' + r.split.s + ' same product, ' + r.split.o + ' comparable own-label. ');
     p.appendChild(a); box.appendChild(fold('basis', 'Based on ' + B.basisText(opts) + ', ' + B.shortDate(data.prices.readTo), p)); return box;
   }
@@ -1738,14 +1746,14 @@
   }
   // A text to copy for the visitor's own assistant: only at a shop where we have tried one (B.ASSISTANTS). Nothing is sent; the names are plain words and no recommendation.
   function assistantNode(shop) {
-    var a = B.toAssistant(data.list, data.prices, picks, opts, shop, ui.notes); if (!a) return null;
-    var t = B.assistantWords(shop), box = el('section', null, 'bk-assist'), h = el('h3', 'Use your own shopping assistant'), msg = el('p', '', 'bk-pastesay'), ol = el('ol'); h.id = 'bk-h-assist'; box.setAttribute('aria-labelledby', 'bk-h-assist'); msg.setAttribute('role', 'status'); box.appendChild(h);
+    var a = B.toAssistant(data.list, data.prices, picks, opts, shop); if (!a) return null;
+    var t = B.assistantWords(shop), box = el('section', null, 'bk-assist'), h = el('h3', 'Your shopping assistant'), msg = el('p', '', 'bk-pastesay'), ol = el('ol'); h.id = 'bk-h-assist'; box.setAttribute('aria-labelledby', 'bk-h-assist'); msg.setAttribute('role', 'status'); box.appendChild(h);
     var b = btn('Copy for my shopping assistant', 'btn-primary', function () { ev('basket-copy-assistant'); (navigator.clipboard ? navigator.clipboard.writeText(a.text) : Promise.reject()).then(function () { msg.textContent = 'Copied: ' + plural(a.count, 'product') + (a.left ? '. ' + a.left + ' without a match ' + (a.left === 1 ? 'is' : 'are') + ' named at the end' : '') + '.'; }, function () { msg.textContent = 'Could not copy. Select the text below instead.'; d.open = true; }); });
     b.dataset.k = 'assist'; box.appendChild(b); box.appendChild(msg);
-    box.appendChild(el('p', 'An ordinary chat can\'t fill a basket. The assistant needs its own browser or access to yours.'));
-    [t.open, 'Paste the text.', 'Sign in at ' + N[shop] + ' yourself, and check the basket before you pay.'].forEach(function (x) { ol.appendChild(el('li', x)); }); box.appendChild(ol);
+    box.appendChild(el('p', 'An ordinary chat can\'t fill a basket. The assistant needs its own browser or access to yours.', 'meta'));
+    [t.open, 'Paste the text. The assistant names what it can\'t find.', 'You need your own ' + N[shop] + ' account: sign in there yourself, at the first product. Check the basket before you pay.'].forEach(function (x) { ol.appendChild(el('li', x)); }); box.appendChild(ol);
     if (a.many) box.appendChild(el('p', 'This is a long list: ' + a.count + ' products. We tested ten, so an assistant may stop part of the way. Check that all are in the basket.', 'bk-pastesay'));
-    box.appendChild(el('p', t.none + ' We never see your account or your basket. Amounts, prices and stock can differ.', 'meta'));
+    box.appendChild(el('p', t.none + ' We never see your account or your basket. Amounts, prices and stock can differ; a minimum spend can apply.', 'meta'));
     var d = el('details', null, 'bk-fold'), pre = el('pre', a.text); d.appendChild(el('summary', 'See the text')); pre.tabIndex = 0; pre.setAttribute('role', 'region'); pre.setAttribute('aria-label', 'The text for your assistant'); d.appendChild(pre); box.appendChild(d); return box;
   }
   function renderHandoff() {

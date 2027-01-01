@@ -244,6 +244,7 @@ html.js #bk-root { min-height: 100vh; }
 .bk-pasteact .btn { width: 100%; }
 .bk-pasteact { position: sticky; bottom: -1.25rem; margin: .75rem -1.25rem -1.25rem; padding: .6rem 1.25rem; border-top: 1px solid var(--line); background: var(--card); }
 #bk-root .bk-notes ul { flex: 1 1 100%; overflow-wrap: anywhere; }
+#bk-root .bk-notes li { overflow-wrap: anywhere; }
 
 /* the text for the visitor's own assistant */
 .bk-assist { margin: 1rem 0; padding: .8rem; border: 1px solid var(--edge); border-radius: 12px; }

@@ -28,15 +28,15 @@ B.setRemoved(LIST.removedShops, LIST.shops);
 
 test("the text is the tested one, letter for letter; the trolley with the same ten items gives the same first paragraph, products, links and amounts, by aisle", () => {
   assert.strictEqual(rows.length, 10); assert.strictEqual(B.assistantText(S, rows, []), TESTED);
-  const picks = {}; rows.forEach(r => { picks[of(r.href).n] = r.qty; }); const a = B.toAssistant(LIST, P, picks, O, S, []), plain = t => t.trim().split("\n").map(l => l.replace(/^\d+\. /, ""));
+  const picks = {}; rows.forEach(r => { picks[of(r.href).n] = r.qty; }); const a = B.toAssistant(LIST, P, picks, O, S), plain = t => t.trim().split("\n").map(l => l.replace(/^\d+\. /, ""));
   assert.strictEqual(a.count, 10); assert.strictEqual(a.left, 0); assert.strictEqual(a.many, false); assert.strictEqual(plain(a.text)[0], plain(TESTED)[0]); assert.deepStrictEqual(plain(a.text).slice(1).sort(), plain(TESTED).slice(1).sort());
 });
-test("an item without a product at the shop, a held match, another size that is not counted and a pasted line not on our list stand in the last line only, and never as a product", () => {
+test("an item without a product at the shop, a held match and another size that is not counted stand in the last line only, and never as a product", () => {
   const cell = (q, url) => ({ id: "1", name: "Shop name " + q, pack: "", url: url || "https://www.sainsburys.co.uk/groceries/product/" + q, q, sz: 1, su: "g" }), l = { groups: [{ id: "g", name: "G" }], items: [
     { n: 1, g: "g", name: "Good, 1 kg", kind: "o", cells: { sainsburys: cell("o") } }, { n: 2, g: "g", name: "Nowhere, 1 kg", kind: "o", cells: { tesco: cell("o") } }, { n: 3, g: "g", name: "Held, 1 kg", kind: "o", cells: { sainsburys: cell("u") } },
     { n: 4, g: "g", name: "Other size, 1 kg", kind: "o", cells: { sainsburys: cell("d") } }, { n: 5, g: "g", name: "Odd link, 1 kg", kind: "o", cells: { sainsburys: cell("s", "https://example.com/x") } }, { n: 6, g: "g", name: "Not read, 1 kg", kind: "o", cells: { sainsburys: cell("s") } } ] };
-  const p = { readTo: P.readTo, cells: { 1: { sainsburys: { p: 1 } }, 3: { sainsburys: { s: "h" } }, 4: { sainsburys: { p: 1 } }, 5: { sainsburys: { p: 1 } } } }, a = B.toAssistant(l, p, { 1: 2, 2: 1, 3: 1, 4: 1, 5: 1, 6: 3 }, O, S, ["nappies\nsize 4"]), t = a.text.trim().split("\n");
-  assert.deepStrictEqual(t.slice(1), ["1. 2 x Shop name o: https://www.sainsburys.co.uk/groceries/product/o", "2. 3 x Shop name s: https://www.sainsburys.co.uk/groceries/product/s", "Not in this list, because we found no match: Nowhere, 1 kg; Held, 1 kg; Other size, 1 kg; Odd link, 1 kg; nappies size 4."]);
+  const p = { readTo: P.readTo, cells: { 1: { sainsburys: { p: 1 } }, 3: { sainsburys: { s: "h" } }, 4: { sainsburys: { p: 1 } }, 5: { sainsburys: { p: 1 } } } }, a = B.toAssistant(l, p, { 1: 2, 2: 1, 3: 1, 4: 1, 5: 1, 6: 3 }, O, S), t = a.text.trim().split("\n");
+  assert.deepStrictEqual(t.slice(1), ["1. 2 x Shop name o: https://www.sainsburys.co.uk/groceries/product/o", "2. 3 x Shop name s: https://www.sainsburys.co.uk/groceries/product/s", "Not in this list, because we found no match: Nowhere, 1 kg; Held, 1 kg; Other size, 1 kg; Odd link, 1 kg."]);
   assert.match(t[0], /^Please put these 2 products into my Sainsbury's basket\./); assert.match(B.toAssistant(l, p, { 1: 1 }, O, S).text, /^Please put this 1 product into/); assert.strictEqual(B.toAssistant(l, p, { 2: 1 }, O, S), null, "nothing to put in: no button");
   assert.ok(B.toAssistant(l, p, { 4: 1 }, { ...O, includeDiff: true }, S), "another size goes in once the visitor counts it");
 });
@@ -54,7 +54,7 @@ test("quotes stay, line breaks in a name do not: one product is one line", () =>
 });
 test("the words on the page: a button with a name, three steps, no link with the firms, amounts and stock can differ; no logo, no recommendation; counted by name only; nothing is sent", () => {
   const f = JS.match(/  function assistantNode\(shop\) \{[\s\S]*?\n  \}\n/)[0]; assert.match(f, /btn\('Copy for my shopping assistant', 'btn-primary'/); assert.match(f, /setAttribute\('role', 'status'\)/); assert.match(f, /pre\.tabIndex = 0/);
-  assert.match(f, /'An ordinary chat can\\'t fill a basket\. The assistant needs its own browser or access to yours\.'/); assert.match(f, /\[t\.open, 'Paste the text\.'/); assert.match(f, /yourself, and check the basket before you pay\./); assert.match(f, /t\.none \+ ' We never see your account or your basket\. Amounts, prices and stock can differ\.'/);
+  assert.match(f, /'An ordinary chat can\\'t fill a basket\. The assistant needs its own browser or access to yours\.'/); assert.match(f, /\[t\.open, 'Paste the text\./); assert.match(f, /t\.none \+ ' We never see your account or your basket\. Amounts, prices and stock can differ; a minimum spend can apply\.'/);
   assert.doesNotMatch(f, /fetch|img|href|recommend|partner|together with/i); assert.match(f, /ev\('basket-copy-assistant'\);/); assert.match(JS, /var as = assistantNode\(shop\); if \(as\) box\.appendChild\(as\);/);
 });
 test("the page names only pairs that were tried: the words come from the table, a further pair is one more line, and the copied text is the same for every assistant", () => {
@@ -67,4 +67,8 @@ test("the page names only pairs that were tried: the words come from the table, 
     assert.strictEqual(B.toAssistant(LIST, P, picks, O, S).text, before); assert.ok(B.toAssistant(LIST, P, picks, O, "tesco")); assert.strictEqual(B.toAssistant(LIST, P, picks, O, "asda"), null);
   } finally { B.ASSISTANTS.length = 1; }
   assert.doesNotMatch(JS, /ChatGPT|Claude|Gemini|Copilot/);
+});
+test("lines of a pasted text that are not on our list do not go into the text for an assistant: somebody else may have written them", () => { assert.doesNotMatch(JS.match(/  function assistantNode\(shop\) \{[\s\S]*?\n  \}\n/)[0], /ui\.notes|withNotes/); assert.strictEqual(B.toAssistant.length, 5); });
+test("the steps say what the tests of 1 January 2027 showed: an account of your own, asked for at the first product; what is not found is named; a minimum spend can apply", () => {
+  const f = JS.match(/  function assistantNode\(shop\) \{[\s\S]*?\n  \}\n/)[0]; assert.match(f, /'You need your own ' \+ N\[shop\] \+ ' account/); assert.match(f, /first product/); assert.match(f, /names what it can\\'t find/); assert.match(f, /minimum spend/); assert.match(f, /heck the basket before you pay\./);
 });

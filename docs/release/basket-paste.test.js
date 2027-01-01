@@ -17,7 +17,7 @@ test("lines and commas: one item each; a comma before a size belongs to the item
   for (const t of ["- feta", "* feta", "• Feta", "[ ] feta", "[x] feta", "☐ feta", "1. feta", "2) feta", "feta £2.50", "FETA", "some feta please"]) assert.strictEqual(says(t), "1 x Feta, 200 g", t);
 });
 test("amounts: before, after, in words; a number of tins or packs; a number of pieces against the pack", () => {
-  for (const [t, want] of [["2 x feta", "2 x Feta, 200 g"], ["2x feta", "2 x Feta, 200 g"], ["feta x2", "2 x Feta, 200 g"], ["feta x 2", "2 x Feta, 200 g"], ["3 feta", "3 x Feta, 200 g"], ["two feta", "2 x Feta, 200 g"], ["feta 2", "2 x Feta, 200 g"], ["4 cans of baked beans", "4 x Baked beans, 400 g"], ["baked beans x4", "4 x Baked beans, 400 g"],
+  for (const [t, want] of [["2 x feta", "2 x Feta, 200 g"], ["2x feta", "2 x Feta, 200 g"], ["feta x2", "2 x Feta, 200 g"], ["feta x 2", "2 x Feta, 200 g"], ["3 feta", "3 x Feta, 200 g"], ["two feta", "2 x Feta, 200 g"], ["feta 2", "2 x Feta, 200 g"], ["4 tins of butter beans", "4 x Butter beans, 400 g tin"], ["baked beans x4", "4 x Baked beans, 400 g"],
     ["6 eggs", "1 x Free-range eggs, 6"], ["half a dozen eggs", "1 x Free-range eggs, 6"], ["2 lemons", "1 x Lemons, pack of 4"], ["8 lemons", "2 x Lemons, pack of 4"], ["two avocados", "2 x Avocado, one"], ["99 feta", "20 x Feta, 200 g"], ["24 cans coke", "1 x Coca-Cola original, 24 cans"]]) assert.strictEqual(says(t), want, t);
 });
 test("sizes: before and after, in the usual units; another size is never taken for ours without asking", () => {
@@ -74,3 +74,26 @@ test("a list kept from a pasted text leaves the trolley as it is; lines without 
   const k = JS.match(/function keepNew\(name, only\) \{[\s\S]*?\n  \}\n/)[0]; assert.match(k, /if \(only\) return putKept\(st\) \? l : FULL;\n    st\.open = l\.id;/); assert.match(JS, /ui\.notes = \[\]; ui\.report = null;/); assert.match(JS, /var notes = ui\.notes; ui\.notes = \[\];/); assert.strictEqual((JS.match(/withNotes\(/g) || []).length, 4);
   assert.doesNotMatch(JS.match(/function save\(keep\)[^\n]*/)[0], /notes/);
 });
+
+// ---- after the second read, 1 January 2027
+const FORM_LINES = ["tin of", "tinned", "can of", "canned", "6 cans of", "pack of cans of", "jar of", "frozen", "fresh", "dried", "powdered"], AFTER = ["tin", "tins", "can", "jar"], CARRIES = { tin: /\b(tins?|cans?)\b/i, can: /\b(tins?|cans?)\b/i, jar: /\bjars?\b/i, frozen: /\bfrozen\b/i, fresh: /\bfresh\b/i, dried: /\bdr(y|ied)\b/i, powdered: /\bpowder\b/i };
+test("a form that our name does not say (tin, can, jar, frozen, fresh, dried, powdered) is asked, never taken as found: every form with every one of our names", () => {
+  const ix = P.prepare(LIST, B), wrong = [];
+  for (const it of LIST.items) { const base = B.nameParts(it.name)[0]; for (const t of [...FORM_LINES.map(f => `${f} ${base}`), ...AFTER.map(f => `${base} ${f}`)]) {
+    const r = P.matchLine(B, ix, P.parseLine(t)), key = Object.keys(CARRIES).find(k => new RegExp(`\\b${k}`).test(t.replace(base, ""))); if (r.kind === "found" && !CARRIES[key].test(r.item.name)) wrong.push(`${t} -> ${r.item.name}`); } }
+  assert.deepStrictEqual(wrong.slice(0, 8), [], String(wrong.length));
+  for (const t of ["tinned pineapple", "tin of carrots", "tin of cherry tomatoes", "tin of blueberries", "tin of green beans", "tinned leeks", "tinned beef burgers", "canned cola", "pepsi can", "6 cans of pepsi", "lemonade can", "4 cans of baked beans"]) { const r = one(t); assert.strictEqual(r.kind, "choose", t); assert.strictEqual(r.why, "form", t); assert.match(r.word, /^(tin|can)/); }
+  assert.strictEqual(says("tin of sweetcorn"), "1 x Sweetcorn, tin of about 325 g"); assert.strictEqual(says("2 tins of butter beans"), "2 x Butter beans, 400 g tin"); assert.strictEqual(says("frozen peas"), "1 x Frozen peas, 900 g to 1 kg"); assert.match(SRC, /'Our name does not say "' \+ w\.x\.word \+ '":'/);
+});
+test("a form that our name says and the visitor did not is asked when there is anything else, and always for fresh, frozen and dried", () => { for (const t of ["sweetcorn", "lasagne sheets", "broccoli florets", "chicken dippers"]) assert.strictEqual(one(t).kind, "choose", t); });
+test("cans are counted in cans: 24 cans is one pack of 24, and six of eight is one pack", () => {
+  const q = (t, name) => (one(t).options.find(o => o.item.name === name) || {}).qty; assert.strictEqual(q("6 cans of pepsi max", "Pepsi Max cans, 2.64 litres"), 1); assert.strictEqual(q("coke 330ml x 24", "Coca-Cola original, 24 cans"), 1); assert.strictEqual(q("6 cans of coke", "Coca-Cola original, 24 cans"), 1);
+});
+test("pieces of something sold by weight are not packs: asked, with one pack to start from", () => {
+  for (const t of ["8 beef burgers", "24 chicken nuggets", "4 chicken thighs", "2 leeks"]) { const r = one(t); assert.strictEqual(r.kind, "choose", t); assert.strictEqual(r.options[0].qty, 1, t); } assert.strictEqual(one("2 leeks").why, "pieces"); assert.strictEqual(says("2 x leeks"), "2 x Leeks, about 500 g"); assert.strictEqual(says("3 feta"), "3 x Feta, 200 g");
+});
+test("a text over 20,000 characters is cut at a whole line, and the page says so", () => {
+  const long = Array.from({ length: 90 }, (_, i) => "feta " + "z".repeat(420) + i).join("\n"), r = P.parse(long); assert.strictEqual(r.cut, true); assert.strictEqual(r.lines.length, 46); assert.strictEqual(P.parse("feta\nmilk").cut, false); assert.strictEqual(P.match(B, LIST, long).cut, true); assert.strictEqual(P.parse("feta\n".repeat(10000)).lines.length, 100);
+  assert.match(SRC, /'We read the first 20,000 characters, at most ' \+ MAX_LINES \+ ' items\. The rest was left out\.'/);
+});
+test("photos under Found and in the panel of similar items have their credit in that panel", () => { assert.match(SRC, /c\.credit\(/); assert.match(JS, /credit: photoLine/); assert.match(JS, /el\('a', 'Product photos: Open Food Facts contributors, CC BY-SA 3\.0'\); a\.href = '\/basket\/prices\/#bk-photo-credits'; newTab\(a\)/); assert.match(JS.match(/  function openSwap\([\s\S]*?\n  \}\n/)[0], /photoLine\(/); });

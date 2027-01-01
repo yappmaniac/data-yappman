@@ -84,3 +84,18 @@ test("on the page: an incomplete total is never bold and says for how many items
   assert.match(fn("cardsNode"), /'See similar items at ' \+ N\[c\.shop\] \+ ': ' \+ m\.item\.name/); assert.match(read("basket/prices/index.html"), /it is never counted as zero/);
 });
 test("a swap made on the comparison is shown there at once and can be undone there", () => { assert.match(fn("changed"), /renderCompare\(\);/); assert.match(JS, /compare: ui\.view === 'compare' \}; \}/); assert.match(JS, /\(ui\.view === 'compare' && !ui\.undo\.compare\)/); assert.match(fn("stay"), /seen\(\$\('bk-h-compare'\)\)/); });
+
+// ---- after the second read, 1 January 2027
+test("the headline says among how many shops it holds when a shop is left out, for a tie too, and nothing more when every shop is in it", () => {
+  const made = (shops, count, S = shops4) => { const el = (tag, text) => ({ text, kids: [], appendChild(k) { this.kids.push(k); } }); return new Function("S", "N", "B", "data", "opts", "el", "newTab", "fold", fn("headLine") + "return headLine;")(S, B.NAME, B, { prices: P }, O, el, () => {}, () => ({}))({ stale: false, mark: { kind: "lowest", shops, count }, per: { aldi: { total: 873 }, tesco: { total: 873 } }, split: { s: 1, o: 1 } }).kids[0].text; };
+  const fresh = B.shopStale; B.shopStale = () => false;
+  try { assert.strictEqual(made(["aldi"], 2), "Your list costs least at Aldi: £8.73, among the 2 shops that price all of it."); assert.strictEqual(made(["aldi", "tesco"], 3), "Your list costs least at Aldi and Tesco: £8.73, among the 3 shops that price all of it."); assert.strictEqual(made(["aldi"], 4), "Your list costs least at Aldi: £8.73."); assert.strictEqual(made(["aldi"], 4, B.ALL_SHOPS), "Your list costs least at Aldi: £8.73, among the 4 shops that price all of it."); } finally { B.shopStale = fresh; }
+});
+test("a branded item is the same product at each shop that has it, not at each shop", () => { assert.match(fn("openItem"), /' same product at each shop that has it\.'/); });
+test("a long word in a note does not widen the page", () => { assert.match(CSS, /#bk-root \.bk-notes li \{ overflow-wrap: anywhere; \}/); });
+test("a card says when a counted item was shown as out of stock, and when its prices may be old; no card is marked lowest while any shop's prices are old", () => {
+  const p = JSON.parse(JSON.stringify(P)); p.cells[2].tesco.o = 2; const at = (q, now) => Object.fromEntries(B.shopCards(LIST, q, { 2: 2 }, O, now).map(c => [c.shop, c]));
+  assert.strictEqual(at(p, NOW).tesco.out, 1); assert.strictEqual(at(p, NOW).asda.out, 0); assert.strictEqual(at(p, NOW).aldi.low, true);
+  const day = "2027-01-01T06:15Z", old = { ...p, asOf: { aldi: day, asda: day, sainsburys: day, tesco: "2026-12-28T06:15Z" } }; assert.strictEqual(at(old, NOW).tesco.old, true); assert.ok(shops4.every(s => !at(old, NOW)[s].low));
+  assert.match(fn("cardsNode"), /shown as out of stock, in the total/); assert.match(fn("cardsNode"), /Prices may be out of date/);
+});

@@ -182,7 +182,7 @@ test("the new page text and script strings contain no banned word and no promise
   const js = read("assets/basket.js").replace(/\/\*[\s\S]*?\*\//g, "");
   const strings = [...js.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)].map(m => m[1] || m[2] || "").filter(t => /\s/.test(t.trim()) && t.length > 8).join("\n");
   const LICENCE = /CC BY-SA 3\.0/g;                      // the licence named in the photo credit (creditNode), which CC BY-SA requires; nowhere else
-  assert.strictEqual((strings.match(LICENCE) || []).length, 2, "the licence name appears only in the credit (its text and its label)");
+  assert.strictEqual((strings.match(LICENCE) || []).length, 3, "the licence name appears only in the credit (its text and its label) and in the line of a panel with several photos");
   for (const re of pageBuilder.BANNED) assert.doesNotMatch(strings.replace(LICENCE, ""), re, `script strings contain ${re}`);
   const body = pageBuilder.withoutCredits(/<main[^>]*>([\s\S]*)<\/main>/.exec(read("basket/index.html"))[1]).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]*>/g, " ");
   for (const re of pageBuilder.BANNED) assert.doesNotMatch(body, re, `page contains ${re}`);
