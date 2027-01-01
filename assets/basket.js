@@ -549,6 +549,17 @@
       return (shop ? v.priced.indexOf(shop) >= 0 : v.priced.length > have) ? { item: it, hit: hit, n: v.priced.length } : null;
     }).filter(Boolean).sort(function (a, b) { return b.hit - a.hit || b.n - a.n || a.item.n - b.item.n; }).map(function (x) { return x.item; });
   }
+  // Why a shop's total leaves an item out: '' = the shop has no matching product, null = the item counts.
+  function lackWhy(ci) { return ci.state === 'priced' ? (ci.counts ? null : ci.label === 'v' ? 'Value range, not counted' : 'Another size, not counted') : ci.short === 'No matching product' ? '' : ci.short; }
+  // One card for each shop: its total, how many of the items it covers, and every item it leaves out with the reason and whether our list has a similar item that this shop prices.
+  function shopCards(list, prices, picks, opts, nowMs) {
+    var r = compute(list, prices, picks, opts, nowMs), ls = lines(list, prices, picks, opts, nowMs);
+    return SHOPS.map(function (s) {
+      var p = r.per[s];
+      return { shop: s, total: p.total, priced: p.priced, of: p.of, complete: p.complete, low: !r.stale && r.mark.kind === 'lowest' && r.mark.shops.indexOf(s) >= 0,
+        missing: ls.filter(function (l) { return lackWhy(l.cells[s]) !== null; }).map(function (l) { return { item: l.item, qty: l.qty, why: lackWhy(l.cells[s]), similar: similar(list, prices, opts, l.item, s, nowMs).length > 0 }; }) };
+    });
+  }
   // What the search box offers while typing: parts of the list whose name has the word, then items.
   function suggest(list, index, query, max) {
     var toks = words(query), parts = [], hit = function (name) { var w = words(name); return toks.length > 0 && toks.every(function (t) { return w.some(function (x) { return x.indexOf(t) === 0; }); }); };
@@ -689,7 +700,7 @@
     try { win.umami.track(name, { path: path }); return true; } catch (e) { return false; }
   }
 
-  return { sameKind: sameKind, LISTS: LISTS, cleanName: cleanName, sameName: sameName, freeName: freeName, snapshot: snapshot, basisOf: basisOpts, readKept: readKept, keptItems: keptItems, addKept: addKept, earlier: earlier, keepsDay: keepsDay, compareAgain: compareAgain, instead: instead, encodeNamed: encodeNamed, decodeNamed: decodeNamed,
+  return { lackWhy: lackWhy, shopCards: shopCards, sameKind: sameKind, LISTS: LISTS, cleanName: cleanName, sameName: sameName, freeName: freeName, snapshot: snapshot, basisOf: basisOpts, readKept: readKept, keptItems: keptItems, addKept: addKept, earlier: earlier, keepsDay: keepsDay, compareAgain: compareAgain, instead: instead, encodeNamed: encodeNamed, decodeNamed: decodeNamed,
     FIXED_STORE: FIXED_STORE, fixedNote: fixedNote, brandOf: brandOf, nameParts: nameParts, keepers: keepers, sortItems: sortItems, unitRange: unitRange, similar: similar, suggest: suggest, STARTERS: STARTERS, starterItems: starterItems, offerBadge: offerBadge, ALL: ALL, FLAGS: FLAGS, isChoice: isChoice, offerItems: offerItems, offerShops: offerShops, offerAny: offerAny, offerCounts: offerCounts, offerMemberCount: offerMemberCount, lastWeekItems: lastWeekItems, lastWeekDates: lastWeekDates, lastWeekRow: lastWeekRow, priceHistory: priceHistory, historyText: historyText, quietTotals: quietTotals,
     itemsWord: itemsWord, splitBaseNote: splitBaseNote, SPLIT: SPLIT, splitPlan: splitPlan, toSplitText: toSplitText, subLabel: subLabel, newItems: newItems, isNewItem: isNewItem, track: track, EVENTS: EVENTS, NOT_COMPARED: NOT_COMPARED, notCompared: notCompared, unread: unread, SHARE_ORDER: SHARE_ORDER, SHOPS: SHOPS, ALL_SHOPS: ALL_SHOPS, WORD: WORD, setRemoved: setRemoved, joinNames: joinNames, shopUrl: shopUrl, allWord: allWord, NAME: NAME, SCHEME: SCHEME, MAX_QTY: MAX_QTY, fmt: fmt, dateText: dateText, shortDate: shortDate, timeWindow: timeWindow, unitText: unitText, cellInfo: cellInfo,
     compute: compute, compare: compare, norm: norm, buildIndex: buildIndex, search: search, aisles: aisles, itemView: itemView, cellFlags: cellFlags, lines: lines, units: units, checkedNote: checkedNote, handoff: handoff, toShopText: toShopText, freshness: freshness, shopTime: shopTime, shopStale: shopStale, coverage: coverage, encodeShare: encodeShare, decodeShare: decodeShare, toCsv: toCsv, toText: toText, basisText: basisText, notice: notice, csvCell: csvCell };
@@ -877,7 +888,7 @@
   }
   function renderDock() {
     var bar = clear($('bk-bar')), n = picked(), u = clear($('bk-undo'));
-    u.hidden = !ui.undo || ui.view === 'compare' || ui.view === 'list';
+    u.hidden = !ui.undo || (ui.view === 'compare' && !ui.undo.compare) || ui.view === 'list';
     if (ui.undo) {
       u.appendChild(el('span', ui.undo.text));
       var ub = btn('Undo', 'btn-outline', function () { var x = ui.undo; ui.undo = null; if (x.run) x.run(); picks = x.picks; changed(); announce('Undone. ' + plural(picked(), 'item') + ' in your trolley.'); stay(x.keys); }); ub.dataset.k = 'undo'; u.appendChild(ub);
@@ -886,7 +897,7 @@
     bar.hidden = !(ui.view === 'shop' && n > 0);
     if (bar.hidden) return;
     var r = B.compute(data.list, data.prices, picks, opts, Date.now()), ul = el('ul', null, 'bk-bartot');
-    (shopMode() ? [opts.shop] : S).forEach(function (s) { var p = r.per[s], li = el('li'); li.appendChild(el('span', N[s])); li.appendChild(el('strong', p.priced ? B.fmt(p.total) : 'none')); if (!p.complete) li.appendChild(el('span', p.priced + ' of ' + p.of)); ul.appendChild(li); });
+    (shopMode() ? [opts.shop] : S).forEach(function (s) { var p = r.per[s], li = el('li'); li.appendChild(el('span', N[s])); li.appendChild(el(p.complete ? 'strong' : 'span', p.priced ? B.fmt(p.total) : 'none')); if (!p.complete) { var of = el('span', p.priced + ' of ' + p.of, 'bk-lack'); of.appendChild(el('span', ' items', 'bk-sr')); li.appendChild(of); } ul.appendChild(li); });
     bar.appendChild(ul);
     var vb = btn('Trolley', 'btn-primary', function () { go('trolley'); }), c = el('span', String(n), 'bk-count'); vb.appendChild(c); vb.setAttribute('aria-label', 'Trolley: ' + plural(n, 'item')); bar.appendChild(vb);
   }
@@ -1104,12 +1115,13 @@
       box.appendChild(el('h3', 'Prices, ' + B.shortDate(data.prices.readTo))); box.appendChild(productDetails(it, v));
     });
   }
-  function swapFor(it) { return B.similar(data.list, data.prices, opts, it, shopMode() ? opts.shop : null, Date.now()); }
-  function openSwap(it) {
-    openSheet('Swap: ' + it.name, function (box, close) {
-      box.appendChild(el('p', 'These are items from the same part of our list with a similar name' + (shopMode() ? ', priced at ' + N[opts.shop] : ', priced at more shops') + '. They are not the same product: check the size and kind.'));
+  function swapFor(it, shop) { return B.similar(data.list, data.prices, opts, it, shop || (shopMode() ? opts.shop : null), Date.now()); }
+  function openSwap(it, shop) {
+    var at = shop || (shopMode() ? opts.shop : null);
+    openSheet((shop ? 'Similar at ' + N[shop] + ': ' : 'Swap: ') + it.name, function (box, close) {
+      box.appendChild(el('p', 'From the same part of our list, with a similar name' + (at ? ', priced at ' + N[at] : ', priced at more shops') + '. Not the same product: check the size and kind. A swap counts for every shop.'));
       var ul = el('ul', null, 'bk-swaps');
-      swapFor(it).slice(0, 6).forEach(function (x) {
+      swapFor(it, shop).slice(0, 6).forEach(function (x) {
         var li = el('li'), v = B.itemView(x, data.prices, opts, Date.now()), m = el('div', null, 'bk-body'); li.appendChild(thumbNode(x)); m.appendChild(el('strong', x.name));
         m.appendChild(el('div', v.priced.map(function (s) { return N[s] + ' ' + B.fmt(v.cells[s].price); }).join(', ') + '.', 'meta')); li.appendChild(m);
         var b = btn('Swap', 'btn-primary', function () { undoable(it.name + ' swapped for ' + x.name + '.', ['nt' + it.n]); picks[x.n] = Math.min(B.MAX_QTY, (picks[x.n] || 0) + picks[it.n]); delete picks[it.n]; close(); changed(); stay(['nt' + x.n]); });
@@ -1233,15 +1245,15 @@
 
   // ---- changing the trolley ----
   // keys: the controls that take the focus after "Undo", the first one that is on the screen; it is never the search box, and the page does not move.
-  function undoable(text, keys) { ui.undo = { picks: Object.assign({}, picks), text: text, keys: keys || [] }; }
+  function undoable(text, keys) { ui.undo = { picks: Object.assign({}, picks), text: text, keys: keys || [], compare: ui.view === 'compare' }; }
   function stay(keys) {
     var seen = function (e) { return e && e.getClientRects().length ? e : null; }, f = null;
     keys.forEach(function (k) { f = f || seen(document.querySelector('[data-k="' + k + '"]')); });
-    f = f || seen($('bk-h-trolley')) || $('bk-h-shop'); if (f) f.focus({ preventScroll: true });
+    f = f || seen($('bk-h-trolley')) || seen($('bk-h-compare')) || $('bk-h-shop'); if (f) f.focus({ preventScroll: true });
   }
   function changed() {   // the trolley changed in one or more places: every quantity control on the page is redrawn, the cards are not
     save(); Array.prototype.forEach.call(document.querySelectorAll('.bk-qty'), function (w) { var it = itemOf(w.dataset.st); if (it) w.parentNode.replaceChild(stepper(it, w.dataset.ctx), w); });
-    renderTrolley(); renderDock(); renderSteps(); if (ui.undo) announce(ui.undo.text + ' You can undo this.');
+    renderTrolley(); renderDock(); renderSteps(); renderCompare(); if (ui.undo) announce(ui.undo.text + ' You can undo this.');
   }
   // Change one quantity (0 removes the line).
   function setQty(n, v, ctx) {
@@ -1455,17 +1467,44 @@
     if (r.mark.kind === 'only') return el('p', 'Only ' + N[r.mark.shops[0]] + ' priced everything you picked, so there is no lowest total to show.', 'bk-mark');
     return el('p', 'No shop priced everything you picked. Totals below cover different numbers of items and cannot be compared.', 'bk-mark');
   }
-  function totalsTable(r, withMissing) {
+  // A total that leaves something out is never set like a complete one: it is not bold, and it says for how many items it is.
+  function totalNode(p) { return p.complete ? el('strong', B.fmt(p.total)) : el('span', p.priced ? B.fmt(p.total) + ' for ' + B.itemsWord(p.priced) : 'no total', 'bk-part'); }
+  function totalsTable(r) {
     var tb = el('table', null, 'bk-totals'), th = el('tr');
-    ['Shop', 'Total', 'Items priced'].concat(withMissing ? ['Not priced'] : []).forEach(function (h) { th.appendChild(el('th', h)); }); tb.appendChild(th);
+    ['Shop', 'Total', 'Items priced'].forEach(function (h) { th.appendChild(el('th', h)); }); tb.appendChild(th);
     S.forEach(function (s) {
       var p = r.per[s], tr = el('tr'), low = !r.stale && r.mark.kind === 'lowest' && r.mark.shops.indexOf(s) >= 0, c = el('td');
-      tr.appendChild(el('td', N[s])); c.appendChild(el('strong', p.priced ? B.fmt(p.total) : 'not priced')); if (low) c.appendChild(el('span', ' lowest', 'bk-tag')); tr.appendChild(c);
-      tr.appendChild(el('td', p.priced + ' of ' + p.of + (p.of - p.priced ? ': lacks ' + (p.of - p.priced) : '')));
-      if (withMissing) tr.appendChild(el('td', p.missing.length ? p.missing.map(function (m) { return m.item.name; }).join('; ') : 'none'));
+      tr.appendChild(el('td', N[s])); c.appendChild(totalNode(p)); if (low) c.appendChild(el('span', ' lowest', 'bk-tag')); tr.appendChild(c);
+      var n = el('td', p.priced + ' of ' + p.of + ' '); if (!p.complete) n.appendChild(el('span', (p.of - p.priced) + ' missing', 'bk-lack')); tr.appendChild(n);
       tb.appendChild(tr);
     });
     var w = el('div', null, 'table-wrap'); w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Shop totals table'); w.appendChild(tb); return w;
+  }
+  // One card for each shop: the total, how many items it covers, and under it by name what is missing there.
+  function cardsNode() {
+    var ul = el('ul', null, 'bk-cards');
+    B.shopCards(data.list, data.prices, picks, opts, Date.now()).forEach(function (c) {
+      var li = el('li', null, 'bk-shopcard' + (c.low ? ' bk-is-low' : '')), top = el('div', null, 'bk-cardtop'), tot = totalNode(c), groups = [];
+      top.appendChild(el('h3', N[c.shop])); tot.classList.add('bk-sum'); top.appendChild(tot); li.appendChild(top);
+      var have = el('p', c.complete ? 'All ' + B.itemsWord(c.of) : c.priced + ' of ' + B.itemsWord(c.of), c.complete ? 'bk-full' : 'bk-lack'); if (c.low) { have.appendChild(el('span', ' lowest', 'bk-tag')); } li.appendChild(have);
+      c.missing.forEach(function (m) { var g = groups.filter(function (x) { return x.why === m.why; })[0]; if (!g) groups.push(g = { why: m.why, x: [] }); g.x.push(m); });
+      groups.sort(function (a, b) { return a.why < b.why ? -1 : 1; }).forEach(function (g) {
+        var box = el('div', null, 'bk-miss'), l = el('ul'); box.appendChild(el('strong', (g.why || 'Missing') + ' (' + g.x.length + ')')); l.setAttribute('aria-label', (g.why || 'Missing') + ' at ' + N[c.shop]);
+        g.x.forEach(function (m) {
+          var i = el('li'); i.appendChild(el('span', m.item.name));
+          if (m.similar) { var b = btn('See similar', 'bk-link', function () { openSwap(m.item, c.shop); }); b.setAttribute('aria-label', 'See similar items at ' + N[c.shop] + ': ' + m.item.name); i.appendChild(b); }
+          l.appendChild(i);
+        });
+        box.appendChild(l); li.appendChild(box);
+      });
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  // Where one line of the trolley is missing, by the same reasons.
+  function lackNode(l) {
+    var by = {}; S.forEach(function (s) { var w = B.lackWhy(l.cells[s]); if (w !== null) (by[w] = by[w] || []).push(N[s]); });
+    var k = Object.keys(by).sort(); return k.length ? el('div', k.map(function (w) { return w ? w + ': ' + B.joinNames(by[w]) + '.' : 'Missing at ' + B.joinNames(by[w]) + '.'; }).join(' '), 'bk-miss') : null;
   }
   // The short headline above the rule: only when the rule gives a lowest total and the prices are fresh.
   function headLine(r) {
@@ -1510,11 +1549,11 @@
       box.appendChild(el('p', 'Prices read ' + date + '. Basis: ' + B.basisText(opts) + '.' + (B.shopStale(data.prices, opts.shop, Date.now()) ? ' These prices may be out of date.' : ''), 'meta'));
       q.others.forEach(function (o) { ul0.appendChild(el('li', o.text, 'meta')); });
       box.appendChild(ul0);
-      var dt = el('details', null, 'bk-more'); dt.appendChild(el('summary', 'Totals by shop')); dt.appendChild(totalsTable(r, false)); dt.appendChild(markLine(r, date, B.basisText(opts))); box.appendChild(dt);
+      var dt = el('details', null, 'bk-more'); dt.appendChild(el('summary', 'Totals by shop')); dt.appendChild(totalsTable(r)); dt.appendChild(markLine(r, date, B.basisText(opts))); box.appendChild(dt);
     } else {
       if (hl) box.appendChild(hl);
       var mm = memberLine(r); if (mm) box.appendChild(mm);
-      box.appendChild(totalsTable(r, false));
+      box.appendChild(totalsTable(r));
       if (!hl) box.appendChild(markLine(r, date, B.basisText(opts)));      // the box above holds the same words
     }
     var row = el('div', null, 'bk-actions');
@@ -1526,8 +1565,8 @@
     L.forEach(function (l) {
       var li = el('li'), top = el('div', null, 'bk-tline'), mid = el('div', null, 'bk-body'), lack = shopMode() ? l.priced.indexOf(opts.shop) < 0 : l.priced.length < S.length;
       top.appendChild(thumbNode(l.item)); mid.appendChild(nameNode(l.item, 't'));
-      if (shopMode()) { var ci = l.cells[opts.shop]; mid.appendChild(el('div', ci.state === 'priced' && ci.counts ? B.fmt(ci.price * l.qty) + (l.qty > 1 ? ' (' + l.qty + ' x ' + B.fmt(ci.price) + ')' : '') : ci.state === 'priced' ? 'Not counted at ' + N[opts.shop] + ': ' + ci.note.join(' ') : N[opts.shop] + ': ' + ci.short + '.', 'meta')); }
-      else if (lack) mid.appendChild(el('div', 'No price that counts at ' + B.joinNames(S.filter(function (s) { return l.priced.indexOf(s) < 0; }).map(function (s) { return N[s]; })) + '.', 'meta'));
+      if (shopMode() && !lack) { var ci = l.cells[opts.shop]; mid.appendChild(el('div', B.fmt(ci.price * l.qty) + (l.qty > 1 ? ' (' + l.qty + ' x ' + B.fmt(ci.price) + ')' : ''), 'meta')); }
+      var ln = lackNode(l); if (ln) mid.appendChild(ln);
       top.appendChild(mid); li.appendChild(top);
       var ctl = el('div', null, 'bk-tctl'); ctl.appendChild(stepper(l.item, 't'));
       var rm = btn('Remove', 'bk-link', function () { setQty(l.item.n, 0, 't'); }); rm.setAttribute('aria-label', 'Remove: ' + l.item.name); ctl.appendChild(rm);
@@ -1616,7 +1655,7 @@
     if (ui.view !== 'compare') return;
     var r = B.compute(data.list, data.prices, picks, opts, Date.now()), date = B.shortDate(data.prices.readTo), basis = B.basisText(opts);
     box.appendChild(headLine(r) || markLine(r, date, basis));
-    box.appendChild(totalsTable(r, true));
+    box.appendChild(cardsNode());
     if (r.common.length && r.common.length !== r.chosen.length) box.appendChild(el('p', 'On the ' + B.itemsWord(r.common.length) + ' priced at ' + B.allWord(S.length) + ' shops: ' + S.map(function (s) { return N[s] + ' ' + B.fmt(r.commonTotals[s]); }).join(', ') + '.'));
     var mm = memberLine(r); if (mm) box.appendChild(mm);
     renderUsual(box, date, basis);

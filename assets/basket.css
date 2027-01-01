@@ -235,7 +235,8 @@ html.js #bk-root { min-height: 100vh; }
 #bk-undo .btn { flex: none; }
 #bk-bar { display: flex; align-items: center; gap: .5rem; margin: 0 -1rem; padding: .4rem 1rem; background: var(--card); border-top: 2px solid var(--brand); }
 #bk-root .bk-bartot { flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .35rem; font-size: .75rem; line-height: 1.3; }
-.bk-bartot span, .bk-bartot strong { display: block; white-space: nowrap; }
+.bk-bartot span:not(.bk-sr), .bk-bartot strong { display: block; white-space: nowrap; }
+.bk-bartot .bk-lack { width: fit-content; }
 .bk-bartot strong { font-size: .9rem; font-variant-numeric: tabular-nums; }
 #bk-root #bk-bar .btn { padding: .5rem .4rem; font-size: .9rem; }
 /* five shops on a narrow phone: three and two, not four and one */
@@ -263,6 +264,23 @@ html.js #bk-root { min-height: 100vh; }
 #bk-root .bk-prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem; margin: .3rem 0; }
 .bk-prices .meta { display: block; }
 .bk-prices .bk-shop { display: block; font-size: .85rem; color: var(--muted); }
+/* what is missing at a shop: a colour of its own and always the word */
+.bk-lack { padding: 0 .35rem; border-radius: 5px; background: var(--miss-bg); color: var(--miss); font-weight: 700; white-space: nowrap; }
+.bk-part { color: var(--muted); font-weight: 400; }
+#bk-root .bk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .6rem; margin: .6rem 0 1rem; align-items: start; }
+.bk-shopcard { padding: .7rem .8rem; border: 1px solid var(--edge); border-radius: 12px; }
+.bk-shopcard.bk-is-low { border: 2px solid var(--brand); }
+.bk-cardtop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .6rem; }
+#bk-root #bk-compare .bk-cardtop h3 { margin: 0; }
+.bk-sum { font-variant-numeric: tabular-nums; }
+strong.bk-sum { font-size: 1.35rem; }
+#bk-root .bk-shopcard p { margin: .2rem 0 0; width: fit-content; font-size: .95rem; }
+.bk-full { color: var(--down-ink); font-weight: 700; }
+.bk-miss li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .6rem; padding: .25rem 0; font-weight: 400; }
+.bk-miss li + li { border-top: 1px solid var(--miss); }
+.bk-miss li > span { flex: 1 1 8rem; color: var(--ink); }
+#bk-root .bk-miss .bk-link { padding: .5rem 0 .5rem .5rem; color: var(--miss); font-size: .9rem; }
+.bk-tline .bk-miss { width: fit-content; margin: .2rem 0 0 !important; padding: .15rem .45rem !important; font-size: .875rem !important; }
 #bk-root .bk-miss { margin: .5rem 0; padding: .4rem .6rem; border-radius: 8px; background: var(--miss-bg); color: var(--miss); font-size: .9rem; font-weight: 700; }
 .bk-prodtop, .bk-prodline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; }
 .bk-prodtop .bk-offer { margin: 0; }

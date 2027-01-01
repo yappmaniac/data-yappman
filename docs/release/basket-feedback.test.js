@@ -50,3 +50,37 @@ test("the item's panel: one row for each shop, the offer sentence once and not f
 test("a card: an offer is a word beside the shop's name; only an offer that may need a card takes a line; on a phone the last-week shelf is a heading and a button", () => {
   assert.match(fn("cardPrices"), /if \(plainOffer\(v\.item, s\)\) \{ var of = el\('span', 'offer', 'bk-of'\)/); assert.match(fn("offerLine"), /return !plainOffer\(it, s\);/); assert.match(fn("shelf"), /var shut = ctx === 'w' && SMALL\.matches;/);
 });
+
+// ---- missing items: one card for each shop (invented items and prices)
+const B = require("../../assets/basket.js");
+const cell = (q = "o") => ({ id: "1", name: "T", pack: "", url: "", q, sz: 400, su: "g" }), shops4 = ["aldi", "asda", "sainsburys", "tesco"];
+const LIST = { groups: [{ id: "d", name: "Dairy" }], items: [
+  { n: 1, id: "a", g: "d", name: "Mild cheddar, 400 g", kind: "o", cells: { asda: cell(), sainsburys: cell(), tesco: cell() } },
+  { n: 2, id: "b", g: "d", name: "Mature cheddar, 400 g", kind: "o", cells: { aldi: cell(), asda: cell(), sainsburys: cell("d"), tesco: cell() } },
+  { n: 3, id: "c", g: "d", name: "Feta, 200 g", kind: "o", cells: { asda: cell(), tesco: cell() } } ] };
+const P = { readTo: "2027-01-01T06:15Z", cells: { 1: { asda: { p: 300 }, sainsburys: { p: 310 }, tesco: { p: 280 } }, 2: { aldi: { p: 190 }, asda: { p: 200 }, sainsburys: { p: 210 }, tesco: { p: 205 } }, 3: { asda: { s: "x" }, tesco: { p: 100 } } } };
+const O = { shop: null, schemes: {}, includeDiff: false }, NOW = Date.parse("2027-01-01T09:00Z");
+test("one card for each shop: the total, how many items it covers, and every missing item by name with the reason; lowest only among complete shops", () => {
+  B.setRemoved([], shops4);
+  const c = Object.fromEntries(B.shopCards(LIST, P, { 1: 2, 3: 1 }, O, NOW).map(x => [x.shop, x]));
+  assert.deepStrictEqual(Object.keys(c), shops4); assert.deepStrictEqual([c.tesco.total, c.tesco.priced, c.tesco.of, c.tesco.complete, c.tesco.missing.length], [660, 2, 2, true, 0]);
+  assert.deepStrictEqual([c.aldi.total, c.aldi.priced, c.aldi.complete, c.aldi.low], [0, 0, false, false]);
+  assert.deepStrictEqual(c.aldi.missing.map(m => [m.item.id, m.qty, m.why, m.similar]), [["a", 2, "", true], ["c", 1, "", false]], "a similar item only where that shop prices one in the same part of the list");
+  assert.deepStrictEqual([c.asda.total, c.asda.priced, c.asda.complete], [600, 1, false]); assert.deepStrictEqual(c.asda.missing.map(m => [m.item.id, m.why]), [["c", "No price read"]]);
+  assert.ok(shops4.every(s => !c[s].low), "one complete shop is not the lowest of anything");
+  for (const x of Object.values(c)) assert.strictEqual(x.missing.length, x.of - x.priced, "every item left out of a total is named");
+});
+test("a size that differs is not called missing but said to be left out; once it is counted it is no longer named", () => {
+  const at = o => B.shopCards(LIST, P, { 2: 1 }, { ...O, ...o }, NOW).find(c => c.shop === "sainsburys"); assert.deepStrictEqual(at({}).missing.map(m => m.why), ["Another size, not counted"]); assert.deepStrictEqual(at({ includeDiff: true }).missing, []);
+});
+test("the cards take any number of shops: three, and all the script knows", () => {
+  for (const s of [["aldi", "asda", "tesco"], B.ALL_SHOPS.slice()]) { B.setRemoved([], s); assert.deepStrictEqual(B.shopCards(LIST, P, { 1: 1 }, O, NOW).map(c => c.shop), s); } B.setRemoved([], shops4);
+});
+test("on the page: an incomplete total is never bold and says for how many items it is, in the cards, in the trolley and in the bar at the foot; the word stands beside the colour; no table of four columns is left", () => {
+  const t = new Function("el", "B", fn("totalNode") + "return totalNode;")((tag, text, cls) => ({ tag, text, cls }), B);
+  assert.deepStrictEqual(t({ complete: false, priced: 2, total: 349 }), { tag: "span", text: "£3.49 for 2 items", cls: "bk-part" }); assert.deepStrictEqual(t({ complete: false, priced: 0, total: 0 }).text, "no total"); assert.strictEqual(t({ complete: true, priced: 2, total: 349 }).tag, "strong");
+  assert.match(JS, /el\(p\.complete \? 'strong' : 'span', p\.priced \? B\.fmt\(p\.total\) : 'none'\)/); assert.match(fn("totalsTable"), /' missing', 'bk-lack'/); assert.doesNotMatch(JS, /'Not priced'|withMissing/); assert.match(JS, /box\.appendChild\(cardsNode\(\)\);/);
+  assert.match(fn("lackNode"), /'Missing at ' \+ B\.joinNames\(by\[w\]\)/); assert.match(fn("renderTrolley"), /var ln = lackNode\(l\); if \(ln\) mid\.appendChild\(ln\);/);
+  assert.match(fn("cardsNode"), /'See similar items at ' \+ N\[c\.shop\] \+ ': ' \+ m\.item\.name/); assert.match(read("basket/prices/index.html"), /it is never counted as zero/);
+});
+test("a swap made on the comparison is shown there at once and can be undone there", () => { assert.match(fn("changed"), /renderCompare\(\);/); assert.match(JS, /compare: ui\.view === 'compare' \}; \}/); assert.match(JS, /\(ui\.view === 'compare' && !ui\.undo\.compare\)/); assert.match(fn("stay"), /seen\(\$\('bk-h-compare'\)\)/); });

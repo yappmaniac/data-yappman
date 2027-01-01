@@ -117,7 +117,7 @@ test("contrast of the light and the dark colours: text 4.5 or more, the edges of
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
   const sets = { light: base, dark: { ...base, ...vars(":root[data-bk-theme=dark]") } };
   for (const [name, v] of Object.entries(sets)) {
-    for (const [f, bs] of [["--ink", ["--bg", "--card", "--tint"]], ["--muted", ["--bg", "--card", "--tint"]], ["--accent", ["--bg", "--card", "--tint"]], ["--on", ["--brand", "--brand-hover"]], ["--down-ink", ["--down-bg", "--card"]], ["--offer-ink", ["--offer"]]])
+    for (const [f, bs] of [["--ink", ["--bg", "--card", "--tint"]], ["--muted", ["--bg", "--card", "--tint"]], ["--accent", ["--bg", "--card", "--tint"]], ["--on", ["--brand", "--brand-hover"]], ["--down-ink", ["--down-bg", "--card"]], ["--offer-ink", ["--offer"]], ["--miss", ["--miss-bg", "--card"]], ["--ink", ["--miss-bg"]]])
       for (const b of bs) assert.ok(ratio(v[f], v[b]) >= 4.5, `${name}: ${f} on ${b} ${ratio(v[f], v[b]).toFixed(2)}`);
     for (const [f, b] of [["--edge", "--bg"], ["--edge", "--card"], ["--brand", "--bg"], ["--accent", "--card"]]) assert.ok(ratio(v[f], v[b]) >= 3, `${name}: ${f} against ${b} ${ratio(v[f], v[b]).toFixed(2)}`);
   }
