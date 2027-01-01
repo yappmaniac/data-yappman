@@ -243,7 +243,7 @@ function shell(root, raw, p) {
   if (p.css) { const ci = lines.findIndex(l => l.startsWith("<link rel=\"stylesheet\"")); if (ci < 0) throw new Error("template stylesheet line missing"); lines.splice(ci + 1, 0, "<link rel=\"stylesheet\" href=\"/assets/basket.css\">"); }
   // the menu is the template page's (one source: _template/); this page's own group is marked active
   const head = setActive(lines.join("\n"), "free");
-  const tail = p.js ? foot.replace("</body>", "<script src=\"/assets/basket.js\" defer></script>\n</body>") : foot;
+  const tail = p.js ? foot.replace("</body>", (p.file === OUT ? "<script src=\"/assets/basket-paste.js\" defer></script>\n" : "") + "<script src=\"/assets/basket.js\" defer></script>\n</body>") : foot;
   if (p.js && tail === foot) throw new Error("template has no </body>");
   return pageHead.apply(root, p.file, head + "<main id=\"main\" tabindex=\"-1\">\n" + p.html + "</main>\n" + tail);
 }

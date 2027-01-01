@@ -29,7 +29,7 @@ test("a press on the photo shows it alone: a real button with a name, the credit
 // ---- fewer words: what moved stands one press away, in a closed box (fold) or on /basket/prices/
 const inFold = (key, text) => { const i = JS.indexOf(`fold('${key}'`); assert.ok(i > 0, key); return text; };
 test("a closed box is a details element that stays as the visitor left it while the page is redrawn; text goes in as text", () => {
-  const f = fn("fold"); assert.match(f, /el\('details', null, 'bk-fold'\); d\.open = !!ui\.open\[key\]; d\.addEventListener\('toggle'/); assert.match(f, /el\('p', x, 'meta'\)/); assert.match(JS, /next: null, open: \{\} \}/);
+  const f = fn("fold"); assert.match(f, /el\('details', null, 'bk-fold'\); d\.open = !!ui\.open\[key\]; d\.addEventListener\('toggle'/); assert.match(f, /el\('p', x, 'meta'\)/); assert.match(JS, /next: null, open: \{\}, notes: \[\] \}/);
   for (const k of ["words", "basis", "about", "settings", "items", "split"]) inFold(k);
 });
 test("nothing that fairness or the licence needs is gone: the marks, the offer terms, the basis and the disclaimer are in closed boxes; the date, the missing affiliation and permission and the credit stay in sight", () => {

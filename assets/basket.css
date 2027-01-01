@@ -229,6 +229,22 @@ html.js #bk-root { min-height: 100vh; }
 #bk-root .bk-addto select { max-width: 100%; margin: 0; }
 #bk-sheet .btn { white-space: normal; }
 
+/* paste a list */
+#bk-root .bk-paste { display: block; width: 100%; margin: 0 0 1rem; }
+#bk-root #bk-paste { display: block; width: 100%; max-width: 100%; margin: .3rem 0 0; padding: .6rem .75rem; border: 1px solid var(--edge); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; resize: vertical; }
+#bk-paste::placeholder { color: var(--muted); opacity: 1; }
+#bk-root .bk-pastesay:empty { margin: 0; }
+#bk-root .bk-pastesay { margin: .5rem 0; font-weight: 700; }
+#bk-sheet .bk-pasted li { display: flex; align-items: center; gap: .6rem; padding: .5rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.bk-pasted .bk-thumb { width: 56px; height: 56px; }
+.bk-pasted .bk-thumb .bk-photo { width: 56px; height: 56px; }
+.bk-pasted .bk-thumb .bk-fallback { width: 44px; height: 44px; }
+#bk-root .bk-pasted select { flex: none; width: 4.2rem; }
+#bk-root .bk-pasted .bk-which { display: block; width: 100%; margin-top: .3rem; }
+.bk-pasteact .btn { width: 100%; }
+.bk-pasteact { position: sticky; bottom: -1.25rem; margin: .75rem -1.25rem -1.25rem; padding: .6rem 1.25rem; border-top: 1px solid var(--line); background: var(--card); }
+#bk-root .bk-notes ul { flex: 1 1 100%; overflow-wrap: anywhere; }
+
 /* the dock: undo, and on a small screen the totals and the way to the trolley */
 #bk-dock { position: sticky; bottom: 0; z-index: 4; }
 #bk-undo { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; width: fit-content; max-width: 100%; margin: 0 auto .5rem; padding: .4rem .5rem .4rem 1rem; border: 2px solid var(--brand); border-radius: 12px; background: var(--card); box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }

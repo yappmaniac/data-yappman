@@ -120,7 +120,7 @@ test("the counter leaves out the part of the address after the #: on the shop pa
   assert.ok(p.includes(`<li>${since[1]}: the basket check: what the page keeps in your browser when you keep several lists`), "the date is the one of the change log");
 });
 test("a list from a link that was just kept is also the remembered trolley, so a reload shows that list and not the one before it", () => {
-  assert.match(JS.match(/function keepNew\(name\) \{[\s\S]*?\n  \}\n/)[0], /if \(!putKept\(st\)\) return FULL;\n    ui\.list = l\.id; ui\.off = \{\}; dropLink\(\); save\(\);/);
+  assert.match(JS.match(/function keepNew\(name, only\) \{[\s\S]*?\n  \}\n/)[0], /if \(!putKept\(st\)\) return FULL;\n    ui\.list = l\.id; ui\.off = \{\}; dropLink\(\); save\(\);/);
 });
 test("consent: nothing is written without the box; unticking and Forget take the lists away; the one list of the old page keeps its key and its form", () => {
   assert.match(JS, /function putKept\(st\) \{ if \(!remember\(\)/); assert.strictEqual((JS.match(/localStorage\.setItem\(LKEY/g) || []).length, 2, "putKept, and the undo of unticking"); assert.match(JS, /localStorage\.setItem\(KEY, JSON\.stringify\(\{ picks: picks, opts: opts, seen: seenNow\(\) \}\)\)/);
