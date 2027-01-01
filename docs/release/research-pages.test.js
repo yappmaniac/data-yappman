@@ -106,3 +106,13 @@ test("no index figure that the announced correction changes is on either note", 
   // the published weekly changes of Aldi in weeks 50 and 51, and our own counts set against them in the draft note
   for (const f of [CHANGES, CUTS]) assert.doesNotMatch(mainOf(read(f + "/index.html")), /0\.226%|0\.2256|0\.4195|0\.365%|0\.457%/);
 });
+
+test("the description in the page's head is whole: no backslash, no cut at a quotation mark", () => {
+  for (const f of [CHANGES, CUTS]) {
+    const page = read(f + "/index.html"), json = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const whole = json["@graph"].find((x) => x["@type"] === "Article").description;
+    for (const tag of [/<meta name="description" content="([^"]*)">/, /<meta property="og:description" content="([^"]*)">/]) {
+      assert.strictEqual((page.match(tag) || [, ""])[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&"), whole, `${f} ${tag}`);
+    }
+  }
+});
