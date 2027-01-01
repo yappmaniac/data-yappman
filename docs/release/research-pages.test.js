@@ -86,7 +86,7 @@ test("each note says what was counted and left out, who we are, how to correct a
     assert.ok(main.includes(`https://data.yappman.com/${f}/</p>`), "the citation gives the page's address");
     assert.strictEqual(main.split('href="/institutions/"').length, 2);
     assert.ok(main.includes('href="/notices/#uk-index-correction"'));
-    assert.match(page, /"@type": "Article"[\s\S]*"datePublished": "2026-12-31"/);
+    assert.match(page, /"@type": "Article"[\s\S]*"datePublished": "2027-01-01"/);
     assert.ok(read("sitemap.xml").includes(`<loc>https://data.yappman.com/${f}/</loc>`));
     assert.ok(read("llms.txt").includes(`](https://data.yappman.com/${f}/)`));
     for (const from of ["institutions/index.html", "shelf-price-index/index.html"]) assert.ok(mainOf(read(from)).includes(`href="/${f}/"`), `${from} ${f}`);
