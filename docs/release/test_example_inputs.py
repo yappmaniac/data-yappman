@@ -1,4 +1,4 @@
-"""The 25 inputs of guides/uk-supermarket-price-inputs/ against the UK grocery Actor of commit dc92bfa1 (0.2.73): its input schema,
+"""The 24 inputs of guides/uk-supermarket-price-inputs/ against the UK grocery Actor of commit dc92bfa1 (0.2.73): its input schema,
 its own input reader and work builder, its own row limit code, and the price table of its README. Offline: the child
 process that loads the Actor cannot open a connection.
 
@@ -171,7 +171,7 @@ def test_schema_accepts_every_input(page, actor):
     inputs = both_forms(page, schema) | {'broken': {'mode': 'nonsense', 'maxItems': -1, 'madeUp': 1}}
     faults = child(SCHEMA_PYTHON, SCHEMA_CHECK, {'schema': schema, 'inputs': inputs})
     assert len(faults.pop('broken')) == 3
-    assert len(faults) == 50
+    assert len(faults) == 48
     assert {k: v for k, v in faults.items() if v} == {}
 
 

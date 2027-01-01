@@ -1,6 +1,6 @@
 "use strict";
 // node --test docs/release/example-inputs.test.js
-// The page of 25 ready inputs: it is what build-example-inputs.js builds, every cost comes out of cost(), every input has a
+// The page of 24 ready inputs: it is what build-example-inputs.js builds, every cost comes out of cost(), every input has a
 // row limit, and every product link and id is one this site already publishes. test_example_inputs.py checks the inputs
 // against the Actor's input schema and input reader.
 const test = require("node:test");
@@ -32,10 +32,10 @@ test("the page is what the builder writes", () => {
   assert.strictEqual(text, out);
 });
 
-test("25 inputs, all different, each in one group, each with a row limit of its own", () => {
-  assert.strictEqual(EXAMPLES.length, 25);
-  for (const key of ["slug", "job"]) assert.strictEqual(new Set(EXAMPLES.map(e => e[key])).size, 25, key);
-  assert.strictEqual(new Set(EXAMPLES.map(e => JSON.stringify(e.input))).size, 25);
+test("24 inputs, all different, each in one group, each with a row limit of its own", () => {
+  assert.strictEqual(EXAMPLES.length, 24);
+  for (const key of ["slug", "job"]) assert.strictEqual(new Set(EXAMPLES.map(e => e[key])).size, 24, key);
+  assert.strictEqual(new Set(EXAMPLES.map(e => JSON.stringify(e.input))).size, 24);
   for (const e of EXAMPLES) {
     assert.ok(GROUPS.some(([g]) => g === e.group), e.slug);
     assert.ok(Number.isInteger(e.input.maxItems) && e.input.maxItems > 0, e.slug);
@@ -44,7 +44,7 @@ test("25 inputs, all different, each in one group, each with a row limit of its 
 
 test("each block on the page holds its input, a copy button and the two costs", () => {
   const blocks = html.split('<h3 id="').slice(1);
-  assert.strictEqual(blocks.length, 25);
+  assert.strictEqual(blocks.length, 24);
   for (const block of blocks) {
     const e = EXAMPLES.find(x => x.slug === block.slice(0, block.indexOf('"')));
     const code = new RegExp(`<code id="input-${e.slug}">([\\s\\S]*?)</code>`).exec(block)[1];
@@ -69,7 +69,7 @@ test("every product link and product id is an entry of the basket page's publish
   let seen = 0;
   for (const { input, slug } of EXAMPLES) {
     for (const u of input.productUrls || []) { assert.ok(urls.has(u), `${slug}: ${u}`); seen++; }
-    for (const p of (input.asOfProducts || []).concat((input.watchlist || []).filter(w => w.retailerProductId))) { assert.ok(pairs.has(`${p.retailer} ${p.retailerProductId}`), `${slug}: ${p.retailer} ${p.retailerProductId}`); seen++; }
+    for (const p of (input.asOfProducts || []).concat(input.watchlist || [])) { assert.ok(pairs.has(`${p.retailer} ${p.retailerProductId}`), `${slug}: ${p.retailer} ${p.retailerProductId}`); seen++; }
   }
   assert.strictEqual(seen, 20 + 4 + 12 + 20 + 20);
 });
@@ -78,7 +78,7 @@ test("the copy buttons work without an outside script and are hidden without Jav
   assert.deepStrictEqual([...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map(m => m[1]), ["https://cloud.umami.is/script.js", "/assets/site.js"]);   // the counter and the menu, as on the other guides
   assert.match(html, /navigator\.clipboard\.writeText\(code\.textContent\)/);
   assert.match(html, /html:not\(\.js\) p\.copy\{display:none\}/);
-  assert.strictEqual((html.match(/<span role="status"><\/span>/g) || []).length, 25);
+  assert.strictEqual((html.match(/<span role="status"><\/span>/g) || []).length, 24);
 });
 
 test("the words: Aldi alone and four shops only, no permission claimed, one link to the Actor with its disclosure", () => {

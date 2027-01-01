@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 "use strict";
-// The page of 25 ready inputs for the UK grocery Actor (guides/uk-supermarket-price-inputs/).
+// The page of 24 ready inputs for the UK grocery Actor (guides/uk-supermarket-price-inputs/).
 //
 //   node docs/release/build-example-inputs.js --write    rewrite the part of the page between the two "examples" markers
 //   node docs/release/build-example-inputs.js --check    exit 1 when the page is not what this file builds
@@ -95,9 +95,9 @@ const EXAMPLES = [
     input: search(["alcohol free beer"], 40),
     text: "Up to ten products from each shop. It is what the search returns, not a shop&rsquo;s whole range." },
   { slug: "olive-oil-price-per-litre", group: "products", runs: "Weekly",
-    job: "Compare olive oil by the litre, not by the bottle",
-    input: search(["olive oil"], 60),
-    text: "Sort by <code>unitPriceGbpPerLitre</code>. The field is empty where the unit price is not by volume or could not be worked out. Other oils and spreads with olive oil in the name can appear." },
+    job: "Compare extra virgin olive oil by the litre, not by the bottle",
+    input: search(["extra virgin olive oil"], 60),
+    text: "Sort by <code>unitPriceGbpPerLitre</code>. The field is empty where the unit price is not by volume or could not be worked out. Other olive oils, and food with olive oil in its name, can appear: read the names." },
   { slug: "home-baking-costs", group: "products", runs: "Monthly",
     job: "Cost the ingredients of cakes you sell",
     input: search(["plain flour", "caster sugar", "unsalted butter", "cocoa powder", "baking powder"], 60),
@@ -123,13 +123,12 @@ const EXAMPLES = [
     input: search(["mcvities digestives"], 40),
     text: "Up to ten rows from each shop, with price, card price where shown, and promotion text. Change the words to your own product." },
 
-  { slug: "nappy-prices-four-shops", group: "aisles", runs: "Weekly",
-    job: "Follow nappy prices at four shops",
+  { slug: "nappy-prices-three-shops", group: "aisles", runs: "Weekly",
+    job: "Follow nappy prices at three shops",
     input: aisles(["https://www.tesco.com/shop/en-GB/browse/baby-and-toddler/nappies-and-pants/all",
       "https://www.sainsburys.co.uk/groceries/browse/baby-and-toddler/nappies-and-pants/c:1018737",
-      "https://www.asda.com/groceries/baby-toddler-kids/baby-nappies",
-      "https://www.aldi.co.uk/products/baby-toddler/nappies/k/1588161416978057004"], 120),
-    text: "Up to 30 rows from each shop&rsquo;s aisle, in the order the shop lists them. An aisle can hold more than the limit, or less." },
+      "https://www.aldi.co.uk/products/baby-toddler/nappies/k/1588161416978057004"], 90),
+    text: "Up to 30 rows from the nappy aisle of each of three shops, in the order the shop lists them. An aisle can hold more than the limit, or less." },
   { slug: "aldi-snack-aisle", group: "aisles", runs: "Monthly",
     job: "Review one aisle at one shop before a range meeting",
     input: aisles(["https://www.aldi.co.uk/products/food-cupboard/crisps-snacks/k/1588161416978053004"], 150),
@@ -168,14 +167,6 @@ const EXAMPLES = [
     job: "Follow one product at four shops, with its past weeks",
     input: { mode: "product", productUrls: links(["oil"]), includePriceHistory: true, maxItems: 4 },
     text: "Four own-label litre bottles of olive oil, each with <code>priceHistory</code>: its price in our earlier weekly reads, from week 42 of 2026, where we hold it. A row with fewer than two weeks costs nothing extra." },
-  { slug: "promotion-start-alert", group: "list", runs: "Weekly",
-    job: "Catch a price move, or a promotion starting or ending, on eight branded products",
-    input: { mode: "watchlist", watchlistId: "branded-promotions", retailers: FOUR,
-      watchlist: [{ name: "Kellogg's Corn Flakes", packSize: "450g" }, { name: "Weetabix", packSize: "24 pack" }, { name: "Yorkshire Tea Bags", packSize: "80 pack" },
-        { name: "Nescafe Azera Americano Instant Coffee", packSize: "90g" }, { name: "Hovis Soft White Medium Bread", packSize: "800g" },
-        { name: "Cathedral City Mature Cheddar", packSize: "350g" }, { name: "Kerrygold Salted Butter", packSize: "200g" }, { name: "Heinz Baked Beans", packSize: "4x415g" }],
-      alertOn: ["price", "promotion"], moveThresholdPct: 5, maxItems: 32 },
-    text: "The first run only records starting prices and returns nothing, so it costs at most the start fee. Later runs return a row only for a price that moved by 5% or more, or a promotion or card price that started or ended. A name that cannot be matched at a shop is not watched there: read the run summary." },
   { slug: "any-change-on-my-products", group: "list", runs: "Every day",
     job: "Get only the products on your own list whose price changed since the last run",
     input: { mode: "watchlist", watchlistId: "my-twelve-products", watchlist: ids(["cheddar", "onions", "oil"]), moveThresholdPct: 0, baseline: "last-run", maxItems: 12 },
@@ -213,7 +204,7 @@ function show(input) {
 
 function render() {
   const out = [];
-  out.push('<div class="table-wrap"><table id="all">', "<caption>The 25 jobs, with the most one run can cost</caption>",
+  out.push('<div class="table-wrap"><table id="all">', "<caption>The 24 jobs, with the most one run can cost</caption>",
     '<thead><tr><th scope="col">Job</th><th scope="col">Run it</th><th scope="col" class="num">Most rows</th><th scope="col" class="num">Most on Free</th><th scope="col" class="num">Most on Starter</th></tr></thead>', "<tbody>");
   for (const [group] of GROUPS) for (const e of EXAMPLES.filter(x => x.group === group)) {
     out.push(`  <tr><th scope="row"><a href="#${e.slug}">${e.job}</a></th><td>${e.runs}</td><td class="num">${e.input.maxItems}</td><td class="num">${money(cost(e.input, "free"))}</td><td class="num">${money(cost(e.input, "starter"))}</td></tr>`);
