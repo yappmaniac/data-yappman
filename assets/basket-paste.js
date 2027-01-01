@@ -215,7 +215,7 @@
         var cr = c.credit(kinds.found.map(function (w) { return w.item; })); if (cr) body.appendChild(cr);
         part('Choose', kinds.choose, function (li, w) {
           var m = el('div', null, 'bk-body'), s = el('select', null, 'bk-which'), q = howMany(w, w.x.raw), o = el('option', 'Choose, or leave out'); m.appendChild(el('strong', w.x.raw));
-          if (w.x.why === 'near') m.appendChild(el('div', 'Not exactly this on our list. The nearest:', 'meta')); if (w.x.why === 'form') m.appendChild(el('div', 'Our name does not say "' + w.x.word + '":', 'meta')); if (w.x.why === 'pieces') m.appendChild(el('div', 'Sold by weight. Choose how many packs:', 'meta')); if (w.x.why === 'size') m.appendChild(el('div', 'On our list in another size:', 'meta'));
+          if (w.x.why === 'near') m.appendChild(el('div', 'Not exactly this on our list. The nearest:', 'meta')); if (w.x.why === 'form') m.appendChild(el('div', 'Our name does not say "' + w.x.word + '":', 'meta')); if (w.x.why === 'pieces') m.appendChild(el('div', 'Our pack is given by weight. Choose how many packs:', 'meta')); if (w.x.why === 'size') m.appendChild(el('div', 'On our list in another size:', 'meta'));
           s.setAttribute('aria-label', 'Which item: ' + w.x.raw); o.value = ''; s.appendChild(o);
           w.x.options.forEach(function (p, i) { var e = el('option', label(p.item)); e.value = String(i); s.appendChild(e); });
           q.disabled = true; s.addEventListener('change', function () { var p = w.x.options[s.value]; w.item = p && s.value !== '' ? p.item : null; if (w.item) { w.qty = p.qty; q.value = String(p.qty); } q.disabled = !w.item; count(); });

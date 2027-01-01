@@ -70,5 +70,5 @@ test("the page names only pairs that were tried: the words come from the table, 
 });
 test("lines of a pasted text that are not on our list do not go into the text for an assistant: somebody else may have written them", () => { assert.doesNotMatch(JS.match(/  function assistantNode\(shop\) \{[\s\S]*?\n  \}\n/)[0], /ui\.notes|withNotes/); assert.strictEqual(B.toAssistant.length, 5); });
 test("the steps say what the tests of 1 January 2027 showed: an account of your own, asked for at the first product; what is not found is named; a minimum spend can apply", () => {
-  const f = JS.match(/  function assistantNode\(shop\) \{[\s\S]*?\n  \}\n/)[0]; assert.match(f, /'You need your own ' \+ N\[shop\] \+ ' account/); assert.match(f, /first product/); assert.match(f, /names what it can\\'t find/); assert.match(f, /minimum spend/); assert.match(f, /heck the basket before you pay\./);
+  const f = JS.match(/  function assistantNode\(shop\) \{[\s\S]*?\n  \}\n/)[0]; assert.match(f, /'You need your own ' \+ N\[shop\] \+ ' account/); assert.match(f, /first product/); assert.match(f, /asks it to name what it can\\'t find/); assert.match(f, /minimum spend/); assert.match(f, /heck the basket before you pay\./);
 });
