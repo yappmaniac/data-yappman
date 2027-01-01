@@ -761,6 +761,20 @@
     } else { var ic = icon(it.s || it.g); if (ic) { ic.className = 'bk-ico bk-fallback'; box.appendChild(ic); } }
     return box;
   }
+  // The photo in an item's own panel: as wide as the panel allows, but never more than SHARP times the width of the file, so a small file stays clean and a larger one fills the panel.
+  var SHARP = 1.5;
+  function bigPhoto(it) {
+    var box = thumbNode(it), i = box.firstChild, fit = function () { if (i.naturalWidth) i.style.width = Math.round(i.naturalWidth * SHARP) + 'px'; };
+    box.className = 'bk-thumb bk-big'; if (!photoOf(it)) return box;
+    i.removeAttribute('width'); i.removeAttribute('height'); i.loading = 'eager'; i.addEventListener('load', fit); fit(); return box;
+  }
+  // A press on that photo shows it alone, with its credit and the way back.
+  function openPhoto(it) {
+    openSheet(it.name, function (box) {
+      box.appendChild(btn('Back to the item', 'btn-outline', function () { openItem(it); refocus('photo'); })); var p = bigPhoto(it); p.className += ' bk-alone'; box.appendChild(p);
+      box.appendChild(creditNode(it));
+    });
+  }
   // The credit for a photo (the licence needs one).
   function creditNode(it) {
     var e = photoOf(it); if (!e) return null;
@@ -1074,7 +1088,7 @@
   function openItem(it) {
     openSheet(it.name, function (box) {
       var v = B.itemView(it, data.prices, opts, Date.now()), top = el('div', null, 'bk-sheetmain'), side = el('div'), brand = B.brandOf(it);
-      top.appendChild(thumbNode(it));
+      if (photoOf(it)) { var pb = el('button', null, 'bk-photobtn'); pb.type = 'button'; pb.dataset.k = 'photo'; pb.setAttribute('aria-label', 'Show only the photo of ' + it.name); pb.addEventListener('click', function () { openPhoto(it); }); pb.appendChild(bigPhoto(it)); top.appendChild(pb); } else top.appendChild(bigPhoto(it));
       side.appendChild(el('p', (it.kind === 'o' ? 'Each shop\'s own label: a comparable product, not the same one.' : (brand ? 'Brand: ' + brand + '. ' : '') + 'The same branded product at each shop that has it.')));
       side.appendChild(el('p', groupName(it.g) + (it.s ? ': ' + subName(it) : ''), 'meta')); side.appendChild(stepper(it, 's')); top.appendChild(side); box.appendChild(top);
       if (shopMode()) box.appendChild(leadNode(it, v));
