@@ -245,6 +245,12 @@ html.js #bk-root { min-height: 100vh; }
 .bk-pasteact { position: sticky; bottom: -1.25rem; margin: .75rem -1.25rem -1.25rem; padding: .6rem 1.25rem; border-top: 1px solid var(--line); background: var(--card); }
 #bk-root .bk-notes ul { flex: 1 1 100%; overflow-wrap: anywhere; }
 
+/* the text for the visitor's own assistant */
+.bk-assist { margin: 1rem 0; padding: .8rem; border: 1px solid var(--edge); border-radius: 12px; }
+#bk-root .bk-assist h3 { margin-bottom: .6rem; }
+.bk-assist ol { margin: .6rem 0; padding-left: 1.4rem; }
+.bk-assist pre { max-height: 50vh; margin: .3rem 0 0; padding: .6rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: .875rem; }
+
 /* the dock: undo, and on a small screen the totals and the way to the trolley */
 #bk-dock { position: sticky; bottom: 0; z-index: 4; }
 #bk-undo { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; width: fit-content; max-width: 100%; margin: 0 auto .5rem; padding: .4rem .5rem .4rem 1rem; border: 2px solid var(--brand); border-radius: 12px; background: var(--card); box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
