@@ -416,24 +416,24 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "watchlistId": "my-twelve-products",
   "watchlist": [
     {"retailer": "tesco", "retailerProductId": "305977270"},
-    {"retailer": "sainsburys", "retailerProductId": "7178868"},
     {"retailer": "asda", "retailerProductId": "6793868"},
     {"retailer": "aldi", "retailerProductId": "000000000000522537"},
     {"retailer": "tesco", "retailerProductId": "255736044"},
-    {"retailer": "sainsburys", "retailerProductId": "2448"},
     {"retailer": "asda", "retailerProductId": "2110666"},
     {"retailer": "aldi", "retailerProductId": "000000000000339777"},
     {"retailer": "tesco", "retailerProductId": "254918424"},
-    {"retailer": "sainsburys", "retailerProductId": "115292"},
     {"retailer": "asda", "retailerProductId": "6722819"},
-    {"retailer": "aldi", "retailerProductId": "000000000000511100"}
+    {"retailer": "aldi", "retailerProductId": "000000000000511100"},
+    {"retailer": "tesco", "retailerProductId": "254859516"},
+    {"retailer": "asda", "retailerProductId": "1644699"},
+    {"retailer": "aldi", "retailerProductId": "000000000000335749"}
   ],
   "moveThresholdPct": 0,
   "baseline": "last-run",
   "maxItems": 12
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-any-change-on-my-products" aria-label="Copy the input: Get only the products on your own list whose price changed since the last run">Copy the input</button> <span role="status"></span></p>
-<p>Twelve products by the shop&rsquo;s own product id (the <code>retailerProductId</code> of an ordinary row). The first run returns nothing. Later runs return only the products whose price differs from the run before.</p>
+<p>Twelve products at three shops, by the shop&rsquo;s own product id (the <code>retailerProductId</code> of an ordinary row). The first run returns nothing. Later runs return only the products whose price differs from the run before. Sainsbury&rsquo;s is left out here because its product service often refuses, and this mode has no other way to read it.</p>
 <p><strong>Most one run can cost:</strong> $0.035 on Free, $0.032 on Starter. Row limit: 12.</p>
 
 <h3 id="four-week-move-on-my-list">See which of twenty products changed over the last four weeks</h3>

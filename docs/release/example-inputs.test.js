@@ -72,6 +72,8 @@ test("every product link and product id is an entry of the basket page's publish
     for (const p of (input.asOfProducts || []).concat(input.watchlist || [])) { assert.ok(pairs.has(`${p.retailer} ${p.retailerProductId}`), `${slug}: ${p.retailer} ${p.retailerProductId}`); seen++; }
   }
   assert.strictEqual(seen, 20 + 4 + 12 + 20 + 20);
+  // Watchlist mode has no second way to read Sainsbury's when its product service refuses (our run of 1 January 2027).
+  for (const { input, slug } of EXAMPLES) if (input.mode === "watchlist") assert.doesNotMatch(JSON.stringify(input), /sainsburys/, slug);
 });
 
 test("the copy buttons work without an outside script and are hidden without JavaScript", () => {
