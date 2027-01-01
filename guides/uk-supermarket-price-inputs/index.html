@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25 ready inputs for UK supermarket prices — Yappman Data</title>
+<meta name="description" content="25 ready inputs for our Tesco, Sainsbury&rsquo;s, Asda and Aldi price Actor on Apify, each with the most a run can cost on the Free and Starter plans.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yappman Data">
+<meta property="og:title" content="25 ready inputs for UK supermarket prices — Yappman Data">
+<meta property="og:description" content="25 ready inputs for our Tesco, Sainsbury&rsquo;s, Asda and Aldi price Actor on Apify, each with the most a run can cost on the Free and Starter plans.">
+<meta property="og:url" content="https://data.yappman.com/guides/uk-supermarket-price-inputs/">
+<meta property="og:image" content="https://data.yappman.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yappman Data. Supermarket shelf prices and public-register data. Once published, revised only to correct errors.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://data.yappman.com/guides/uk-supermarket-price-inputs/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c00190ad-2f7f-4304-881a-34c7e1e2b0dc" data-domains="data.yappman.com" data-do-not-track="true"></script>
+<style>
+pre.input{margin:8px 0;border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.input code{background:none;padding:0;font-size:inherit}
+p.copy .btn{padding:7px 14px;font-size:14px}
+html:not(.js) p.copy{display:none}
+h3{font-size:18px;margin:30px 0 4px}
+h2{margin-top:36px}
+caption{text-align:left;color:var(--muted);font-size:14px}
+#all th[scope="row"]{color:var(--ink);background:none;font-weight:400}
+#prices th[scope="row"]{color:var(--ink);background:none;font-weight:400}
+</style>
+<!-- site:ld -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://data.yappman.com/guides/uk-supermarket-price-inputs/","url":"https://data.yappman.com/guides/uk-supermarket-price-inputs/","name":"25 ready inputs for UK supermarket prices","description":"25 ready inputs for our Tesco, Sainsbury’s, Asda and Aldi price Actor on Apify, each with the most a run can cost on the Free and Starter plans.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","name":"Yappman Data","url":"https://data.yappman.com/"},"publisher":{"@type":"Organization","name":"Yappman Data","url":"https://data.yappman.com/"},"breadcrumb":{"@id":"https://data.yappman.com/guides/uk-supermarket-price-inputs/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://data.yappman.com/guides/uk-supermarket-price-inputs/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Yappman Data","item":"https://data.yappman.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://data.yappman.com/guides/"},{"@type":"ListItem","position":3,"name":"25 ready inputs for UK supermarket prices","item":"https://data.yappman.com/guides/uk-supermarket-price-inputs/"}]}]}
+</script>
+<!-- /site:ld -->
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+<!-- site:nav active=resources -->
+<nav aria-label="Main" class="mainnav">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">Y</span>Yappman Data</a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <ul class="nav-list" id="site-menu">
+    <li class="nav-group"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-free" aria-haspopup="true">Free data<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-free"><ul><li><a class="mi" href="/free-data/"><span class="mi-top"><span class="mi-name">Free data catalogue</span></span></a></li><li><a class="mi" href="/this-week/"><span class="mi-top"><span class="mi-name">This week in our free data</span></span></a></li><li><a class="mi" href="/data-status/"><span class="mi-top"><span class="mi-name">Data status</span></span></a></li><li><a class="mi" href="/shelf-price-index/"><span class="mi-top"><span class="mi-name">UK Online Shelf-Price Index</span></span></a></li><li><a class="mi" href="/au-shelf-price-index/"><span class="mi-top"><span class="mi-name">AU Online Shelf-Price Index</span></span></a></li><li><a class="mi" href="/au-food-prices/"><span class="mi-top"><span class="mi-name">Australia food prices (ABS CPI)</span></span></a></li><li><a class="mi" href="/shelf-price-index/vs-cpi/"><span class="mi-top"><span class="mi-name">Our indices and the ONS and ABS price indices</span></span></a></li><li><a class="mi" href="/loyalty-index/"><span class="mi-top"><span class="mi-name">UK Store-Card Price Share</span></span></a></li><li><a class="mi" href="/availability-index/"><span class="mi-top"><span class="mi-name">UK Availability and Delisting Index</span></span></a></li><li><a class="mi" href="/basket/"><span class="mi-top"><span class="mi-name">Basket check: everyday items</span></span></a></li><li><a class="mi" href="/christmas-basket/"><span class="mi-top"><span class="mi-name">UK Christmas dinner basket</span></span></a></li><li><a class="mi" href="/council-tax/"><span class="mi-top"><span class="mi-name">Council tax Band D table</span></span></a></li><li><a class="mi" href="/sold-prices/"><span class="mi-top"><span class="mi-name">Median sold prices by postcode district</span></span></a></li><li><a class="mi" href="/sold-prices/history/"><span class="mi-top"><span class="mi-name">Median sold prices since 1995</span></span></a></li><li><a class="mi" href="/sold-prices/history/areas/"><span class="mi-top"><span class="mi-name">Median sold prices by local authority and region</span></span></a></li><li><a class="mi" href="/rental-yield/"><span class="mi-top"><span class="mi-name">Gross rental yield by local authority</span></span></a></li><li><a class="mi" href="/driving-test-wait-index/"><span class="mi-top"><span class="mi-name">Driving test waits by test centre</span></span></a></li><li><a class="mi" href="/gender-pay-gap/"><span class="mi-top"><span class="mi-name">UK gender pay gap sample</span></span></a></li><li><a class="mi" href="/recalls-sample/"><span class="mi-top"><span class="mi-name">Product recalls sample</span></span></a></li><li><a class="mi" href="/eu-air-sea-traffic-sample/"><span class="mi-top"><span class="mi-name">EU airport and port traffic sample</span></span></a></li><li><a class="mi" href="/360giving-grants-sample/"><span class="mi-top"><span class="mi-name">Charity grants sample (360Giving)</span></span></a></li><li><a class="mi" href="/contracts-sample/"><span class="mi-top"><span class="mi-name">UK public contracts sample</span></span></a></li><li><a class="mi" href="/lei-sample/"><span class="mi-top"><span class="mi-name">LEI sample (GB organisations)</span></span></a></li><li><a class="mi" href="/fsa-sample/"><span class="mi-top"><span class="mi-name">FSA approved food establishments sample</span></span></a></li><li><a class="mi" href="/sponsor-changes-sample/"><span class="mi-top"><span class="mi-name">UK sponsor register changes sample</span></span></a></li><li><a class="mi" href="/cqc-sample/"><span class="mi-top"><span class="mi-name">CQC care locations sample</span></span></a></li><li><a class="mi" href="/au-contracts-sample/"><span class="mi-top"><span class="mi-name">Australian contract notices sample</span></span></a></li><li><a class="mi" href="/croatia-sample/"><span class="mi-top"><span class="mi-name">Croatia supermarket prices sample</span></span></a></li></ul></div></li>
+    <li class="nav-group mega"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-actors" aria-haspopup="true">Actors<span class="caret" aria-hidden="true"></span></button><div class="panel panel-mega" id="panel-actors"><p class="panel-note">Pay-per-use Actors on the Apify Store.</p><div class="panel-cols"><div class="panel-col"><h3 class="panel-h">Price data</h3><ul><li><a class="mi" href="https://apify.com/yappman/uk-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK supermarket prices</span><span class="badge live">Latest</span></span><span class="mi-desc">Shelf prices at Tesco, Sainsbury&rsquo;s, Asda and Aldi, on demand.</span></a></li><li><a class="mi" href="https://apify.com/yappman/au-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">AU supermarket prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Aldi Australia shelf prices by keyword, category or product page.</span></a></li><li><a class="mi" href="https://apify.com/yappman/nl-de-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Aldi Netherlands and Germany prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Aldi, Hofer, Continente and Auchan prices in the Netherlands, Germany, Belgium, France, Italy, Portugal, Poland (promotions only) and Austria.</span></a></li><li><a class="mi" href="https://apify.com/yappman/serbia-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Serbia grocery prices</span><span class="badge soon">Paused</span></span><span class="mi-desc">Paused since 17 December 2026: no data returned and nothing charged.</span></a></li><li><a class="mi" href="https://apify.com/yappman/croatia-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Croatia supermarket prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Croatian supermarket prices by barcode, product name or category, from price lists chains publish on their own websites.</span></a></li><li><a class="mi" href="https://apify.com/yappman/lidl-romania-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Lidl Romania prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search the daily price list Lidl Romania publishes on its own website.</span></a></li><li><a class="mi" href="https://apify.com/yappman/malaysia-pricecatcher-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Malaysia grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Malaysian grocery prices by item, state and shop, from the PriceCatcher open dataset.</span></a></li><li><a class="mi" href="https://apify.com/yappman/argentina-sepa-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Argentina grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Argentine supermarket prices by barcode, store, banner and province, from the daily SEPA Precios Claros open data files.</span></a></li><li><a class="mi" href="https://apify.com/yappman/hungary-arfigyelo-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Hungary grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Hungarian grocery and drugstore prices by chain, from the daily file of the GVH &Aacute;rfigyel&#337;. Not a GVH product.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-fuel-station-history" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK fuel station price history</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">UK petrol and diesel forecourt price changes by station and day, with weekly area statistics, from Fuel Finder data. Past weeks, not current prices.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-property-listings" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK property listings</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Rightmove and OnTheMarket listings, plus HM Land Registry sold prices (England and Wales).</span></a></li><li><a class="mi" href="https://apify.com/yappman/ireland-rent-index" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Ireland rent index</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Average rents by place, bedrooms and quarter (CSO table RIQ02), and the CSO residential property price index (HPM09).</span></a></li><li><a class="mi" href="https://apify.com/yappman/google-hotels-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Google Hotels rates</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Google Hotels results and per-booking-site rates, by city or hotel.</span></a></li></ul></div><div class="panel-col"><h3 class="panel-h">Open data</h3><ul><li><a class="mi" href="https://apify.com/yappman/contracts-lookup" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Public contracts</span><span class="badge live">Latest</span></span><span class="mi-desc">Search UK public procurement notices. $0.005 a notice ($5.00 per 1,000) plus $0.005 a run.</span></a></li><li><a class="mi" href="https://apify.com/yappman/au-contract-notices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Australian contract notices (AusTender)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Look up, search and monitor Australian Government contract awards, read from the AusTender API.</span></a></li><li><a class="mi" href="https://apify.com/yappman/lei-lookup" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">LEI lookup</span><span class="badge live">Latest</span></span><span class="mi-desc">Legal Entity Identifier records by LEI, name or registration status. $0.002 an entity ($2.00 per 1,000), no start fee.</span></a></li><li><a class="mi" href="https://apify.com/yappman/cricos-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">CRICOS register lookup (Australia)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Australian education providers registered to enrol overseas students: one row each with type, state, postcode, city, capacity and course counts. $0.002 a row ($2.00 per 1,000), no start fee. Not affiliated with the Department of Education.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-importers-exporters" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK importers and exporters</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">HMRC trade lists by month, under the Open Government Licence. $0.005 a run plus $0.003 a trader row. Not affiliated with HMRC.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-sponsor-register-changes" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK sponsor register changes</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Dated changes to the UK register of licensed sponsors, one row per change. $0.003 a change row ($3.00 per 1,000), no start fee. Not affiliated with the Home Office or UK Visas and Immigration.</span></a></li><li><a class="mi" href="https://apify.com/yappman/tc-operator-licences" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK operator licence changes</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Haulage and bus licences: new, no longer listed, changed. Not endorsed by the DVSA.</span></a></li><li><a class="mi" href="https://apify.com/yappman/oscr-charity-changes" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Scottish charity changes</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">New, removed and renamed charities. Not endorsed by OSCR.</span></a></li><li><a class="mi" href="https://apify.com/yappman/cqc-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">CQC England care locations</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search and look up care locations in the CQC directory for England, and list what changed between its files. $0.005 a run plus $0.004 a location or $0.003 a change. Not affiliated with the Care Quality Commission.</span></a></li><li><a class="mi" href="https://apify.com/yappman/fsa-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Approved food establishments (FSA)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Approved food establishments in England, Wales and Northern Ireland from the Food Standards Agency daily file: lookup, search and changes. Scotland is not covered. Not affiliated with the Food Standards Agency.</span></a></li><li><a class="mi" href="https://apify.com/yappman/gambling-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">GB gambling business register</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Look up and watch the Gambling Commission register of gambling businesses for Great Britain, with dated changes. Not affiliated with the Gambling Commission.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-eu-recalls-feed" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK and EU product recalls</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search and monitor product recalls and safety alerts from UK OPSS, FSA and MHRA and from EU Safety Gate, in one row schema.</span></a></li><li><a class="mi" href="https://apify.com/yappman/aviation-airport-traffic-eu" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">EU airport passengers by month and port freight (Eurostat)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Eurostat airport passengers, flights and freight, route pairs and port traffic for EU and EFTA countries.</span></a></li></ul></div></div><div class="panel-foot"><a href="/actors/">Our Actors page: every Actor, what it returns and how to try it</a><a href="https://www.kaggle.com/datasets/russellyapp/uk-supermarket-prices-daily-212-item-basket" target="_blank" rel="noopener">Free basket snapshot, monthly (Kaggle)</a><a href="/methodology/#delivery">Delivery &amp; formats</a></div></div></li>
+    <li class="nav-group"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-institutions" aria-haspopup="true">For institutions<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-institutions"><ul><li><a class="mi" href="/contact/#sample"><span class="mi-top"><span class="mi-name">Start with a sample</span></span></a></li><li><a class="mi" href="/methodology/"><span class="mi-top"><span class="mi-name">Methodology</span></span></a></li><li><a class="mi" href="/data-quality/"><span class="mi-top"><span class="mi-name">Data quality</span></span></a></li><li><a class="mi" href="/coverage/"><span class="mi-top"><span class="mi-name">How much history we hold</span></span></a></li><li><a class="mi" href="/licences/"><span class="mi-top"><span class="mi-name">Data licences</span></span></a></li><li><a class="mi" href="/notices/"><span class="mi-top"><span class="mi-name">Notices (change log)</span></span></a></li><li><a class="mi" href="/#trust"><span class="mi-top"><span class="mi-name">Check schedule</span></span></a></li></ul></div></li>
+    <li class="nav-group"><button type="button" class="nav-top active" aria-current="true" aria-expanded="false" aria-controls="panel-resources" aria-haspopup="true">Resources<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-resources"><ul><li><a class="mi" href="/using-the-data-in-your-app/"><span class="mi-top"><span class="mi-name">Using the data in your app</span></span></a></li><li><a class="mi" href="/guides/uk-supermarket-price-data/"><span class="mi-top"><span class="mi-name">Where to get UK supermarket price data</span></span></a></li><li><a class="mi" href="/mcp/"><span class="mi-top"><span class="mi-name">Grocery price snapshots MCP server</span></span></a></li><li><a class="mi" href="/demos/"><span class="mi-top"><span class="mi-name">Demos</span></span></a></li><li><a class="mi" href="https://github.com/yappmaniac/yappman-examples" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Examples (GitHub)</span></span></a></li><li><a class="mi" href="https://www.kaggle.com/datasets/russellyapp/uk-supermarket-prices-daily-212-item-basket" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Kaggle dataset</span></span></a></li><li><a class="mi" href="https://yappman.substack.com/" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Newsletter (Substack)</span></span></a></li><li><a class="mi" href="https://dev.to/yappman" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Articles (dev.to)</span></span></a></li><li><a class="mi" href="/press/"><span class="mi-top"><span class="mi-name">Press</span></span></a></li></ul></div></li>
+    <li class="nav-cta"><a class="btn btn-primary" href="/contact/">Contact</a></li>
+  </ul>
+</nav>
+<!-- /site:nav -->
+</div></div>
+<main id="main" tabindex="-1">
+<header>
+  <h1>25 ready inputs for UK supermarket prices</h1>
+  <p class="sub">Online shelf prices at Tesco, Sainsbury&rsquo;s, Asda and Aldi. The Actor reads Morrisons too when an input names it; none of these does. Pick the job closest to yours and copy its input.</p>
+</header>
+<p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
+
+<p>Each input is for our Actor <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=guides-uk-supermarket-price-inputs&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a>. Open its input on Apify, choose the JSON tab, replace what is there with the input, change the words, links or shops, and press Start. A run is paid, on your own Apify account. We are independent and not affiliated with any shop named. Brand names in the inputs are examples only; we are not connected with their owners.</p>
+<p><strong>Before you use the rows.</strong> The prices are what the shops showed online when they were read; prices in a store near you may differ. We have no permission from any shop and claim none. We do not license the shops&rsquo; pictures or texts. The shops&rsquo; website terms restrict automated or commercial use and may apply to what you do with the rows; checking that is for you.</p>
+<p>A search can return a product you did not mean, so read the names. A shop can refuse or fail to answer; the run then returns fewer rows, and its <code>RUN_SUMMARY</code> record names the shop.</p>
+
+<h2 id="cost">What a run can cost</h2>
+<p>The figure shown with each input is the most one run can charge: the start fee, and every row up to its row limit, <code>maxItems</code>. Fewer rows cost less. If you raise the limit, the most it can cost rises too. A run given more than the default 512 MB of memory pays a higher start fee. Apify&rsquo;s Free plan includes $5 of usage a month. Higher plans than Starter pay less for a row. Apify&rsquo;s price list shows the Starter price under Bronze. The Actor&rsquo;s price list on Apify is what you pay; these figures were checked on 31 December 2026.</p>
+<!-- prices -->
+<div class="table-wrap"><table id="prices">
+<caption>The Actor&rsquo;s prices used on this page</caption>
+<thead><tr><th scope="col">Charged for</th><th scope="col" class="num">Free</th><th scope="col" class="num">Starter</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Each product row</th><td class="num">$0.0025</td><td class="num">$0.00225</td></tr>
+  <tr><th scope="row">Run start, at the default 512 MB of memory</th><td class="num">$0.005</td><td class="num">$0.005</td></tr>
+  <tr><th scope="row">Price history, on top, for each row with two or more weeks</th><td class="num">$0.004</td><td class="num">$0.004</td></tr>
+</tbody>
+</table></div>
+<!-- /prices -->
+
+<h2 id="jobs">Pick a job</h2>
+<!-- examples -->
+<div class="table-wrap"><table id="all">
+<caption>The 25 jobs, with the most one run can cost</caption>
+<thead><tr><th scope="col">Job</th><th scope="col">Run it</th><th scope="col" class="num">Most rows</th><th scope="col" class="num">Most on Free</th><th scope="col" class="num">Most on Starter</th></tr></thead>
+<tbody>
+  <tr><th scope="row"><a href="#own-label-or-brand-ketchup">Compare the own-label version of one product with the brand</a></th><td>Weekly</td><td class="num">40</td><td class="num">$0.105</td><td class="num">$0.095</td></tr>
+  <tr><th scope="row"><a href="#sunday-roast-shopping">Price the shopping for a Sunday roast</a></th><td>Weekly</td><td class="num">48</td><td class="num">$0.125</td><td class="num">$0.113</td></tr>
+  <tr><th scope="row"><a href="#gluten-free-basics">Check what gluten-free basics cost at four shops</a></th><td>Weekly</td><td class="num">60</td><td class="num">$0.155</td><td class="num">$0.14</td></tr>
+  <tr><th scope="row"><a href="#alcohol-free-beer">See the alcohol-free beer range and its prices before you list your own</a></th><td>Monthly</td><td class="num">40</td><td class="num">$0.105</td><td class="num">$0.095</td></tr>
+  <tr><th scope="row"><a href="#olive-oil-price-per-litre">Compare olive oil by the litre, not by the bottle</a></th><td>Weekly</td><td class="num">60</td><td class="num">$0.155</td><td class="num">$0.14</td></tr>
+  <tr><th scope="row"><a href="#home-baking-costs">Cost the ingredients of cakes you sell</a></th><td>Monthly</td><td class="num">60</td><td class="num">$0.155</td><td class="num">$0.14</td></tr>
+  <tr><th scope="row"><a href="#fruit-and-vegetable-price-sheet">Fill a kitchen&rsquo;s weekly fruit and vegetable price sheet</a></th><td>Weekly</td><td class="num">96</td><td class="num">$0.245</td><td class="num">$0.221</td></tr>
+  <tr><th scope="row"><a href="#washing-capsules">Compare washing capsules across pack sizes</a></th><td>Monthly</td><td class="num">60</td><td class="num">$0.155</td><td class="num">$0.14</td></tr>
+  <tr><th scope="row"><a href="#nappy-sizes-weekly-record">Keep a weekly record of nappy prices in two sizes</a></th><td>Weekly</td><td class="num">80</td><td class="num">$0.205</td><td class="num">$0.185</td></tr>
+  <tr><th scope="row"><a href="#aldi-store-cupboard-list">Load one shop&rsquo;s store cupboard prices into a spreadsheet or database</a></th><td>Monthly</td><td class="num">100</td><td class="num">$0.255</td><td class="num">$0.23</td></tr>
+  <tr><th scope="row"><a href="#my-brand-at-four-shops">Check at what price each shop lists one brand&rsquo;s product</a></th><td>Weekly</td><td class="num">40</td><td class="num">$0.105</td><td class="num">$0.095</td></tr>
+  <tr><th scope="row"><a href="#nappy-prices-four-shops">Follow nappy prices at four shops</a></th><td>Weekly</td><td class="num">120</td><td class="num">$0.305</td><td class="num">$0.275</td></tr>
+  <tr><th scope="row"><a href="#aldi-snack-aisle">Review one aisle at one shop before a range meeting</a></th><td>Monthly</td><td class="num">150</td><td class="num">$0.38</td><td class="num">$0.3425</td></tr>
+  <tr><th scope="row"><a href="#cat-food-aisles">Check supermarket cat food prices against your pet shop&rsquo;s</a></th><td>Monthly</td><td class="num">200</td><td class="num">$0.505</td><td class="num">$0.455</td></tr>
+  <tr><th scope="row"><a href="#toilet-roll-three-shops">Compare toilet roll packs at three shops</a></th><td>Weekly</td><td class="num">90</td><td class="num">$0.23</td><td class="num">$0.2075</td></tr>
+  <tr><th scope="row"><a href="#halal-and-world-foods">Look at the halal and world food aisles of two large shops</a></th><td>Monthly</td><td class="num">100</td><td class="num">$0.255</td><td class="num">$0.23</td></tr>
+  <tr><th scope="row"><a href="#ready-meal-range-review">Build a price ladder of chilled ready meals for product development</a></th><td>Monthly</td><td class="num">600</td><td class="num">$1.505</td><td class="num">$1.355</td></tr>
+  <tr><th scope="row"><a href="#twenty-links-every-day">Read the same twenty product pages every day</a></th><td>Every day</td><td class="num">20</td><td class="num">$0.055</td><td class="num">$0.05</td></tr>
+  <tr><th scope="row"><a href="#one-product-four-links-with-history">Follow one product at four shops, with its past weeks</a></th><td>When you need it</td><td class="num">4</td><td class="num">$0.031</td><td class="num">$0.03</td></tr>
+  <tr><th scope="row"><a href="#promotion-start-alert">Catch a price move, or a promotion starting or ending, on eight branded products</a></th><td>Weekly</td><td class="num">32</td><td class="num">$0.085</td><td class="num">$0.077</td></tr>
+  <tr><th scope="row"><a href="#any-change-on-my-products">Get only the products on your own list whose price changed since the last run</a></th><td>Every day</td><td class="num">12</td><td class="num">$0.035</td><td class="num">$0.032</td></tr>
+  <tr><th scope="row"><a href="#four-week-move-on-my-list">See which of twenty products changed over the last four weeks</a></th><td>Every four weeks</td><td class="num">20</td><td class="num">$0.055</td><td class="num">$0.05</td></tr>
+  <tr><th scope="row"><a href="#chocolate-bar-price-history">See how chocolate bar prices moved since October 2026</a></th><td>When you need it</td><td class="num">40</td><td class="num">$0.265</td><td class="num">$0.255</td></tr>
+  <tr><th scope="row"><a href="#black-friday-week-prices">Look up what twenty products cost in Black Friday week</a></th><td>When you need it</td><td class="num">20</td><td class="num">$0.055</td><td class="num">$0.05</td></tr>
+  <tr><th scope="row"><a href="#one-answer-for-a-chatbot">Give an assistant a short answer to one price question</a></th><td>When you need it</td><td class="num">8</td><td class="num">$0.025</td><td class="num">$0.023</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="products">A product or a shopping list</h2>
+
+<h3 id="own-label-or-brand-ketchup">Compare the own-label version of one product with the brand</h3>
+<pre class="input"><code id="input-own-label-or-brand-ketchup">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": ["heinz tomato ketchup", "tomato ketchup"],
+  "maxItems": 40
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-own-label-or-brand-ketchup" aria-label="Copy the input: Compare the own-label version of one product with the brand">Copy the input</button> <span role="status"></span></p>
+<p>One search names the brand, the other does not. Compare the <code>brand</code> and <code>unitPrice</code> fields. A product that answers both searches is returned once.</p>
+<p><strong>Most one run can cost:</strong> $0.105 on Free, $0.095 on Starter. Row limit: 40.</p>
+
+<h3 id="sunday-roast-shopping">Price the shopping for a Sunday roast</h3>
+<pre class="input"><code id="input-sunday-roast-shopping">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": [
+    "whole chicken",
+    "maris piper potatoes",
+    "carrots",
+    "gravy granules",
+    "stuffing mix",
+    "yorkshire puddings"
+  ],
+  "maxItems": 48
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-sunday-roast-shopping" aria-label="Copy the input: Price the shopping for a Sunday roast">Copy the input</button> <span role="status"></span></p>
+<p>About two rows for each item at each shop, 12 a shop at most: an item that finds fewer leaves its share to the others. Check the names and pack sizes before you add up a total.</p>
+<p><strong>Most one run can cost:</strong> $0.125 on Free, $0.113 on Starter. Row limit: 48.</p>
+
+<h3 id="gluten-free-basics">Check what gluten-free basics cost at four shops</h3>
+<pre class="input"><code id="input-gluten-free-basics">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": ["gluten free bread", "gluten free flour", "gluten free crackers"],
+  "maxItems": 60
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-gluten-free-basics" aria-label="Copy the input: Check what gluten-free basics cost at four shops">Copy the input</button> <span role="status"></span></p>
+<p>About five rows for each search at each shop, 15 a shop at most. A search can return a product that is not gluten free. This is a price list, not dietary advice: read the pack.</p>
+<p><strong>Most one run can cost:</strong> $0.155 on Free, $0.14 on Starter. Row limit: 60.</p>
+
+<h3 id="alcohol-free-beer">See the alcohol-free beer range and its prices before you list your own</h3>
+<pre class="input"><code id="input-alcohol-free-beer">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": ["alcohol free beer"],
+  "maxItems": 40
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-alcohol-free-beer" aria-label="Copy the input: See the alcohol-free beer range and its prices before you list your own">Copy the input</button> <span role="status"></span></p>
+<p>Up to ten products from each shop. It is what the search returns, not a shop&rsquo;s whole range.</p>
+<p><strong>Most one run can cost:</strong> $0.105 on Free, $0.095 on Starter. Row limit: 40.</p>
+
+<h3 id="olive-oil-price-per-litre">Compare olive oil by the litre, not by the bottle</h3>
+<pre class="input"><code id="input-olive-oil-price-per-litre">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": ["olive oil"],
+  "maxItems": 60
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-olive-oil-price-per-litre" aria-label="Copy the input: Compare olive oil by the litre, not by the bottle">Copy the input</button> <span role="status"></span></p>
+<p>Sort by <code>unitPriceGbpPerLitre</code>. The field is empty where the unit price is not by volume or could not be worked out. Other oils and spreads with olive oil in the name can appear.</p>
+<p><strong>Most one run can cost:</strong> $0.155 on Free, $0.14 on Starter. Row limit: 60.</p>
+
+<h3 id="home-baking-costs">Cost the ingredients of cakes you sell</h3>
+<pre class="input"><code id="input-home-baking-costs">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": [
+    "plain flour",
+    "caster sugar",
+    "unsalted butter",
+    "cocoa powder",
+    "baking powder"
+  ],
+  "maxItems": 60
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-home-baking-costs" aria-label="Copy the input: Cost the ingredients of cakes you sell">Copy the input</button> <span role="status"></span></p>
+<p>About three rows for each ingredient at each shop, 15 a shop at most. Take the unit price of the pack you would buy.</p>
+<p><strong>Most one run can cost:</strong> $0.155 on Free, $0.14 on Starter. Row limit: 60.</p>
+
+<h3 id="fruit-and-vegetable-price-sheet">Fill a kitchen&rsquo;s weekly fruit and vegetable price sheet</h3>
+<pre class="input"><code id="input-fruit-and-vegetable-price-sheet">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": [
+    "potatoes",
+    "carrots",
+    "onions",
+    "broccoli",
+    "cabbage",
+    "cucumber",
+    "bananas",
+    "apples"
+  ],
+  "maxItems": 96
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-fruit-and-vegetable-price-sheet" aria-label="Copy the input: Fill a kitchen&rsquo;s weekly fruit and vegetable price sheet">Copy the input</button> <span role="status"></span></p>
+<p>About three rows for each word at each shop, 24 a shop at most. A word can return ready-made food that holds it, so read the names before you fill your sheet.</p>
+<p><strong>Most one run can cost:</strong> $0.245 on Free, $0.221 on Starter. Row limit: 96.</p>
+
+<h3 id="washing-capsules">Compare washing capsules across pack sizes</h3>
+<pre class="input"><code id="input-washing-capsules">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": ["washing capsules"],
+  "maxItems": 60
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-washing-capsules" aria-label="Copy the input: Compare washing capsules across pack sizes">Copy the input</button> <span role="status"></span></p>
+<p>Up to 15 rows from each shop. Compare <code>unitPrice</code> where the shop gives it, and check <code>packSize</code>: shops do not all count a pack the same way.</p>
+<p><strong>Most one run can cost:</strong> $0.155 on Free, $0.14 on Starter. Row limit: 60.</p>
+
+<h3 id="nappy-sizes-weekly-record">Keep a weekly record of nappy prices in two sizes</h3>
+<pre class="input"><code id="input-nappy-sizes-weekly-record">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": ["nappies size 4", "nappies size 5"],
+  "maxItems": 80,
+  "datasetName": "nappies-{isoWeek}"
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-nappy-sizes-weekly-record" aria-label="Copy the input: Keep a weekly record of nappy prices in two sizes">Copy the input</button> <span role="status"></span></p>
+<p>About ten rows for each size at each shop, 20 a shop at most. A search can return another size, so read the names. <code>datasetName</code> names each week&rsquo;s dataset, so that it is kept until you delete it.</p>
+<p><strong>Most one run can cost:</strong> $0.205 on Free, $0.185 on Starter. Row limit: 80.</p>
+
+<h3 id="aldi-store-cupboard-list">Load one shop&rsquo;s store cupboard prices into a spreadsheet or database</h3>
+<pre class="input"><code id="input-aldi-store-cupboard-list">{
+  "mode": "search",
+  "retailers": ["aldi"],
+  "queries": [
+    "rice",
+    "flour",
+    "sugar",
+    "oil",
+    "beans",
+    "soup",
+    "tuna",
+    "chopped tomatoes",
+    "honey",
+    "sauce"
+  ],
+  "maxItems": 100
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-aldi-store-cupboard-list" aria-label="Copy the input: Load one shop&rsquo;s store cupboard prices into a spreadsheet or database">Copy the input</button> <span role="status"></span></p>
+<p>About ten rows for each word, 100 in all at most, at Aldi, as a live search. Short words bring in other foods that hold them, so filter by name before you load the rows. Aldi rows carry no barcode.</p>
+<p><strong>Most one run can cost:</strong> $0.255 on Free, $0.23 on Starter. Row limit: 100.</p>
+
+<h3 id="my-brand-at-four-shops">Check at what price each shop lists one brand&rsquo;s product</h3>
+<pre class="input"><code id="input-my-brand-at-four-shops">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": ["mcvities digestives"],
+  "maxItems": 40
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-my-brand-at-four-shops" aria-label="Copy the input: Check at what price each shop lists one brand&rsquo;s product">Copy the input</button> <span role="status"></span></p>
+<p>Up to ten rows from each shop, with price, card price where shown, and promotion text. Change the words to your own product.</p>
+<p><strong>Most one run can cost:</strong> $0.105 on Free, $0.095 on Starter. Row limit: 40.</p>
+
+<h2 id="aisles">An aisle</h2>
+
+<h3 id="nappy-prices-four-shops">Follow nappy prices at four shops</h3>
+<pre class="input"><code id="input-nappy-prices-four-shops">{
+  "mode": "category",
+  "categoryUrls": [
+    "https://www.tesco.com/shop/en-GB/browse/baby-and-toddler/nappies-and-pants/all",
+    "https://www.sainsburys.co.uk/groceries/browse/baby-and-toddler/nappies-and-pants/c:1018737",
+    "https://www.asda.com/groceries/baby-toddler-kids/baby-nappies",
+    "https://www.aldi.co.uk/products/baby-toddler/nappies/k/1588161416978057004"
+  ],
+  "maxItems": 120
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-nappy-prices-four-shops" aria-label="Copy the input: Follow nappy prices at four shops">Copy the input</button> <span role="status"></span></p>
+<p>Up to 30 rows from each shop&rsquo;s aisle, in the order the shop lists them. An aisle can hold more than the limit, or less.</p>
+<p><strong>Most one run can cost:</strong> $0.305 on Free, $0.275 on Starter. Row limit: 120.</p>
+
+<h3 id="aldi-snack-aisle">Review one aisle at one shop before a range meeting</h3>
+<pre class="input"><code id="input-aldi-snack-aisle">{
+  "mode": "category",
+  "categoryUrls": [
+    "https://www.aldi.co.uk/products/food-cupboard/crisps-snacks/k/1588161416978053004"
+  ],
+  "maxItems": 150
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-aldi-snack-aisle" aria-label="Copy the input: Review one aisle at one shop before a range meeting">Copy the input</button> <span role="status"></span></p>
+<p>Up to 150 rows of Aldi&rsquo;s crisps and snacks aisle. Swap the link for another aisle copied from the shop&rsquo;s own website.</p>
+<p><strong>Most one run can cost:</strong> $0.38 on Free, $0.3425 on Starter. Row limit: 150.</p>
+
+<h3 id="cat-food-aisles">Check supermarket cat food prices against your pet shop&rsquo;s</h3>
+<pre class="input"><code id="input-cat-food-aisles">{
+  "mode": "category",
+  "categoryUrls": [
+    "https://www.tesco.com/shop/en-GB/browse/pets/cat-food-and-accessories/all",
+    "https://www.sainsburys.co.uk/groceries/browse/pet/cat-and-kitten/c:1020414",
+    "https://www.asda.com/groceries/pet-food-accessories/cat-food-accessories",
+    "https://www.aldi.co.uk/products/pet-care/cat-food/k/1588161416978060001"
+  ],
+  "maxItems": 200
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-cat-food-aisles" aria-label="Copy the input: Check supermarket cat food prices against your pet shop&rsquo;s">Copy the input</button> <span role="status"></span></p>
+<p>Up to 50 rows from each shop. The aisles can hold litter and accessories as well as food.</p>
+<p><strong>Most one run can cost:</strong> $0.505 on Free, $0.455 on Starter. Row limit: 200.</p>
+
+<h3 id="toilet-roll-three-shops">Compare toilet roll packs at three shops</h3>
+<pre class="input"><code id="input-toilet-roll-three-shops">{
+  "mode": "category",
+  "categoryUrls": [
+    "https://www.tesco.com/shop/en-GB/browse/groceries-and-essentials/household/toilet-roll/all",
+    "https://www.sainsburys.co.uk/groceries/browse/household/toilet-roll-kitchen-roll-and-tissues/c:1020322",
+    "https://www.aldi.co.uk/products/home-essentials/toilet-roll-kitchen-roll-tissues/k/1588161416978059007"
+  ],
+  "maxItems": 90
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-toilet-roll-three-shops" aria-label="Copy the input: Compare toilet roll packs at three shops">Copy the input</button> <span role="status"></span></p>
+<p>Up to 30 rows from each of three shops. Two of the aisles hold kitchen roll and tissues too: filter by name.</p>
+<p><strong>Most one run can cost:</strong> $0.23 on Free, $0.2075 on Starter. Row limit: 90.</p>
+
+<h3 id="halal-and-world-foods">Look at the halal and world food aisles of two large shops</h3>
+<pre class="input"><code id="input-halal-and-world-foods">{
+  "mode": "category",
+  "categoryUrls": [
+    "https://www.asda.com/groceries/world-food/halal-food",
+    "https://www.tesco.com/shop/en-GB/browse/groceries-and-essentials/frozen-food/world-foods-and-halal/all"
+  ],
+  "maxItems": 100
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-halal-and-world-foods" aria-label="Copy the input: Look at the halal and world food aisles of two large shops">Copy the input</button> <span role="status"></span></p>
+<p>Up to 50 rows from Asda&rsquo;s halal food aisle and 50 from Tesco&rsquo;s frozen world foods and halal aisle. Not every product in them is halal: check the pack.</p>
+<p><strong>Most one run can cost:</strong> $0.255 on Free, $0.23 on Starter. Row limit: 100.</p>
+
+<h3 id="ready-meal-range-review">Build a price ladder of chilled ready meals for product development</h3>
+<pre class="input"><code id="input-ready-meal-range-review">{
+  "mode": "category",
+  "categoryUrls": [
+    "https://www.tesco.com/shop/en-GB/browse/groceries-and-essentials/fresh-food/ready-meals/all",
+    "https://www.sainsburys.co.uk/groceries/browse/chilled-food/ready-meals/c:1019143",
+    "https://www.asda.com/groceries/chilled-food/ready-meals",
+    "https://www.aldi.co.uk/products/chilled-food/ready-meals/k/1588161416978051007"
+  ],
+  "maxItems": 600
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-ready-meal-range-review" aria-label="Copy the input: Build a price ladder of chilled ready meals for product development">Copy the input</button> <span role="status"></span></p>
+<p>Up to 150 rows from each shop: name, brand, pack size, price and unit price where the shop gives them. This is the largest input here.</p>
+<p><strong>Most one run can cost:</strong> $1.505 on Free, $1.355 on Starter. Row limit: 600.</p>
+
+<h2 id="list">Your own list, again and again</h2>
+
+<h3 id="twenty-links-every-day">Read the same twenty product pages every day</h3>
+<pre class="input"><code id="input-twenty-links-every-day">{
+  "mode": "product",
+  "productUrls": [
+    "https://www.tesco.com/shop/en-GB/products/305977270",
+    "https://www.sainsburys.co.uk/groceries/product/sainsburys-british-mature-cheddar-cheese-400g",
+    "https://www.asda.com/groceries/product/mature-cheese/asda-british-mature-cheddar-400g/6793868",
+    "https://www.aldi.co.uk/product/emporium-british-mature-cheddar-cheese-000000000000522537",
+    "https://www.tesco.com/shop/en-GB/products/255736044",
+    "https://www.sainsburys.co.uk/groceries/product/sainsburys-onions-1kg",
+    "https://www.asda.com/groceries/product/onions-leeks/asda-brown-onions-1kg/2110666",
+    "https://www.aldi.co.uk/product/nature-s-pick-brown-onions-000000000000339777",
+    "https://www.tesco.com/shop/en-GB/products/254918424",
+    "https://www.sainsburys.co.uk/groceries/product/sainsburys-olive-oil-1l",
+    "https://www.asda.com/groceries/product/olive-oil/asda-olive-oil-1-litre/6722819",
+    "https://www.aldi.co.uk/product/solesta-olive-oil-000000000000511100",
+    "https://www.tesco.com/shop/en-GB/products/254859516",
+    "https://www.sainsburys.co.uk/groceries/product/sainsburys-pure-orange-juice-1l",
+    "https://www.asda.com/groceries/product/orange-citrus-juice/asda-smooth-orange-juice-1litre/1644699",
+    "https://www.aldi.co.uk/product/the-juice-company-smooth-orange-juice-000000000000335749",
+    "https://www.tesco.com/shop/en-GB/products/254859580",
+    "https://www.sainsburys.co.uk/groceries/product/sainsburys-pure-apple-juice-1l",
+    "https://www.asda.com/groceries/product/apple-juice/asda-apple-juice-1-litre/1517552",
+    "https://www.aldi.co.uk/product/the-juice-company-apple-juice-000000000000335750"
+  ],
+  "maxItems": 20
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-twenty-links-every-day" aria-label="Copy the input: Read the same twenty product pages every day">Copy the input</button> <span role="status"></span></p>
+<p>Five own-label products at four shops: mature cheddar, brown onions, olive oil, orange juice and apple juice. One row for each link that is read. Put your own links in, the same number for each shop: the limit is split equally between the shops.</p>
+<p><strong>Most one run can cost:</strong> $0.055 on Free, $0.05 on Starter. Row limit: 20.</p>
+
+<h3 id="one-product-four-links-with-history">Follow one product at four shops, with its past weeks</h3>
+<pre class="input"><code id="input-one-product-four-links-with-history">{
+  "mode": "product",
+  "productUrls": [
+    "https://www.tesco.com/shop/en-GB/products/254918424",
+    "https://www.sainsburys.co.uk/groceries/product/sainsburys-olive-oil-1l",
+    "https://www.asda.com/groceries/product/olive-oil/asda-olive-oil-1-litre/6722819",
+    "https://www.aldi.co.uk/product/solesta-olive-oil-000000000000511100"
+  ],
+  "includePriceHistory": true,
+  "maxItems": 4
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-one-product-four-links-with-history" aria-label="Copy the input: Follow one product at four shops, with its past weeks">Copy the input</button> <span role="status"></span></p>
+<p>Four own-label litre bottles of olive oil, each with <code>priceHistory</code>: its price in our earlier weekly reads, from week 42 of 2026, where we hold it. A row with fewer than two weeks costs nothing extra.</p>
+<p><strong>Most one run can cost:</strong> $0.031 on Free, $0.03 on Starter. Row limit: 4, with price history.</p>
+
+<h3 id="promotion-start-alert">Catch a price move, or a promotion starting or ending, on eight branded products</h3>
+<pre class="input"><code id="input-promotion-start-alert">{
+  "mode": "watchlist",
+  "watchlistId": "branded-promotions",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "watchlist": [
+    {"name": "Kellogg's Corn Flakes", "packSize": "450g"},
+    {"name": "Weetabix", "packSize": "24 pack"},
+    {"name": "Yorkshire Tea Bags", "packSize": "80 pack"},
+    {"name": "Nescafe Azera Americano Instant Coffee", "packSize": "90g"},
+    {"name": "Hovis Soft White Medium Bread", "packSize": "800g"},
+    {"name": "Cathedral City Mature Cheddar", "packSize": "350g"},
+    {"name": "Kerrygold Salted Butter", "packSize": "200g"},
+    {"name": "Heinz Baked Beans", "packSize": "4x415g"}
+  ],
+  "alertOn": ["price", "promotion"],
+  "moveThresholdPct": 5,
+  "maxItems": 32
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-promotion-start-alert" aria-label="Copy the input: Catch a price move, or a promotion starting or ending, on eight branded products">Copy the input</button> <span role="status"></span></p>
+<p>The first run only records starting prices and returns nothing, so it costs at most the start fee. Later runs return a row only for a price that moved by 5% or more, or a promotion or card price that started or ended. A name that cannot be matched at a shop is not watched there: read the run summary.</p>
+<p><strong>Most one run can cost:</strong> $0.085 on Free, $0.077 on Starter. Row limit: 32.</p>
+
+<h3 id="any-change-on-my-products">Get only the products on your own list whose price changed since the last run</h3>
+<pre class="input"><code id="input-any-change-on-my-products">{
+  "mode": "watchlist",
+  "watchlistId": "my-twelve-products",
+  "watchlist": [
+    {"retailer": "tesco", "retailerProductId": "305977270"},
+    {"retailer": "sainsburys", "retailerProductId": "7178868"},
+    {"retailer": "asda", "retailerProductId": "6793868"},
+    {"retailer": "aldi", "retailerProductId": "000000000000522537"},
+    {"retailer": "tesco", "retailerProductId": "255736044"},
+    {"retailer": "sainsburys", "retailerProductId": "2448"},
+    {"retailer": "asda", "retailerProductId": "2110666"},
+    {"retailer": "aldi", "retailerProductId": "000000000000339777"},
+    {"retailer": "tesco", "retailerProductId": "254918424"},
+    {"retailer": "sainsburys", "retailerProductId": "115292"},
+    {"retailer": "asda", "retailerProductId": "6722819"},
+    {"retailer": "aldi", "retailerProductId": "000000000000511100"}
+  ],
+  "moveThresholdPct": 0,
+  "baseline": "last-run",
+  "maxItems": 12
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-any-change-on-my-products" aria-label="Copy the input: Get only the products on your own list whose price changed since the last run">Copy the input</button> <span role="status"></span></p>
+<p>Twelve products by the shop&rsquo;s own product id (the <code>retailerProductId</code> of an ordinary row). The first run returns nothing. Later runs return only the products whose price differs from the run before.</p>
+<p><strong>Most one run can cost:</strong> $0.035 on Free, $0.032 on Starter. Row limit: 12.</p>
+
+<h3 id="four-week-move-on-my-list">See which of twenty products changed over the last four weeks</h3>
+<pre class="input"><code id="input-four-week-move-on-my-list">{
+  "mode": "changesSince",
+  "sinceWeek": "latest-4",
+  "asOfProducts": [
+    {"retailer": "tesco", "retailerProductId": "305977270"},
+    {"retailer": "sainsburys", "retailerProductId": "7178868"},
+    {"retailer": "asda", "retailerProductId": "6793868"},
+    {"retailer": "aldi", "retailerProductId": "000000000000522537"},
+    {"retailer": "tesco", "retailerProductId": "255736044"},
+    {"retailer": "sainsburys", "retailerProductId": "2448"},
+    {"retailer": "asda", "retailerProductId": "2110666"},
+    {"retailer": "aldi", "retailerProductId": "000000000000339777"},
+    {"retailer": "tesco", "retailerProductId": "254918424"},
+    {"retailer": "sainsburys", "retailerProductId": "115292"},
+    {"retailer": "asda", "retailerProductId": "6722819"},
+    {"retailer": "aldi", "retailerProductId": "000000000000511100"},
+    {"retailer": "tesco", "retailerProductId": "254859516"},
+    {"retailer": "sainsburys", "retailerProductId": "332965"},
+    {"retailer": "asda", "retailerProductId": "1644699"},
+    {"retailer": "aldi", "retailerProductId": "000000000000335749"},
+    {"retailer": "tesco", "retailerProductId": "254859580"},
+    {"retailer": "sainsburys", "retailerProductId": "100861"},
+    {"retailer": "asda", "retailerProductId": "1517552"},
+    {"retailer": "aldi", "retailerProductId": "000000000000335750"}
+  ],
+  "maxItems": 20
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-four-week-move-on-my-list" aria-label="Copy the input: See which of twenty products changed over the last four weeks">Copy the input</button> <span role="status"></span></p>
+<p>One row for each product whose stored price, was-price, card price or promotion text differs between our latest weekly read and the one four weeks before it, with both values. Unchanged products give no row and are not charged.</p>
+<p><strong>Most one run can cost:</strong> $0.055 on Free, $0.05 on Starter. Row limit: 20.</p>
+
+<h2 id="past">Past weeks, and assistants</h2>
+
+<h3 id="chocolate-bar-price-history">See how chocolate bar prices moved since October 2026</h3>
+<pre class="input"><code id="input-chocolate-bar-price-history">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": ["milk chocolate bar"],
+  "maxItems": 40,
+  "includePriceHistory": true
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-chocolate-bar-price-history" aria-label="Copy the input: See how chocolate bar prices moved since October 2026">Copy the input</button> <span role="status"></span></p>
+<p>Up to ten products from each shop, each with <code>priceHistory</code> where we hold earlier weeks, from week 42 of 2026. We hold nothing earlier.</p>
+<p><strong>Most one run can cost:</strong> $0.265 on Free, $0.255 on Starter. Row limit: 40, with price history.</p>
+
+<h3 id="black-friday-week-prices">Look up what twenty products cost in Black Friday week</h3>
+<pre class="input"><code id="input-black-friday-week-prices">{
+  "mode": "pointInTime",
+  "asOfWeek": "2026-W48",
+  "asOfProducts": [
+    {"retailer": "tesco", "retailerProductId": "305977270"},
+    {"retailer": "sainsburys", "retailerProductId": "7178868"},
+    {"retailer": "asda", "retailerProductId": "6793868"},
+    {"retailer": "aldi", "retailerProductId": "000000000000522537"},
+    {"retailer": "tesco", "retailerProductId": "255736044"},
+    {"retailer": "sainsburys", "retailerProductId": "2448"},
+    {"retailer": "asda", "retailerProductId": "2110666"},
+    {"retailer": "aldi", "retailerProductId": "000000000000339777"},
+    {"retailer": "tesco", "retailerProductId": "254918424"},
+    {"retailer": "sainsburys", "retailerProductId": "115292"},
+    {"retailer": "asda", "retailerProductId": "6722819"},
+    {"retailer": "aldi", "retailerProductId": "000000000000511100"},
+    {"retailer": "tesco", "retailerProductId": "254859516"},
+    {"retailer": "sainsburys", "retailerProductId": "332965"},
+    {"retailer": "asda", "retailerProductId": "1644699"},
+    {"retailer": "aldi", "retailerProductId": "000000000000335749"},
+    {"retailer": "tesco", "retailerProductId": "254859580"},
+    {"retailer": "sainsburys", "retailerProductId": "100861"},
+    {"retailer": "asda", "retailerProductId": "1517552"},
+    {"retailer": "aldi", "retailerProductId": "000000000000335750"}
+  ],
+  "maxItems": 20
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-black-friday-week-prices" aria-label="Copy the input: Look up what twenty products cost in Black Friday week">Copy the input</button> <span role="status"></span></p>
+<p>The price, was-price, card price and promotion text our weekly read stored in week 48 of 2026: read on Sunday 29 November, two days after Black Friday, so an offer that ended before that day is not in it. These rows carry the shop and product id, no product name. A product we did not hold that week gives no row and is not charged.</p>
+<p><strong>Most one run can cost:</strong> $0.055 on Free, $0.05 on Starter. Row limit: 20.</p>
+
+<h3 id="one-answer-for-a-chatbot">Give an assistant a short answer to one price question</h3>
+<pre class="input"><code id="input-one-answer-for-a-chatbot">{
+  "mode": "search",
+  "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+  "queries": ["greek yogurt"],
+  "maxItems": 8,
+  "source": "snapshot"
+}</code></pre>
+<p class="copy"><button type="button" class="btn btn-outline" data-copy="input-one-answer-for-a-chatbot" aria-label="Copy the input: Give an assistant a short answer to one price question">Copy the input</button> <span role="status"></span></p>
+<p>Up to two rows from each shop, from our latest weekly read, not live. It matches the words in the name, so have the assistant read the names. <code>scrapedAt</code> shows when each price was read.</p>
+<p><strong>Most one run can cost:</strong> $0.025 on Free, $0.023 on Starter. Row limit: 8.</p>
+<!-- /examples -->
+
+<p>For code that starts these runs, see <a href="/uk-supermarket-prices-api/">the API page</a>, or <a href="/guides/uk-shop-prices-python-notebook/">the notebook guide</a> to read the rows into a table. Changes to the Actor are announced in our <a href="/notices/">notices</a>. Where else to get supermarket prices: <a href="/guides/uk-supermarket-price-data/">free UK tools and price data</a>.</p>
+</main>
+<!-- site:footer -->
+<footer class="site-footer">
+<div class="wrap">
+  <div class="foot-grid">
+    <div><a class="brand" href="/"><span class="mark" aria-hidden="true">Y</span>Yappman Data</a><p>Price data kept as first published.</p></div>
+    <div><h2>Data</h2><a href="/shelf-price-index/">Shelf-Price Index</a><a href="/au-shelf-price-index/">AU Shelf-Price Index</a><a href="/data-quality/">Data quality</a><a href="/methodology/">Methodology</a><a href="/demos/">Demos</a><a href="/actors/">Our Actors</a></div>
+    <div><h2>Notices</h2><a href="/notices/">All notices</a><a href="/whats-new/">What&rsquo;s new</a><a href="/privacy/">Privacy</a><a href="/ideas/">Ideas we are testing</a></div>
+    <div><h2>Contact</h2><a href="mailto:info@yappman.com">info@yappman.com</a><a href="/#pricing">Pricing</a><a href="/press/">Press</a><a href="https://www.youtube.com/@yappmandata" rel="noopener">YouTube</a><a href="https://bsky.app/profile/yappmandata.bsky.social" rel="noopener">Bluesky</a><a href="https://www.linkedin.com/company/yappman-data" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="foot-legal">
+    <p class="co">Yappman Data is a trading name of Abley-Yapp Consulting Limited, registered in England and Wales (company no. 16120444), registered office High Trees Trystings Close, Claygate, Esher, England, KT10 0TF.</p>
+<!-- site:notes -->
+    <p>Retailer names are used only to describe the source of public product information; no affiliation, endorsement or partnership is claimed. The free index and basket datasets listed on this site are released under CC BY 4.0. Rows returned by runs of our Actors are not under that licence.</p>
+<!-- /site:notes -->
+    <p><a href="#top">Back to top &uarr;</a></p>
+  </div>
+</div>
+</footer>
+<!-- /site:footer -->
+<script src="/assets/site.js" defer></script>
+<script>
+(function () {
+  [].forEach.call(document.querySelectorAll('button[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var code = document.getElementById(b.getAttribute('data-copy')), status = b.nextElementSibling;
+      (navigator.clipboard ? navigator.clipboard.writeText(code.textContent) : Promise.reject()).then(function () {
+        status.textContent = 'Copied.';
+      }, function () {
+        var range = document.createRange(), selection = window.getSelection();
+        range.selectNodeContents(code);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Could not copy. The input is selected: copy it yourself.';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

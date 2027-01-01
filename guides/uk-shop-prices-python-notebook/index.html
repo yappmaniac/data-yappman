@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK shop prices in a Python notebook — Yappman Data</title>
+<meta name="description" content="Read Tesco, Sainsbury&rsquo;s, Asda and Aldi supermarket prices into a Jupyter notebook as a pandas table with our Apify Actor: a capped run and a CSV history.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yappman Data">
+<meta property="og:title" content="UK shop prices in a Python notebook — Yappman Data">
+<meta property="og:description" content="Read Tesco, Sainsbury&rsquo;s, Asda and Aldi supermarket prices into a Jupyter notebook as a pandas table with our Apify Actor: a capped run and a CSV history.">
+<meta property="og:url" content="https://data.yappman.com/guides/uk-shop-prices-python-notebook/">
+<meta property="og:image" content="https://data.yappman.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yappman Data. Supermarket shelf prices and public-register data. Once published, revised only to correct errors.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://data.yappman.com/guides/uk-shop-prices-python-notebook/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="c00190ad-2f7f-4304-881a-34c7e1e2b0dc" data-domains="data.yappman.com" data-do-not-track="true"></script>
+<!-- site:ld -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://data.yappman.com/guides/uk-shop-prices-python-notebook/","url":"https://data.yappman.com/guides/uk-shop-prices-python-notebook/","name":"UK shop prices in a Python notebook","description":"Read Tesco, Sainsbury’s, Asda and Aldi supermarket prices into a Jupyter notebook as a pandas table with our Apify Actor: a capped run and a CSV history.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","name":"Yappman Data","url":"https://data.yappman.com/"},"publisher":{"@type":"Organization","name":"Yappman Data","url":"https://data.yappman.com/"},"breadcrumb":{"@id":"https://data.yappman.com/guides/uk-shop-prices-python-notebook/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://data.yappman.com/guides/uk-shop-prices-python-notebook/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Yappman Data","item":"https://data.yappman.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://data.yappman.com/guides/"},{"@type":"ListItem","position":3,"name":"UK shop prices in a Python notebook","item":"https://data.yappman.com/guides/uk-shop-prices-python-notebook/"}]}]}
+</script>
+<!-- /site:ld -->
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+<!-- site:nav active=resources -->
+<nav aria-label="Main" class="mainnav">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">Y</span>Yappman Data</a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <ul class="nav-list" id="site-menu">
+    <li class="nav-group"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-free" aria-haspopup="true">Free data<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-free"><ul><li><a class="mi" href="/free-data/"><span class="mi-top"><span class="mi-name">Free data catalogue</span></span></a></li><li><a class="mi" href="/this-week/"><span class="mi-top"><span class="mi-name">This week in our free data</span></span></a></li><li><a class="mi" href="/data-status/"><span class="mi-top"><span class="mi-name">Data status</span></span></a></li><li><a class="mi" href="/shelf-price-index/"><span class="mi-top"><span class="mi-name">UK Online Shelf-Price Index</span></span></a></li><li><a class="mi" href="/au-shelf-price-index/"><span class="mi-top"><span class="mi-name">AU Online Shelf-Price Index</span></span></a></li><li><a class="mi" href="/au-food-prices/"><span class="mi-top"><span class="mi-name">Australia food prices (ABS CPI)</span></span></a></li><li><a class="mi" href="/shelf-price-index/vs-cpi/"><span class="mi-top"><span class="mi-name">Our indices and the ONS and ABS price indices</span></span></a></li><li><a class="mi" href="/loyalty-index/"><span class="mi-top"><span class="mi-name">UK Store-Card Price Share</span></span></a></li><li><a class="mi" href="/availability-index/"><span class="mi-top"><span class="mi-name">UK Availability and Delisting Index</span></span></a></li><li><a class="mi" href="/basket/"><span class="mi-top"><span class="mi-name">Basket check: everyday items</span></span></a></li><li><a class="mi" href="/christmas-basket/"><span class="mi-top"><span class="mi-name">UK Christmas dinner basket</span></span></a></li><li><a class="mi" href="/council-tax/"><span class="mi-top"><span class="mi-name">Council tax Band D table</span></span></a></li><li><a class="mi" href="/sold-prices/"><span class="mi-top"><span class="mi-name">Median sold prices by postcode district</span></span></a></li><li><a class="mi" href="/sold-prices/history/"><span class="mi-top"><span class="mi-name">Median sold prices since 1995</span></span></a></li><li><a class="mi" href="/sold-prices/history/areas/"><span class="mi-top"><span class="mi-name">Median sold prices by local authority and region</span></span></a></li><li><a class="mi" href="/rental-yield/"><span class="mi-top"><span class="mi-name">Gross rental yield by local authority</span></span></a></li><li><a class="mi" href="/driving-test-wait-index/"><span class="mi-top"><span class="mi-name">Driving test waits by test centre</span></span></a></li><li><a class="mi" href="/gender-pay-gap/"><span class="mi-top"><span class="mi-name">UK gender pay gap sample</span></span></a></li><li><a class="mi" href="/recalls-sample/"><span class="mi-top"><span class="mi-name">Product recalls sample</span></span></a></li><li><a class="mi" href="/eu-air-sea-traffic-sample/"><span class="mi-top"><span class="mi-name">EU airport and port traffic sample</span></span></a></li><li><a class="mi" href="/360giving-grants-sample/"><span class="mi-top"><span class="mi-name">Charity grants sample (360Giving)</span></span></a></li><li><a class="mi" href="/contracts-sample/"><span class="mi-top"><span class="mi-name">UK public contracts sample</span></span></a></li><li><a class="mi" href="/lei-sample/"><span class="mi-top"><span class="mi-name">LEI sample (GB organisations)</span></span></a></li><li><a class="mi" href="/fsa-sample/"><span class="mi-top"><span class="mi-name">FSA approved food establishments sample</span></span></a></li><li><a class="mi" href="/sponsor-changes-sample/"><span class="mi-top"><span class="mi-name">UK sponsor register changes sample</span></span></a></li><li><a class="mi" href="/cqc-sample/"><span class="mi-top"><span class="mi-name">CQC care locations sample</span></span></a></li><li><a class="mi" href="/au-contracts-sample/"><span class="mi-top"><span class="mi-name">Australian contract notices sample</span></span></a></li><li><a class="mi" href="/croatia-sample/"><span class="mi-top"><span class="mi-name">Croatia supermarket prices sample</span></span></a></li></ul></div></li>
+    <li class="nav-group mega"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-actors" aria-haspopup="true">Actors<span class="caret" aria-hidden="true"></span></button><div class="panel panel-mega" id="panel-actors"><p class="panel-note">Pay-per-use Actors on the Apify Store.</p><div class="panel-cols"><div class="panel-col"><h3 class="panel-h">Price data</h3><ul><li><a class="mi" href="https://apify.com/yappman/uk-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK supermarket prices</span><span class="badge live">Latest</span></span><span class="mi-desc">Shelf prices at Tesco, Sainsbury&rsquo;s, Asda and Aldi, on demand.</span></a></li><li><a class="mi" href="https://apify.com/yappman/au-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">AU supermarket prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Aldi Australia shelf prices by keyword, category or product page.</span></a></li><li><a class="mi" href="https://apify.com/yappman/nl-de-supermarket-price-scraper" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Aldi Netherlands and Germany prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Aldi, Hofer, Continente and Auchan prices in the Netherlands, Germany, Belgium, France, Italy, Portugal, Poland (promotions only) and Austria.</span></a></li><li><a class="mi" href="https://apify.com/yappman/serbia-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Serbia grocery prices</span><span class="badge soon">Paused</span></span><span class="mi-desc">Paused since 17 December 2026: no data returned and nothing charged.</span></a></li><li><a class="mi" href="https://apify.com/yappman/croatia-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Croatia supermarket prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Croatian supermarket prices by barcode, product name or category, from price lists chains publish on their own websites.</span></a></li><li><a class="mi" href="https://apify.com/yappman/lidl-romania-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Lidl Romania prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search the daily price list Lidl Romania publishes on its own website.</span></a></li><li><a class="mi" href="https://apify.com/yappman/malaysia-pricecatcher-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Malaysia grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Malaysian grocery prices by item, state and shop, from the PriceCatcher open dataset.</span></a></li><li><a class="mi" href="https://apify.com/yappman/argentina-sepa-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Argentina grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Argentine supermarket prices by barcode, store, banner and province, from the daily SEPA Precios Claros open data files.</span></a></li><li><a class="mi" href="https://apify.com/yappman/hungary-arfigyelo-grocery-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Hungary grocery prices</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Hungarian grocery and drugstore prices by chain, from the daily file of the GVH &Aacute;rfigyel&#337;. Not a GVH product.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-fuel-station-history" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK fuel station price history</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">UK petrol and diesel forecourt price changes by station and day, with weekly area statistics, from Fuel Finder data. Past weeks, not current prices.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-property-listings" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK property listings</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Rightmove and OnTheMarket listings, plus HM Land Registry sold prices (England and Wales).</span></a></li><li><a class="mi" href="https://apify.com/yappman/ireland-rent-index" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Ireland rent index</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Average rents by place, bedrooms and quarter (CSO table RIQ02), and the CSO residential property price index (HPM09).</span></a></li><li><a class="mi" href="https://apify.com/yappman/google-hotels-prices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Google Hotels rates</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Google Hotels results and per-booking-site rates, by city or hotel.</span></a></li></ul></div><div class="panel-col"><h3 class="panel-h">Open data</h3><ul><li><a class="mi" href="https://apify.com/yappman/contracts-lookup" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Public contracts</span><span class="badge live">Latest</span></span><span class="mi-desc">Search UK public procurement notices. $0.005 a notice ($5.00 per 1,000) plus $0.005 a run.</span></a></li><li><a class="mi" href="https://apify.com/yappman/au-contract-notices" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Australian contract notices (AusTender)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Look up, search and monitor Australian Government contract awards, read from the AusTender API.</span></a></li><li><a class="mi" href="https://apify.com/yappman/lei-lookup" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">LEI lookup</span><span class="badge live">Latest</span></span><span class="mi-desc">Legal Entity Identifier records by LEI, name or registration status. $0.002 an entity ($2.00 per 1,000), no start fee.</span></a></li><li><a class="mi" href="https://apify.com/yappman/cricos-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">CRICOS register lookup (Australia)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Australian education providers registered to enrol overseas students: one row each with type, state, postcode, city, capacity and course counts. $0.002 a row ($2.00 per 1,000), no start fee. Not affiliated with the Department of Education.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-importers-exporters" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK importers and exporters</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">HMRC trade lists by month, under the Open Government Licence. $0.005 a run plus $0.003 a trader row. Not affiliated with HMRC.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-sponsor-register-changes" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK sponsor register changes</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Dated changes to the UK register of licensed sponsors, one row per change. $0.003 a change row ($3.00 per 1,000), no start fee. Not affiliated with the Home Office or UK Visas and Immigration.</span></a></li><li><a class="mi" href="https://apify.com/yappman/tc-operator-licences" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK operator licence changes</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Haulage and bus licences: new, no longer listed, changed. Not endorsed by the DVSA.</span></a></li><li><a class="mi" href="https://apify.com/yappman/oscr-charity-changes" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Scottish charity changes</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">New, removed and renamed charities. Not endorsed by OSCR.</span></a></li><li><a class="mi" href="https://apify.com/yappman/cqc-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">CQC England care locations</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search and look up care locations in the CQC directory for England, and list what changed between its files. $0.005 a run plus $0.004 a location or $0.003 a change. Not affiliated with the Care Quality Commission.</span></a></li><li><a class="mi" href="https://apify.com/yappman/fsa-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Approved food establishments (FSA)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Approved food establishments in England, Wales and Northern Ireland from the Food Standards Agency daily file: lookup, search and changes. Scotland is not covered. Not affiliated with the Food Standards Agency.</span></a></li><li><a class="mi" href="https://apify.com/yappman/gambling-register" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">GB gambling business register</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Look up and watch the Gambling Commission register of gambling businesses for Great Britain, with dated changes. Not affiliated with the Gambling Commission.</span></a></li><li><a class="mi" href="https://apify.com/yappman/uk-eu-recalls-feed" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">UK and EU product recalls</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Search and monitor product recalls and safety alerts from UK OPSS, FSA and MHRA and from EU Safety Gate, in one row schema.</span></a></li><li><a class="mi" href="https://apify.com/yappman/aviation-airport-traffic-eu" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">EU airport passengers by month and port freight (Eurostat)</span><span class="badge live">On the Apify Store</span></span><span class="mi-desc">Eurostat airport passengers, flights and freight, route pairs and port traffic for EU and EFTA countries.</span></a></li></ul></div></div><div class="panel-foot"><a href="/actors/">Our Actors page: every Actor, what it returns and how to try it</a><a href="https://www.kaggle.com/datasets/russellyapp/uk-supermarket-prices-daily-212-item-basket" target="_blank" rel="noopener">Free basket snapshot, monthly (Kaggle)</a><a href="/methodology/#delivery">Delivery &amp; formats</a></div></div></li>
+    <li class="nav-group"><button type="button" class="nav-top" aria-expanded="false" aria-controls="panel-institutions" aria-haspopup="true">For institutions<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-institutions"><ul><li><a class="mi" href="/contact/#sample"><span class="mi-top"><span class="mi-name">Start with a sample</span></span></a></li><li><a class="mi" href="/methodology/"><span class="mi-top"><span class="mi-name">Methodology</span></span></a></li><li><a class="mi" href="/data-quality/"><span class="mi-top"><span class="mi-name">Data quality</span></span></a></li><li><a class="mi" href="/coverage/"><span class="mi-top"><span class="mi-name">How much history we hold</span></span></a></li><li><a class="mi" href="/licences/"><span class="mi-top"><span class="mi-name">Data licences</span></span></a></li><li><a class="mi" href="/notices/"><span class="mi-top"><span class="mi-name">Notices (change log)</span></span></a></li><li><a class="mi" href="/#trust"><span class="mi-top"><span class="mi-name">Check schedule</span></span></a></li></ul></div></li>
+    <li class="nav-group"><button type="button" class="nav-top active" aria-current="true" aria-expanded="false" aria-controls="panel-resources" aria-haspopup="true">Resources<span class="caret" aria-hidden="true"></span></button><div class="panel" id="panel-resources"><ul><li><a class="mi" href="/using-the-data-in-your-app/"><span class="mi-top"><span class="mi-name">Using the data in your app</span></span></a></li><li><a class="mi" href="/guides/uk-supermarket-price-data/"><span class="mi-top"><span class="mi-name">Where to get UK supermarket price data</span></span></a></li><li><a class="mi" href="/mcp/"><span class="mi-top"><span class="mi-name">Grocery price snapshots MCP server</span></span></a></li><li><a class="mi" href="/demos/"><span class="mi-top"><span class="mi-name">Demos</span></span></a></li><li><a class="mi" href="https://github.com/yappmaniac/yappman-examples" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Examples (GitHub)</span></span></a></li><li><a class="mi" href="https://www.kaggle.com/datasets/russellyapp/uk-supermarket-prices-daily-212-item-basket" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Kaggle dataset</span></span></a></li><li><a class="mi" href="https://yappman.substack.com/" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Newsletter (Substack)</span></span></a></li><li><a class="mi" href="https://dev.to/yappman" target="_blank" rel="noopener"><span class="mi-top"><span class="mi-name">Articles (dev.to)</span></span></a></li><li><a class="mi" href="/press/"><span class="mi-top"><span class="mi-name">Press</span></span></a></li></ul></div></li>
+    <li class="nav-cta"><a class="btn btn-primary" href="/contact/">Contact</a></li>
+  </ul>
+</nav>
+<!-- /site:nav -->
+</div></div>
+<main id="main" tabindex="-1">
+<header>
+  <h1>UK shop prices in a Python notebook</h1>
+  <p class="sub">Read online shelf prices at Tesco, Sainsbury&rsquo;s, Asda and Aldi into a table, and keep your own history. Each grey block is one notebook cell.</p>
+</header>
+<p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
+
+<p>The prices come from our own Actor, <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=guides-uk-shop-prices-python-notebook&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a>, run on your Apify account. A run costs money. We are independent and not affiliated with any shop named.</p>
+<p><strong>Before you start.</strong> The prices are what the shops showed online at the time in <code>scrapedAt</code>; prices in a store near you may differ. We have no permission from any shop and claim none. We do not license the shops&rsquo; pictures or texts. The shops&rsquo; website terms restrict automated or commercial use and may apply to what you do with the rows; checking that is for you.</p>
+
+<h2 id="need">What you need</h2>
+<p>Python 3.11 or later, Jupyter or another notebook, and an Apify account with its API token. Install the two packages in a cell with <code>%pip install apify-client==3.2.1 pandas==2.3.3</code>.</p>
+<p>Put the token in an environment variable named <code>APIFY_TOKEN</code> before you start the notebook (<a href="https://github.com/yappmaniac/yappman-examples#setup" rel="noopener">how to set it</a>). Do not type the token into a cell: notebooks get saved and shared.</p>
+
+<h2 id="setup">1. Set up</h2>
+<pre data-cell="1" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">import os
+from datetime import timedelta
+from decimal import Decimal
+
+import pandas as pd
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])</code></pre>
+
+<h2 id="run">2. Run once, with a cost cap</h2>
+<pre data-cell="2" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">RUN_INPUT = {
+    "mode": "search",
+    "queries": ["semi skimmed milk"],
+    "retailers": ["tesco", "sainsburys", "asda", "aldi"],
+    "maxItems": 40,
+}
+run = client.actor("yappman/uk-supermarket-price-scraper").call(
+    run_input=RUN_INPUT,
+    max_total_charge_usd=Decimal("0.11"),
+    run_timeout=timedelta(minutes=10),
+    logger=None,
+)</code></pre>
+<p><strong>This cell starts a paid run each time you execute it</strong>, also with &ldquo;Run all&rdquo;. Two settings limit what it costs:</p>
+<ul>
+  <li><code>maxItems</code> is the most rows the run saves, split equally between the shops: here up to 10 from each.</li>
+  <li><code>max_total_charge_usd</code> is Apify&rsquo;s maximum charge for the run. The Actor stops saving rows when it is reached.</li>
+</ul>
+<div class="table-wrap"><table id="cost">
+<thead><tr><th>Cost by Apify plan</th><th>Free</th><th>Starter</th><th>Scale</th><th>Business and above</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Each product row</th><td>$0.0025</td><td>$0.00225</td><td>$0.002</td><td>$0.0015</td></tr>
+  <tr><th scope="row">Run start, at the default 512 MB</th><td>$0.005</td><td>$0.005</td><td>$0.005</td><td>$0.005</td></tr>
+  <tr><th scope="row">This run, 40 rows, at most</th><td>$0.105</td><td>$0.095</td><td>$0.085</td><td>$0.065</td></tr>
+  <tr><th scope="row">The same every day for 30 days, at most</th><td>$3.15</td><td>$2.85</td><td>$2.55</td><td>$1.95</td></tr>
+</tbody>
+</table></div>
+<p>Apify&rsquo;s Free plan includes $5 of usage a month. If you change <code>maxItems</code>, change the maximum charge with it. If the cell stops with a network error, look for the run in Apify Console before you execute it again, because it may still be going.</p>
+
+<h2 id="check">3. Check which shops were read</h2>
+<pre data-cell="3" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">if run is None or run.status != "SUCCEEDED":
+    raise RuntimeError(f"No successful run: {run and run.status}. Look in Apify Console before you run it again.")
+print(run.status_message)
+record = client.key_value_store(run.default_key_value_store_id).get_record("RUN_SUMMARY")
+if record is None:
+    print("The run summary could not be read: look at the run in Apify Console.")
+else:
+    for shop, info in record["value"]["perRetailer"].items():
+        print(shop, info["status"], info.get("reason") or "")</code></pre>
+<p>A run can succeed with a shop missing. When a shop does not show <code>ok</code>, it was not fully read, so a missing row does not mean &ldquo;not stocked&rdquo;.</p>
+
+<h2 id="table">4. Make a table</h2>
+<pre data-cell="4" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">COLUMNS = ["retailer", "retailerProductId", "ean", "name", "packSize", "price", "loyaltyPrice",
+           "unitPriceGbpPerLitre", "loyaltyUnitPriceGbpPerLitre", "scrapedAt"]
+rows = list(client.dataset(run.default_dataset_id).iterate_items())
+df = pd.DataFrame(rows, columns=COLUMNS)
+df["ean"] = df["ean"].str.join(";")
+df["scrapedAt"] = pd.to_datetime(df["scrapedAt"], utc=True)
+df</code></pre>
+<p><code>price</code> is the shelf price in pounds. <code>loyaltyPrice</code> is a card price, where the shop shows one for a single item. <code>ean</code> is the barcode, empty where the shop publishes none (Aldi). For products sold by weight, add <code>unitPriceGbpPerKg</code> to <code>COLUMNS</code> and use it in cell 5 in place of the per-litre column.</p>
+
+<h2 id="compare">5. The lowest price per litre at each shop</h2>
+<pre data-cell="5" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">per_litre = df.dropna(subset=["unitPriceGbpPerLitre"]).sort_values("unitPriceGbpPerLitre")
+lowest = per_litre.drop_duplicates("retailer")
+print(lowest[["retailer", "name", "packSize", "price", "unitPriceGbpPerLitre"]].to_string(index=False))</code></pre>
+<p>Read the names before you compare: a shop&rsquo;s search can return a different kind of product. This is the lowest among the rows this run returned, at shelf prices. It does not say which shop is cheapest. The result has this shape:</p>
+<div class="table-wrap"><table id="sample">
+<caption>Invented example to show the shape. These are not real products or prices.</caption>
+<thead><tr><th>retailer</th><th>name</th><th>packSize</th><th>price</th><th>unitPriceGbpPerLitre</th></tr></thead>
+<tbody>
+  <tr><td>aldi</td><td>Invented Semi Skimmed Milk</td><td>2L</td><td>1.40</td><td>0.700</td></tr>
+  <tr><td>asda</td><td>Invented Semi Skimmed Milk</td><td>2L</td><td>1.45</td><td>0.725</td></tr>
+  <tr><td>tesco</td><td>Invented Semi Skimmed Milk</td><td>2L</td><td>1.50</td><td>0.750</td></tr>
+  <tr><td>sainsburys</td><td>Invented Semi Skimmed Milk</td><td>1L</td><td>0.90</td><td>0.900</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="history">6. Keep your own history</h2>
+<pre data-cell="6" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">PATH = "uk_prices.csv"
+new = df.assign(scrapedAt=df["scrapedAt"].dt.strftime("%Y-%m-%dT%H:%M:%SZ"))
+if os.path.exists(PATH):
+    old = pd.read_csv(PATH, dtype={"retailerProductId": str, "ean": str})
+    new = pd.concat([old, new], ignore_index=True)
+new = new.drop_duplicates(["retailer", "retailerProductId", "scrapedAt"], keep="last")
+new.to_csv(PATH, index=False)
+print(len(new), "rows in", PATH)</code></pre>
+<p>Executing this cell twice on the same run adds nothing the second time. The product id and the barcode are read back as text, so leading zeros stay. A day without a run stays a gap.</p>
+
+<h2 id="daily">7. Read a daily run instead of starting one</h2>
+<p><a href="https://github.com/yappmaniac/yappman-examples/blob/main/uk-scripts/python/schedule_task.py" rel="noopener">schedule_task.py</a> creates a task with a maximum charge and a daily schedule, switched off until you add <code>--enable</code>. A scheduled run is a paid run; <a href="https://github.com/yappmaniac/yappman-examples/tree/main/uk-scripts" rel="noopener">the scripts&rsquo; page</a> says what it can cost. Set <code>TASK_ID</code> in your environment, execute cell 1, then this cell, then cells 3 to 6; leave out cell 2.</p>
+<pre data-cell="7" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">task_id = os.environ.get("TASK_ID")  # letters and digits, or yourname~taskname
+if task_id:
+    run = client.task(task_id).last_run(status="SUCCEEDED").get()
+    print(run.id if run else "That task has no successful run yet.")</code></pre>
+<p>This starts no run. The last successful run may be an old one if a later run failed, so read <code>scrapedAt</code>. Apify counts reading stored rows through the API, here and in cell 4, as platform usage of your account.</p>
+
+<h2 id="next">Ready-made scripts for the next step</h2>
+<p>These are in our public examples, with what each one can cost:</p>
+<ul>
+  <li><a href="https://github.com/yappmaniac/yappman-examples/blob/main/uk-scripts/python/barcode_compare.py" rel="noopener">barcode_compare.py</a>: the same product at Tesco, Sainsbury&rsquo;s and Asda, joined by barcode.</li>
+  <li><a href="https://github.com/yappmaniac/yappman-examples/blob/main/uk-scripts/python/price_history.py" rel="noopener">price_history.py</a>: each product&rsquo;s price in our earlier weekly snapshots, from week 42 of 2026.</li>
+  <li><a href="https://github.com/yappmaniac/yappman-examples/blob/main/uk-scripts/python/last_run_to_excel.py" rel="noopener">last_run_to_excel.py</a>: a task&rsquo;s last run as an Excel file.</li>
+  <li><a href="https://github.com/yappmaniac/yappman-examples/blob/main/uk-scripts/python/webhook_receiver.py" rel="noopener">webhook_receiver.py</a>: save the rows when a scheduled run finishes.</li>
+</ul>
+<p>Other searches, aisles and product links for cell 2: <a href="/guides/uk-supermarket-price-inputs/">25 ready inputs</a>, each with the most a run can cost. They are JSON, so write <code>true</code> as <code>True</code> in Python, and set the maximum charge to match. The inputs there for price moves and past weeks (modes <code>watchlist</code>, <code>pointInTime</code> and <code>changesSince</code>) return other columns, which cells 4 to 6 do not read. Calling the Actor from a program: <a href="/uk-supermarket-prices-api/">API examples in Python, Node and curl</a>.</p>
+<p>Changes to the Actor are announced in our <a href="/notices/">notices</a>. Where else to get supermarket prices: <a href="/guides/uk-supermarket-price-data/">free UK tools and price data</a>.</p>
+</main>
+<!-- site:footer -->
+<footer class="site-footer">
+<div class="wrap">
+  <div class="foot-grid">
+    <div><a class="brand" href="/"><span class="mark" aria-hidden="true">Y</span>Yappman Data</a><p>Price data kept as first published.</p></div>
+    <div><h2>Data</h2><a href="/shelf-price-index/">Shelf-Price Index</a><a href="/au-shelf-price-index/">AU Shelf-Price Index</a><a href="/data-quality/">Data quality</a><a href="/methodology/">Methodology</a><a href="/demos/">Demos</a><a href="/actors/">Our Actors</a></div>
+    <div><h2>Notices</h2><a href="/notices/">All notices</a><a href="/whats-new/">What&rsquo;s new</a><a href="/privacy/">Privacy</a><a href="/ideas/">Ideas we are testing</a></div>
+    <div><h2>Contact</h2><a href="mailto:info@yappman.com">info@yappman.com</a><a href="/#pricing">Pricing</a><a href="/press/">Press</a><a href="https://www.youtube.com/@yappmandata" rel="noopener">YouTube</a><a href="https://bsky.app/profile/yappmandata.bsky.social" rel="noopener">Bluesky</a><a href="https://www.linkedin.com/company/yappman-data" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="foot-legal">
+    <p class="co">Yappman Data is a trading name of Abley-Yapp Consulting Limited, registered in England and Wales (company no. 16120444), registered office High Trees Trystings Close, Claygate, Esher, England, KT10 0TF.</p>
+<!-- site:notes -->
+    <p>Retailer names are used only to describe the source of public product information; no affiliation, endorsement or partnership is claimed. The free index and basket datasets listed on this site are released under CC BY 4.0.</p>
+<!-- /site:notes -->
+    <p><a href="#top">Back to top &uarr;</a></p>
+  </div>
+</div>
+</footer>
+<!-- /site:footer -->
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

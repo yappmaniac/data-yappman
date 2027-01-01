@@ -138,7 +138,7 @@
   </url>
   <url>
     <loc>https://data.yappman.com/uk-supermarket-prices-api/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/press/</loc>
@@ -242,11 +242,19 @@
   </url>
   <url>
     <loc>https://data.yappman.com/guides/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/guides/uk-supermarket-price-data/</loc>
     <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://data.yappman.com/guides/uk-shop-prices-python-notebook/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://data.yappman.com/guides/uk-supermarket-price-inputs/</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://data.yappman.com/mcp/</loc>
