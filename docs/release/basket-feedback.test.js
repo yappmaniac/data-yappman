@@ -25,3 +25,28 @@ test("a press on the photo shows it alone: a real button with a name, the credit
   assert.match(JS, /var pb = el\('button', null, 'bk-photobtn'\); pb\.type = 'button'; pb\.dataset\.k = 'photo'; pb\.setAttribute\('aria-label', 'Show only the photo of ' \+ it\.name\)/);
   const f = fn("openPhoto"); assert.match(f, /creditNode\(it\)/); assert.match(f, /openItem\(it\); refocus\('photo'\)/);
 });
+
+// ---- fewer words: what moved stands one press away, in a closed box (fold) or on /basket/prices/
+const inFold = (key, text) => { const i = JS.indexOf(`fold('${key}'`); assert.ok(i > 0, key); return text; };
+test("a closed box is a details element that stays as the visitor left it while the page is redrawn; text goes in as text", () => {
+  const f = fn("fold"); assert.match(f, /el\('details', null, 'bk-fold'\); d\.open = !!ui\.open\[key\]; d\.addEventListener\('toggle'/); assert.match(f, /el\('p', x, 'meta'\)/); assert.match(JS, /next: null, open: \{\} \}/);
+  for (const k of ["words", "basis", "about", "settings", "items", "split"]) inFold(k);
+});
+test("nothing that fairness or the licence needs is gone: the marks, the offer terms, the basis and the disclaimer are in closed boxes; the date, the missing affiliation and permission and the credit stay in sight", () => {
+  const PRICES = read("basket/prices/index.html"), SHOP = read("basket/index.html");
+  assert.match(JS, /var LOWEST = 'lowest: the lowest price among the shops that price that item, on the date shown\.', ONEITEM = 'Offers: the price is for one item; multibuy and card terms are not applied\./);
+  assert.match(JS, /fold\('words', 'What the marks mean', words\)/); assert.match(JS, /fold\('words', 'What the marks mean', \[LOWEST, ONEITEM\]\)/); assert.match(JS, /var words = \[LOWEST\];/);
+  assert.match(JS, /function disclaimer\(\) \{ return fold\('about', 'About these prices', disclaimerText\(\)\); \}/);
+  assert.match(fn("headLine"), /fold\('basis', 'Based on ' \+ B\.basisText\(opts\) \+ ', ' \+ B\.shortDate\(data\.prices\.readTo\), p\)/, "the basis and the date are the words on the box itself");
+  assert.match(fn("renderHeader"), /'Prices read ' \+ B\.dateText/); assert.match(SHOP, /We are not affiliated with any of them, and we do not have their permission\./); assert.match(fn("creditNode"), /Product photo: /);
+  assert.match(PRICES, /multibuy and card terms are not applied/); assert.match(PRICES, /named only to say where each price was read/);
+});
+test("the item's panel: one row for each shop, the offer sentence once and not for each shop, the shops without a product named in one line", () => {
+  const f = fn("productDetails"); assert.match(f, /if \(t\.indexOf\('An offer is listed'\) !== 0\)/); assert.strictEqual((f.match(/multibuy and card terms not applied/g) || []).length, 1);
+  assert.match(f, /if \(!pin\) \{ none\.push\(N\[s\]\); return; \}/); assert.match(f, /'Missing at ' \+ B\.joinNames\(none\) \+ ': no matching product\.', 'bk-miss'/);
+  const note = require("../../assets/basket.js").cellInfo({ n: 1, name: "x", cells: { tesco: { q: "s", sz: 1, su: "g" } } }, "tesco", { readTo: "2027-01-01T06:15Z", cells: { 1: { tesco: { p: 1, f: 1 } } } }, {}, "1 Jan 2027").note;
+  assert.ok(note.some(t => t.startsWith("An offer is listed")), "the sentence the panel leaves out is the one the rules write");
+});
+test("a card: an offer is a word beside the shop's name; only an offer that may need a card takes a line; on a phone the last-week shelf is a heading and a button", () => {
+  assert.match(fn("cardPrices"), /if \(plainOffer\(v\.item, s\)\) \{ var of = el\('span', 'offer', 'bk-of'\)/); assert.match(fn("offerLine"), /return !plainOffer\(it, s\);/); assert.match(fn("shelf"), /var shut = ctx === 'w' && SMALL\.matches;/);
+});

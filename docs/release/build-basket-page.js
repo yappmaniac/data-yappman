@@ -85,7 +85,7 @@ function body(list, ex) {
   const { n, names, sh } = facts(list);
   return `<header>
   <h1>${H(HEADING)}</h1>
-  <p class="sub">Basket check: ${n} everyday items. See what your own list comes to at ${names}. Free, no account.</p>
+  <p class="sub">${n} everyday items at ${names}. Free, no account.</p>
 </header>
 
 <div id="bk-root">
@@ -146,7 +146,7 @@ function body(list, ex) {
 <details id="bk-all"><summary>All ${n} items, by aisle</summary>
 ${noscriptList(list)}</details>
 <p id="how-this-works" class="bk-links"><a id="about-these-prices" href="/basket/prices/" target="_blank" rel="noopener">How we read and compare prices</a>${ex ? ` <a id="bk-example" href="/basket/week-by-week/" target="_blank" rel="noopener">One example list, week by week</a>` : ""} <a href="/basket/prices/#bk-photo-credits" target="_blank" rel="noopener">Photo credits</a> <a href="mailto:info@yappman.com">Correct a price</a></p>
-<p class="meta">The links open in a new tab, so your trolley stays. ${names}, in alphabetical order, are named only to say where each price was read. We are not affiliated with any of them, and we do not have their permission.</p>
+<p class="meta">${names} are named only to say where each price was read. We are not affiliated with any of them, and we do not have their permission.</p>
 </section>
 `;
 }
@@ -167,7 +167,7 @@ function pricesBody(list, photos) {
 <p id="bk-about-head"></p>
 <p class="meta" id="bk-fresh"></p>
 <p>${names} are listed in alphabetical order; the order is not a ranking. <a href="#how-this-works">How this works</a> explains how we compare; each item&rsquo;s own panel in the Basket check shows its products and sizes.${out ? ` ${out} ${many ? "are" : "is"} not in this comparison.` : ""}</p>
-<p>Your trolley is a list: nothing is ordered in the Basket check. Where a shop lists an offer for an item we say &ldquo;On offer&rdquo;. The price shown is for one item; multibuy and card terms are not applied.${schemes.length ? ` Where a shop shows both an offer and a member price, we can&rsquo;t tell whether the offer needs a loyalty card, so the item says ${[has("tesco") ? "&lsquo;may need Clubcard&rsquo;" : "", has("sainsburys") ? "&lsquo;may need Nectar&rsquo;" : ""].filter(Boolean).join(" or ")}.` : ""}${schemes.length ? ` A member price (${schemes.join(" or ")}) is labelled as a member price.` : ""}</p>
+<p>Your trolley is a list: nothing is ordered in the Basket check. Where a shop lists an offer for an item we say &ldquo;offer&rdquo; or &ldquo;On offer&rdquo;. The price shown is for one item; multibuy and card terms are not applied.${schemes.length ? ` Where a shop shows both an offer and a member price, we can&rsquo;t tell whether the offer needs a loyalty card, so the item says ${[has("tesco") ? "&lsquo;may need Clubcard&rsquo;" : "", has("sainsburys") ? "&lsquo;may need Nectar&rsquo;" : ""].filter(Boolean).join(" or ")}.` : ""}${schemes.length ? ` A member price (${schemes.join(" or ")}) is labelled as a member price.` : ""}</p>
 <p>Where we have read an item&rsquo;s regular price on earlier days at a shop, the panel that opens from its name has a price history for that shop: the regular prices on those days, newest first, with &ldquo;no read&rdquo; for a day we did not read. Member prices are not in it, and a shop&rsquo;s earlier prices say nothing about what it will charge.</p>
 <p id="bk-about-disclaimer" class="meta"></p>
 ${photos ? `<section id="bk-photo-credits">

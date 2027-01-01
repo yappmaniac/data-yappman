@@ -4,19 +4,19 @@
   color-scheme: light;
   --bg: #f4f8f5; --card: #ffffff; --tint: #e6f1ea; --ink: #14233a; --muted: #4c5c6b; --line: #d3dfd8; --edge: #6b8074;
   --brand: #14693f; --brand-hover: #0f5231; --accent: #0f6338; --on: #ffffff;
-  --down-ink: #0b5a38; --down-bg: #d9f0e2; --offer: #ffedbd; --offer-ink: #573800;
+  --down-ink: #0b5a38; --down-bg: #d9f0e2; --offer: #ffedbd; --offer-ink: #573800; --miss: #8f1d14; --miss-bg: #fde5e1;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-bk-theme=light]) {
     color-scheme: dark;
     --bg: #0e1621; --card: #172434; --tint: #1f3043; --ink: #e9eff6; --muted: #adbac8; --line: #2d3f54; --edge: #7a8ea4;
-    --brand: #1a8754; --brand-hover: #157347; --accent: #67d5a2; --down-ink: #c4f2da; --down-bg: #134530; --offer: #4d3608; --offer-ink: #ffdd9b;
+    --brand: #1a8754; --brand-hover: #157347; --accent: #67d5a2; --down-ink: #c4f2da; --down-bg: #134530; --offer: #4d3608; --offer-ink: #ffdd9b; --miss: #ffc4bb; --miss-bg: #5b1f19;
   }
 }
 :root[data-bk-theme=dark] {
   color-scheme: dark;
   --bg: #0e1621; --card: #172434; --tint: #1f3043; --ink: #e9eff6; --muted: #adbac8; --line: #2d3f54; --edge: #7a8ea4;
-  --brand: #1a8754; --brand-hover: #157347; --accent: #67d5a2; --down-ink: #c4f2da; --down-bg: #134530; --offer: #4d3608; --offer-ink: #ffdd9b;
+  --brand: #1a8754; --brand-hover: #157347; --accent: #67d5a2; --down-ink: #c4f2da; --down-bg: #134530; --offer: #4d3608; --offer-ink: #ffdd9b; --miss: #ffc4bb; --miss-bg: #5b1f19;
 }
 
 /* page frame: wider than the other pages, with a readable measure for the text under the shop */
@@ -139,6 +139,8 @@ html.js #bk-root { min-height: 100vh; }
 .bk-pt strong, .bk-pt .bk-none { margin-left: auto; font-variant-numeric: tabular-nums; }
 .bk-pt .bk-none { color: var(--muted); font-size: .8rem; }
 .bk-pt .bk-nt { flex-basis: 100%; font-size: .75rem; color: var(--muted); }
+.bk-of { margin-left: .35rem; padding: 0 .25rem; border-radius: 5px; background: var(--offer); color: var(--offer-ink); font-size: .7rem; font-weight: 700; }
+.bk-nm .bk-kind { display: block; }
 .bk-pt .bk-is-low { background: var(--down-bg); color: var(--down-ink); font-weight: 700; }
 .bk-tag { font-size: .75rem; font-weight: 700; margin-left: .35rem; }
 .bk-low { color: var(--down-ink); }
@@ -164,10 +166,14 @@ html.js #bk-root { min-height: 100vh; }
 #bk-app[data-look=rows] .bk-pr { grid-row: 2 / span 2; grid-column: 2; }
 /* two shops in a line, however many shops there are */
 #bk-app[data-look=rows] .bk-pt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: .1rem 0; }
-#bk-app[data-look=rows] .bk-pt li { align-content: start; align-items: baseline; gap: 0 .35rem; border: 0; padding: .1rem .3rem; line-height: 1.25; }
+#bk-app[data-look=rows] .bk-pt li { align-content: start; align-items: baseline; gap: 0 .2rem; border: 0; padding: .1rem .15rem .1rem .25rem; line-height: 1.25; }
 #bk-app[data-look=rows] .bk-pt li > * { margin: 0; }
-#bk-app[data-look=rows] .bk-pt .bk-shop { flex-basis: 100%; font-size: .8rem; }
+#bk-app[data-look=rows] .bk-pt .bk-shop { font-size: .78rem; }
+#bk-app[data-look=rows] .bk-pt strong, #bk-app[data-look=rows] .bk-pt .bk-none { order: 2; }
 #bk-app[data-look=rows] .bk-pt .bk-tag { order: 3; }
+#bk-app[data-look=rows] .bk-pt .bk-nt { order: 4; }
+/* a line break between the name and the price */
+#bk-app[data-look=rows] .bk-pt li::before { content: ""; order: 1; flex-basis: 100%; }
 #bk-app[data-look=rows] .bk-foot { display: flex; flex-wrap: wrap; gap: 0 .6rem; }
 #bk-app[data-look=rows] .bk-offerline { margin: 0; }
 
@@ -176,13 +182,15 @@ html.js #bk-root { min-height: 100vh; }
 .bk-shelftop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; }
 #bk-root .bk-shelf .meta { margin: .2rem 0; }
 #bk-root .bk-starters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: .6rem; margin-top: .6rem; }
-.bk-starters li { display: flex; flex-direction: column; padding: .8rem; background: var(--tint); border-radius: 12px; }
-#bk-root .bk-starters h4 { margin: 0; }
-.bk-starters .meta { flex: 1; }
+.bk-starters li { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; padding: .6rem .8rem; background: var(--tint); border-radius: 12px; }
+#bk-root .bk-starters h4 { flex: 1; margin: 0; }
+.bk-starters li > .meta { flex: 1 1 100%; }
+#bk-root .bk-fold > summary { font-size: .9rem; }
+.bk-starters .bk-fold { flex: 1 1 100%; }
 
 /* trolley */
 #bk-v-trolley { padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
-.bk-win { margin: 0 0 .6rem; padding: .6rem .8rem; border-radius: 10px; background: var(--down-bg); color: var(--down-ink); font-size: .875rem; line-height: 1.4; }
+.bk-win { margin: 0 0 .6rem; padding: .6rem .8rem .2rem; border-radius: 10px; background: var(--down-bg); color: var(--down-ink); font-size: .875rem; line-height: 1.4; }
 .bk-win p { margin: 0; }
 .bk-win a { color: inherit; }
 .bk-win .bk-wintop { margin-bottom: .2rem; font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
@@ -255,6 +263,12 @@ html.js #bk-root { min-height: 100vh; }
 #bk-root .bk-prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem; margin: .3rem 0; }
 .bk-prices .meta { display: block; }
 .bk-prices .bk-shop { display: block; font-size: .85rem; color: var(--muted); }
+#bk-root .bk-miss { margin: .5rem 0; padding: .4rem .6rem; border-radius: 8px; background: var(--miss-bg); color: var(--miss); font-size: .9rem; font-weight: 700; }
+.bk-prodtop, .bk-prodline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; }
+.bk-prodtop .bk-offer { margin: 0; }
+.bk-prodtop .bk-pr1, .bk-prodline .meta { margin-left: auto; font-variant-numeric: tabular-nums; }
+.bk-prodtop .bk-pr1 strong { font-size: 1.1rem; }
+.bk-prodline a, .bk-prodline > span:first-child { flex: 1 1 9rem; overflow-wrap: anywhere; }
 .bk-prod { padding: .5rem 0; border-top: 1px solid var(--line); font-size: .95rem; }
 .bk-label { margin-top: .1rem; }
 .bk-u, .bk-v, .bk-d, .bk-member { font-style: italic; }

@@ -405,7 +405,7 @@ test("the removal script takes the shop's product entries and cells out, rebuild
   assert.ok(Object.values(d.cells).every(o => !("asda" in o)));
   assert.ok(d.cells[0].tesco.p > 0 && d.cells[0].aldi.p > 0);                                   // the other shops are untouched
   assert.deepStrictEqual(pilot.check(root), []); assert.deepStrictEqual(pageBuilder.check(root), []);
-  assert.match(fs.readFileSync(path.join(root, pageBuilder.OUT), "utf8"), /comes to at Aldi, Sainsbury&rsquo;s and Tesco\./); assert.match(fs.readFileSync(path.join(root, pageBuilder.PRICES), "utf8"), /comes to at Aldi, Sainsbury&rsquo;s and Tesco, with the date/);
+  assert.match(fs.readFileSync(path.join(root, pageBuilder.OUT), "utf8"), /everyday items at Aldi, Sainsbury&rsquo;s and Tesco\. Free/); assert.match(fs.readFileSync(path.join(root, pageBuilder.PRICES), "utf8"), /comes to at Aldi, Sainsbury&rsquo;s and Tesco, with the date/);
   const again = remover.apply(root, "asda", false);                                              // a second run changes nothing
   assert.strictEqual(again.changed, false); assert.strictEqual(again.entries, 0);
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(root, pilot.LIST), "utf8")), list);
