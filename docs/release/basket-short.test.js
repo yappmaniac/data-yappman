@@ -55,7 +55,7 @@ test("each shop taken off in turn: it leaves all three pages, the example list w
     for (const [h, of] of [[out.get(page.PRICES), LIST.shops], [out.get(page.WEEKS), example.shopsIn(ex, LIST)]]) { const t = text(h); assert.ok(t.includes(`${left(of)} are named only to say where each price was read.`), name); assert.match(t, /We are not affiliated with, endorsed by or supplied by any of them, and we do not have their permission\./); assert.match(h, /mailto:info@yappman\.com/); }
   }
 });
-test("the sentence on the fixed store names only shops still shown, in the trolley, on Compare shops and on the prices page", () => {
+test("the sentence on the fixed store names only shops still shown, in the basket, on Compare shops and on the prices page", () => {
   const B = require("../../assets/basket.js"), S = require("./basket-shops.js"), said = {};
   for (const gone of [null, ...B.SHOPS, ["asda", "aldi"]]) { B.setRemoved([].concat(gone || [])); said[String(gone)] = B.fixedNote(); } B.setRemoved([]);
   const both = "Asda and Aldi prices are read for one fixed store or service area. ";

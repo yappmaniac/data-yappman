@@ -162,7 +162,8 @@ html.js #bk-root { min-height: 100vh; }
 #bk-app[data-look=rows] .bk-card .bk-fallback { width: 72px; height: 72px; }
 #bk-app[data-look=rows] .bk-card .bk-body { grid-column: 2; }
 #bk-app[data-look=rows] .bk-card .bk-size { display: inline-block; margin-left: .4rem; }
-#bk-app[data-look=rows] .bk-card .bk-qty { grid-row: 3; grid-column: 1; align-self: end; margin: 0; }
+#bk-app[data-look=rows] .bk-card .bk-qty { grid-row: 3; grid-column: 1; align-self: end; margin: 0; gap: 0; }
+#bk-app[data-look=rows] .bk-card .bk-n { min-width: 20px; font-size: 1rem; }   /* 44 + 20 + 44 = the 108px of its column: wider, and the + covers a price */
 #bk-app[data-look=rows] .bk-pr { grid-row: 2 / span 2; grid-column: 2; }
 /* two shops in a line, however many shops there are */
 #bk-app[data-look=rows] .bk-pt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: .1rem 0; }

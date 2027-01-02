@@ -121,8 +121,8 @@ function body(list, ex) {
 </div>
 </section>
 <aside id="bk-v-trolley" aria-labelledby="bk-h-trolley">
-<div class="bk-shelftop"><h2 id="bk-h-trolley" tabindex="-1">Your trolley<span id="bk-tcount"></span></h2><button type="button" class="btn btn-outline" id="bk-lists-btn" aria-haspopup="dialog">My lists</button></div>
-<p class="meta">Your trolley is a list: nothing is ordered here.</p>
+<div class="bk-shelftop"><h2 id="bk-h-trolley" tabindex="-1">Your basket<span id="bk-tcount"></span></h2><button type="button" class="btn btn-outline" id="bk-lists-btn" aria-haspopup="dialog">My lists</button></div>
+<p class="meta">Your basket is a list: nothing is ordered here.</p>
 <div id="bk-trolley"></div>
 <p id="bk-remember-wrap"><label><input type="checkbox" id="bk-remember"> Remember my list and settings on this device (kept in your browser only; your list is not sent anywhere)</label></p>
 </aside>
@@ -167,7 +167,7 @@ function pricesBody(list, photos) {
 <p id="bk-about-head"></p>
 <p class="meta" id="bk-fresh"></p>
 <p>${names} are listed in alphabetical order; the order is not a ranking. <a href="#how-this-works">How this works</a> explains how we compare; each item&rsquo;s own panel in the Basket check shows its products and sizes.${out ? ` ${out} ${many ? "are" : "is"} not in this comparison.` : ""}</p>
-<p>Your trolley is a list: nothing is ordered in the Basket check. Where a shop lists an offer for an item we say &ldquo;offer&rdquo; or &ldquo;On offer&rdquo;. The price shown is for one item; multibuy and card terms are not applied.${schemes.length ? ` Where a shop shows both an offer and a member price, we can&rsquo;t tell whether the offer needs a loyalty card, so the item says ${[has("tesco") ? "&lsquo;may need Clubcard&rsquo;" : "", has("sainsburys") ? "&lsquo;may need Nectar&rsquo;" : ""].filter(Boolean).join(" or ")}.` : ""}${schemes.length ? ` A member price (${schemes.join(" or ")}) is labelled as a member price.` : ""}</p>
+<p>Your basket is a list: nothing is ordered in the Basket check. Where a shop lists an offer for an item we say &ldquo;offer&rdquo; or &ldquo;On offer&rdquo;. The price shown is for one item; multibuy and card terms are not applied.${schemes.length ? ` Where a shop shows both an offer and a member price, we can&rsquo;t tell whether the offer needs a loyalty card, so the item says ${[has("tesco") ? "&lsquo;may need Clubcard&rsquo;" : "", has("sainsburys") ? "&lsquo;may need Nectar&rsquo;" : ""].filter(Boolean).join(" or ")}.` : ""}${schemes.length ? ` A member price (${schemes.join(" or ")}) is labelled as a member price.` : ""}</p>
 <p>Where we have read an item&rsquo;s regular price on earlier days at a shop, the panel that opens from its name has a price history for that shop: the regular prices on those days, newest first, with &ldquo;no read&rdquo; for a day we did not read. Member prices are not in it, and a shop&rsquo;s earlier prices say nothing about what it will charge.</p>
 <p id="bk-about-disclaimer" class="meta"></p>
 ${photos ? `<section id="bk-photo-credits">

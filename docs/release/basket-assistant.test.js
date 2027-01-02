@@ -26,7 +26,7 @@ const P = { readTo: "2027-01-01T06:15Z", cells: {} }, O = { shop: null, schemes:
 const of = href => LIST.items.find(i => i.cells.sainsburys && i.cells.sainsburys.url === href), S = "sainsburys";
 B.setRemoved(LIST.removedShops, LIST.shops);
 
-test("the text is the tested one, letter for letter; the trolley with the same ten items gives the same first paragraph, products, links and amounts, by aisle", () => {
+test("the text is the tested one, letter for letter; the basket with the same ten items gives the same first paragraph, products, links and amounts, by aisle", () => {
   assert.strictEqual(rows.length, 10); assert.strictEqual(B.assistantText(S, rows, []), TESTED);
   const picks = {}; rows.forEach(r => { picks[of(r.href).n] = r.qty; }); const a = B.toAssistant(LIST, P, picks, O, S), plain = t => t.trim().split("\n").map(l => l.replace(/^\d+\. /, ""));
   assert.strictEqual(a.count, 10); assert.strictEqual(a.left, 0); assert.strictEqual(a.many, false); assert.strictEqual(plain(a.text)[0], plain(TESTED)[0]); assert.deepStrictEqual(plain(a.text).slice(1).sort(), plain(TESTED).slice(1).sort());

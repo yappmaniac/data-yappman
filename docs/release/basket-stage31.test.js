@@ -123,18 +123,18 @@ test("words: no discount, save, cheapest, bargain, deal or was-price claim anywh
   assert.strictEqual((js.match(/'On offer'/g) || []).length, 2, "the plain label is set in offerBadge and compared in the shelf line, nowhere else");
 });
 
-test("the first screen: one short line and a link; every claims-bearing sentence of the old intro and disclaimer is still on the page, in the About section or the trolley", () => {
+test("the first screen: one short line and a link; every claims-bearing sentence of the old intro and disclaimer is still on the page, in the About section or the basket", () => {
   const html = pageBuilder.all(pageBuilder.build(ROOT)), js = read("assets/basket.js");
   assert.match(html, /<p id="bk-head"><\/p>/);
   assert.match(js, /'Prices read ' \+ B\.dateText\(p\.readTo\)/); assert.match(js, /a\.href = '\/basket\/prices\/'; newTab\(a\)/);
   assert.match(html, /<h2 id="about-these-prices" tabindex="-1">About these prices<\/h2>/);
   const prices = read(pageBuilder.PRICES), about = prices.slice(prices.indexOf('id="about-these-prices"'), prices.indexOf('id="how-this-works"'));
   assert.match(about, /id="bk-about-head"/); assert.match(about, /id="bk-fresh"/); assert.match(about, /id="bk-about-disclaimer"/);
-  assert.match(about, /the order is not a ranking/); assert.match(about, /Your trolley is a list: nothing is ordered in the Basket check\./); if (!FIVE) assert.match(about, /is not in this comparison/);
+  assert.match(about, /the order is not a ranking/); assert.match(about, /Your basket is a list: nothing is ordered in the Basket check\./); if (!FIVE) assert.match(about, /is not in this comparison/);
   assert.match(js, /\$\('bk-about-disclaimer'\)\.textContent = disclaimerText\(\)/); assert.match(js, /B\.checkedNote\(data\.list\)/);
   assert.match(js, /not the whole market and not everything a shop sells/);
   assert.match(js, /were read more than two days ago and may be out of date/);          // the stale warning stays on the first screen
-  assert.match(html, /Your trolley is a list: nothing is ordered here\./);
+  assert.match(html, /Your basket is a list: nothing is ordered here\./);
   assert.match(html, /order is not a ranking/);
   assert.deepStrictEqual(pageBuilder.check(ROOT), []);
 });
@@ -202,7 +202,7 @@ test("a retired number and a saved or shared list that holds it: left out, nothi
   assert.ok(B.search(LIVE, B.buildIndex(LIVE), "milk").every(i => i.n !== 163));
 });
 
-test("unread cells (status x) never break the shop-first parts: not on a shelf, never zero in a total, never 'lowest', named as unpriced in the trolley text", () => {
+test("unread cells (status x) never break the shop-first parts: not on a shelf, never zero in a total, never 'lowest', named as unpriced in the basket text", () => {
   const unread = [];
   for (const it of LIVE.items) for (const s of B.SHOPS) { const c = (PRICES.cells[it.n] || {})[s]; if (it.cells[s] && c && c.s === "x") unread.push([it, s]); }
   assert.ok(unread.length > 0);

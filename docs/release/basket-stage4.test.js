@@ -38,7 +38,7 @@ test("(c) never-read items are counted apart: the live list's 319 never-read ite
   assert.match(js, /after the next daily read\. '/);
 });
 
-test("(c) a trolley holding only new items shows 'not priced', never £0.00, and the new cells are not on any shelf or 'lowest'", () => {
+test("(c) a basket holding only new items shows 'not priced', never £0.00, and the new cells are not on any shelf or 'lowest'", () => {
   const before = Object.assign({}, PRICES, { readTo: "2026-12-16T05:50Z" });
   const it = LIVE.items.find(i => i.a), r = B.compute(LIVE, before, { [it.n]: 1 }, { schemes: {}, includeDiff: false }, Date.parse("2026-12-16T09:00Z"));
   for (const s of Object.keys(it.cells)) if (r.per[s] || s !== "morrisons") assert.strictEqual(r.per[s].priced, 0);
@@ -47,7 +47,7 @@ test("(c) a trolley holding only new items shows 'not priced', never £0.00, and
   assert.strictEqual(v.low, null);
 });
 
-test("(b) return visit: opens on the trolley, one line, only the totals are kept, the same single storage key, a Forget button, no network", () => {
+test("(b) return visit: opens on the basket, one line, only the totals are kept, the same single storage key, a Forget button, no network", () => {
   const js = read("assets/basket.js");
   assert.match(js, /if \(!shared && B\.units\(picks\) && remember\(\)\) \{ ui\.view = 'trolley'; ui\.returned = true; \}/);
   assert.match(js, /'Your list from your last visit: '/);

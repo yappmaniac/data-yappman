@@ -200,7 +200,7 @@
         rows.forEach(function (w) { kinds[w.x.kind].push(w); }); say.setAttribute('role', 'status');
         var chosen = function () { return rows.filter(function (w) { return w.item && w.qty > 0; }); }, rest = function () { return rows.filter(function (w) { return !w.item; }).map(function (w) { return w.x.raw; }); };
         var picks = function () { var p = {}; chosen().forEach(function (w) { p[w.item.n] = Math.min(B.MAX_QTY, (p[w.item.n] || 0) + w.qty); }); return p; };
-        var count = function () { add.textContent = 'Add to this trolley (' + Object.keys(picks()).length + ')'; };
+        var count = function () { add.textContent = 'Add to this basket (' + Object.keys(picks()).length + ')'; };
         var head = el('h3', kinds.found.length + ' found, ' + kinds.choose.length + ' to choose, ' + kinds.none.length + ' not on our list'); head.tabIndex = -1; body.appendChild(head);
         if (r.cut) body.appendChild(el('p', 'We read the first 20,000 characters, at most ' + MAX_LINES + ' items. The rest was left out.', 'bk-pastesay'));
         else if (r.left) body.appendChild(el('p', 'We read the first ' + MAX_LINES + ' items. ' + r.left + ' more were left out.', 'bk-pastesay'));
@@ -222,12 +222,12 @@
           m.appendChild(s); li.appendChild(m); li.appendChild(q);
         });
         part('Not on our list', kinds.none, function (li, w) { li.appendChild(el('span', w.x.raw)); });
-        if (kinds.none.length) body.appendChild(el('p', 'Kept as a note in your trolley for this visit.', 'meta'));
+        if (kinds.none.length) body.appendChild(el('p', 'Kept as a note in your basket for this visit.', 'meta'));
         add = btn('', 'btn-primary', function () { if (!chosen().length) { say.textContent = 'Choose at least one item first.'; return; } c.add(picks(), rest(), close); });
         var act = el('div', null, 'bk-actions'), foot = el('div', null, 'bk-pasteact'); foot.appendChild(add); foot.appendChild(say);
         act.appendChild(btn('Keep as a new list', 'btn-outline', function () { if (!chosen().length) { say.textContent = 'Choose at least one item first.'; return; } keepForm(); }));
         act.appendChild(btn('Change the text', 'btn-outline', function () { ask(); }));
-        // a list of its own in My lists; the trolley stays as it is
+        // a list of its own in My lists; the basket stays as it is
         var keepForm = function () {
           while (form.firstChild) form.removeChild(form.firstChild);
           var f = el('form', null, 'bk-keepform'), l = el('label', 'Name of the new list:'), i = el('input'), k = btn('Keep', 'btn-primary', function () { }), tick = null; k.type = 'submit'; i.type = 'text'; i.maxLength = B.LISTS.name; i.autocomplete = 'off'; l.htmlFor = i.id = 'bk-pastename';

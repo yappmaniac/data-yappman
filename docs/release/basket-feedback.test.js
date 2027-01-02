@@ -76,7 +76,7 @@ test("a size that differs is not called missing but said to be left out; once it
 test("the cards take any number of shops: three, and all the script knows", () => {
   for (const s of [["aldi", "asda", "tesco"], B.ALL_SHOPS.slice()]) { B.setRemoved([], s); assert.deepStrictEqual(B.shopCards(LIST, P, { 1: 1 }, O, NOW).map(c => c.shop), s); } B.setRemoved([], shops4);
 });
-test("on the page: an incomplete total is never bold and says for how many items it is, in the cards, in the trolley and in the bar at the foot; the word stands beside the colour; no table of four columns is left", () => {
+test("on the page: an incomplete total is never bold and says for how many items it is, in the cards, in the basket and in the bar at the foot; the word stands beside the colour; no table of four columns is left", () => {
   const t = new Function("el", "B", fn("totalNode") + "return totalNode;")((tag, text, cls) => ({ tag, text, cls }), B);
   assert.deepStrictEqual(t({ complete: false, priced: 2, total: 349 }), { tag: "span", text: "£3.49 for 2 items", cls: "bk-part" }); assert.deepStrictEqual(t({ complete: false, priced: 0, total: 0 }).text, "no total"); assert.strictEqual(t({ complete: true, priced: 2, total: 349 }).tag, "strong");
   assert.match(JS, /el\(p\.complete \? 'strong' : 'span', p\.priced \? B\.fmt\(p\.total\) : 'none'\)/); assert.match(fn("totalsTable"), /' missing', 'bk-lack'/); assert.doesNotMatch(JS, /'Not priced'|withMissing/); assert.match(JS, /box\.appendChild\(cardsNode\(\)\);/);
@@ -98,4 +98,11 @@ test("a card says when a counted item was shown as out of stock, and when its pr
   assert.strictEqual(at(p, NOW).tesco.out, 1); assert.strictEqual(at(p, NOW).asda.out, 0); assert.strictEqual(at(p, NOW).aldi.low, true);
   const day = "2027-01-01T06:15Z", old = { ...p, asOf: { aldi: day, asda: day, sainsburys: day, tesco: "2026-12-28T06:15Z" } }; assert.strictEqual(at(old, NOW).tesco.old, true); assert.ok(shops4.every(s => !at(old, NOW)[s].low));
   assert.match(fn("cardsNode"), /shown as out of stock, in the total/); assert.match(fn("cardsNode"), /Prices may be out of date/);
+});
+
+test("on a phone the minus, the number and the plus fit their column, so that no button covers a price", () => {
+  const css = read("assets/basket.css"), one = re => Number((css.match(re) || [])[1]);
+  const column = one(/\.bk-card \{ display: grid; grid-template-columns: (\d+)px/), button = one(/\.bk-qty \.bk-sq \{ flex: none; width: (\d+)px/), number = one(/data-look=rows\] \.bk-card \.bk-n \{ min-width: (\d+)px/);
+  assert.match(css, /data-look=rows\] \.bk-card \.bk-qty \{[^}]*gap: 0;/);
+  assert.ok(button >= 44 && 2 * button + number <= column, `${button} + ${number} + ${button} in ${column}`);
 });

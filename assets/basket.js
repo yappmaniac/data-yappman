@@ -295,7 +295,7 @@
     if (c.o === 2) out.push('shown out of stock');
     return out;
   }
-  // The trolley as lines, by aisle then item number.
+  // The basket as lines, by aisle then item number.
   function lines(list, prices, picks, opts, nowMs) {
     var order = {}, sub = {}; list.groups.forEach(function (g, i) { order[g.id] = i; (g.subs || []).forEach(function (x, j) { sub[g.id + '/' + x.id] = j; }); });
     return indexPicks(list, picks).sort(function (a, b) { return (order[a.item.g] - order[b.item.g]) || ((sub[a.item.g + '/' + a.item.s] || 0) - (sub[b.item.g + '/' + b.item.s] || 0)) || a.item.n - b.item.n; })
@@ -356,7 +356,7 @@
     var d = lastWeekDates(prices, shop);
     return d ? d.last + ' ' + fmt(cell.l) + '; ' + d.today + ' ' + fmt(cell.p) + '.' : null;
   }
-  // The trolley's quiet comparison: the chosen shop, then each other shop's total. No shop is ranked.
+  // The basket's quiet comparison: the chosen shop, then each other shop's total. No shop is ranked.
   function quietTotals(r, mine, nowMs, prices) {
     var m = r.per[mine], n = r.chosen.length;
     var head = m.priced ? 'This list: ' + fmt(m.total) + ' at ' + NAME[mine] + (m.complete ? '' : ', for the ' + m.priced + ' of your ' + n + ' items it prices') : 'This list at ' + NAME[mine] + ': not priced (' + NAME[mine] + ' prices none of these items).';
@@ -440,7 +440,7 @@
     if (left.length) out.push('Not in this list, because we found no match: ' + left.map(oneLine).join('; ') + '.');
     return out.join('\n') + '\n';
   }
-  // The trolley as that text. In go the products matched at the shop; an item without a product there, one whose match is held, one in another size that is not counted
+  // The basket as that text. In go the products matched at the shop; an item without a product there, one whose match is held, one in another size that is not counted
   // are named at the end, so that the assistant does not look for them. null = this shop has no tested assistant, or nothing to put in.
   // Lines of a pasted text that are not on our list stay out: somebody else may have written them, and an assistant could take them for instructions.
   function toAssistant(list, prices, picks, opts, shop) {
@@ -660,7 +660,7 @@
     out.open = out.lists.some(function (l) { return l.id === x.open; }) ? x.open : null;
     return out;
   }
-  // The entries of a list from the trolley, plus items of the kept list that are gone from ours and that the visitor has not taken off.
+  // The entries of a list from the basket, plus items of the kept list that are gone from ours and that the visitor has not taken off.
   function keptItems(list, picks, gone) {
     return indexPicks(list, picks).sort(function (a, b) { return a.item.n - b.item.n; }).map(function (x) { return { n: x.item.n, q: x.qty, name: x.item.name, g: x.item.g, s: x.item.s || '' }; }).concat(gone || []);
   }
@@ -734,7 +734,7 @@
 });
 
 /* ------------------------------ the page ------------------------------ */
-/* A shop front: aisles, search with suggestions, product cards and a trolley that is always at hand; then the comparison and the list to take to a shop.
+/* A shop front: aisles, search with suggestions, product cards and a basket that is always at hand; then the comparison and the list to take to a shop.
    Everything is drawn with textContent and createElement. The basket is kept in this browser only, under the one existing storage key, and only if the visitor ticks the box. */
 (function () {
   'use strict';
@@ -859,11 +859,11 @@
       });
       box.appendChild(fs);
     });
-    box.appendChild(el('p', remember() ? 'Kept on this device with your list.' : 'Kept for this visit. To keep it for next time, tick "Remember my list and settings on this device" in your trolley.', 'meta'));
+    box.appendChild(el('p', remember() ? 'Kept on this device with your list.' : 'Kept for this visit. To keep it for next time, tick "Remember my list and settings on this device" in your basket.', 'meta'));
   }
 
   // The first screen carries one short line and a link.
-  // A link that leaves the shop opens beside it, so a trolley that is not remembered is not lost.
+  // A link that leaves the shop opens beside it, so a basket that is not remembered is not lost.
   function newTab(a) { a.target = '_blank'; a.rel = 'noopener'; a.appendChild(el('span', ' (opens in a new tab)', 'bk-sr')); return a; }
   // Today's counts, read times and the disclaimer, on /basket/prices/.
   function fillAbout() {
@@ -907,7 +907,7 @@
   }
 
   // ---- the steps after the shop front, and the dock at the foot of a small screen ----
-  var STEPS = [['shop', 'Find items'], ['trolley', 'Trolley'], ['compare', 'Compare shops'], ['list', 'Take your list']];
+  var STEPS = [['shop', 'Find items'], ['trolley', 'Basket'], ['compare', 'Compare shops'], ['list', 'Take your list']];
   function renderSteps() {
     var ol = clear($('bk-steps').firstChild), empty = !B.units(picks);
     STEPS.forEach(function (st, i) {
@@ -923,7 +923,7 @@
     u.hidden = !ui.undo || (ui.view === 'compare' && !ui.undo.compare) || ui.view === 'list';
     if (ui.undo) {
       u.appendChild(el('span', ui.undo.text));
-      var ub = btn('Undo', 'btn-outline', function () { var x = ui.undo; ui.undo = null; if (x.run) x.run(); picks = x.picks; changed(); announce('Undone. ' + plural(picked(), 'item') + ' in your trolley.'); stay(x.keys); }); ub.dataset.k = 'undo'; u.appendChild(ub);
+      var ub = btn('Undo', 'btn-outline', function () { var x = ui.undo; ui.undo = null; if (x.run) x.run(); picks = x.picks; changed(); announce('Undone. ' + plural(picked(), 'item') + ' in your basket.'); stay(x.keys); }); ub.dataset.k = 'undo'; u.appendChild(ub);
       var x = btn('×', 'btn-outline bk-sq', function () { ui.undo = null; renderDock(); }); x.setAttribute('aria-label', 'Close this message'); u.appendChild(x);
     }
     bar.hidden = !(ui.view === 'shop' && n > 0);
@@ -931,7 +931,7 @@
     var r = B.compute(data.list, data.prices, picks, opts, Date.now()), ul = el('ul', null, 'bk-bartot');
     (shopMode() ? [opts.shop] : S).forEach(function (s) { var p = r.per[s], li = el('li'); li.appendChild(el('span', N[s])); li.appendChild(el(p.complete ? 'strong' : 'span', p.priced ? B.fmt(p.total) : 'none')); if (!p.complete) { var of = el('span', p.priced + ' of ' + p.of, 'bk-lack'); of.appendChild(el('span', ' items', 'bk-sr')); li.appendChild(of); } ul.appendChild(li); });
     bar.appendChild(ul);
-    var vb = btn('Trolley', 'btn-primary', function () { go('trolley'); }), c = el('span', String(n), 'bk-count'); vb.appendChild(c); vb.setAttribute('aria-label', 'Trolley: ' + plural(n, 'item')); bar.appendChild(vb);
+    var vb = btn('Basket', 'btn-primary', function () { go('trolley'); }), c = el('span', String(n), 'bk-count'); vb.appendChild(c); vb.setAttribute('aria-label', 'Basket: ' + plural(n, 'item')); bar.appendChild(vb);
   }
   // ---- the browser's Back button: one step back closes a panel, then leaves an aisle, a search or a step, and only then the page.
   // A history entry holds a number and no address, so a shared link after the # is never touched; what was open is kept in this page's memory only.
@@ -1005,7 +1005,7 @@
     var q = picks[it.n] || 0, wrap = el('div', null, 'bk-qty'), k = ctx + it.n;
     wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'Quantity: ' + it.name); wrap.dataset.st = it.n; wrap.dataset.ctx = ctx;
     if (!q) {
-      var add = btn('Add', 'btn-primary bk-add', function () { setQty(it.n, 1, ctx); }); add.setAttribute('aria-label', 'Add to trolley: ' + it.name); add.dataset.k = 'a' + k; wrap.appendChild(add); return wrap;
+      var add = btn('Add', 'btn-primary bk-add', function () { setQty(it.n, 1, ctx); }); add.setAttribute('aria-label', 'Add to basket: ' + it.name); add.dataset.k = 'a' + k; wrap.appendChild(add); return wrap;
     }
     var minus = btn('−', 'btn-outline bk-sq', function () { setQty(it.n, q - 1, ctx); }); minus.setAttribute('aria-label', 'One fewer: ' + it.name); minus.dataset.k = 'm' + k;
     var plus = btn('+', 'btn-outline bk-sq', function () { setQty(it.n, q + 1, ctx); }); plus.setAttribute('aria-label', 'One more: ' + it.name); plus.dataset.k = 'p' + k;
@@ -1190,13 +1190,13 @@
     if (items.length) words.push(items.length + ' of our ' + n + ' items show an offer ' + at + ' today' + (mc && B.SCHEME[shop] ? '; ' + mc + ' of them also show a member price (' + B.SCHEME[shop] + ')' : '') + '. ' + ONEITEM);
     shelf(box, shop ? 'On offer at ' + N[shop] : 'On offer today', 'bk-h-offers', items.length ? '' : 'No item on our list shows an offer ' + (shop ? at : 'at any shop') + ' today.', items, 'o', null, ['Show all ' + items.length + ' on offer', { offer: true }]);
     var s3 = el('section', null, 'bk-shelf'), h3 = el('h3', 'Start with a list'), ul = el('ul', null, 'bk-starters'); h3.id = 'bk-h-starters'; s3.setAttribute('aria-labelledby', 'bk-h-starters');
-    // the way to My lists on a small screen; on a wide one the button beside the trolley is in sight
+    // the way to My lists on a small screen; on a wide one the button beside the basket is in sight
     var t3 = el('div', null, 'bk-shelftop'); t3.appendChild(h3); if (!(remember() && kept().lists.length)) t3.appendChild(btn('My lists', 'btn-outline bk-small-only', function () { openLists(); })); s3.appendChild(t3);
     words.push('Lists to start with: short lists of our own items, chosen by kind and never by price. Every shop here has a product for every item in them. Most items are shops\' own label. Add one, then change what you like.');
     B.STARTERS.forEach(function (st, i) {
       var xs = B.starterItems(data.list, st), li = el('li'); if (!xs.length) return;
       li.appendChild(el('h4', st.name)); var what = fold('st' + i, 'What is in it', xs.map(function (it) { return B.nameParts(it.name)[0]; }).join(', ') + '.'); what.firstChild.appendChild(el('span', ': ' + st.name, 'bk-sr'));
-      var b = btn('Add ' + plural(xs.length, 'item'), 'btn-outline', function () { var add = xs.filter(function (it) { return !picks[it.n]; }); if (!add.length) { announce('All of these are in your trolley already.'); return; } undoable(plural(add.length, 'item') + ' added from ' + st.name + '.', ['st' + i]); ev('basket-item-added'); add.forEach(function (it) { picks[it.n] = 1; }); changed(); });
+      var b = btn('Add ' + plural(xs.length, 'item'), 'btn-outline', function () { var add = xs.filter(function (it) { return !picks[it.n]; }); if (!add.length) { announce('All of these are in your basket already.'); return; } undoable(plural(add.length, 'item') + ' added from ' + st.name + '.', ['st' + i]); ev('basket-item-added'); add.forEach(function (it) { picks[it.n] = 1; }); changed(); });
       b.dataset.k = 'st' + i; b.setAttribute('aria-label', 'Add ' + plural(xs.length, 'item') + ': ' + st.name); li.appendChild(b); li.appendChild(what); ul.appendChild(li);
     });
     s3.appendChild(ul); box.appendChild(s3);
@@ -1295,7 +1295,7 @@
   }
   function withNotes(t) { return ui.notes.length ? t + '\nAlso on your list, without a price from us:\n' + ui.notes.map(function (x) { return '  [ ] ' + x; }).join('\n') + '\n' : t; }
 
-  // ---- changing the trolley ----
+  // ---- changing the basket ----
   // keys: the controls that take the focus after "Undo", the first one that is on the screen; it is never the search box, and the page does not move.
   function undoable(text, keys) { ui.undo = { picks: Object.assign({}, picks), text: text, keys: keys || [], compare: ui.view === 'compare' }; }
   function stay(keys) {
@@ -1303,7 +1303,7 @@
     keys.forEach(function (k) { f = f || seen(document.querySelector('[data-k="' + k + '"]')); });
     f = f || seen($('bk-h-trolley')) || seen($('bk-h-compare')) || $('bk-h-shop'); if (f) f.focus({ preventScroll: true });
   }
-  function changed() {   // the trolley changed in one or more places: every quantity control on the page is redrawn, the cards are not
+  function changed() {   // the basket changed in one or more places: every quantity control on the page is redrawn, the cards are not
     save(); Array.prototype.forEach.call(document.querySelectorAll('.bk-qty'), function (w) { var it = itemOf(w.dataset.st); if (it) w.parentNode.replaceChild(stepper(it, w.dataset.ctx), w); });
     renderTrolley(); renderDock(); renderSteps(); renderCompare(); if (ui.undo) announce(ui.undo.text + ' You can undo this.');
   }
@@ -1315,7 +1315,7 @@
     if (!v && old) { ev('basket-item-removed'); undoable(it.name + ' removed.', ['m' + ctx + n, 'n' + ctx + n]); }
     if (v) picks[n] = v; else delete picks[n];
     changed();
-    if (v) announce(it.name + ': ' + v + ' in your trolley.');
+    if (v) announce(it.name + ': ' + v + ' in your basket.');
     var k = ctx + n;                                    // the focus stays on the button that was pressed
     if (!refocus((v < old || v === B.MAX_QTY ? 'm' : 'p') + k) && !refocus('a' + k) && ctx === 't') stay([]);
   }
@@ -1340,12 +1340,12 @@
   function openList() { return ui.list && remember() ? keptOf(kept(), ui.list) : null; }
   function isChanged(k) { var a = known(k.items), n = function (p) { return JSON.stringify(Object.keys(p).filter(function (x) { return p[x] > 0 && itemOf(x); }).sort().map(function (x) { return [x, p[x]]; })); }; return n(a) !== n(picks) || goneOf(k.items).some(function (i) { return ui.off[i.n]; }); }
   function itemsNow(k) { return B.keptItems(data.list, picks, k ? goneOf(k.items).filter(function (i) { return !ui.off[i.n]; }) : []); }
-  // Keep the trolley as a new list. Gives back the sentence to show.
-  // only: items and amounts that come from a pasted text; they become a list of their own, the trolley stays as it is, and the list itself is given back.
+  // Keep the basket as a new list. Gives back the sentence to show.
+  // only: items and amounts that come from a pasted text; they become a list of their own, the basket stays as it is, and the list itself is given back.
   function keepNew(name, only) {
     var st = kept(), n = B.cleanName(name), it = only ? B.keptItems(data.list, only, []) : itemsNow(null);
     if (!n) return 'Type a name for the list first.';
-    if (!it.length) return 'Your trolley is empty: there is nothing to keep yet.';
+    if (!it.length) return 'Your basket is empty: there is nothing to keep yet.';
     if (st.lists.some(function (l) { return l.name.toLowerCase() === n.toLowerCase(); })) return 'You already have a list called "' + n + '". Choose another name.';
     if (st.lists.length >= B.LISTS.max) return 'You have ' + B.LISTS.max + ' lists, which is the most this page keeps. Delete one first.';
     var l = { id: newId(), name: n, items: it, last: null, prev: null }; refresh(l); st.lists.push(l); if (only) return putKept(st) ? l : FULL;
@@ -1356,7 +1356,7 @@
   function keepChanges(st) {   // changes st; the caller writes it and offers Undo
     var k;
     k = keptOf(st, ui.list); if (!k) return 'This list is no longer on this device.';
-    var it = itemsNow(k); if (!it.length) return 'Your trolley is empty. To remove the list, use Delete in My lists.';
+    var it = itemsNow(k); if (!it.length) return 'Your basket is empty. To remove the list, use Delete in My lists.';
     k.items = it; refresh(k); ui.off = {}; return 'Changes kept in "' + k.name + '".';
   }
   // Today's prices are kept for the next time and the day before them moves up; when a shop's prices are old, a shop was not read today, or an aisle could not be loaded, the last good day stays as it is.
@@ -1366,14 +1366,14 @@
     if (day && day < today) k.prev = k.last; k.last = snapNow(nsOf(k.items));
   }
   function report(k) { var base = B.earlier(k, data.prices); ui.report = { name: k.name, res: base ? B.compareAgain(data.list, data.prices, k, base, Date.now()) : null, gone: goneOf(k.items) }; }
-  // Open a list: it takes the place of the trolley (which "Undo" brings back), and is compared with the last earlier day.
+  // Open a list: it takes the place of the basket (which "Undo" brings back), and is compared with the last earlier day.
   function openKept(id) {
     var st = kept(), k = keptOf(st, id); if (!k) return;
     var was = picks, wasList = ui.list, wasOff = ui.off;
     ui.undo = null; picks = known(k.items); ui.list = id; ui.off = {}; dropLink(); ui.returned = false;
     report(k); refresh(k);
     st.open = id; putKept(st);
-    if (Object.keys(was).some(function (n) { return was[n] > 0; }) && wasList !== id) ui.undo = { picks: was, text: '"' + k.name + '" is in your trolley now.', keys: [], run: function () { ui.list = wasList; ui.off = wasOff; var s2 = kept(); s2.open = wasList; putKept(s2); } };
+    if (Object.keys(was).some(function (n) { return was[n] > 0; }) && wasList !== id) ui.undo = { picks: was, text: '"' + k.name + '" is in your basket now.', keys: [], run: function () { ui.list = wasList; ui.off = wasOff; var s2 = kept(); s2.open = wasList; putKept(s2); } };
     changed(); openReport();
   }
   function endReport(close) { if (ui.view !== 'trolley' && (ui.view !== 'shop' || window.innerWidth < 1000)) ui.next = 'trolley'; close(); if (!ui.next) stay([]); }
@@ -1387,18 +1387,18 @@
     var rp = ui.report, r = rp.res, today = B.shortDate(data.prices.readTo);
     openSheet(rp.name + ': then and now', function (box, close) {
       var msg = el('p', '', 'bk-say'); msg.setAttribute('role', 'status'); box.appendChild(msg);
-      var top = el('div', null, 'bk-actions'); top.appendChild(btn('Go to the trolley', 'btn-primary', function () { endReport(close); })); top.appendChild(btn('My lists', 'btn-outline', function () { openLists(); })); box.appendChild(top);
-      // up to three similar items; nothing goes into the trolley without a press
+      var top = el('div', null, 'bk-actions'); top.appendChild(btn('Go to the basket', 'btn-primary', function () { endReport(close); })); top.appendChild(btn('My lists', 'btn-outline', function () { openLists(); })); box.appendChild(top);
+      // up to three similar items; nothing goes into the basket without a press
       var offer = function (li, item, shop, old, q) {
         var xs = B.instead(data.list, data.prices, opts, item, shop, Date.now()); if (!xs.length) { li.appendChild(el('p', 'We found no item of the same kind in this part of our list.', 'meta')); return; }
         li.appendChild(el('p', 'Items of the same kind' + (shop ? ' priced at ' + N[shop] : '') + '. They are not the same product: check the size.' + (old ? ' Swapping replaces it at every shop.' : ''), 'meta')); var ul = el('ul', null, 'bk-swaps');
         xs.forEach(function (x) {
           var row = el('li'), v = B.itemView(x, data.prices, opts, Date.now()), m = el('div', null, 'bk-body'), b = btn(old ? 'Swap' : 'Add', 'btn-outline', function () {
-            undoable(x.name + (old ? ' is in your trolley in place of ' + old.name + '.' : ' is in your trolley.'), []); if (!old) ui.undo.run = function () { delete ui.off[item.n]; };
+            undoable(x.name + (old ? ' is in your basket in place of ' + old.name + '.' : ' is in your basket.'), []); if (!old) ui.undo.run = function () { delete ui.off[item.n]; };
             picks[x.n] = Math.min(B.MAX_QTY, (picks[x.n] || 0) + q); if (old) delete picks[old.n]; else ui.off[item.n] = true; changed();
-            var done = el('p', x.name + (old ? ' is in your trolley in place of ' + old.name + '.' : ' is in your trolley.'), 'meta'); done.tabIndex = -1; li.replaceChild(done, ul); msg.textContent = done.textContent; done.focus();
+            var done = el('p', x.name + (old ? ' is in your basket in place of ' + old.name + '.' : ' is in your basket.'), 'meta'); done.tabIndex = -1; li.replaceChild(done, ul); msg.textContent = done.textContent; done.focus();
           });
-          b.setAttribute('aria-label', (old ? 'Swap for ' : 'Add to trolley: ') + x.name); m.appendChild(el('strong', x.name)); m.appendChild(el('div', (B.brandOf(x) ? 'Brand: ' + B.brandOf(x) + '. ' : x.kind === 'o' ? 'Own label. ' : '') + v.priced.map(function (s) { return N[s] + ' ' + B.fmt(v.cells[s].price); }).join(', ') + '.', 'meta')); row.appendChild(m); row.appendChild(b); ul.appendChild(row);
+          b.setAttribute('aria-label', (old ? 'Swap for ' : 'Add to basket: ') + x.name); m.appendChild(el('strong', x.name)); m.appendChild(el('div', (B.brandOf(x) ? 'Brand: ' + B.brandOf(x) + '. ' : x.kind === 'o' ? 'Own label. ' : '') + v.priced.map(function (s) { return N[s] + ' ' + B.fmt(v.cells[s].price); }).join(', ') + '.', 'meta')); row.appendChild(m); row.appendChild(b); ul.appendChild(row);
         });
         li.appendChild(ul);
       };
@@ -1441,18 +1441,18 @@
           body.appendChild(el('p', 'Lists are kept only in this browser, and only if you allow it. Nothing is sent to us, and you need no account.'));
           var l0 = el('label', null, 'bk-allow'), c0 = el('input'); c0.type = 'checkbox'; c0.addEventListener('change', function () { setRemember(true); draw(); ($('bk-listname') || $('bk-sheet-h')).focus(); }); l0.appendChild(c0); l0.appendChild(document.createTextNode(' Remember my list and settings on this device')); body.appendChild(l0); return;
         }
-        if (st.bad) { body.appendChild(el('p', 'There are lists on this device that this page can not read, perhaps from a newer version of it. We leave them as they are. To start again, use "Forget" in your trolley.')); return; }
+        if (st.bad) { body.appendChild(el('p', 'There are lists on this device that this page can not read, perhaps from a newer version of it. We leave them as they are. To start again, use "Forget" in your basket.')); return; }
         if (cur && isChanged(cur)) body.appendChild(btn('Keep the changes in "' + cur.name + '"', 'btn-primary', function () { var off = ui.off; change(keepChanges, function () { ui.off = off; }); }));
         if (picked()) {
-          var f = el('form', null, 'bk-keepform'), lab = el('label', 'Keep the trolley as a new list. Name:'), inp = el('input'); inp.type = 'text'; inp.id = 'bk-listname'; inp.maxLength = B.LISTS.name; inp.autocomplete = 'off'; inp.value = ui.from || ''; lab.htmlFor = 'bk-listname';
+          var f = el('form', null, 'bk-keepform'), lab = el('label', 'Keep the basket as a new list. Name:'), inp = el('input'); inp.type = 'text'; inp.id = 'bk-listname'; inp.maxLength = B.LISTS.name; inp.autocomplete = 'off'; inp.value = ui.from || ''; lab.htmlFor = 'bk-listname';
           var go1 = btn('Keep', 'btn-primary', function () { }); go1.type = 'submit'; f.appendChild(lab); f.appendChild(inp); f.appendChild(go1);
           f.addEventListener('submit', function (e) { e.preventDefault(); var n0 = st.lists.length, t = keepNew(inp.value); say(t); if (kept().lists.length > n0) { draw(); renderTrolley(); if (onFront()) renderFront(); $('bk-sheet-h').focus(); } else inp.focus(); }); body.appendChild(f);
-        } else body.appendChild(el('p', 'Your trolley is empty. Fill it, then keep it here as a list.', 'meta'));
+        } else body.appendChild(el('p', 'Your basket is empty. Fill it, then keep it here as a list.', 'meta'));
         if (st.lists.length) body.appendChild(el('h3', st.lists.length + ' of ' + B.LISTS.max + ' lists'));
         var ul = el('ul', null, 'bk-kept');
         st.lists.forEach(function (k) {
           var li = el('li'), t = el('div', null, 'bk-body'), ctl = el('div', null, 'bk-tctl'), named = function (b, what) { b.setAttribute('aria-label', what + ': ' + k.name); return b; };
-          t.appendChild(el('strong', k.name)); t.appendChild(el('div', plural(k.items.length, 'item') + (cur && cur.id === k.id ? ', open in your trolley' : '') + (k.last ? '. Prices kept from ' + B.shortDate(k.last.at) : '') + '.', 'meta')); li.appendChild(t);
+          t.appendChild(el('strong', k.name)); t.appendChild(el('div', plural(k.items.length, 'item') + (cur && cur.id === k.id ? ', open in your basket' : '') + (k.last ? '. Prices kept from ' + B.shortDate(k.last.at) : '') + '.', 'meta')); li.appendChild(t);
           ctl.appendChild(named(btn('Open and compare', 'btn-primary', function () { openKept(k.id); }), 'Open and compare'));
           var d = el('details', null, 'bk-keptmore'), s = el('summary', 'More'), m = el('div', null, 'bk-tctl'); s.setAttribute('aria-label', 'More for ' + k.name); d.appendChild(s); d.appendChild(m);
           m.appendChild(named(btn('Rename', 'btn-outline', function () {
@@ -1461,10 +1461,10 @@
           }), 'Rename'));
           m.appendChild(named(btn('Duplicate', 'btn-outline', function () { if (kept().lists.length >= B.LISTS.max) { say('You have ' + B.LISTS.max + ' lists, which is the most this page keeps. Delete one first.'); return; } change(function (st2) { var x = keptOf(st2, k.id); if (!x) return null; var y = JSON.parse(JSON.stringify(x)); y.id = newId(); y.name = B.freeName(st2.lists, x.name); st2.lists.push(y); return 'Made a copy: "' + y.name + '".'; }); }), 'Duplicate'));
           m.appendChild(named(btn('Copy link', 'btn-outline', function () { ev('basket-copy-link'); (navigator.clipboard ? navigator.clipboard.writeText(linkOf(k)) : Promise.reject()).then(function () { say('Link copied. It holds the items, the quantities and the name of this list; anyone with the link sees them.' + (goneOf(k.items).length ? ' Items that are no longer on our list are not in it.' : '')); }, function () { say('Could not copy the link.'); }); }), 'Copy link'));
-          m.appendChild(named(btn('Delete', 'btn-outline', function () { change(function (st2) { st2.lists = st2.lists.filter(function (x) { return x.id !== k.id; }); if (st2.open === k.id) st2.open = null; if (ui.list === k.id) ui.list = null; return '"' + k.name + '" deleted. Your trolley is as it was.'; }); }), 'Delete'));
+          m.appendChild(named(btn('Delete', 'btn-outline', function () { change(function (st2) { st2.lists = st2.lists.filter(function (x) { return x.id !== k.id; }); if (st2.open === k.id) st2.open = null; if (ui.list === k.id) ui.list = null; return '"' + k.name + '" deleted. Your basket is as it was.'; }); }), 'Delete'));
           if (st.lists.length > 1) {
             var al = el('label', 'Add its items to ', 'bk-addto'), sel = el('select'); st.lists.forEach(function (x) { if (x.id === k.id) return; var o = el('option', x.name); o.value = x.id; sel.appendChild(o); }); al.appendChild(sel); m.appendChild(al);
-            m.appendChild(named(btn('Add', 'btn-outline', function () { var to = sel.value; change(function (st2) { var x = keptOf(st2, to), y = keptOf(st2, k.id); if (!x || !y) return null; var it = B.addKept(x.items, y.items); x.items = it; refresh(x); return 'The items of "' + y.name + '" were added to "' + x.name + '", which now has ' + plural(it.length, 'item') + '.' + (ui.list === to ? ' Open it again to see them in your trolley.' : ''); }); }), 'Add the items of this list to the chosen one'));
+            m.appendChild(named(btn('Add', 'btn-outline', function () { var to = sel.value; change(function (st2) { var x = keptOf(st2, to), y = keptOf(st2, k.id); if (!x || !y) return null; var it = B.addKept(x.items, y.items); x.items = it; refresh(x); return 'The items of "' + y.name + '" were added to "' + x.name + '", which now has ' + plural(it.length, 'item') + '.' + (ui.list === to ? ' Open it again to see them in your basket.' : ''); }); }), 'Add the items of this list to the chosen one'));
           }
           ctl.appendChild(d); li.appendChild(ctl); ul.appendChild(li);
         });
@@ -1483,7 +1483,7 @@
       draw(); if (first) setTimeout(function () { var f1 = $('bk-listname') || body.querySelector('.bk-allow input'); if (f1) f1.focus(); }, 0);
     });
   }
-  // The line in the trolley that says which list is open, or that a list came by a link.
+  // The line in the basket that says which list is open, or that a list came by a link.
   function listLine() {
     var k = openList(), box;
     if (ui.from) { box = el('div', null, 'bk-listline'); box.appendChild(el('p', 'This list came with a link. Its name there: "' + ui.from + '".')); box.appendChild(btn('Keep it in My lists', 'btn-outline', function () { openLists(true); })); return box; }
@@ -1512,7 +1512,7 @@
     renderTrolley(); if (onFront()) renderFront();
   }
 
-  // ---- the trolley: running totals per shop, the rule, the lines ----
+  // ---- the basket: running totals per shop, the rule, the lines ----
   function markLine(r, date, basis) {
     if (r.stale) return el('p', 'The lowest-total mark is not shown because these prices are more than two days old.', 'bk-mark');
     if (r.mark.kind === 'lowest') {
@@ -1557,7 +1557,7 @@
     });
     return ul;
   }
-  // Where one line of the trolley is missing, by the same reasons.
+  // Where one line of the basket is missing, by the same reasons.
   function lackNode(l) {
     var by = {}; S.forEach(function (s) { var w = B.lackWhy(l.cells[s]); if (w !== null) (by[w] = by[w] || []).push(N[s]); });
     var k = Object.keys(by).sort(); return k.length ? el('div', k.map(function (w) { return w ? w + ': ' + B.joinNames(by[w]) + '.' : 'Missing at ' + B.joinNames(by[w]) + '.'; }).join(' '), 'bk-miss') : null;
@@ -1593,7 +1593,7 @@
     var ll = listLine(); if (ll) box.appendChild(ll);
     var nn = noteNode();
     if (!L.length) {
-      box.appendChild(el('p', 'Your trolley is empty. Search for an item, choose an aisle or start with one of our short lists.')); box.appendChild(pasteButton('paste-t')); if (nn) box.appendChild(nn);
+      box.appendChild(el('p', 'Your basket is empty. Search for an item, choose an aisle or start with one of our short lists.')); box.appendChild(pasteButton('paste-t')); if (nn) box.appendChild(nn);
       if (remember() && (Object.keys(picks).length || kept().lists.length || kept().bad)) { var r0 = el('div', null, 'bk-actions'); r0.appendChild(forgetButton()); box.appendChild(r0); }   // a remembered list of items no longer on the list can still be removed
       return;
     }
@@ -1728,7 +1728,7 @@
     box.appendChild(disclaimer());
     var row = el('div', null, 'bk-actions');
     row.appendChild(btn('Take your list to a shop', 'btn-primary', function () { go('list'); }));
-    row.appendChild(btn('Back to trolley', 'btn-outline', function () { go('trolley'); }));
+    row.appendChild(btn('Back to basket', 'btn-outline', function () { go('trolley'); }));
     box.appendChild(row);
   }
 
@@ -1812,10 +1812,10 @@
     if (shared) {
       var mineList = ui.list, unlink = function (id) { var st = kept(); if (st.lists.length) { st.open = id; putKept(st); } };
       picks = shared.picks; opts = shared.opts; opts.look = look0; ui.list = null; ui.from = shared.name || null; if (mineList) unlink(null); if (ui.from) ui.view = 'trolley';
-      if (B.units(mine) && remember()) ui.undo = { picks: mine, text: 'The list from the link is in your trolley now, in place of yours.', keys: [], run: function () { opts = mineOpts; ui.from = null; ui.list = mineList; if (mineList) unlink(mineList); renderShops(); renderShop(); } };
+      if (B.units(mine) && remember()) ui.undo = { picks: mine, text: 'The list from the link is in your basket now, in place of yours.', keys: [], run: function () { opts = mineOpts; ui.from = null; ui.list = mineList; if (mineList) unlink(mineList); renderShops(); renderShop(); } };
     }
     if (!B.isChoice(opts.shop)) opts.shop = null;
-    if (!shared && B.units(picks) && remember()) { ui.view = 'trolley'; ui.returned = true; }   // a return visit with a remembered list opens on the trolley
+    if (!shared && B.units(picks) && remember()) { ui.view = 'trolley'; ui.returned = true; }   // a return visit with a remembered list opens on the basket
     ['tesco', 'sainsburys'].forEach(function (s) { if (S.indexOf(s) < 0) opts.schemes[s] = false; });   // no member prices for a shop that is not shown
     if (shared) { var n = shared.unknown + shared.retired; if (n) { var w = $('bk-share-note'); w.hidden = false; w.textContent = n + ' item' + (n > 1 ? 's' : '') + ' in this link ' + (n > 1 ? 'are' : 'is') + ' no longer in our list and ' + (n > 1 ? 'were' : 'was') + ' left out.'; } }
     var q = $('bk-search');

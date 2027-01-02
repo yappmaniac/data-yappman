@@ -63,14 +63,14 @@ test("the text stays in the browser: no request, no storage, no address, no coun
   assert.doesNotMatch(SRC, /innerHTML|insertAdjacentHTML|outerHTML|fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|location|umami|track\(|eval\(|new Function|https?:\/\/[a-z]/);
   assert.match(SRC, /l\.htmlFor = t\.id = 'bk-paste'/); assert.match(SRC, /setAttribute\('aria-label', 'How many: ' \+ name\)/); assert.match(SRC, /setAttribute\('aria-label', 'Which item: ' \+ w\.x\.raw\)/); assert.match(SRC, /say\.setAttribute\('role', 'status'\)/); assert.match(SRC, /head\.tabIndex = -1/);
   assert.match(SRC, /Your text is not sent anywhere\./); assert.ok(!/aldi|asda|sainsbury|tesco|morrisons/i.test(SRC), "no shop is named here");
-  const b = JS.slice(JS.indexOf("  function pasteButton"), JS.indexOf("  // ---- changing the trolley ----")); assert.doesNotMatch(b, /ev\(|localStorage|history\./); assert.match(b, /b\.hidden = !\(window\.BasketPaste && window\.BasketPaste\.open\)/, "without the second file the button is not shown"); assert.match(b, /ui\.undo\.run = function \(\) \{ ui\.notes = was; \}/);
+  const b = JS.slice(JS.indexOf("  function pasteButton"), JS.indexOf("  // ---- changing the basket ----")); assert.doesNotMatch(b, /ev\(|localStorage|history\./); assert.match(b, /b\.hidden = !\(window\.BasketPaste && window\.BasketPaste\.open\)/, "without the second file the button is not shown"); assert.match(b, /ui\.undo\.run = function \(\) \{ ui\.notes = was; \}/);
 });
 test("the page loads the file before its own script, on the shop page only, and it is small; its words pass the page's list of words we do not use", () => {
   const html = read("basket/index.html"), i = html.indexOf('<script src="/assets/basket-paste.js" defer></script>'); assert.ok(i > 0 && i < html.indexOf('<script src="/assets/basket.js" defer></script>')); assert.doesNotMatch(read("basket/prices/index.html"), /basket-paste/);
   assert.ok(zlib.gzipSync(SRC, { level: 9 }).length < 11000, String(zlib.gzipSync(SRC, { level: 9 }).length));
   const words = [...SRC.replace(/^\s*\/\/.*$/gm, "").matchAll(/'((?:[^'\\\n]|\\.)*)'/g)].map(m => m[1]).join(" | "); for (const re of require("./build-basket-page.js").BANNED) assert.doesNotMatch(words, re);
 });
-test("a list kept from a pasted text leaves the trolley as it is; lines without an item are a note for this visit, in the copied and the printed list too, and go with Clear and Forget", () => {
+test("a list kept from a pasted text leaves the basket as it is; lines without an item are a note for this visit, in the copied and the printed list too, and go with Clear and Forget", () => {
   const k = JS.match(/function keepNew\(name, only\) \{[\s\S]*?\n  \}\n/)[0]; assert.match(k, /if \(only\) return putKept\(st\) \? l : FULL;\n    st\.open = l\.id;/); assert.match(JS, /ui\.notes = \[\]; ui\.report = null;/); assert.match(JS, /var notes = ui\.notes; ui\.notes = \[\];/); assert.strictEqual((JS.match(/withNotes\(/g) || []).length, 4);
   assert.doesNotMatch(JS.match(/function save\(keep\)[^\n]*/)[0], /notes/);
 });

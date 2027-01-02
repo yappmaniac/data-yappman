@@ -271,7 +271,7 @@ test("claims review wording: Totals by shop, qualified lowest, partial totals ma
   assert.match(js, /' items; ' \+ B\.fmt\(hh\.total\) \+ ' for those ' \+ hh\.priced \+ ' only'/);
   assert.match(js, /Choose a shop to see the list for it\./); assert.doesNotMatch(js, /: S\[0\];/);
   assert.match(js, /Some shops may not take online orders: check on the shop\\'s own site\./); assert.doesNotMatch(js + html, /no online (grocery )?basket|does not take online/i);
-  assert.match(html, /Your trolley is a list: nothing is ordered here\./);
+  assert.match(html, /Your basket is a list: nothing is ordered here\./);
   assert.strictEqual((priv.match(/buttons and links are used/g) || []).length, 2); assert.doesNotMatch(priv, /which buttons are used/);
   assert.doesNotMatch(js + html, /WCAG|conform/i);
 });
