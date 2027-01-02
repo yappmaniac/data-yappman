@@ -426,7 +426,7 @@
 
   // ---- a text for the visitor's own shopping assistant. One line for each pair that was tried: the shop, the assistant, its maker and the day.
   // A shop without a line gets no button, and the page names no assistant that was not tried at that shop. A new pair is a new line here and nothing else.
-  var ASSISTANTS = [{ shop: 'sainsburys', by: 'Meta\'s Muse', maker: 'Meta', on: '1 January 2027' }], ASSISTANT_MANY = 60;
+  var ASSISTANTS = [{ shop: 'sainsburys', by: 'Meta\'s Muse', maker: 'Meta', on: '1 January 2027', name: 'Muse', open: 'https://muse.ai/chat' }], ASSISTANT_MANY = 60;
   function assistantsAt(shop) { return SHOPS.indexOf(shop) < 0 ? [] : ASSISTANTS.filter(function (a) { return a.shop === shop; }); }
   // The two sentences that name them.
   function assistantWords(shop) {
@@ -779,23 +779,31 @@
   // Product photos (Open Food Facts contributors, CC BY-SA 3.0).
   // Nothing is requested from Open Food Facts by the page.
   var PHOTO_BOX = 112;
-  // An item can have several photos ({ b: barcode, s: [shops] }): the chosen shop's, else the first. An own-label item shows a pack only when a shop is chosen, and then that
-  // shop's own; while all shops are compared, or when that shop's pack is missing, it shows our own drawing. So no pack of a shop that was taken off the page can appear.
+  // An item can have several photos ({ b: barcode, s: [shops] }): the chosen shop's, else the first. With a shop chosen an own-label item shows that
+  // shop's own, or our drawing when that is missing; while all shops are compared it shows one shop's pack with the name of that shop. So no pack of a shop that was taken off the page can appear.
   // The file name and the Open Food Facts link are built from the barcode alone.
-  function photoOf(it) {
+  // all = false: a small picture without room for the shop's name, so an own-label item keeps our drawing there while all shops are compared.
+  function photoOf(it, all) {
     var m = data.photos, l = m && m.items && m.items[it.id];
     if (!Array.isArray(l)) return null;
     var ok = l.filter(function (e) { return e && typeof e.b === 'string' && /^\d{8,14}$/.test(e.b); });
     if (!ok.length) return null;
     var mine = ok.filter(function (e) { return Array.isArray(e.s) && e.s.indexOf(opts.shop) >= 0; })[0];
-    if (it.kind === 'o' && !(mine && S.indexOf(opts.shop) >= 0)) return null;
+    var of;
+    if (it.kind === 'o' && S.indexOf(opts.shop) >= 0) { if (!mine) return null; }
+    else if (it.kind === 'o') {          // no shop chosen: the pack of the first shop on the page that has one, named on the picture
+      if (all === false) return null;
+      of = S.filter(function (s) { return ok.some(function (e) { return Array.isArray(e.s) && e.s.indexOf(s) >= 0; }); })[0]; if (!of) return null;
+      mine = ok.filter(function (e) { return Array.isArray(e.s) && e.s.indexOf(of) >= 0; })[0];
+    }
     mine = mine || ok[0];
-    return { file: mine.b + '.webp', barcode: mine.b, product_url: 'https://world.openfoodfacts.org/product/' + mine.b, large: mine.l === 1 };
+    return { file: mine.b + '.webp', barcode: mine.b, product_url: 'https://world.openfoodfacts.org/product/' + mine.b, large: mine.l === 1, of: of };
   }
-  function thumbNode(it) {
-    var box = el('div', null, 'bk-thumb'), e = photoOf(it);
+  function thumbNode(it, all) {
+    var box = el('div', null, 'bk-thumb'), e = photoOf(it, all);
     if (e) {
       var i = document.createElement('img'); i.src = '/assets/basket-photos/' + e.file; i.width = PHOTO_BOX; i.height = PHOTO_BOX; i.alt = it.name; i.loading = 'lazy'; i.decoding = 'async'; i.className = 'bk-photo'; box.appendChild(i);
+      if (e.of) box.appendChild(el('span', 'Pictured: ' + N[e.of], 'bk-picof'));
     } else { var ic = icon(it.s || it.g); if (ic) { ic.className = 'bk-ico bk-fallback'; box.appendChild(ic); } }
     return box;
   }
@@ -1155,7 +1163,7 @@
       box.appendChild(el('p', 'From the same part of our list, with a similar name' + (at ? ', priced at ' + N[at] : ', priced at more shops') + '. Not the same product: check the size and kind. A swap counts for every shop.'));
       var ul = el('ul', null, 'bk-swaps');
       swapFor(it, shop).slice(0, 6).forEach(function (x) {
-        var li = el('li'), v = B.itemView(x, data.prices, opts, Date.now()), m = el('div', null, 'bk-body'); li.appendChild(thumbNode(x)); m.appendChild(el('strong', x.name));
+        var li = el('li'), v = B.itemView(x, data.prices, opts, Date.now()), m = el('div', null, 'bk-body'); li.appendChild(thumbNode(x, false)); m.appendChild(el('strong', x.name));
         m.appendChild(el('div', v.priced.map(function (s) { return N[s] + ' ' + B.fmt(v.cells[s].price); }).join(', ') + '.', 'meta')); li.appendChild(m);
         var b = btn('Swap', 'btn-primary', function () { undoable(it.name + ' swapped for ' + x.name + '.', ['nt' + it.n]); picks[x.n] = Math.min(B.MAX_QTY, (picks[x.n] || 0) + picks[it.n]); delete picks[it.n]; close(); changed(); stay(['nt' + x.n]); });
         b.setAttribute('aria-label', 'Swap for ' + x.name); li.appendChild(b); ul.appendChild(li);
@@ -1623,7 +1631,7 @@
     var ul = el('ul', null, 'bk-tlines');
     L.forEach(function (l) {
       var li = el('li'), top = el('div', null, 'bk-tline'), mid = el('div', null, 'bk-body'), lack = shopMode() ? l.priced.indexOf(opts.shop) < 0 : l.priced.length < S.length;
-      top.appendChild(thumbNode(l.item)); mid.appendChild(nameNode(l.item, 't'));
+      top.appendChild(thumbNode(l.item, false)); mid.appendChild(nameNode(l.item, 't'));
       if (shopMode() && !lack) { var ci = l.cells[opts.shop]; mid.appendChild(el('div', B.fmt(ci.price * l.qty) + (l.qty > 1 ? ' (' + l.qty + ' x ' + B.fmt(ci.price) + ')' : ''), 'meta')); }
       var ln = lackNode(l); if (ln) mid.appendChild(ln);
       top.appendChild(mid); li.appendChild(top);
@@ -1746,11 +1754,17 @@
     t.appendChild(btn('Copy link to my list', 'btn-outline', function () { ev('basket-copy-link'); put(location.origin + location.pathname + B.encodeShare(picks, opts), 'Link copied. Anyone with the link sees your list.', 'Could not copy the link.'); }));
   }
   // A text to copy for the visitor's own assistant: only at a shop where we have tried one (B.ASSISTANTS). Nothing is sent; the names are plain words and no recommendation.
+  // After copying: one press to the assistant itself. Its address opens its app on a phone that has it (tried on 2 January 2027); the text can not go with it, so it is pasted there.
+  function assistantLinks(shop) {
+    var box = el('div', null, 'bk-actions'); box.hidden = true;
+    B.assistantsAt(shop).forEach(function (a) { if (!a.open) return; var l = el('a', 'Open ' + a.name + ' and paste', 'btn btn-outline'); l.href = a.open; newTab(l); box.appendChild(l); });
+    return box;
+  }
   function assistantNode(shop) {
     var a = B.toAssistant(data.list, data.prices, picks, opts, shop); if (!a) return null;
-    var t = B.assistantWords(shop), box = el('section', null, 'bk-assist'), h = el('h3', 'Your shopping assistant'), msg = el('p', '', 'bk-pastesay'), ol = el('ol'); h.id = 'bk-h-assist'; box.setAttribute('aria-labelledby', 'bk-h-assist'); msg.setAttribute('role', 'status'); box.appendChild(h);
-    var b = btn('Copy for my shopping assistant', 'btn-primary', function () { ev('basket-copy-assistant'); (navigator.clipboard ? navigator.clipboard.writeText(a.text) : Promise.reject()).then(function () { msg.textContent = 'Copied: ' + plural(a.count, 'product') + (a.left ? '. ' + a.left + ' without a match ' + (a.left === 1 ? 'is' : 'are') + ' named at the end' : '') + '.'; }, function () { msg.textContent = 'Could not copy. Select the text below instead.'; d.open = true; }); });
-    b.dataset.k = 'assist'; box.appendChild(b); box.appendChild(msg);
+    var t = B.assistantWords(shop), box = el('section', null, 'bk-assist'), go = assistantLinks(shop), h = el('h3', 'Your shopping assistant'), msg = el('p', '', 'bk-pastesay'), ol = el('ol'); h.id = 'bk-h-assist'; box.setAttribute('aria-labelledby', 'bk-h-assist'); msg.setAttribute('role', 'status'); box.appendChild(h);
+    var b = btn('Copy for my shopping assistant', 'btn-primary', function () { ev('basket-copy-assistant'); (navigator.clipboard ? navigator.clipboard.writeText(a.text) : Promise.reject()).then(function () { msg.textContent = 'Copied: ' + plural(a.count, 'product') + (a.left ? '. ' + a.left + ' without a match ' + (a.left === 1 ? 'is' : 'are') + ' named at the end' : '') + '.'; go.hidden = false; }, function () { msg.textContent = 'Could not copy. Select the text below instead.'; d.open = true; }); });
+    b.dataset.k = 'assist'; box.appendChild(b); box.appendChild(msg); box.appendChild(go);
     box.appendChild(el('p', 'An ordinary chat can\'t fill a basket. The assistant needs its own browser or access to yours.', 'meta'));
     [t.open, 'Paste the text. The text asks it to name what it can\'t find.', 'You need your own ' + N[shop] + ' account: sign in there yourself, at the first product. Check the basket before you pay.'].forEach(function (x) { ol.appendChild(el('li', x)); }); box.appendChild(ol);
     if (a.many) box.appendChild(el('p', 'This is a long list: ' + a.count + ' products. We tested ten, so an assistant may stop part of the way. Check that all are in the basket.', 'bk-pastesay'));

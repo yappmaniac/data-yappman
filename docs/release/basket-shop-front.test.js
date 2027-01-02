@@ -67,19 +67,21 @@ test("starter lists: 4 to 12 of our own items each, no item twice, all in the li
 test("a fifth shop: the counts by number of shops hold one more", () => {
   assert.deepStrictEqual(Object.keys(B.coverage(L, P)), ["1", "2", "3", "4"]); assert.match(JS, /for \(var k = Math\.max\(4, SHOPS\.length\); k > 0; k--\) out\[k\] = 0;/);
 });
-const photoOf = (photos, shop, shops) => new Function("data", "opts", "S", JS.match(/  function photoOf\(it\) \{[\s\S]*?\n  \}\n/)[0] + "return photoOf;")({ photos }, { shop }, shops);
-test("photos: an own-label item shows our own drawing while all shops are compared, and the chosen shop's own pack or none once a shop is chosen; a brand's photo stays", () => {
+const photoOf = (photos, shop, shops) => new Function("data", "opts", "S", JS.match(/  function photoOf\(it, all\) \{[\s\S]*?\n  \}\n/)[0] + "return photoOf;")({ photos }, { shop }, shops);
+test("photos: an own-label item shows one shop's pack with that shop named while all shops are compared, our drawing where there is no room for the name, and the chosen shop's own pack or none once a shop is chosen; a brand's photo stays", () => {
   const ph = { items: { x: [{ b: "12345678", s: ["tesco"] }] } }, get = (kind, shop) => photoOf(ph, shop, B.ALL_SHOPS)({ id: "x", kind });
-  assert.strictEqual(get("o", null), null); assert.strictEqual(get("o", "all"), null); assert.strictEqual(get("o", "aldi"), null); assert.strictEqual(get("o", "tesco").file, "12345678.webp");
+  for (const s of [null, "all"]) { assert.strictEqual(get("o", s).of, "tesco"); assert.strictEqual(photoOf(ph, s, B.ALL_SHOPS)({ id: "x", kind: "o" }, false), null); assert.strictEqual(get("s", s).of, undefined); }
+  assert.strictEqual(get("o", "aldi"), null); assert.strictEqual(get("o", "tesco").file, "12345678.webp"); assert.strictEqual(get("o", "tesco").of, undefined);
+  assert.match(JS, /if \(e\.of\) box\.appendChild\(el\('span', 'Pictured: ' \+ N\[e\.of\], 'bk-picof'\)\);/);
   for (const s of [null, "all", "aldi", "tesco"]) assert.ok(get("s", s), String(s));
 });
-test("each shop removed in turn: no own-label item shows a pack that is not the chosen shop's own, and none of the removed shop", () => {
+test("each shop removed in turn: an own-label item shows the chosen shop's own pack, or without a choice the pack of the shop it names, and never one of the removed shop", () => {
   const photos = JSON.parse(read("data/basket-photos.json")), own = LIST.items.filter(i => i.kind === "o"); let packs = 0;
   for (const gone of [null, ...B.ALL_SHOPS]) {
     const shops = B.ALL_SHOPS.filter(s => s !== gone);
     for (const shop of [null, "all", ...shops, gone]) for (const it of own) {
       const e = photoOf(photos, shop, shops)(it); if (!e) continue; packs++;
-      assert.ok(shops.includes(shop), `${it.id}: a pack without a chosen shop (${gone})`); assert.ok(photos.items[it.id].some(x => x.b === e.barcode && x.s.includes(shop)), `${it.id}: another shop's pack at ${shop}`);
+      const whose = shops.includes(shop) ? shop : e.of; assert.strictEqual(e.of, shops.includes(shop) ? undefined : whose); assert.ok(shops.includes(whose), `${it.id}: a pack of no shop on the page (${gone})`); assert.ok(photos.items[it.id].some(x => x.b === e.barcode && x.s.includes(whose)), `${it.id}: another shop's pack at ${shop}`);
     }
   }
   assert.ok(packs > 500); assert.doesNotMatch(JS, /packNote|'Photo: '/);

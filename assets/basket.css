@@ -122,8 +122,9 @@ html.js #bk-root { min-height: 100vh; }
 /* cards */
 #bk-root .bk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.6rem), 1fr)); gap: .6rem; margin: .6rem 0 1rem; }
 .bk-card { display: flex; flex-direction: column; min-width: 0; padding: .6rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; content-visibility: auto; contain-intrinsic-size: auto 330px; }
-.bk-thumb { flex: none; display: flex; align-items: center; justify-content: center; height: 88px; cursor: pointer; }
+.bk-thumb { position: relative; flex: none; display: flex; align-items: center; justify-content: center; height: 88px; cursor: pointer; }
 .bk-photo { max-width: 100%; width: 88px; height: 88px; object-fit: contain; background: #fff; border-radius: 8px; }
+.bk-picof { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: max-content; max-width: 100%; padding: 0 5px; background: var(--card); color: var(--ink); border-radius: 6px; font-size: .72rem; line-height: 1.35; text-align: center; }
 .bk-thumb .bk-fallback { width: 60px; height: 60px; margin: 0; padding: 8px; background: #fff; border-radius: 12px; }
 .bk-body { flex: 1; min-width: 0; }
 .bk-nm { font: inherit; display: block; width: 100%; min-height: 44px; padding: .3rem 0 0; border: 0; background: none; color: var(--ink); text-align: left; line-height: 1.25; cursor: pointer; overflow-wrap: anywhere; }
@@ -276,7 +277,8 @@ html.js #bk-root { min-height: 100vh; }
 .bk-sheetmain { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
 .bk-sheetmain > div:last-child { flex: 1 1 14rem; }
 /* the photo in the panel: its width is set by the script from the size of the file (bigPhoto) */
-.bk-big { width: 100%; height: auto; min-height: 150px; padding: 8px; border-radius: 12px; background: #fff; cursor: inherit; }
+.bk-big .bk-picof { position: static; transform: none; margin-top: 4px; font-size: .9rem; }
+.bk-big { flex-direction: column; width: 100%; height: auto; min-height: 150px; padding: 8px; border-radius: 12px; background: #fff; cursor: inherit; }
 .bk-big .bk-photo { width: auto; height: auto; max-height: min(320px, 50vh); border-radius: 0; }
 .bk-alone .bk-photo { max-height: 65vh; }
 .bk-alone { margin: .75rem 0; }

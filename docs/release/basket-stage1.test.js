@@ -198,7 +198,7 @@ test("no JavaScript: the page says so, lists every item name and shows no loadin
 
 test("the page keeps its own wording rules: no third-party script, no cookie or storage call outside the opt-in, plain member line", () => {
   const js = fs.readFileSync(path.join(ROOT, "assets/basket.js"), "utf8"), html = fs.readFileSync(path.join(ROOT, pageBuilder.OUT), "utf8");
-  assert.doesNotMatch(js, /document\.cookie|sessionStorage|XMLHttpRequest|sendBeacon|https?:\/\/(?!data\.yappman\.com|world\.openfoodfacts\.org\/product\/)/);   // the Open Food Facts product link is validated, set as a link and never fetched
+  assert.doesNotMatch(js, /document\.cookie|sessionStorage|XMLHttpRequest|sendBeacon|https?:\/\/(?!data\.yappman\.com|world\.openfoodfacts\.org\/product\/|muse\.ai\/chat' \}\])/);   // the Open Food Facts product link is validated, set as a link and never fetched; the address that opens Muse is a plain link, once, without anything of the list
   assert.strictEqual((js.match(/localStorage/g) || []).length, 10);      // setItem, removeItem (save and the Forget button), getItem: the opt-in only
   assert.strictEqual((js.match(/fetch\(/g) || []).length, 1);
   assert.match(js, /no member price in our data\./);

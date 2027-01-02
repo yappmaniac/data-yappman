@@ -41,7 +41,7 @@ test("an item without a product at the shop, a held match and another size that 
   assert.ok(B.toAssistant(l, p, { 4: 1 }, { ...O, includeDiff: true }, S), "another size goes in once the visitor counts it");
 });
 test("only the shops in one table have it: Sainsbury's today; every other shop, and Sainsbury's itself when it is taken off the page, gives nothing", () => {
-  assert.deepStrictEqual(B.ASSISTANTS, [{ shop: S, by: "Meta's Muse", maker: "Meta", on: "1 January 2027" }]); const any = {}; LIST.items.forEach(i => { any[i.n] = 1; });
+  assert.deepStrictEqual(B.ASSISTANTS, [{ shop: S, by: "Meta's Muse", maker: "Meta", on: "1 January 2027", name: "Muse", open: "https://muse.ai/chat" }]); const any = {}; LIST.items.forEach(i => { any[i.n] = 1; });
   for (const s of [...B.ALL_SHOPS, "constructor", "", null]) assert.strictEqual(!!B.toAssistant(LIST, P, any, O, s), s === S, String(s));
   B.setRemoved([S], LIST.shops); assert.strictEqual(B.toAssistant(LIST, P, any, O, S), null); B.setRemoved(LIST.removedShops, LIST.shops);
 });
@@ -55,6 +55,7 @@ test("quotes stay, line breaks in a name do not: one product is one line", () =>
 test("the words on the page: a button with a name, three steps, no link with the firms, amounts and stock can differ; no logo, no recommendation; counted by name only; nothing is sent", () => {
   const f = JS.match(/  function assistantNode\(shop\) \{[\s\S]*?\n  \}\n/)[0]; assert.match(f, /btn\('Copy for my shopping assistant', 'btn-primary'/); assert.match(f, /setAttribute\('role', 'status'\)/); assert.match(f, /pre\.tabIndex = 0/);
   assert.match(f, /'An ordinary chat can\\'t fill a basket\. The assistant needs its own browser or access to yours\.'/); assert.match(f, /\[t\.open, 'Paste the text\./); assert.match(f, /t\.none \+ ' We never see your account or your basket\. Amounts, prices and stock can differ; a minimum spend can apply\.'/);
+  const go = JS.match(/  function assistantLinks\(shop\) \{[\s\S]*?\n  \}\n/)[0]; assert.match(go, /box\.hidden = true/); assert.match(go, /l\.href = a\.open; newTab\(l\)/); assert.match(f, /go\.hidden = false; \}, function \(\) \{ msg\.textContent = 'Could not copy/); assert.doesNotMatch(go, /text|fetch|ev\(/i, "the link carries nothing of the list");
   assert.doesNotMatch(f, /fetch|img|href|recommend|partner|together with/i); assert.match(f, /ev\('basket-copy-assistant'\);/); assert.match(JS, /var as = assistantNode\(shop\); if \(as\) box\.appendChild\(as\);/);
 });
 test("the page names only pairs that were tried: the words come from the table, a further pair is one more line, and the copied text is the same for every assistant", () => {
