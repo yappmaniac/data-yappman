@@ -64,30 +64,21 @@ caption{text-align:left;color:var(--muted);font-size:14px}
 <main id="main" tabindex="-1">
 <header>
   <h1>24 ready inputs for UK supermarket prices</h1>
-  <p class="sub">Online shelf prices at Tesco, Sainsbury&rsquo;s, Asda and Aldi. The Actor reads Morrisons too when an input names it; none of these does. Pick the job closest to yours and copy its input.</p>
+  <p class="sub">Pick a job, copy its input and run it on Apify. You get a table of online shelf prices from Tesco, Sainsbury&rsquo;s, Asda and Aldi.</p>
 </header>
 <p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
 
-<p>Each input is for our Actor <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=guides-uk-supermarket-price-inputs&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a>. Open its input on Apify, choose the JSON tab, replace what is there with the input, change the words, links or shops, and press Start. A run is paid, on your own Apify account. We are independent and not affiliated with any shop named. Brand names in the inputs are examples only; we are not connected with their owners.</p>
-<p><strong>Before you use the rows.</strong> The prices are what the shops showed online when they were read; prices in a store near you may differ. We have no permission from any shop and claim none. We do not license the shops&rsquo; pictures or texts. The shops&rsquo; website terms restrict automated or commercial use and may apply to what you do with the rows; checking that is for you.</p>
-<p>A search can return a product you did not mean, so read the names. A shop can refuse or fail to answer; the run then returns fewer rows, and its <code>RUN_SUMMARY</code> record names the shop.</p>
-
-<h2 id="cost">What a run can cost</h2>
-<p>The figure shown with each input is the most one run can charge: the start fee, and every row up to its row limit, <code>maxItems</code>. Fewer rows cost less. If you raise the limit, the most it can cost rises too. A run given more than the default 512 MB of memory pays a higher start fee. Apify&rsquo;s Free plan includes $5 of usage a month. Higher plans than Starter pay less for a row. Apify&rsquo;s price list shows the Starter price under Bronze. The Actor&rsquo;s price list on Apify is what you pay; these figures were checked on 31 December 2026.</p>
-<!-- prices -->
-<div class="table-wrap"><table id="prices">
-<caption>The Actor&rsquo;s prices used on this page</caption>
-<thead><tr><th scope="col">Charged for</th><th scope="col" class="num">Free</th><th scope="col" class="num">Starter</th></tr></thead>
-<tbody>
-  <tr><th scope="row">Each product row</th><td class="num">$0.0025</td><td class="num">$0.00225</td></tr>
-  <tr><th scope="row">Run start, at the default 512 MB of memory</th><td class="num">$0.005</td><td class="num">$0.005</td></tr>
-  <tr><th scope="row">Price history, on top, for each row with two or more weeks</th><td class="num">$0.004</td><td class="num">$0.004</td></tr>
-</tbody>
-</table></div>
-<!-- /prices -->
+<h2 id="use">How to use one</h2>
+<ol>
+  <li>Find the job closest to yours in the table below, and copy its input.</li>
+  <li>Open <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=guides-uk-supermarket-price-inputs&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a> on Apify, and choose the JSON tab of its input.</li>
+  <li>Paste: replace what is there with the input you copied.</li>
+  <li>Change the words, links or shops to your own, and press Start.</li>
+</ol>
+<p>You need an Apify account. Each run is paid, and it is charged to that account.</p>
 
 <h2 id="jobs">Pick a job</h2>
-<!-- examples -->
+<!-- jobs -->
 <div class="table-wrap"><table id="all">
 <caption>The 24 jobs, with the most one run can cost</caption>
 <thead><tr><th scope="col">Job</th><th scope="col">Run it</th><th scope="col" class="num">Most rows</th><th scope="col" class="num">Most on Free</th><th scope="col" class="num">Most on Starter</th></tr></thead>
@@ -118,7 +109,39 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   <tr><th scope="row"><a href="#one-answer-for-a-chatbot">Give an assistant a short answer to one price question</a></th><td>When you need it</td><td class="num">8</td><td class="num">$0.025</td><td class="num">$0.023</td></tr>
 </tbody>
 </table></div>
+<!-- /jobs -->
 
+<h2 id="cost">What a run can cost</h2>
+<p>The cost shown with each input is the most one run can charge: the start fee, and every row up to the row limit, <code>maxItems</code>. Fewer rows cost less. If you raise the limit, the most it can cost rises too.</p>
+<!-- prices -->
+<div class="table-wrap"><table id="prices">
+<caption>The Actor&rsquo;s prices used on this page</caption>
+<thead><tr><th scope="col">Charged for</th><th scope="col" class="num">Free</th><th scope="col" class="num">Starter</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Each product row</th><td class="num">$0.0025</td><td class="num">$0.00225</td></tr>
+  <tr><th scope="row">Run start, at the default 512 MB of memory</th><td class="num">$0.005</td><td class="num">$0.005</td></tr>
+  <tr><th scope="row">Price history, on top, for each row with two or more weeks</th><td class="num">$0.004</td><td class="num">$0.004</td></tr>
+</tbody>
+</table></div>
+<!-- /prices -->
+<ul>
+  <li>Apify&rsquo;s Free plan includes $5 of usage a month.</li>
+  <li>Plans above Starter pay less for a row.</li>
+  <li>A run given more than the default 512 MB of memory pays a higher start fee.</li>
+  <li>You pay what the Actor&rsquo;s price list on Apify says. We checked these figures against it on 31 December 2026. That price list shows the Starter price under Bronze.</li>
+</ul>
+
+<h2 id="before">Before you use the prices</h2>
+<ul>
+  <li><strong>Read the product names.</strong> A search can return a product you did not mean.</li>
+  <li><strong>Check that every shop answered.</strong> A shop can refuse or fail. The run then returns fewer rows, and its <code>RUN_SUMMARY</code> record names the shop.</li>
+  <li><strong>Prices in a store near you may differ.</strong> These are what the shops showed online when they were read.</li>
+  <li><strong>Check the shops&rsquo; terms.</strong> Their website terms restrict automated or commercial use, and may apply to what you do with the rows. That check is yours to make. We do not license the shops&rsquo; pictures or texts.</li>
+</ul>
+<p>We are independent and not affiliated with any shop named. We have no permission from any shop and claim none. Brand names in the inputs are examples only; we are not connected with their owners.</p>
+<p>The Actor reads Morrisons too when an input names it; none of these does.</p>
+
+<!-- examples -->
 <h2 id="products">A product or a shopping list</h2>
 
 <h3 id="own-label-or-brand-ketchup">Compare the own-label version of one product with the brand</h3>
@@ -129,7 +152,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 40
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-own-label-or-brand-ketchup" aria-label="Copy the input: Compare the own-label version of one product with the brand">Copy the input</button> <span role="status"></span></p>
-<p>One search names the brand, the other does not. Compare the <code>brand</code> and <code>unitPrice</code> fields. A product that answers both searches is returned once.</p>
+<p>One search names the brand, the other does not. Compare the <code>brand</code> and <code>unitPrice</code> fields. A product found by both searches comes back once.</p>
 <p><strong>Most one run can cost:</strong> $0.105 on Free, $0.095 on Starter. Row limit: 40.</p>
 
 <h3 id="sunday-roast-shopping">Price the shopping for a Sunday roast</h3>
@@ -147,7 +170,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 48
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-sunday-roast-shopping" aria-label="Copy the input: Price the shopping for a Sunday roast">Copy the input</button> <span role="status"></span></p>
-<p>About two rows for each item at each shop, 12 a shop at most: an item that finds fewer leaves its share to the others. Check the names and pack sizes before you add up a total.</p>
+<p>About two rows for each item at each shop, 12 a shop at most. If one item finds fewer, the others get its share. Check the names and pack sizes before you add up a total.</p>
 <p><strong>Most one run can cost:</strong> $0.125 on Free, $0.113 on Starter. Row limit: 48.</p>
 
 <h3 id="gluten-free-basics">Check what gluten-free basics cost at four shops</h3>
@@ -158,7 +181,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 60
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-gluten-free-basics" aria-label="Copy the input: Check what gluten-free basics cost at four shops">Copy the input</button> <span role="status"></span></p>
-<p>About five rows for each search at each shop, 15 a shop at most. A search can return a product that is not gluten free. This is a price list, not dietary advice: read the pack.</p>
+<p>About five rows for each search at each shop, 15 a shop at most. A search can return food that is not gluten free, so read the pack. This is a price list, not dietary advice.</p>
 <p><strong>Most one run can cost:</strong> $0.155 on Free, $0.14 on Starter. Row limit: 60.</p>
 
 <h3 id="alcohol-free-beer">See the alcohol-free beer range and its prices before you list your own</h3>
@@ -169,7 +192,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 40
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-alcohol-free-beer" aria-label="Copy the input: See the alcohol-free beer range and its prices before you list your own">Copy the input</button> <span role="status"></span></p>
-<p>Up to ten products from each shop. It is what the search returns, not a shop&rsquo;s whole range.</p>
+<p>Up to ten products from each shop. You get what the search finds, not the shop&rsquo;s whole range.</p>
 <p><strong>Most one run can cost:</strong> $0.105 on Free, $0.095 on Starter. Row limit: 40.</p>
 
 <h3 id="olive-oil-price-per-litre">Compare extra virgin olive oil by the litre, not by the bottle</h3>
@@ -180,7 +203,8 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 45
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-olive-oil-price-per-litre" aria-label="Copy the input: Compare extra virgin olive oil by the litre, not by the bottle">Copy the input</button> <span role="status"></span></p>
-<p>Up to 15 rows from each of three shops. Sort by <code>unitPriceGbpPerLitre</code>. The field is empty where the unit price is not by volume or could not be worked out. Other olive oils, and food with olive oil in its name, can appear: read the names. Aldi is left out: in our test on 2 January 2027 only two of its 15 results were extra virgin olive oil.</p>
+<p>Up to 15 rows from each of three shops. Sort by <code>unitPriceGbpPerLitre</code>. It is empty when the unit price is not by volume or could not be worked out. Read the names: other olive oils can appear, and so can food with olive oil in its name.</p>
+<p>Aldi is left out. In our test on 2 January 2027, only two of its 15 results were extra virgin olive oil.</p>
 <p><strong>Most one run can cost:</strong> $0.1175 on Free, $0.10625 on Starter. Row limit: 45.</p>
 
 <h3 id="home-baking-costs">Cost the ingredients of cakes you sell</h3>
@@ -197,7 +221,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 60
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-home-baking-costs" aria-label="Copy the input: Cost the ingredients of cakes you sell">Copy the input</button> <span role="status"></span></p>
-<p>About three rows for each ingredient at each shop, 15 a shop at most. Take the unit price of the pack you would buy.</p>
+<p>About three rows for each ingredient at each shop, 15 a shop at most. Use the unit price of the pack you would buy.</p>
 <p><strong>Most one run can cost:</strong> $0.155 on Free, $0.14 on Starter. Row limit: 60.</p>
 
 <h3 id="fruit-and-vegetable-price-sheet">Fill a kitchen&rsquo;s weekly fruit and vegetable price sheet</h3>
@@ -217,7 +241,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 96
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-fruit-and-vegetable-price-sheet" aria-label="Copy the input: Fill a kitchen&rsquo;s weekly fruit and vegetable price sheet">Copy the input</button> <span role="status"></span></p>
-<p>About three rows for each word at each shop, 24 a shop at most. A word can return ready-made food that holds it, so read the names before you fill your sheet.</p>
+<p>About three rows for each word at each shop, 24 a shop at most. A word can also find ready-made food, so read the names before you fill your sheet.</p>
 <p><strong>Most one run can cost:</strong> $0.245 on Free, $0.221 on Starter. Row limit: 96.</p>
 
 <h3 id="washing-capsules">Compare washing capsules across pack sizes</h3>
@@ -228,7 +252,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 60
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-washing-capsules" aria-label="Copy the input: Compare washing capsules across pack sizes">Copy the input</button> <span role="status"></span></p>
-<p>Up to 15 rows from each shop. Compare <code>unitPrice</code> where the shop gives it, and check <code>packSize</code>: shops do not all count a pack the same way.</p>
+<p>Up to 15 rows from each shop. Compare <code>unitPrice</code> where the shop gives it. Check <code>packSize</code> too: shops do not all count a pack the same way.</p>
 <p><strong>Most one run can cost:</strong> $0.155 on Free, $0.14 on Starter. Row limit: 60.</p>
 
 <h3 id="nappy-sizes-weekly-record">Keep a weekly record of nappy prices in two sizes</h3>
@@ -240,7 +264,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "datasetName": "nappies-{isoWeek}"
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-nappy-sizes-weekly-record" aria-label="Copy the input: Keep a weekly record of nappy prices in two sizes">Copy the input</button> <span role="status"></span></p>
-<p>About ten rows for each size at each shop, 20 a shop at most. A search can return another size, so read the names. <code>datasetName</code> names each week&rsquo;s dataset, so that it is kept until you delete it.</p>
+<p>About ten rows for each size at each shop, 20 a shop at most. Other sizes can appear, so read the names. <code>datasetName</code> gives each week its own dataset, and it is kept until you delete it.</p>
 <p><strong>Most one run can cost:</strong> $0.205 on Free, $0.185 on Starter. Row limit: 80.</p>
 
 <h3 id="aldi-store-cupboard-list">Load one shop&rsquo;s store cupboard prices into a spreadsheet or database</h3>
@@ -262,7 +286,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 100
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-aldi-store-cupboard-list" aria-label="Copy the input: Load one shop&rsquo;s store cupboard prices into a spreadsheet or database">Copy the input</button> <span role="status"></span></p>
-<p>About ten rows for each word, 100 in all at most, at Aldi, as a live search. Short words bring in other foods that hold them, so filter by name before you load the rows. Aldi rows carry no barcode.</p>
+<p>About ten rows for each word, 100 in all at most. This is a live search at Aldi. Short words also find other foods, so filter by name before you load the rows. Aldi rows have no barcode.</p>
 <p><strong>Most one run can cost:</strong> $0.255 on Free, $0.23 on Starter. Row limit: 100.</p>
 
 <h3 id="my-brand-at-four-shops">Check at what price each shop lists one brand&rsquo;s product</h3>
@@ -273,7 +297,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 40
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-my-brand-at-four-shops" aria-label="Copy the input: Check at what price each shop lists one brand&rsquo;s product">Copy the input</button> <span role="status"></span></p>
-<p>Up to ten rows from each shop, with price, card price where shown, and promotion text. Change the words to your own product.</p>
+<p>Up to ten rows from each shop, with the price, the card price where shown, and the promotion text. Change the words to your own product.</p>
 <p><strong>Most one run can cost:</strong> $0.105 on Free, $0.095 on Starter. Row limit: 40.</p>
 
 <h2 id="aisles">An aisle</h2>
@@ -289,7 +313,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 90
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-nappy-prices-three-shops" aria-label="Copy the input: Follow nappy prices at three shops">Copy the input</button> <span role="status"></span></p>
-<p>Up to 30 rows from the nappy aisle of each of three shops, in the order the shop lists them. An aisle can hold more than the limit, or less.</p>
+<p>Up to 30 rows from each shop&rsquo;s nappy aisle, in the order the shop lists them. An aisle can hold more than the limit, or less.</p>
 <p><strong>Most one run can cost:</strong> $0.23 on Free, $0.2075 on Starter. Row limit: 90.</p>
 
 <h3 id="aldi-snack-aisle">Review one aisle at one shop before a range meeting</h3>
@@ -301,7 +325,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 150
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-aldi-snack-aisle" aria-label="Copy the input: Review one aisle at one shop before a range meeting">Copy the input</button> <span role="status"></span></p>
-<p>Up to 150 rows of Aldi&rsquo;s crisps and snacks aisle. Swap the link for another aisle copied from the shop&rsquo;s own website.</p>
+<p>Up to 150 rows from Aldi&rsquo;s crisps and snacks aisle. For another aisle, copy its link from the shop&rsquo;s own website.</p>
 <p><strong>Most one run can cost:</strong> $0.38 on Free, $0.3425 on Starter. Row limit: 150.</p>
 
 <h3 id="cat-food-aisles">Check supermarket cat food prices against your pet shop&rsquo;s</h3>
@@ -316,7 +340,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 200
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-cat-food-aisles" aria-label="Copy the input: Check supermarket cat food prices against your pet shop&rsquo;s">Copy the input</button> <span role="status"></span></p>
-<p>Up to 50 rows from each shop. The aisles can hold litter and accessories as well as food.</p>
+<p>Up to 50 rows from each shop. The aisles can also hold litter and accessories.</p>
 <p><strong>Most one run can cost:</strong> $0.505 on Free, $0.455 on Starter. Row limit: 200.</p>
 
 <h3 id="toilet-roll-three-shops">Compare toilet roll packs at three shops</h3>
@@ -330,7 +354,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 90
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-toilet-roll-three-shops" aria-label="Copy the input: Compare toilet roll packs at three shops">Copy the input</button> <span role="status"></span></p>
-<p>Up to 30 rows from each of three shops. Two of the aisles hold kitchen roll and tissues too: filter by name.</p>
+<p>Up to 30 rows from each of three shops. Two of the aisles also hold kitchen roll and tissues, so filter by name.</p>
 <p><strong>Most one run can cost:</strong> $0.23 on Free, $0.2075 on Starter. Row limit: 90.</p>
 
 <h3 id="halal-and-world-foods">Look at the halal and world food aisles of two large shops</h3>
@@ -343,7 +367,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 100
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-halal-and-world-foods" aria-label="Copy the input: Look at the halal and world food aisles of two large shops">Copy the input</button> <span role="status"></span></p>
-<p>Up to 50 rows from Asda&rsquo;s halal food aisle and 50 from Tesco&rsquo;s frozen world foods and halal aisle. Not every product in them is halal: check the pack.</p>
+<p>Up to 50 rows from Asda&rsquo;s halal food aisle, and up to 50 from Tesco&rsquo;s frozen world foods and halal aisle. Not every product there is halal, so check the pack.</p>
 <p><strong>Most one run can cost:</strong> $0.255 on Free, $0.23 on Starter. Row limit: 100.</p>
 
 <h3 id="ready-meal-range-review">Build a price ladder of chilled ready meals for product development</h3>
@@ -358,7 +382,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 600
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-ready-meal-range-review" aria-label="Copy the input: Build a price ladder of chilled ready meals for product development">Copy the input</button> <span role="status"></span></p>
-<p>Up to 150 rows from each shop: name, brand, pack size, price and unit price where the shop gives them. This is the largest input here.</p>
+<p>Up to 150 rows from each shop. You get the name, brand, pack size and price, and the unit price where the shop gives it. This is the largest input here.</p>
 <p><strong>Most one run can cost:</strong> $1.505 on Free, $1.355 on Starter. Row limit: 600.</p>
 
 <h2 id="list">Your own list, again and again</h2>
@@ -391,7 +415,8 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 20
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-twenty-links-every-day" aria-label="Copy the input: Read the same twenty product pages every day">Copy the input</button> <span role="status"></span></p>
-<p>Five own-label products at four shops: mature cheddar, brown onions, olive oil, orange juice and apple juice. One row for each link that is read. Put your own links in, the same number for each shop: the limit is split equally between the shops.</p>
+<p>Five own-label products at four shops: mature cheddar, brown onions, olive oil, orange juice and apple juice. You get one row for each link that is read.</p>
+<p>Put in your own links, the same number for each shop, because the limit is split equally between the shops.</p>
 <p><strong>Most one run can cost:</strong> $0.055 on Free, $0.05 on Starter. Row limit: 20.</p>
 
 <h3 id="one-product-four-links-with-history">Follow one product at four shops, with its past weeks</h3>
@@ -407,7 +432,8 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 4
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-one-product-four-links-with-history" aria-label="Copy the input: Follow one product at four shops, with its past weeks">Copy the input</button> <span role="status"></span></p>
-<p>Four own-label litre bottles of olive oil, each with <code>priceHistory</code>: its price in our earlier weekly reads, from week 42 of 2026, where we hold it. A row with fewer than two weeks costs nothing extra.</p>
+<p>Four own-label litre bottles of olive oil. <code>priceHistory</code> gives each one&rsquo;s price in our earlier weekly reads, where we hold it. They start in week 42 of 2026 (mid-October).</p>
+<p>A row with fewer than two weeks of history costs nothing extra.</p>
 <p><strong>Most one run can cost:</strong> $0.031 on Free, $0.03 on Starter. Row limit: 4, with price history.</p>
 
 <h3 id="any-change-on-my-products">Get only the products on your own list whose price changed since the last run</h3>
@@ -433,7 +459,8 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 12
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-any-change-on-my-products" aria-label="Copy the input: Get only the products on your own list whose price changed since the last run">Copy the input</button> <span role="status"></span></p>
-<p>Twelve products at three shops, by the shop&rsquo;s own product id (the <code>retailerProductId</code> of an ordinary row). The first run returns nothing. Later runs return only the products whose price differs from the run before. Sainsbury&rsquo;s is left out here because its product service can refuse, and this mode has no other way to read it.</p>
+<p>Twelve products at three shops. Each is named by the shop&rsquo;s own product id, which is the <code>retailerProductId</code> of an ordinary row. The first run returns nothing. Later runs return only the products whose price differs from the run before.</p>
+<p>Sainsbury&rsquo;s is left out because its product service can refuse, and this mode has no other way to read it.</p>
 <p><strong>Most one run can cost:</strong> $0.035 on Free, $0.032 on Starter. Row limit: 12.</p>
 
 <h3 id="four-week-move-on-my-list">See which of twenty products changed over the last four weeks</h3>
@@ -465,7 +492,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 20
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-four-week-move-on-my-list" aria-label="Copy the input: See which of twenty products changed over the last four weeks">Copy the input</button> <span role="status"></span></p>
-<p>One row for each product whose stored price, was-price, card price or promotion text differs between our latest weekly read and the one four weeks before it, with both values. Unchanged products give no row and are not charged.</p>
+<p>This compares our latest weekly read with the one four weeks before it. You get one row for each product whose stored price, was-price, card price or promotion text differs, with both values. Unchanged products give no row and are not charged.</p>
 <p><strong>Most one run can cost:</strong> $0.055 on Free, $0.05 on Starter. Row limit: 20.</p>
 
 <h2 id="past">Past weeks, and assistants</h2>
@@ -479,7 +506,7 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "includePriceHistory": true
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-chocolate-bar-price-history" aria-label="Copy the input: See how chocolate bar prices moved since October 2026">Copy the input</button> <span role="status"></span></p>
-<p>Up to ten products from each shop, each with <code>priceHistory</code> where we hold earlier weeks, from week 42 of 2026. We hold nothing earlier.</p>
+<p>Up to ten products from each shop. Each has <code>priceHistory</code> where we hold earlier weeks. Our history starts in week 42 of 2026 (mid-October), and we hold nothing earlier.</p>
 <p><strong>Most one run can cost:</strong> $0.265 on Free, $0.255 on Starter. Row limit: 40, with price history.</p>
 
 <h3 id="black-friday-week-prices">Look up what twenty products cost in Black Friday week</h3>
@@ -511,7 +538,8 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "maxItems": 20
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-black-friday-week-prices" aria-label="Copy the input: Look up what twenty products cost in Black Friday week">Copy the input</button> <span role="status"></span></p>
-<p>The price, was-price, card price and promotion text our weekly read stored in week 48 of 2026: read on Sunday 29 November, two days after Black Friday, so an offer that ended before that day is not in it. These rows carry the shop and product id, no product name. A product we did not hold that week gives no row and is not charged.</p>
+<p>You get the price, was-price, card price and promotion text we stored for week 48 of 2026. They were read on Sunday 29 November, two days after Black Friday, so an offer that ended before that day is missing.</p>
+<p>The rows carry the shop and product id, not the product name. A product we did not hold that week gives no row and is not charged.</p>
 <p><strong>Most one run can cost:</strong> $0.055 on Free, $0.05 on Starter. Row limit: 20.</p>
 
 <h3 id="one-answer-for-a-chatbot">Give an assistant a short answer to one price question</h3>
@@ -523,11 +551,17 @@ caption{text-align:left;color:var(--muted);font-size:14px}
   "source": "snapshot"
 }</code></pre>
 <p class="copy"><button type="button" class="btn btn-outline" data-copy="input-one-answer-for-a-chatbot" aria-label="Copy the input: Give an assistant a short answer to one price question">Copy the input</button> <span role="status"></span></p>
-<p>Up to two rows from each shop, from our latest weekly read, not live. It matches the words in the name, so have the assistant read the names. <code>scrapedAt</code> shows when each price was read.</p>
+<p>Up to two rows from each shop, from our latest weekly read, not live. <code>scrapedAt</code> shows when each price was read. The search matches the words in the name, so have the assistant read the names.</p>
 <p><strong>Most one run can cost:</strong> $0.025 on Free, $0.023 on Starter. Row limit: 8.</p>
 <!-- /examples -->
 
-<p>For code that starts these runs, see <a href="/uk-supermarket-prices-api/">the API page</a>, or <a href="/guides/uk-shop-prices-python-notebook/">the notebook guide</a> to read the rows into a table. Changes to the Actor are announced in our <a href="/notices/">notices</a>. Where else to get supermarket prices: <a href="/guides/uk-supermarket-price-data/">free UK tools and price data</a>.</p>
+<h2 id="next">Next steps</h2>
+<ul>
+  <li>Start these runs from your own code: <a href="/uk-supermarket-prices-api/">API examples</a>.</li>
+  <li>Read the rows into a table with Python: <a href="/guides/uk-shop-prices-python-notebook/">the notebook guide</a>.</li>
+  <li>See what changes in the Actor: <a href="/notices/">notices</a>.</li>
+  <li>Get supermarket prices elsewhere: <a href="/guides/uk-supermarket-price-data/">free UK tools and price data</a>.</li>
+</ul>
 </main>
 <!-- site:footer -->
 <footer class="site-footer">

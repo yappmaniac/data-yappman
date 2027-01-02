@@ -53,16 +53,25 @@
 <main id="main" tabindex="-1">
 <header>
   <h1>UK shop prices in a Python notebook</h1>
-  <p class="sub">Read online shelf prices at Tesco, Sainsbury&rsquo;s, Asda and Aldi into a table, and keep your own history. Each grey block is one notebook cell.</p>
+  <p class="sub">Read online shelf prices at Tesco, Sainsbury&rsquo;s, Asda and Aldi into a table, and keep your own history. Copy each grey block into a notebook cell.</p>
 </header>
 <p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
 
-<p>The prices come from our own Actor, <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=guides-uk-shop-prices-python-notebook&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a>, run on your Apify account. A run costs money. We are independent and not affiliated with any shop named.</p>
-<p><strong>Before you start.</strong> The prices are what the shops showed online at the time in <code>scrapedAt</code>; prices in a store near you may differ. We have no permission from any shop and claim none. We do not license the shops&rsquo; pictures or texts. The shops&rsquo; website terms restrict automated or commercial use and may apply to what you do with the rows; checking that is for you.</p>
-
 <h2 id="need">What you need</h2>
-<p>Python 3.11 or later, Jupyter or another notebook, and an Apify account with its API token. Install the two packages in a cell with <code>%pip install apify-client==3.2.1 pandas==2.3.3</code>.</p>
-<p>Put the token in an environment variable named <code>APIFY_TOKEN</code> before you start the notebook (<a href="https://github.com/yappmaniac/yappman-examples#setup" rel="noopener">how to set it</a>). Do not type the token into a cell: notebooks get saved and shared.</p>
+<ul>
+  <li>Python 3.11 or later, and Jupyter or another notebook.</li>
+  <li>Two packages. Install them in a cell with <code>%pip install apify-client==3.2.1 pandas==2.3.3</code>.</li>
+  <li>An Apify account and its API token. Put the token in an environment variable named <code>APIFY_TOKEN</code> before you start the notebook (<a href="https://github.com/yappmaniac/yappman-examples#setup" rel="noopener">how to set it</a>).</li>
+</ul>
+<p>Do not type the token into a cell: notebooks get saved and shared.</p>
+<p>The prices come from our own Actor, <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=guides-uk-shop-prices-python-notebook&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a>. It runs on your Apify account, and each run costs money. <a href="#cost">See what a run costs</a>.</p>
+
+<h2 id="before">Before you use the prices</h2>
+<ul>
+  <li><strong>Prices in a store near you may differ.</strong> These are what the shops showed online at the time in <code>scrapedAt</code>.</li>
+  <li><strong>Check the shops&rsquo; terms.</strong> Their website terms restrict automated or commercial use, and may apply to what you do with the rows. That check is yours to make. We do not license the shops&rsquo; pictures or texts.</li>
+  <li><strong>We are independent</strong> and not affiliated with any shop named. We have no permission from any shop and claim none.</li>
+</ul>
 
 <h2 id="setup">1. Set up</h2>
 <pre data-cell="1" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">import os
@@ -87,9 +96,9 @@ run = client.actor("yappman/uk-supermarket-price-scraper").call(
     run_timeout=timedelta(minutes=10),
     logger=None,
 )</code></pre>
-<p><strong>This cell starts a paid run each time you execute it</strong>, also with &ldquo;Run all&rdquo;. Two settings limit what it costs:</p>
+<p><strong>This cell starts a paid run each time you run it</strong>, also with &ldquo;Run all&rdquo;. Two settings limit the cost:</p>
 <ul>
-  <li><code>maxItems</code> is the most rows the run saves, split equally between the shops: here up to 10 from each.</li>
+  <li><code>maxItems</code> is the most rows the run saves. It is split equally between the shops, so here you get up to 10 from each.</li>
   <li><code>max_total_charge_usd</code> is Apify&rsquo;s maximum charge for the run. The Actor stops saving rows when it is reached.</li>
 </ul>
 <div class="table-wrap"><table id="cost">
@@ -101,7 +110,8 @@ run = client.actor("yappman/uk-supermarket-price-scraper").call(
   <tr><th scope="row">The same every day for 30 days, at most</th><td>$3.15</td><td>$2.85</td><td>$2.55</td><td>$1.95</td></tr>
 </tbody>
 </table></div>
-<p>Apify&rsquo;s Free plan includes $5 of usage a month. If you change <code>maxItems</code>, change the maximum charge with it. If the cell stops with a network error, look for the run in Apify Console before you execute it again, because it may still be going.</p>
+<p>Apify&rsquo;s Free plan includes $5 of usage a month. If you change <code>maxItems</code>, change the maximum charge with it.</p>
+<p>If the cell stops with a network error, look in Apify Console before you run it again. The first run may still be going.</p>
 
 <h2 id="check">3. Check which shops were read</h2>
 <pre data-cell="3" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">if run is None or run.status != "SUCCEEDED":
@@ -113,7 +123,7 @@ if record is None:
 else:
     for shop, info in record["value"]["perRetailer"].items():
         print(shop, info["status"], info.get("reason") or "")</code></pre>
-<p>A run can succeed with a shop missing. When a shop does not show <code>ok</code>, it was not fully read, so a missing row does not mean &ldquo;not stocked&rdquo;.</p>
+<p>A run can succeed with a shop missing. If a shop does not show <code>ok</code>, it was not fully read. A missing product may still be on sale there.</p>
 
 <h2 id="table">4. Make a table</h2>
 <pre data-cell="4" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">COLUMNS = ["retailer", "retailerProductId", "ean", "name", "packSize", "price", "loyaltyPrice",
@@ -123,13 +133,19 @@ df = pd.DataFrame(rows, columns=COLUMNS)
 df["ean"] = df["ean"].str.join(";")
 df["scrapedAt"] = pd.to_datetime(df["scrapedAt"], utc=True)
 df</code></pre>
-<p><code>price</code> is the shelf price in pounds. <code>loyaltyPrice</code> is a card price, where the shop shows one for a single item. <code>ean</code> is the barcode, empty where the shop publishes none (Aldi). For products sold by weight, add <code>unitPriceGbpPerKg</code> to <code>COLUMNS</code> and use it in cell 5 in place of the per-litre column.</p>
+<ul>
+  <li><code>price</code> is the shelf price in pounds.</li>
+  <li><code>loyaltyPrice</code> is a card price, where the shop shows one for a single item.</li>
+  <li><code>ean</code> is the barcode. It is empty where the shop publishes none (Aldi).</li>
+</ul>
+<p>For products sold by weight, add <code>unitPriceGbpPerKg</code> to <code>COLUMNS</code>. Then use it in cell 5 in place of the per-litre column.</p>
 
 <h2 id="compare">5. The lowest price per litre at each shop</h2>
 <pre data-cell="5" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">per_litre = df.dropna(subset=["unitPriceGbpPerLitre"]).sort_values("unitPriceGbpPerLitre")
 lowest = per_litre.drop_duplicates("retailer")
 print(lowest[["retailer", "name", "packSize", "price", "unitPriceGbpPerLitre"]].to_string(index=False))</code></pre>
-<p>Read the names before you compare: a shop&rsquo;s search can return a different kind of product. This is the lowest among the rows this run returned, at shelf prices. It does not say which shop is cheapest. The result has this shape:</p>
+<p>Read the names before you compare: a shop&rsquo;s search can return a different kind of product.</p>
+<p>You see the lowest shelf price per litre among the rows of this run. It does not tell you which shop is cheapest. The result looks like this:</p>
 <div class="table-wrap"><table id="sample">
 <caption>Invented example to show the shape. These are not real products or prices.</caption>
 <thead><tr><th>retailer</th><th>name</th><th>packSize</th><th>price</th><th>unitPriceGbpPerLitre</th></tr></thead>
@@ -150,15 +166,17 @@ if os.path.exists(PATH):
 new = new.drop_duplicates(["retailer", "retailerProductId", "scrapedAt"], keep="last")
 new.to_csv(PATH, index=False)
 print(len(new), "rows in", PATH)</code></pre>
-<p>Executing this cell twice on the same run adds nothing the second time. The product id and the barcode are read back as text, so leading zeros stay. A day without a run stays a gap.</p>
+<p>You can run this cell twice on the same run: the second time adds nothing. Product ids and barcodes are read back as text, so they keep their leading zeros. A day without a run stays a gap.</p>
 
 <h2 id="daily">7. Read a daily run instead of starting one</h2>
-<p><a href="https://github.com/yappmaniac/yappman-examples/blob/main/uk-scripts/python/schedule_task.py" rel="noopener">schedule_task.py</a> creates a task with a maximum charge and a daily schedule, switched off until you add <code>--enable</code>. A scheduled run is a paid run; <a href="https://github.com/yappmaniac/yappman-examples/tree/main/uk-scripts" rel="noopener">the scripts&rsquo; page</a> says what it can cost. Set <code>TASK_ID</code> in your environment, execute cell 1, then this cell, then cells 3 to 6; leave out cell 2.</p>
+<p><a href="https://github.com/yappmaniac/yappman-examples/blob/main/uk-scripts/python/schedule_task.py" rel="noopener">schedule_task.py</a> sets up a daily run for you, with a maximum charge. Its schedule stays off until you add <code>--enable</code>. Each scheduled run is paid; <a href="https://github.com/yappmaniac/yappman-examples/tree/main/uk-scripts" rel="noopener">the scripts&rsquo; page</a> says what it can cost.</p>
+<p>To read its rows, set <code>TASK_ID</code> in your environment. Run cell 1, then the cell below, then cells 3 to 6. Leave out cell 2.</p>
 <pre data-cell="7" style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">task_id = os.environ.get("TASK_ID")  # letters and digits, or yourname~taskname
 if task_id:
     run = client.task(task_id).last_run(status="SUCCEEDED").get()
     print(run.id if run else "That task has no successful run yet.")</code></pre>
-<p>This starts no run. The last successful run may be an old one if a later run failed, so read <code>scrapedAt</code>. Apify counts reading stored rows through the API, here and in cell 4, as platform usage of your account.</p>
+<p>This cell starts no run. If a later run failed, you get an older one, so check the date in <code>scrapedAt</code>.</p>
+<p>Reading stored rows, here and in cell 4, counts as platform usage of your Apify account.</p>
 
 <h2 id="next">Ready-made scripts for the next step</h2>
 <p>These are in our public examples, with what each one can cost:</p>
@@ -168,8 +186,9 @@ if task_id:
   <li><a href="https://github.com/yappmaniac/yappman-examples/blob/main/uk-scripts/python/last_run_to_excel.py" rel="noopener">last_run_to_excel.py</a>: a task&rsquo;s last run as an Excel file.</li>
   <li><a href="https://github.com/yappmaniac/yappman-examples/blob/main/uk-scripts/python/webhook_receiver.py" rel="noopener">webhook_receiver.py</a>: save the rows when a scheduled run finishes.</li>
 </ul>
-<p>Other searches, aisles and product links for cell 2: <a href="/guides/uk-supermarket-price-inputs/">24 ready inputs</a>, each with the most a run can cost. They are JSON, so write <code>true</code> as <code>True</code> in Python, and set the maximum charge to match. The inputs there for price moves and past weeks (modes <code>watchlist</code>, <code>pointInTime</code> and <code>changesSince</code>) return other columns, which cells 4 to 6 do not read. Calling the Actor from a program: <a href="/uk-supermarket-prices-api/">API examples in Python, Node and curl</a>.</p>
-<p>Changes to the Actor are announced in our <a href="/notices/">notices</a>. Where else to get supermarket prices: <a href="/guides/uk-supermarket-price-data/">free UK tools and price data</a>.</p>
+<p>Other searches, aisles and product links for cell 2: <a href="/guides/uk-supermarket-price-inputs/">24 ready inputs</a>, each with the most a run can cost. The inputs there for price moves and past weeks (modes <code>watchlist</code>, <code>pointInTime</code> and <code>changesSince</code>) return other columns, which cells 4 to 6 do not read.</p>
+<p>They are JSON, so write <code>true</code> as <code>True</code> in Python. Set the maximum charge to match.</p>
+<p>More pages: <a href="/uk-supermarket-prices-api/">API examples in Python, Node and curl</a>, <a href="/notices/">notices of changes to the Actor</a>, and <a href="/guides/uk-supermarket-price-data/">free UK tools and price data</a>.</p>
 </main>
 <!-- site:footer -->
 <footer class="site-footer">
