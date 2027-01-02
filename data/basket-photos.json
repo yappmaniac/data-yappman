@@ -5,24 +5,111 @@
   "url": "https://creativecommons.org/licenses/by-sa/3.0/"
  },
  "items": {
+  "actimel-immune-support-live-yoghurt-drink-multifruit-800g": [
+   {
+    "b": "5016769993724",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "alpro-soya-chilled-drink-1000ml": [
+   {
+    "b": "5411188091912",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "ambrosia-creamed-semolina-tin-400g": [
+   {
+    "b": "5000354800986",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "ambrosia-devon-custard-400g": [
+   {
+    "b": "5000354800870",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5000184311409",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "ambrosia-light-less-sugar-fat-custard-500g": [
+   {
+    "b": "5000354918933",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "anchor-salted-butter-200g": [
+   {
+    "b": "5000246728725",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "angel-delight-butterscotch-59g": [
+   {
+    "b": "5000354770333",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
   "apple-juice-1l": [
    {
     "b": "5000119010674",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000100861",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000027563557",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "apples-braeburn-6": [
@@ -30,13 +117,15 @@
     "b": "0000000332286",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781401261",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "apples-gala-6": [
@@ -44,13 +133,15 @@
     "b": "0000000323628",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781401285",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "apples-granny-smith-6": [
@@ -58,7 +149,15 @@
     "b": "0000000009126",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   },
+   {
+    "b": "5054781401100",
+    "s": [
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "apricot-jam-454g": [
@@ -66,13 +165,60 @@
     "b": "5000119103376",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000036856",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "ardennes-pate-170g": [
+   {
+    "b": "5059697750199",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000000130486",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "arla-bob-semi-skimmed-milk-that-tastes-2000ml": [
+   {
+    "b": "5000246728183",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "atora-the-original-shredded-beef-suet-200g": [
+   {
+    "b": "5000354923968",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5000354912719",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "avocado-single": [
@@ -80,7 +226,8 @@
     "b": "5054781593683",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "bacon-back-300g": [
@@ -88,13 +235,15 @@
     "b": "5052319993325",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000473255",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "bacon-smoked-back-300g": [
@@ -102,13 +251,15 @@
     "b": "5052319996036",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000473248",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "bacon-streaky-300g": [
@@ -116,13 +267,15 @@
     "b": "5053526420093",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001704914",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "baked-beans-400g": [
@@ -130,19 +283,22 @@
     "b": "5052910760050",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000358484",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021045622",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "bananas-5": [
@@ -150,13 +306,15 @@
     "b": "0000010001875",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001768558",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "basmati-rice-1000g": [
@@ -164,19 +322,51 @@
     "b": "5000119309235",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000053433",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063334013301",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "batchelors-cup-soup-cream-of-vegetable-croutons-122g": [
+   {
+    "b": "5000175409078",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "batchelors-super-noodles-chicken-90g": [
+   {
+    "b": "5000354405099",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5000175410203",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "beans-butter-400g": [
@@ -184,13 +374,15 @@
     "b": "5051399183664",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070637104",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "beans-cannellini-400g": [
@@ -198,13 +390,15 @@
     "b": "5051399183589",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781874355",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "beans-green-tin-400g": [
@@ -212,13 +406,15 @@
     "b": "0000000187312",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781246534",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "beef-burgers-454g": [
@@ -226,7 +422,8 @@
     "b": "5057008391376",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "beef-burgers-quarter-pounders-4": [
@@ -234,7 +431,8 @@
     "b": "0000001292855",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "beef-diced-400g": [
@@ -242,13 +440,108 @@
     "b": "5059512736681",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070046449",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "beef-rump-steak-255g": [
+   {
+    "b": "5057545713815",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5054070136058",
+    "s": [
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "bens-original-long-grain-microwave-rice-220g": [
+   {
+    "b": "5010034013674",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "betty-crocker-rich-cream-cheese-style-icing-400g": [
+   {
+    "b": "5010084902706",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "biotiful-gut-health-kefir-natural-yogurt-original-350g": [
+   {
+    "b": "5060337222143",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "birds-eye-chicken-shop-ultimate-breaded-chicken-227g": [
+   {
+    "b": "5000116125401",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "birds-eye-crispy-battered-fish-fingers-224g": [
+   {
+    "b": "5000116102464",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "birds-eye-crispy-chicken-dippers-697g": [
+   {
+    "b": "5000116123919",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "birds-eye-petits-pois-545g": [
+   {
+    "b": "5000116112104",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "biscuits-chocolate-digestive-300g": [
@@ -256,19 +549,22 @@
     "b": "5000119146472",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000442756",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021148064",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "biscuits-rich-tea-300g": [
@@ -276,13 +572,44 @@
     "b": "5057373027627",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781719489",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "bisto-onion-gravy-granules-190g": [
+   {
+    "b": "5000354919565",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5010024107536",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "bisto-original-gravy-powder-200g": [
+   {
+    "b": "5000354909924",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "black-seedless-grapes-500g": [
@@ -290,19 +617,45 @@
     "b": "0000010076149",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001669756",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089708927",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "blackberries-150g": [
+   {
+    "b": "0000003257036",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000001834857",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000023006263",
+    "s": [
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "blueberries-150g": [
@@ -310,31 +663,36 @@
     "b": "0000003257005",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001835151",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000259545",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000297240",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089708972",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "bolognese-sauce-500g": [
@@ -342,19 +700,33 @@
     "b": "5000462162617",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001327229",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5052449668650",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "bovril-beef-extract-250g": [
+   {
+    "b": "0000050184439",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "bramley-apple-sauce-270g": [
@@ -362,13 +734,15 @@
     "b": "5018374207944",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172101719",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "bran-flakes-500g": [
@@ -377,19 +751,62 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5000127061095",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050083174605",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "branston-baked-beans-in-tomato-sauce-1640g": [
+   {
+    "b": "5000232875303",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "branston-pickle-360g": [
+   {
+    "b": "5060336505025",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "branston-small-chunk-pickle-360g": [
+   {
+    "b": "5060336505209",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5000354902154",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "bread-warburtons-wholemeal-800g": [
@@ -398,7 +815,8 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "bread-white-800g": [
@@ -408,7 +826,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "bread-wholemeal-800g": [
@@ -416,13 +835,33 @@
     "b": "5057545619520",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000280457",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "british-chicken-drum-fillets-600g": [
+   {
+    "b": "5063089331828",
+    "s": [
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "british-fresh-medium-whole-chicken-1550g": [
+   {
+    "b": "0000000296953",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "broccoli-350g": [
@@ -430,7 +869,8 @@
     "b": "0000003318003",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "broccoli-frozen-1000g": [
@@ -438,7 +878,8 @@
     "b": "5050854264375",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "broccoli-tenderstem-200g": [
@@ -446,7 +887,15 @@
     "b": "0000003323045",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000001257090",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "brussels-sprouts-500g": [
@@ -454,13 +903,15 @@
     "b": "0000003431719",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000012362",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "butter-lurpak-slightly-salted-250g": [
@@ -470,7 +921,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "butter-salted-250g": [
@@ -478,13 +930,15 @@
     "b": "0000000351546",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5051413679968",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "butter-unsalted-250g": [
@@ -492,13 +946,96 @@
     "b": "5054775188321",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5051413679975",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "butterkist-microwave-popcorn-sweet-salted-180g": [
+   {
+    "b": "5000237129753",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5010511474936",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5000237126752",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "cadbury-dairy-milk-buttons-ice-cream-cones-400ml": [
+   {
+    "b": "5010238014316",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "caesar-dressing-250ml": [
+   {
+    "b": "5051622956058",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000001898118",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5052449515435",
+    "s": [
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "carnation-evaporated-milk-tin-170g": [
+   {
+    "b": "5010346000003",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "carnation-sweetened-condensed-milk-397g": [
+   {
+    "b": "8715000934720",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "carrot-batons-400g": [
@@ -506,7 +1043,8 @@
     "b": "5063089866306",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "carrot-coriander-soup-600g": [
@@ -514,19 +1052,22 @@
     "b": "5050179965940",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001016093",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5051413975930",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "carrots-1kg": [
@@ -534,13 +1075,48 @@
     "b": "0000003335215",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001007770",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "carrs-melts-cheese-crackers-150g": [
+   {
+    "b": "5000168085593",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "castello-extra-creamy-brie-cheese-200g": [
+   {
+    "b": "5711953070266",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "cathedral-city-extra-mature-cheddar-cheese-350g": [
+   {
+    "b": "5000295141599",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "cauliflower-1": [
@@ -548,13 +1124,15 @@
     "b": "0000003023594",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000023029781",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cauliflower-florets-frozen-900g": [
@@ -562,7 +1140,8 @@
     "b": "5053526969691",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "celery-1": [
@@ -570,19 +1149,22 @@
     "b": "0000003488805",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000045766",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000023003460",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cereal-coco-pops-430g": [
@@ -592,7 +1174,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cereal-crunchy-nut-460g": [
@@ -602,13 +1185,15 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5000127049307",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cereal-special-k-440g": [
@@ -617,7 +1202,8 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "chantenay-carrots-400g": [
@@ -625,7 +1211,8 @@
     "b": "0000003301234",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheddar-mature-400g": [
@@ -633,19 +1220,22 @@
     "b": "5057753909536",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001697063",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172404711",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-brie-160g": [
@@ -653,19 +1243,22 @@
     "b": "5059697271137",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001673791",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172405169",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-cathedral-city-mature-350g": [
@@ -675,7 +1268,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-cheddar-extra-mature-400g": [
@@ -683,19 +1277,22 @@
     "b": "5057753902384",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001696844",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172404773",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-cheddar-grated-250g": [
@@ -703,19 +1300,22 @@
     "b": "5000436510826",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001408713",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070275603",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-cheddar-medium-400g": [
@@ -723,19 +1323,22 @@
     "b": "5057753909383",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001696738",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172404759",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-cheddar-mild-400g": [
@@ -743,19 +1346,22 @@
     "b": "5057753934453",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001697056",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172404735",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-cheddar-slices-240g": [
@@ -763,19 +1369,22 @@
     "b": "5051790298110",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001225990",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070150351",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-cottage-300g": [
@@ -783,7 +1392,8 @@
     "b": "5051413894651",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-edam-300g": [
@@ -791,13 +1401,15 @@
     "b": "5059697756955",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000170512",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-feta-200g": [
@@ -805,19 +1417,22 @@
     "b": "5051140455736",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001178395",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000027347652",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-halloumi-225g": [
@@ -825,19 +1440,22 @@
     "b": "5057373126719",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001729313",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172111459",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-philadelphia-original-280g": [
@@ -847,7 +1465,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-red-leicester-400g": [
@@ -855,13 +1474,15 @@
     "b": "5057753926748",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172404636",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cheese-soft-200g": [
@@ -869,7 +1490,8 @@
     "b": "5052449483161",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cherry-tomatoes-330g": [
@@ -877,7 +1499,31 @@
     "b": "0000000446334",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "chia-seeds-150g": [
+   {
+    "b": "0000003263976",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000000250238",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5054781053002",
+    "s": [
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "chicken-breast-diced-400g": [
@@ -885,19 +1531,22 @@
     "b": "5057753932916",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000366670",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172863419",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "chicken-breast-fillets-1kg": [
@@ -905,7 +1554,8 @@
     "b": "5057373224538",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "chicken-dippers-frozen-450g": [
@@ -913,13 +1563,15 @@
     "b": "5052320859733",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000308465",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "chicken-drumsticks-1000g": [
@@ -927,13 +1579,24 @@
     "b": "5054268934688",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001850420",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "chicken-hotpot-400g": [
+   {
+    "b": "5057172726714",
+    "s": [
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "chicken-nuggets-frozen-450g": [
@@ -941,7 +1604,8 @@
     "b": "0000000308496",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "chicken-thigh-fillets-600g": [
@@ -949,7 +1613,8 @@
     "b": "5054269362978",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "chicken-thighs-1kg": [
@@ -957,13 +1622,15 @@
     "b": "5054268934725",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000418379",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "chicken-wings-1000g": [
@@ -971,13 +1638,15 @@
     "b": "5059697733185",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000299756",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "chickpeas-400g": [
@@ -986,7 +1655,8 @@
     "s": [
      "tesco",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "chocolate-dairy-milk-180g": [
@@ -996,25 +1666,74 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "7622300736224",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "7622300735838",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "7622201783365",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "chopped-pork-ham-200g": [
+   {
+    "b": "5052320503476",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000001184778",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5054781339892",
+    "s": [
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "clover-original-spread-500g": [
+   {
+    "b": "5000295008069",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "coca-cola-original-taste-soft-drink-2640ml": [
+   {
+    "b": "5449000058386",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "cocoa-powder-250g": [
@@ -1022,13 +1741,15 @@
     "b": "5057545713419",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063334042981",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cod-fillets-240g": [
@@ -1036,19 +1757,22 @@
     "b": "5057008059573",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063334025175",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089820391",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "coffee-instant-100g": [
@@ -1056,7 +1780,8 @@
     "b": "8711000519325",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "coffee-instant-granules-200g": [
@@ -1064,7 +1789,8 @@
     "b": "5018374766960",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cola-2l": [
@@ -1072,19 +1798,22 @@
     "b": "5000436777533",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001723403",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172977581",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cola-coca-cola-7920ml": [
@@ -1094,7 +1823,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cola-coca-cola-zero-2000ml": [
@@ -1103,19 +1833,22 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5449000131843",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5449000669902",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cola-diet-2000ml": [
@@ -1123,13 +1856,15 @@
     "b": "0000001321777",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021105593",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cola-pepsi-max-2000ml": [
@@ -1139,19 +1874,22 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "4060800105295",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5011026005592",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cola-pepsi-regular-2000ml": [
@@ -1160,7 +1898,8 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "coleslaw-300g": [
@@ -1168,13 +1907,15 @@
     "b": "0000003323861",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854584183",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "corned-beef-340g": [
@@ -1184,13 +1925,33 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5000232818942",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "cornetto-classico-ice-cream-cones-540ml": [
+   {
+    "b": "8711327318373",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "8712100879302",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "cornflakes-500g": [
@@ -1200,19 +1961,51 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5053827209175",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5059319014814",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "cornish-ice-cream-2000ml": [
+   {
+    "b": "5000462653986",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   }
+  ],
+  "costa-instant-coffee-smooth-medium-roast-100g": [
+   {
+    "b": "5039303005004",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "costa-signature-blend-ground-for-cafetiere-200g": [
+   {
+    "b": "7622210020673",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "cottage-pie-ready-meal-400g": [
@@ -1220,19 +2013,22 @@
     "b": "5059697706653",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001190502",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172726707",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "crackers-cream-300g": [
@@ -1240,19 +2036,22 @@
     "b": "5057545916049",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000440127",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000020336929",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "crackers-wheat-200g": [
@@ -1260,19 +2059,49 @@
     "b": "5000119014436",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000135337",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000027304389",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "cranberry-sauce-200g": [
+   {
+    "b": "5054269765397",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5057172101535",
+    "s": [
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "cravendale-filtered-fresh-semi-skimmed-milk-fresher-1000ml": [
+   {
+    "b": "5000181024029",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "cream-double-300ml": [
@@ -1280,19 +2109,22 @@
     "b": "5051399457208",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001510294",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854830693",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cream-of-chicken-soup-400g": [
@@ -1300,19 +2132,22 @@
     "b": "5000436960195",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001850765",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021085437",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cream-of-mushroom-soup-400g": [
@@ -1320,19 +2155,22 @@
     "b": "5000436960218",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001220919",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070650219",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cream-single-300ml": [
@@ -1340,19 +2178,22 @@
     "b": "5051399456928",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001510256",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854830723",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cream-soured-300ml": [
@@ -1360,19 +2201,22 @@
     "b": "5052003444355",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001510409",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854584787",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cream-whipping-300ml": [
@@ -1380,13 +2224,15 @@
     "b": "5051399456652",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854830785",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "croissants-4": [
@@ -1394,7 +2240,8 @@
     "b": "5018374041319",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "crumpets-6": [
@@ -1404,7 +2251,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "crunchy-peanut-butter-340g": [
@@ -1412,19 +2260,22 @@
     "b": "5000119003843",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001179095",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172515431",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "cucumber-1": [
@@ -1432,13 +2283,59 @@
     "b": "0000010015599",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854209970",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "cully-sully-chicken-vegetable-soup-400g": [
+   {
+    "b": "5391511420209",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "daddies-brown-sauce-400g": [
+   {
+    "b": "5000111046763",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "daddies-tomato-ketchup-400g": [
+   {
+    "b": "5000111046367",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "dairylea-cheese-spread-triangles-124.8g": [
+   {
+    "b": "7622210317629",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "dark-soy-sauce-150ml": [
@@ -1446,13 +2343,15 @@
     "b": "5057008763104",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089172865",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "digestive-biscuits-400g": [
@@ -1460,19 +2359,22 @@
     "b": "5059697744303",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063334010621",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089472170",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "dijon-mustard-185g": [
@@ -1480,19 +2382,22 @@
     "b": "5051140474201",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000284493",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021060175",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "dishwasher-tabs-30": [
@@ -1500,7 +2405,77 @@
     "b": "0000000492263",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "dolmio-bolognese-smooth-tomato-red-pasta-sauce-675g": [
+   {
+    "b": "4002359020193",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "4002359004841",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "dolmio-lasagne-creamy-white-pasta-sauce-655g": [
+   {
+    "b": "4002359020308",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "4002359646430",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "dolmio-stir-in-pasta-sauce-sun-dried-150g": [
+   {
+    "b": "5010034592605",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "domestos-thick-bleach-original-toilet-bathroom-750ml": [
+   {
+    "b": "5000186481001",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "douwe-egberts-pure-gold-instant-coffee-190g": [
+   {
+    "b": "8711000279472",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "dr-pepper-2000ml": [
@@ -1509,7 +2484,19 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "dr-pepper-2640ml": [
+   {
+    "b": "5449000060501",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "easy-peelers-600g": [
@@ -1517,13 +2504,15 @@
     "b": "0000010002230",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172014866",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "eggs-free-range-12": [
@@ -1531,25 +2520,29 @@
     "b": "5051140150457",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001454437",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000352857",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000020406127",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "eggs-free-range-6": [
@@ -1557,19 +2550,22 @@
     "b": "5018374888303",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001217117",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000020406103",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "eggs-medium-12": [
@@ -1577,13 +2573,40 @@
     "b": "5051140150471",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000027348048",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "elmlea-double-alternative-to-cream-270ml": [
+   {
+    "b": "8719200204768",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "8712566052790",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "8719200086050",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "energy-red-bull-250ml": [
@@ -1592,25 +2615,29 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000090376368",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "9002490100070",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000090454615",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "english-mustard-185g": [
@@ -1618,19 +2645,22 @@
     "b": "5063250546006",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001270105",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854213380",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "evaporated-milk-410g": [
@@ -1638,19 +2668,40 @@
     "b": "5000462690424",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000358682",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5051413578223",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "evian-natural-bottled-mineral-still-water-1500ml": [
+   {
+    "b": "3068320084602",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "3068320130040",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "extra-thick-double-cream-300ml": [
@@ -1658,13 +2709,33 @@
     "b": "0000001510355",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854830747",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "fage-total-fat-greek-recipe-yogurt-450g": [
+   {
+    "b": "5201054017432",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5201054082010",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "fanta-orange-2000ml": [
@@ -1673,7 +2744,8 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "filtered-semi-skimmed-milk-2000ml": [
@@ -1681,13 +2753,15 @@
     "b": "5000358397956",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089019924",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "filtered-whole-milk-2000ml": [
@@ -1695,7 +2769,18 @@
     "b": "5000358397659",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "finne-brogue-naked-ultimate-pork-sausage-400g": [
+   {
+    "b": "5060055251548",
+    "s": [
+     "tesco",
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "fish-fingers-10": [
@@ -1703,13 +2788,15 @@
     "b": "5054269866902",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000456814",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "fish-pie-mix-360g": [
@@ -1717,19 +2804,45 @@
     "b": "5057753914745",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000381611",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089820537",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "flora-buttery-spread-with-natural-ingredients-450g": [
+   {
+    "b": "8719200008700",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "8722700187349",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "8719200237933",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "flour-plain-1.5kg": [
@@ -1737,19 +2850,22 @@
     "b": "5000119004000",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000053327",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021084027",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "flour-self-raising-1500g": [
@@ -1757,19 +2873,44 @@
     "b": "5000119004048",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000088879",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021084034",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "fray-bentos-steak-kidney-425g": [
+   {
+    "b": "5012427049802",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "fridge-raiders-franks-redhot-original-225g": [
+   {
+    "b": "5000342002972",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "fries-crinkle-frozen-900g": [
@@ -1777,7 +2918,8 @@
     "b": "0000000455732",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "frosted-flakes-cereal-500g": [
@@ -1785,13 +2927,15 @@
     "b": "5000119123831",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000596213",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "fusilli-500g": [
@@ -1801,13 +2945,15 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5000184592402",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "garlic-bulbs-4": [
@@ -1815,13 +2961,38 @@
     "b": "0000003316238",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001795257",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "gnocchi-500g": [
+   {
+    "b": "5052909678823",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000000636186",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5054781531081",
+    "s": [
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "grapes-red-seedless-500g": [
@@ -1829,13 +3000,15 @@
     "b": "0000001041859",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089708934",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "grapes-seedless-500g": [
@@ -1843,19 +3016,22 @@
     "b": "0000010066140",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001111323",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089708910",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "grated-mozzarella-250g": [
@@ -1863,13 +3039,15 @@
     "b": "5000462979826",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070275641",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "green-beans-220g": [
@@ -1877,7 +3055,18 @@
     "b": "0000003471364",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "gressingham-spatchcock-poussin-450g": [
+   {
+    "b": "5034231003641",
+    "s": [
+     "tesco",
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "ground-white-pepper-100g": [
@@ -1885,7 +3074,8 @@
     "b": "0000003011393",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "haddock-fillets-360g": [
@@ -1893,13 +3083,15 @@
     "b": "5057753919252",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001837933",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "ham-mushroom-tagliatelle-400g": [
@@ -1907,13 +3099,15 @@
     "b": "5059697728150",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172263660",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "ham-wafer-thin-120g": [
@@ -1921,19 +3115,22 @@
     "b": "5059697685156",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001681642",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172483754",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "hash-browns-frozen-750g": [
@@ -1941,19 +3138,128 @@
     "b": "5053526799779",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001690972",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5052449493030",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "heinz-big-soup-beef-vegetable-400g": [
+   {
+    "b": "5000157062789",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "heinz-minestrone-soup-400g": [
+   {
+    "b": "5000157062635",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "heinz-seriously-good-mayonnaise-395g": [
+   {
+    "b": "5000157076397",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "heinz-spaghetti-bolognese-400g": [
+   {
+    "b": "5000157025050",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "heinz-spaghetti-with-richmond-pork-sausages-400g": [
+   {
+    "b": "5000157154934",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "hellmanns-light-mayonnaise-400g": [
+   {
+    "b": "5000184321552",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "hellmanns-tomato-ketchup-750ml": [
+   {
+    "b": "8720182674937",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "highland-spring-still-water-1500ml": [
+   {
+    "b": "5010459005025",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5010459000556",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "holy-moly-guacamole-original-150g": [
+   {
+    "b": "5060504310000",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "honey-clear-340g": [
@@ -1961,19 +3267,22 @@
     "b": "5011273047116",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5011273040605",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5011273040698",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "hot-chocolate-400g": [
@@ -1981,7 +3290,8 @@
     "b": "5057545713495",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070282069",
@@ -1990,18 +3300,70 @@
     ]
    }
   ],
+  "hovis-seed-sensations-seven-seeds-sliced-bread-800g": [
+   {
+    "b": "5010003064744",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "hovis-soft-white-thick-sliced-bread-800g": [
+   {
+    "b": "5010003054226",
+    "s": [
+     "tesco",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "hp-brown-sauce-600g": [
+   {
+    "b": "5000111047517",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5000111047425",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "hula-hoops-original-crisps-144g": [
+   {
+    "b": "5000237117446",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
   "ice-cream-chocolate-900ml": [
    {
     "b": "5053947930836",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000415729",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "ice-cream-vanilla-1l": [
@@ -2009,19 +3371,22 @@
     "b": "5052910791283",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000415613",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5052449342000",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "indian-tonic-water-1000ml": [
@@ -2029,19 +3394,22 @@
     "b": "5000119017116",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000114936",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021009372",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "irn-bru-2000ml": [
@@ -2050,7 +3418,52 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "itsu-chicken-gyoza-dinner-dumplings-240g": [
+   {
+    "b": "5060262485583",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "itsu-sizzling-pork-gyoza-dinner-dumplings-240g": [
+   {
+    "b": "5060262485743",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "jacobs-baked-cheddars-cheese-crackers-150g": [
+   {
+    "b": "0000050168101",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "jacobs-high-fibre-cream-crackers-200g": [
+   {
+    "b": "5000137159614",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "jam-blackcurrant-454g": [
@@ -2058,13 +3471,15 @@
     "b": "0000000012119",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172384013",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "jam-raspberry-454g": [
@@ -2072,19 +3487,22 @@
     "b": "5000119096753",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000037730",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172384020",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "jam-strawberry-454g": [
@@ -2092,19 +3510,44 @@
     "b": "5000119002501",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001135459",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172384044",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "john-west-atlantic-salmon-fillet-in-olive-115g": [
+   {
+    "b": "5000171062499",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "john-west-no-drain-tuna-chunks-with-300g": [
+   {
+    "b": "5000171061508",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "juice-cranberry-1000ml": [
@@ -2112,19 +3555,22 @@
     "b": "5031021810458",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001160222",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172845866",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "juice-grapefruit-1000ml": [
@@ -2132,13 +3578,15 @@
     "b": "5000358480856",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000392679",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "juice-pineapple-1000ml": [
@@ -2146,19 +3594,114 @@
     "b": "5051790674334",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000100847",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000027563571",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "jus-rol-puff-pastry-rolled-sheet-320g": [
+   {
+    "b": "5061056620197",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5010084103677",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "kelloggs-corn-flakes-breakfast-cereal-670g": [
+   {
+    "b": "5059319033501",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "kelloggs-special-red-berries-breakfast-cereal-330g": [
+   {
+    "b": "5059319003931",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5053827193399",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "kellys-cornish-clotted-cream-ice-cream-950ml": [
+   {
+    "b": "5010238020355",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "kenco-decaf-instant-coffee-190g": [
+   {
+    "b": "8711000519479",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "kenco-smooth-instant-coffee-190g": [
+   {
+    "b": "8711000599594",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5000136994285",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "8711000519417",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "kidney-beans-400g": [
@@ -2167,7 +3710,81 @@
     "s": [
      "tesco",
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "kleenex-xl-tissues-90": [
+   {
+    "b": "5000232884442",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "knorr-aromat-all-purpose-savoury-seasoning-90g": [
+   {
+    "b": "5000184221241",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "knorr-chicken-stock-224g": [
+   {
+    "b": "8712566479368",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "knorr-rich-beef-stock-224g": [
+   {
+    "b": "8712566479481",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "knorr-vegetable-stock-224g": [
+   {
+    "b": "8712566479665",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "kp-original-salted-peanuts-415g": [
+   {
+    "b": "5000237127322",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "lamb-rump-steaks-300g": [
+   {
+    "b": "5057753908249",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
    }
   ],
   "lasagne-beef-ready-meal-400g": [
@@ -2175,19 +3792,22 @@
     "b": "5057967253708",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000457910",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172263646",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "lasagne-sheets-250g": [
@@ -2195,13 +3815,35 @@
     "b": "5057967574810",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000636162",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "lavazza-modo-mio-passionale-coffee-capsules-16": [
+   {
+    "b": "8000070086005",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "lean-beef-steak-mince-fat-500g": [
+   {
+    "b": "5018374928993",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
    }
   ],
   "leeks-500g": [
@@ -2209,13 +3851,15 @@
     "b": "0000010008126",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000313384",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "lemonade-2l": [
@@ -2225,13 +3869,15 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5000112549737",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "lemonade-sprite-2000ml": [
@@ -2240,7 +3886,8 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "lemons-4": [
@@ -2248,13 +3895,15 @@
     "b": "0000010057049",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781580843",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "lettuce-iceberg-1": [
@@ -2262,19 +3911,83 @@
     "b": "0000010010488",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000040617",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000423946",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "lotus-biscoff-ice-cream-425ml": [
+   {
+    "b": "4007993037019",
+    "s": [
+     "tesco",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "loyd-grossman-tomato-bolognese-pasta-sauce-350g": [
+   {
+    "b": "5000354914829",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "lu-le-petit-beurre-salted-butter-biscuits-167g": [
+   {
+    "b": "7622201499679",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "lucozade-energy-drink-original-900ml": [
+   {
+    "b": "5054267010727",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5000134040564",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "lurpak-slightly-salted-spreadable-blend-of-butter-400g": [
+   {
+    "b": "5740900404465",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "macaroni-500g": [
@@ -2282,19 +3995,22 @@
     "b": "5000119004536",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000084260",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854474910",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "macaroni-cheese-400g": [
@@ -2302,13 +4018,15 @@
     "b": "5059697751066",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172263639",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "mackerel-fillets-tin-125g": [
@@ -2318,7 +4036,19 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "maggi-air-fryer-fajita-seasoning-mix-27g": [
+   {
+    "b": "8445291140950",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "malted-milk-biscuits-200g": [
@@ -2326,13 +4056,15 @@
     "b": "5063334012311",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5052449844689",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "mango-1": [
@@ -2340,13 +4072,15 @@
     "b": "0000001326239",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5052449518429",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "marmalade-thin-cut-454g": [
@@ -2354,19 +4088,51 @@
     "b": "5054269197938",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001188905",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172620395",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "marmite-yeast-extract-spread-125g": [
+   {
+    "b": "0000050184385",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "mars-ice-cream-bars-198ml": [
+   {
+    "b": "5000159560764",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5000159460903",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "mayonnaise-400g": [
@@ -2375,13 +4141,88 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "8722700479475",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "mccain-baked-jacket-potatoes-800g": [
+   {
+    "b": "5010228000145",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5010228000893",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "mccain-crispy-french-fries-1400g": [
+   {
+    "b": "5010228001845",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "mccain-home-chips-straight-cut-1600g": [
+   {
+    "b": "5010228005287",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "mccoys-flame-grilled-steak-crisps-150g": [
+   {
+    "b": "5000237130056",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "mcdougalls-pre-sifted-self-raising-flour-1100g": [
+   {
+    "b": "5000354911903",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "mcvities-rich-tea-the-classic-one-600g": [
+   {
+    "b": "5000168124858",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "milk-chocolate-chips-100g": [
@@ -2389,13 +4230,15 @@
     "b": "5053947312281",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001888584",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "milk-semi-1130ml": [
@@ -2403,19 +4246,22 @@
     "b": "5000436338826",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001137637",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000020411985",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "milk-semi-2l": [
@@ -2425,7 +4271,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "milk-skimmed-2l": [
@@ -2435,7 +4282,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "milk-whole-1130ml": [
@@ -2443,19 +4291,22 @@
     "b": "5000436338840",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001137613",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000020411992",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "milk-whole-2l": [
@@ -2465,7 +4316,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "mince-beef-20pct-500g": [
@@ -2473,13 +4325,15 @@
     "b": "5057753911577",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000181907",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "mince-beef-lean-500g": [
@@ -2487,19 +4341,22 @@
     "b": "5051898427870",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000370646",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070875247",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "mince-lamb-500g": [
@@ -2507,7 +4364,8 @@
     "b": "0000001753165",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "mince-turkey-500g": [
@@ -2515,13 +4373,59 @@
     "b": "0000001353785",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070874875",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "minestrone-soup-600g": [
+   {
+    "b": "5063445784237",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000001016369",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5051413589908",
+    "s": [
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "mowi-scottish-salmon-fillets-230g": [
+   {
+    "b": "5055946000770",
+    "s": [
+     "tesco",
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "mug-shot-cheesy-mac-cheese-pasta-68g": [
+   {
+    "b": "5050665023352",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "multigrain-hoops-cereal-375g": [
@@ -2529,13 +4433,15 @@
     "b": "5010204372204",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001097719",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "mushrooms-chestnut-250g": [
@@ -2543,7 +4449,8 @@
     "b": "0000023026339",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "mushrooms-closed-cup-250g": [
@@ -2551,19 +4458,22 @@
     "b": "0000003257586",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001133585",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000023008892",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "mushy-peas-300g": [
@@ -2571,13 +4481,164 @@
     "b": "5051622056130",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070910016",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "mutti-double-concentrate-tomato-puree-130g": [
+   {
+    "b": "0000080042532",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "mutti-finely-chopped-tomatoes-1600g": [
+   {
+    "b": "8005110170348",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "mutti-peeled-whole-plum-tomatoes-400g": [
+   {
+    "b": "8005110060007",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "mutti-tomato-passata-400g": [
+   {
+    "b": "8005110630408",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "nandos-hot-perinaise-265g": [
+   {
+    "b": "6003770009154",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "nandos-peri-peri-sauce-medium-500g": [
+   {
+    "b": "6003770007488",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "nandos-squeezy-perinaise-265g": [
+   {
+    "b": "6003770009130",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "6003770011126",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "napolina-chopped-tomatoes-1600g": [
+   {
+    "b": "5010061241699",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "nescafe-azera-americano-instant-coffee-90g": [
+   {
+    "b": "8445290044822",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "7613034065520",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "nescafe-gold-blend-instant-coffee-190g": [
+   {
+    "b": "8445291846975",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "7613033188244",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "7613036077514",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "nescafe-original-instant-coffee-300g": [
+   {
+    "b": "5011546415499",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "nice-biscuits-200g": [
@@ -2585,19 +4646,44 @@
     "b": "5000119002945",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063334012298",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089267943",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "nik-naks-nice-spicy-crisps-120g": [
+   {
+    "b": "5000237131435",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "nissin-cup-noodles-instant-ramen-chicken-teriyaki-70g": [
+   {
+    "b": "5997523314804",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "noodles-egg-medium-250g": [
@@ -2605,13 +4691,15 @@
     "b": "5052909539339",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070716472",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "noodles-straight-to-wok-300g": [
@@ -2619,13 +4707,15 @@
     "b": "5052910433244",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070716434",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "nuts-peanuts-salted-200g": [
@@ -2633,25 +4723,29 @@
     "b": "5057373982889",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001748000",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000429856",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089282885",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "olive-oil-1000ml": [
@@ -2659,19 +4753,22 @@
     "b": "5000119511027",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000115292",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172338696",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "olive-oil-500ml": [
@@ -2681,7 +4778,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "olive-oil-extra-virgin-500ml": [
@@ -2689,19 +4787,38 @@
     "b": "5000119421210",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000178396",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089314906",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "omega-fish-fingers-900g": [
+   {
+    "b": "5057753921934",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000000175470",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "onions-brown-1kg": [
@@ -2709,13 +4826,15 @@
     "b": "0000010023082",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854514906",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "onions-red-3": [
@@ -2723,19 +4842,22 @@
     "b": "0000003243169",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000438506",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781511915",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "orange-juice-1l": [
@@ -2743,19 +4865,22 @@
     "b": "5000119010643",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000332965",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000027640074",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "orange-juice-smooth-1000ml": [
@@ -2763,19 +4888,22 @@
     "b": "5052910759214",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001192926",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5051413288269",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "oven-chips-1.5kg": [
@@ -2783,19 +4911,33 @@
     "b": "5053526799427",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000285513",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172080953",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "oxo-vegetable-stock-cubes-71g": [
+   {
+    "b": "5000175411217",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "parsnips-500g": [
@@ -2803,13 +4945,15 @@
     "b": "0000003331705",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001002782",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "passata-500g": [
@@ -2817,19 +4961,22 @@
     "b": "5000119560445",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001853315",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021062513",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "pasta-farfalle-500g": [
@@ -2837,19 +4984,22 @@
     "b": "5000119300102",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000321549",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781025337",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "pasta-sauce-tomato-basil-350g": [
@@ -2857,19 +5007,22 @@
     "b": "5050179325836",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001672787",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089015780",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "peanut-butter-340g": [
@@ -2877,19 +5030,52 @@
     "b": "5000119003867",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001179101",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172515424",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "pearl-barley-500g": [
+   {
+    "b": "5000358967296",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000000952811",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000000447720",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5054070638132",
+    "s": [
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "pears-conference-4": [
@@ -2897,19 +5083,22 @@
     "b": "0000003249550",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000117975",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172286041",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "peas-frozen-900g": [
@@ -2917,45 +5106,52 @@
     "b": "5053526753160",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001169447",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063334043186",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854264498",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "penne-500g": [
    {
-    "b": "5057753908997",
+    "b": "5000119319845",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000321587",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854976087",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "penne-wholewheat-500g": [
@@ -2963,13 +5159,44 @@
     "b": "5051140350352",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781025276",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "peperami-firestick-100g": [
+   {
+    "b": "4251097419329",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "peperami-original-100g": [
+   {
+    "b": "4251097419244",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "4251097405391",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "pepper-black-ground-50g": [
@@ -2977,7 +5204,8 @@
     "b": "0000003011119",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "peppers-3": [
@@ -2985,19 +5213,62 @@
     "b": "0000000008433",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000223362",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781580096",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "pepsi-max-no-sugar-cola-1250ml": [
+   {
+    "b": "4060800178008",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "pepsi-max-no-sugar-cola-2640ml": [
+   {
+    "b": "4060800134592",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "philadelphia-original-soft-cream-cheese-165g": [
+   {
+    "b": "7622201693916",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "7622210307460",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "pineapple-1": [
@@ -3005,13 +5276,26 @@
     "b": "0000010051405",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000008945",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "pip-nut-crunchy-peanut-butter-300g": [
+   {
+    "b": "5060367181311",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "pitta-6": [
@@ -3019,13 +5303,24 @@
     "b": "5000119095282",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000234931",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "pitted-green-olives-120g": [
+   {
+    "b": "0000000335157",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "pizza-ham-pineapple-355g": [
@@ -3033,7 +5328,8 @@
     "b": "5063637677385",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "pizza-margherita-350g": [
@@ -3043,7 +5339,19 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "popchips-sour-cream-onion-crisps-85g": [
+   {
+    "b": "5000237134603",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "pork-chops-700g": [
@@ -3051,7 +5359,8 @@
     "b": "0000000233873",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "pork-loin-steaks-500g": [
@@ -3059,7 +5368,8 @@
     "b": "0000000311946",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "pork-mince-500g": [
@@ -3067,13 +5377,31 @@
     "b": "5059697744440",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000327893",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "pork-shoulder-steaks-700g": [
+   {
+    "b": "5053526421168",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5052449613292",
+    "s": [
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "porridge-oats-1kg": [
@@ -3081,13 +5409,15 @@
     "b": "0000000358156",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781624691",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "potato-waffles-680g": [
@@ -3095,13 +5425,15 @@
     "b": "5051898381325",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000285582",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "potatoes-baking-4": [
@@ -3109,13 +5441,15 @@
     "b": "0000003314463",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000671682",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "potatoes-roast-frozen-800g": [
@@ -3123,13 +5457,15 @@
     "b": "0000003335062",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172169016",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "potatoes-white-2kg": [
@@ -3137,13 +5473,69 @@
     "b": "0000003326336",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001308198",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "quaker-oat-so-simple-porridge-sachets-golden-360g": [
+   {
+    "b": "5000108030553",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "quarter-pounder-beef-burger-454g": [
+   {
+    "b": "5063250537288",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000001389814",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "radish-240g": [
+   {
+    "b": "0000010069523",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000000467919",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "ramonas-original-heavenly-houmous-500g": [
+   {
+    "b": "5060228323799",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "razors-disposable-4": [
@@ -3151,7 +5543,19 @@
     "b": "0000000309332",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "ribena-blackcurrant-squash-1500ml": [
+   {
+    "b": "5054267003460",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "rice-basmati-1kg": [
@@ -3161,7 +5565,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "rice-egg-fried-250g": [
@@ -3169,13 +5574,15 @@
     "b": "0000001793635",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781024835",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "rice-long-grain-1kg": [
@@ -3184,7 +5591,8 @@
     "s": [
      "tesco",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "rice-long-grain-microwave-250g": [
@@ -3192,25 +5600,29 @@
     "b": "5000358218152",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001793710",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063334012656",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781024811",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "rice-microwave-basmati-250g": [
@@ -3219,7 +5631,8 @@
     "s": [
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "rice-noodles-300g": [
@@ -3227,13 +5640,53 @@
     "b": "0000003264768",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001620627",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "richmond-thick-frozen-pork-sausages-860g": [
+   {
+    "b": "5057624566660",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "richmond-thick-pork-sausages-615g": [
+   {
+    "b": "5057624360756",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "roast-cooked-chicken-breast-fillets-240g": [
+   {
+    "b": "5051898591489",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000001081213",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "roast-potatoes-800g": [
@@ -3241,7 +5694,8 @@
     "b": "5054402150851",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "rolls-burger-buns-4": [
@@ -3249,13 +5703,15 @@
     "b": "5057753932664",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000497657",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "rolls-hot-dog-6": [
@@ -3263,7 +5719,26 @@
     "b": "5050179876512",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "ryvita-sesame-crispbread-250g": [
+   {
+    "b": "5050974505297",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5010265000054",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "salad-cream-425g": [
@@ -3273,7 +5748,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "salmon-fillets-240g": [
@@ -3281,7 +5757,24 @@
     "b": "0000001438130",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "salmon-paste-75g": [
+   {
+    "b": "5063334015329",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000021090974",
+    "s": [
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "salt-table-750g": [
@@ -3289,13 +5782,15 @@
     "b": "0000001992601",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021002885",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sauce-bbq-460g": [
@@ -3303,13 +5798,15 @@
     "b": "5057753912604",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089281871",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sauce-brown-hp-450g": [
@@ -3318,7 +5815,8 @@
     "s": [
      "tesco",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sauce-curry-tikka-masala-500g": [
@@ -3326,19 +5824,22 @@
     "b": "5050179079791",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001374476",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5052449668704",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sauce-pesto-green-190g": [
@@ -3346,19 +5847,22 @@
     "b": "5052004706292",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000408950",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021069703",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sauce-sweet-sour-500g": [
@@ -3366,13 +5870,15 @@
     "b": "0000000300742",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5052449668940",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sauce-tomato-puree-200g": [
@@ -3380,13 +5886,15 @@
     "b": "5000119118615",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000359047",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sausage-rolls-6": [
@@ -3394,7 +5902,8 @@
     "b": "0000000101813",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sausages-pork-8": [
@@ -3402,13 +5911,37 @@
     "b": "5051277937471",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001081275",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "schwartz-creamy-pepper-sauce-mix-25g": [
+   {
+    "b": "5000225005069",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "schwartz-hollandaise-sauce-mix-25g": [
+   {
+    "b": "5000225015464",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "scotch-pancakes-6": [
@@ -3416,13 +5949,38 @@
     "b": "5057753936655",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000308168",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "sea-salt-crackers-185g": [
+   {
+    "b": "5057008918245",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5063334009694",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5057172706143",
+    "s": [
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "seedless-raisins-500g": [
@@ -3430,19 +5988,22 @@
     "b": "5000119164599",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000659048",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070629970",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "semi-skimmed-milk-2272ml": [
@@ -3450,19 +6011,38 @@
     "b": "5000436589457",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000357937",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000020337087",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "shredded-iceberg-130g": [
+   {
+    "b": "5059697712494",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5063334022723",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "skimmed-milk-2272ml": [
@@ -3470,13 +6050,15 @@
     "b": "5000436589419",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000357500",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000020341459",
@@ -3490,13 +6072,15 @@
     "b": "5031021695543",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089281802",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "smoked-salmon-100g": [
@@ -3504,19 +6088,33 @@
     "b": "5059697687150",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000328586",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089266311",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "soreen-malt-lunchbox-loaves-5": [
+   {
+    "b": "5018735224924",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "soup-tomato-400g": [
@@ -3526,13 +6124,15 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5000157024664",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "soup-vegetable-400g": [
@@ -3542,7 +6142,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "soy-sauce-150ml": [
@@ -3550,19 +6151,22 @@
     "b": "5057008763128",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001758702",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089172872",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "spaghetti-500g": [
@@ -3570,19 +6174,22 @@
     "b": "5000119117182",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000032056",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021043062",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "spaghetti-500g-wholewheat-500g": [
@@ -3590,13 +6197,15 @@
     "b": "0000000033312",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781971801",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "spaghetti-hoops-400g": [
@@ -3605,7 +6214,8 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "spinach-baby-200g": [
@@ -3613,19 +6223,22 @@
     "b": "0000003328613",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001687842",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054070901229",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "spread-flora-original-450g": [
@@ -3634,31 +6247,36 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "8719200007116",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000050187058",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "8719200186262",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "8719200237872",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "spread-olive-500g": [
@@ -3666,19 +6284,38 @@
     "b": "5018374181121",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000487641",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063089709139",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "spreadable-brussels-pate-175g": [
+   {
+    "b": "5059697700781",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000001565430",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "squash-orange-1000ml": [
@@ -3686,7 +6323,26 @@
     "b": "0000000348256",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "starbucks-caffe-latte-iced-coffee-220ml": [
+   {
+    "b": "5711953145957",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5760466920537",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "steak-cut-chips-1500g": [
@@ -3694,13 +6350,15 @@
     "b": "5054269765687",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001139563",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "stock-cubes-chicken-12": [
@@ -3709,7 +6367,44 @@
     "s": [
      "tesco",
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "stork-original-baking-spread-500g": [
+   {
+    "b": "8719200070738",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000050241316",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "strong-roots-oven-baked-sweet-potato-fries-500g": [
+   {
+    "b": "5391528180073",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5391528181292",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "sugar-caster-1000g": [
@@ -3717,7 +6412,8 @@
     "b": "0000000180269",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sugar-granulated-1kg": [
@@ -3726,7 +6422,8 @@
     "s": [
      "tesco",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sugar-icing-500g": [
@@ -3734,7 +6431,24 @@
     "b": "0000000180283",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "sultanas-1000g": [
+   {
+    "b": "0000000670197",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5054070630006",
+    "s": [
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "sunflower-oil-1l": [
@@ -3742,19 +6456,22 @@
     "b": "5000119809902",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000358767",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000020334352",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sweet-potatoes-1000g": [
@@ -3762,7 +6479,8 @@
     "b": "0000003314500",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sweetcorn-frozen-1000g": [
@@ -3770,19 +6488,22 @@
     "b": "5051898302276",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000514002",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854264429",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "sweetcorn-tin-340g": [
@@ -3790,13 +6511,15 @@
     "b": "5000119392206",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781248712",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "tagliatelle-pasta-500g": [
@@ -3804,13 +6527,55 @@
     "b": "5000436101949",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000482387",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "tassimo-costa-cappuccino-coffee-pods-6": [
+   {
+    "b": "8711000545300",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "8711000852811",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "taylors-hot-lava-java-roast-ground-coffee-200g": [
+   {
+    "b": "0615357752573",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "taylors-of-harrogate-lazy-sunday-beans-roast-200g": [
+   {
+    "b": "0615357752528",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "tea-bags-80": [
@@ -3820,7 +6585,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "tea-bags-tetley-80": [
@@ -3829,7 +6595,8 @@
     "s": [
      "tesco",
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "tea-bags-yorkshire-80": [
@@ -3838,7 +6605,103 @@
     "s": [
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "teriyaki-chicken-jasmine-rice-400g": [
+   {
+    "b": "5063334029906",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "tetley-tea-bags-750g": [
+   {
+    "b": "5000208069897",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "the-gym-kitchen-beef-lasagne-400g": [
+   {
+    "b": "5060084348356",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "the-laughing-cow-light-cheese-spread-triangles-240g": [
+   {
+    "b": "3073781218800",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   },
+   {
+    "b": "3073780836111",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "3073781160031",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "tomato-basil-soup-600g": [
+   {
+    "b": "5050179965964",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000001016451",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "tomato-juice-1000ml": [
+   {
+    "b": "5018374271389",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000001268874",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5054781220237",
+    "s": [
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "tomato-ketchup-460g": [
@@ -3846,13 +6709,15 @@
     "b": "5057753899417",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001774207",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "tomatoes-chopped-400g": [
@@ -3862,7 +6727,8 @@
      "tesco",
      "sainsburys",
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "tomatoes-salad-6": [
@@ -3870,19 +6736,22 @@
     "b": "0000003337172",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000606516",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781579571",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "tortilla-wraps-8": [
@@ -3890,19 +6759,33 @@
     "b": "5057967342044",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001810295",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5052449513431",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "tropicana-tropical-juice-850ml": [
+   {
+    "b": "5022313319438",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "tuna-chunks-brine-4x145g": [
@@ -3910,19 +6793,22 @@
     "b": "5057967621071",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001010138",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781874836",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "tuna-chunks-in-spring-water-580g": [
@@ -3930,19 +6816,22 @@
     "b": "5057967621057",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000192125",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781874850",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "tuna-chunks-in-sunflower-oil-580g": [
@@ -3950,19 +6839,22 @@
     "b": "5057967621033",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001035643",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5054781874843",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "veg-mixed-frozen-1000g": [
@@ -3970,19 +6862,22 @@
     "b": "5051898302887",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001368420",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854264511",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "vinegar-balsamic-250ml": [
@@ -3990,25 +6885,29 @@
     "b": "5000358462043",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000476225",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5063334020842",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000027595466",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "vinegar-malt-568ml": [
@@ -4016,19 +6915,86 @@
     "b": "5000119122681",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000318365",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000021004278",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "wafer-thin-cooked-ham-400g": [
+   {
+    "b": "5057172122028",
+    "s": [
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "walkers-roast-chicken-crisps-150g": [
+   {
+    "b": "5000328034584",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "warburtons-medium-sliced-soft-white-bread-800g": [
+   {
+    "b": "5010044000039",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "warburtons-original-farmhouse-800g": [
+   {
+    "b": "5010044002378",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "warburtons-thick-sliced-seeded-batch-bread-800g": [
+   {
+    "b": "5010044002552",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "warburtons-toastie-thick-sliced-white-bread-800g": [
+   {
+    "b": "5010044000121",
+    "s": [
+     "tesco",
+     "sainsburys",
+     "asda"
+    ],
+    "l": 1
    }
   ],
   "water-still-6x2l": [
@@ -4036,7 +7002,8 @@
     "b": "5063334033248",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "white-chocolate-chips-100g": [
@@ -4044,13 +7011,15 @@
     "b": "5053947312137",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001888560",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "whole-chicken-1.6kg": [
@@ -4058,7 +7027,8 @@
     "b": "5059697717796",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "whole-milk-2272ml": [
@@ -4066,19 +7036,70 @@
     "b": "5000436589341",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000181402",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000020332167",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
+   }
+  ],
+  "wholetail-breaded-scampi-280g": [
+   {
+    "b": "5052109835842",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "5054781890478",
+    "s": [
+     "asda"
+    ],
+    "l": 1
+   }
+  ],
+  "wild-rocket-60g": [
+   {
+    "b": "0000003280812",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000000232340",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
+   }
+  ],
+  "worcester-sauce-150ml": [
+   {
+    "b": "5057373870810",
+    "s": [
+     "tesco"
+    ],
+    "l": 1
+   },
+   {
+    "b": "0000001785050",
+    "s": [
+     "sainsburys"
+    ],
+    "l": 1
    }
   ],
   "wraps-wholemeal-8": [
@@ -4086,13 +7107,15 @@
     "b": "5057967342082",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001808414",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    }
   ],
   "yogurt-greek-1000g": [
@@ -4100,7 +7123,8 @@
     "b": "5052449437362",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "yogurt-greek-500g": [
@@ -4108,19 +7132,22 @@
     "b": "5000462416772",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001206111",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5050854476051",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "yogurt-natural-1000g": [
@@ -4128,7 +7155,8 @@
     "b": "5059697775628",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    }
   ],
   "yogurt-natural-500g": [
@@ -4136,19 +7164,22 @@
     "b": "5057545755716",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000000146098",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5057172877317",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ],
   "yogurt-natural-fat-free-500g": [
@@ -4156,19 +7187,22 @@
     "b": "5053526690977",
     "s": [
      "tesco"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "0000001547146",
     "s": [
      "sainsburys"
-    ]
+    ],
+    "l": 1
    },
    {
     "b": "5051413861455",
     "s": [
      "asda"
-    ]
+    ],
+    "l": 1
    }
   ]
  }

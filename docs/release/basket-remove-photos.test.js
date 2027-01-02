@@ -14,7 +14,9 @@ const LIVE = JSON.parse(fs.readFileSync(path.join(ROOT, pilot.LIST), "utf8"));
 function site() {
   const t = fs.mkdtempSync(path.join(os.tmpdir(), "bk-photo-")), copy = f => { fs.mkdirSync(path.dirname(path.join(t, f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(t, f)); };
   for (const f of [pilot.LIST, pilot.OUT, example.FILE, SLIM, FULL, "notices/w41-skipped/index.html", ...page.FILES]) copy(f);
-  for (const d of [pilot.OUT_DIR, DIR]) for (const f of fs.readdirSync(path.join(ROOT, d))) copy(`${d}/${f}`);
+  for (const d of [pilot.OUT_DIR, DIR, DIR + "-400"]) if (fs.existsSync(path.join(ROOT, d))) for (const f of fs.readdirSync(path.join(ROOT, d))) copy(`${d}/${f}`);
+  // a large version of every photo, as --large leaves them (stand-in bytes)
+  fs.mkdirSync(path.join(t, DIR + "-400"), { recursive: true }); for (const f of fs.readdirSync(path.join(t, DIR))) fs.writeFileSync(path.join(t, DIR + "-400", f), "x");
   return t;
 }
 const json = (t, f) => JSON.parse(fs.readFileSync(path.join(t, f), "utf8")), files = t => fs.readdirSync(path.join(t, DIR)).sort();
@@ -30,6 +32,7 @@ for (const shop of LIVE.shops.filter(s => !LIVE.removedShops.includes(s))) {
     for (const l of Object.values(slim.items)) { assert.ok(l.length); for (const e of l) assert.ok(e.s.length && !e.s.includes(shop)); }
     const kept = own.filter(b => shared.has(b)); assert.deepStrictEqual(own.filter(b => left.includes(b + ".webp") && !kept.includes(b)), []);
     assert.deepStrictEqual(left, [...shared].map(b => b + ".webp").sort()); assert.deepStrictEqual(Object.keys(full.photos).sort(), [...shared].sort());
+    assert.deepStrictEqual(fs.readdirSync(path.join(t, DIR + "-400")).sort(), left, "the large versions go with the small ones");
     for (const [id, l] of Object.entries(slim.items)) assert.deepStrictEqual(l.map(e => e.b), full.items[id]); assert.deepStrictEqual(Object.keys(full.items).sort(), Object.keys(slim.items).sort());
     assert.deepStrictEqual(Object.keys(full.lookups).filter(b => (mine.has(b) && !theirs.has(b)) || (own.includes(b) && !shared.has(b))), []);
     assert.deepStrictEqual(page.check(t), []); const once = all(t); remover.apply(t, shop, false); assert.deepStrictEqual(all(t), once, "a second run changes nothing");

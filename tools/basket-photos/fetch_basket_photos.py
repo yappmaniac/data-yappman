@@ -22,6 +22,7 @@ Incremental mode (the step to run with every list change and on the 24th; see RE
   2. fetch (as above) only the new image URLs;
   3. drop thumbnails, photo entries and lookups of barcodes that are no longer in the list;
   4. rewrite the slim page file. --dry-run prints counts only and makes no request.
+--large also keeps a version of at most 400 px (assets/basket-photos-400/<barcode>.webp) for the product view; the 160 px thumbnails do not change.
 Needs Pillow (with WebP). No other dependency.
 """
 import argparse, csv, hashlib, io, json, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -32,6 +33,7 @@ HOST = "images.openfoodfacts.org"
 MIN_DELAY = 2.0
 MAX_BYTES = 6_000_000
 MAX_SIDE = 160
+LARGE_SIDE = 400                      # --large: a second version for the product view, in the folder <out-dir>-400
 LICENSE = {"name": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0/"}
 PRODUCT = "https://world.openfoodfacts.org/product/"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
@@ -120,8 +122,8 @@ MAX_PIXELS = 40_000_000
 FORMATS = ["JPEG", "PNG", "WEBP"]
 
 
-def thumbnail(data):
-    """WebP, long side at most MAX_SIDE, alpha flattened on white, no metadata of any kind (the pixels are copied into a fresh image, so EXIF, XMP and ICC cannot come along).
+def thumbnail(data, side=MAX_SIDE):
+    """WebP, long side at most side (never enlarged), alpha flattened on white, no metadata of any kind (the pixels are copied into a fresh image, so EXIF, XMP and ICC cannot come along).
     Only JPEG, PNG and WebP are opened, the size is checked before the pixels are decoded, and a decompression-bomb warning is an error. Returns (bytes, width, height)."""
     import warnings
     from PIL import Image
@@ -137,7 +139,7 @@ def thumbnail(data):
     else:
         im = im.convert("RGB")
     fresh = Image.new("RGB", im.size); fresh.paste(im); im = fresh
-    im.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
+    im.thumbnail((side, side), Image.LANCZOS)
     out = io.BytesIO(); im.save(out, format="WEBP", quality=80, method=6, exif=b"", xmp=b"", icc_profile=None)
     return out.getvalue(), im.width, im.height
 
@@ -162,6 +164,8 @@ def validate_manifest(m):
             check_url(e.get("source_url"))
         except Exception:
             raise SystemExit(f"manifest: bad source URL for {bc}")
+        if "large" in e and (not isinstance(e["large"], dict) or e["large"].get("file") != bc + ".webp"):
+            raise SystemExit(f"manifest: bad large entry {bc!r}")
     for iid, bcs in m["items"].items():
         if not ID_RE.match(iid) or not isinstance(bcs, list) or not all(isinstance(b, str) and bc_re.fullmatch(b) for b in bcs):
             raise SystemExit(f"manifest: bad item entry {iid!r}")
@@ -206,7 +210,7 @@ def slim(full, list_path):
             if bc not in full["photos"] or iid not in cells:
                 continue
             shops = [sh for sh, c in cells[iid].items() if any(gtin(e) == gtin(bc) for e in (c.get("ean") or []))]
-            out.append({"b": bc, "s": shops})
+            out.append({"b": bc, "s": shops, **({"l": 1} if "large" in full["photos"][bc] else {})})
         if out:
             items[iid] = out
     return {"schema": 1, "license": full["license"], "items": items}
@@ -229,6 +233,19 @@ def plan(csv_path, list_path, kinds):
         check_url(url)
         out.append((iid, bc, url))
     return out
+
+
+def large_dir(out_dir):
+    return out_dir.with_name(out_dir.name + "-400")
+
+
+def has_large(entry, out_dir, bc):
+    big = entry.get("large"); f = large_dir(out_dir) / f"{bc}.webp"
+    return bool(big) and f.exists() and hashlib.sha256(f.read_bytes()).hexdigest() == big.get("sha256")
+
+
+def large_record(name, data, w, h, source_sha256):
+    return {"file": name, "w": w, "h": h, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "source_sha256": source_sha256}
 
 
 class LimitReached(Exception):
@@ -265,11 +282,13 @@ def set_stop_flag(manifest_path, why, day=None):
     f.write_text(f"{why}\n", encoding="utf-8")
 
 
-def run(items, out_dir, manifest_path, opener, delay=MIN_DELAY, sleep=time.sleep, limit=None, log=print):
+def run(items, out_dir, manifest_path, opener, delay=MIN_DELAY, sleep=time.sleep, limit=None, log=print, large=False):
     if delay < MIN_DELAY:
         raise SystemExit(f"--delay must be at least {MIN_DELAY} seconds")
     check_no_stop_flag(manifest_path)
     out_dir.mkdir(parents=True, exist_ok=True)
+    if large:
+        large_dir(out_dir).mkdir(parents=True, exist_ok=True)
     m = load_manifest(manifest_path)
     done = failed = skipped = 0
     first = True
@@ -281,7 +300,8 @@ def run(items, out_dir, manifest_path, opener, delay=MIN_DELAY, sleep=time.sleep
             continue
         seen.add(bc)
         e = m["photos"].get(bc); f = out_dir / f"{bc}.webp"
-        if e and f.exists() and hashlib.sha256(f.read_bytes()).hexdigest() == e.get("sha256") and e.get("source_url") == url:
+        held = bool(e) and f.exists() and hashlib.sha256(f.read_bytes()).hexdigest() == e.get("sha256") and e.get("source_url") == url
+        if held and (not large or has_large(e, out_dir, bc)):
             skipped += 1
             if bc not in lst: lst.append(bc)
             continue
@@ -292,7 +312,8 @@ def run(items, out_dir, manifest_path, opener, delay=MIN_DELAY, sleep=time.sleep
         first = False
         try:
             raw = download(url, opener)
-            th, w, h = thumbnail(raw)
+            th, w, h = thumbnail(raw)                     # written only when the small one is not held already
+            big = thumbnail(raw, LARGE_SIDE) if large else None
         except Blocked as ex:
             log(f"STOP: {ex}; nothing more is requested"); set_stop_flag(manifest_path, str(ex)); write_manifest(manifest_path, m)
             return EXIT["blocked"], done, failed, skipped
@@ -301,9 +322,16 @@ def run(items, out_dir, manifest_path, opener, delay=MIN_DELAY, sleep=time.sleep
             return EXIT["limit"], done, failed, skipped
         except Exception as ex:
             failed += 1; log(f"skip {iid}/{bc}: {type(ex).__name__}: {ex}"); continue
-        f.write_bytes(th)
-        m["photos"][bc] = {"file": f.name, "barcode": bc, "product_url": PRODUCT + bc, "source_url": url, "source_sha256": hashlib.sha256(raw).hexdigest(),
-                           "sha256": hashlib.sha256(th).hexdigest(), "w": w, "h": h, "bytes": len(th)}
+        source_sha256 = hashlib.sha256(raw).hexdigest()
+        if not held:
+            f.write_bytes(th)
+            m["photos"][bc] = {"file": f.name, "barcode": bc, "product_url": PRODUCT + bc, "source_url": url, "source_sha256": source_sha256,
+                               "sha256": hashlib.sha256(th).hexdigest(), "w": w, "h": h, "bytes": len(th)}
+            if not big:
+                (large_dir(out_dir) / f.name).unlink(missing_ok=True)    # a large one of an earlier picture would no longer match
+        if big:
+            (large_dir(out_dir) / f.name).write_bytes(big[0])
+            m["photos"][bc]["large"] = large_record(f.name, *big, source_sha256)
         if bc not in lst: lst.append(bc)
         done += 1; write_manifest(manifest_path, m)
     m["items"] = {k: v for k, v in m["items"].items() if v}
@@ -328,9 +356,19 @@ def seed_lookups(csv_path, manifest_path, today):
     return n
 
 
+LEFT_OUT = Path(__file__).resolve().parent / "left-out.json"
+
+
+def left_out(path=None):
+    """Barcodes whose picture a person looked at and turned down (another product, the back of the pack, badly blurred): {barcode: why}. Never fetched, never shown."""
+    path = Path(path or LEFT_OUT)
+    return {gtin(b): why for b, why in json.loads(path.read_text(encoding="utf-8")).items()} if path.exists() else {}
+
+
 def list_barcodes(list_path, kinds):
-    """item id -> barcodes of its cells (our list's EANs), in the list's shop order; own-label and same-product items per kinds. Aldi carries none."""
-    out = {}
+    """item id -> barcodes of its cells (our list's EANs), in the list's shop order; own-label and same-product items per kinds. Aldi carries none.
+    Without the barcodes of left-out.json."""
+    out, no = {}, left_out()
     for i in json.loads(Path(list_path).read_text(encoding="utf-8"))["items"]:
         if i["kind"] not in kinds or not ID_RE.match(i["id"]):
             continue
@@ -338,14 +376,14 @@ def list_barcodes(list_path, kinds):
         for sh in ("tesco", "sainsburys", "asda", "aldi"):
             for e in (i["cells"].get(sh) or {}).get("ean") or []:
                 e = str(e).strip()
-                if re.fullmatch(r"\d{8,14}", e) and gtin(e) not in [gtin(x) for x in seen]:
+                if re.fullmatch(r"\d{8,14}", e) and gtin(e) not in no and gtin(e) not in [gtin(x) for x in seen]:
                     seen.append(e)
         if seen:
             out[i["id"]] = seen
     return out
 
 
-def sync(list_path, kinds, out_dir, manifest_path, slim_path, opener, top_up=False, dry_run=False, sleep=time.sleep, log=print, today=None, max_requests=None):
+def sync(list_path, kinds, out_dir, manifest_path, slim_path, opener, top_up=False, dry_run=False, sleep=time.sleep, log=print, today=None, max_requests=None, large=False):
     """The step to run with every list change (and monthly with top_up): prune, look up what is new, fetch what is new, rewrite the page file."""
     today = today or time.strftime("%Y-%m-%d")
     if not dry_run:
@@ -368,14 +406,22 @@ def sync(list_path, kinds, out_dir, manifest_path, slim_path, opener, top_up=Fal
     have_url = [(i, b, next(v for k, v in m["lookups"].items() if gtin(k) == gtin(b))["image_url"]) for i, bs in want.items() for b in bs
                 if gtin(b) not in held and any(gtin(k) == gtin(b) and v.get("image_url") for k, v in m["lookups"].items())]
     log(f"list: {sum(len(v) for v in want.values())} barcodes over {len(want)} items; photos held {len(m['photos'])}; to drop {len(drop)}; to look up {len(need)}; image URLs already known and not yet fetched {len({b for _, b, _ in have_url})}")
-    certain = len(need) + len({b for _, b, _ in have_url})
+    known = len({b for _, b, _ in have_url})
+    again = [b for b in m["photos"] if b not in drop and not has_large(m["photos"][b], out_dir, b)] if large else []
+    certain = len(need) + known + len(again)
+    if large:
+        log(f"large: {len(again)} held pictures to fetch once more; at most {certain + len(need)} requests in all")
     if max_requests is not None and certain > max_requests:
         raise SystemExit(f"this run needs at least {certain} requests ({len(need)} lookups, {certain - len(need)} downloads); --max-requests is {max_requests}: nothing is requested")
     if dry_run:
-        return EXIT["ok"], {"drop": len(drop), "lookup": len(need), "fetch_known": len({b for _, b, _ in have_url})}
+        info = {"drop": len(drop), "lookup": len(need), "fetch_known": known}
+        if large:
+            info.update(large_again=len(again), at_most=certain + len(need))
+        return EXIT["ok"], info
     for b in drop:
         f = out_dir / m["photos"][b]["file"]
         if f.exists(): f.unlink()
+        (large_dir(out_dir) / m["photos"][b]["file"]).unlink(missing_ok=True)
         del m["photos"][b]
     for b in lk_drop: m["lookups"].pop(b, None)
     code = EXIT["ok"]
@@ -400,7 +446,10 @@ def sync(list_path, kinds, out_dir, manifest_path, slim_path, opener, top_up=Fal
                 e = next((v for kk, v in m["lookups"].items() if gtin(kk) == gtin(b)), None)
                 if gtin(b) not in held and e and e.get("image_url") and gtin(b) not in seen:
                     seen.add(gtin(b)); rows.append((i, b, e["image_url"]))
-        code, done, failed, skipped = run(rows, out_dir, manifest_path, opener, MIN_DELAY, sleep=sleep, log=log)
+        if large:                                      # held pictures without a large version: the same address once more
+            by_code = {gtin(b): i for i, bs in want.items() for b in bs}
+            rows += [(by_code[gtin(b)], b, p["source_url"]) for b, p in m["photos"].items() if gtin(b) in by_code and not has_large(p, out_dir, b)]
+        code, done, failed, skipped = run(rows, out_dir, manifest_path, opener, MIN_DELAY, sleep=sleep, log=log, large=large)
         log(f"fetched {done}, failed {failed}")
     m = load_manifest(manifest_path)
     held = {gtin(b): b for b in m["photos"]}
@@ -425,6 +474,7 @@ def main(argv=None):
     ap.add_argument("--max-requests", type=int, help="refuse a run that needs more requests than this (the count in the go), and never make more")
     ap.add_argument("--list-change", action="store_true", help="incremental: prune, look up new barcodes (1 per 5 s), fetch new images, rewrite the page file")
     ap.add_argument("--seed-from-csv", metavar="CSV", help="no network: record the found/image results of an earlier coverage CSV as lookups")
+    ap.add_argument("--large", action="store_true", help=f"also keep a version of at most {LARGE_SIDE} px in <out-dir>-400; held pictures without one are downloaded once more")
     ap.add_argument("--top-up", action="store_true", help="like --list-change, and also ask again about barcodes recorded as not found or without an image")
     a = ap.parse_args(argv)
     kinds = set(a.kinds.split(","))
@@ -433,7 +483,7 @@ def main(argv=None):
     if a.seed_from_csv:
         print(seed_lookups(a.seed_from_csv, Path(a.manifest), time.strftime("%Y-%m-%d")), "lookups recorded from the CSV; no request made"); return 0
     if a.list_change or a.top_up:
-        code, info = sync(a.list, kinds, Path(a.out_dir), Path(a.manifest), Path(a.slim), Counting(make_opener(), a.max_requests), top_up=a.top_up, dry_run=a.dry_run, max_requests=a.max_requests)
+        code, info = sync(a.list, kinds, Path(a.out_dir), Path(a.manifest), Path(a.slim), Counting(make_opener(), a.max_requests), top_up=a.top_up, dry_run=a.dry_run, max_requests=a.max_requests, large=a.large)
         print(json.dumps(info), f"exit {code}"); return code
     if not a.csv:
         return EXIT["usage"]
@@ -442,7 +492,7 @@ def main(argv=None):
         print(f"{len(items)} images would be requested from {HOST}, one every {a.delay:g} s (no request is made)"); return 0
     if a.max_requests is not None and len({b for _, b, _ in items}) > a.max_requests:
         raise SystemExit(f"{len({b for _, b, _ in items})} images would be requested; --max-requests is {a.max_requests}: nothing is requested")
-    code, done, failed, skipped = run(items, Path(a.out_dir), Path(a.manifest), Counting(make_opener(), a.max_requests), a.delay, limit=a.limit)
+    code, done, failed, skipped = run(items, Path(a.out_dir), Path(a.manifest), Counting(make_opener(), a.max_requests), a.delay, limit=a.limit, large=a.large)
     write_slim(Path(a.slim), load_manifest(Path(a.manifest)), a.list)
     print(f"downloaded {done}, failed {failed}, already held {skipped}, exit {code}")
     return code

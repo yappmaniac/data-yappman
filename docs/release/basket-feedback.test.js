@@ -106,3 +106,9 @@ test("on a phone the minus, the number and the plus fit their column, so that no
   assert.match(css, /data-look=rows\] \.bk-card \.bk-qty \{[^}]*gap: 0;/);
   assert.ok(button >= 44 && 2 * button + number <= column, `${button} + ${number} + ${button} in ${column}`);
 });
+
+test("the item's panel shows the 400 px version where there is one, and every one named is there", () => {
+  const made = photo => { const i = { src: "/assets/basket-photos/1.webp", naturalWidth: 400, style: {}, removeAttribute() {}, addEventListener() {} }; new Function("thumbNode", "photoOf", "SHARP", fn("bigPhoto") + "return bigPhoto;")(() => ({ firstChild: i }), () => photo, 1.5)({}); return i.src; };
+  assert.strictEqual(made({ file: "1.webp", large: true }), "/assets/basket-photos-400/1.webp"); assert.strictEqual(made({ file: "1.webp", large: false }), "/assets/basket-photos/1.webp");
+  for (const l of Object.values(JSON.parse(read("data/basket-photos.json")).items)) for (const e of l) for (const d of ["basket-photos", ...(e.l ? ["basket-photos-400"] : [])]) assert.ok(fs.existsSync(path.join(ROOT, "assets", d, e.b + ".webp")), d + " " + e.b);
+});

@@ -104,10 +104,22 @@ test("the slim page file and the full record agree with the thumbnails: every ba
   }
   for (const [id, l] of Object.entries(MAN.items)) {                                         // the slim file: item, barcode, shops, nothing else
     assert.ok(ids.has(id), id);
-    for (const e of l) { assert.deepStrictEqual(Object.keys(e).sort(), ["b", "s"]); assert.ok(FULL.photos[e.b], e.b); assert.ok(e.s.every(s => ["aldi", "asda", "sainsburys", "tesco"].includes(s))); }
+    for (const e of l) { assert.ok(FULL.photos[e.b], e.b); assert.deepStrictEqual(Object.keys(e).sort(), FULL.photos[e.b].large ? ["b", "l", "s"] : ["b", "s"]); assert.ok(e.s.every(s => ["aldi", "asda", "sainsburys", "tesco"].includes(s))); }
     assert.deepStrictEqual(l.map(e => e.b), FULL.items[id].filter(b => FULL.photos[b]));
   }
   console.log(`# photos: ${Object.keys(FULL.photos).length} thumbnails, ${total} bytes, largest ${largest}, slim file ${Buffer.byteLength(fs.readFileSync(path.join(ROOT, "data/basket-photos.json")))} bytes`);
+});
+
+test("large versions (400 px, for the product view): each recorded one has its file, nothing else is there, no metadata", () => {
+  const dir = DIR + "-400", files = fs.existsSync(dir) ? fs.readdirSync(dir).sort() : [], big = Object.values(FULL.photos).filter(e => e.large);
+  assert.deepStrictEqual(files, big.map(e => e.large.file).sort());
+  let total = 0;
+  for (const e of big) {
+    const l = e.large, b = fs.readFileSync(path.join(dir, l.file)); total += b.length;
+    assert.strictEqual(l.file, e.file); assert.strictEqual(crypto.createHash("sha256").update(b).digest("hex"), l.sha256, l.file); assert.strictEqual(b.length, l.bytes);
+    assert.ok(l.w <= 400 && l.h <= 400 && b.length < 100000, l.file); assert.ok(!b.includes("Exif") && !b.includes("EXIF"), l.file + " carries no metadata");
+  }
+  console.log(`# large photos: ${big.length}, ${total} bytes`);
 });
 
 test("the credit is in the product details: every item with a photo has one, linked to that photo's own Open Food Facts page; the row itself carries no credit text", () => {

@@ -102,7 +102,7 @@ function photoPlan(root, shop, before) {
     const pick = (o, f) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => f(k, v)));
     files.set(FULL, photoText({ ...full, photos: pick(full.photos, b => keep.has(b)), items: Object.fromEntries(Object.entries(items).map(([id, l]) => [id, l.map(e => e.b)])), ...(full.lookups ? { lookups: pick(full.lookups, b => !only.has(b)) } : {}) }));
   }
-  const gone = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith(".webp") && !keep.has(f.slice(0, -5))).map(f => `${PHOTO_DIR}/${f}`) : [];
+  const gone = [PHOTO_DIR, PHOTO_DIR + "-400"].flatMap(d => fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d)).filter(f => f.endsWith(".webp") && !keep.has(f.slice(0, -5))).map(f => `${d}/${f}`) : []);
   return { files, gone, only };
 }
 

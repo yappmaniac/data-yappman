@@ -317,3 +317,80 @@ def test_a_403_or_429_writes_a_stop_flag_that_blocks_a_same_day_rerun_and_only_t
     lst2 = list_file(tmp_path, [("z-9", "s", {"tesco": "5000181024692"})]); man2 = tmp_path / "x" / "m.json"
     code, _ = F.sync(lst2, {"s"}, tmp_path / "x" / "p", man2, tmp_path / "x" / "s.json", api_opener({"5000181024692": (429, None)}), sleep=lambda s: None, log=lambda *_: None)
     assert code == 3 and F.stop_flag(man2).exists()
+
+
+BC1, BC2 = "5000181024043", "5000181024692"
+
+
+def two_items(tmp_path):
+    return list_file(tmp_path, [("a-1", "s", {"tesco": BC1}), ("b-2", "s", {"asda": BC2})])
+
+
+def big_api(calls):
+    inner = api_opener({BC1: (200, img(BC1)), BC2: (200, img(BC2))}, calls)
+    return Opener(lambda req: inner.fn(req) if req.full_url.startswith(API) else (calls.append(req.full_url), Resp(jpeg((400, 300))))[1])
+
+
+def go(tmp_path, lst, calls, **kw):
+    return F.sync(lst, {"s", "o"}, tmp_path / "p", tmp_path / "full.json", tmp_path / "slim.json", big_api(calls), sleep=lambda s: None, log=lambda *_: None, **kw)
+
+
+def test_large_makes_a_400_px_version_beside_the_unchanged_small_one_from_the_same_download(tmp_path):
+    lst, calls = two_items(tmp_path), []
+    assert go(tmp_path, lst, calls, large=True)[0] == 0
+    assert len([c for c in calls if not c.startswith(API)]) == 2                       # one download a picture serves both sizes
+    small, big = tmp_path / "p" / f"{BC1}.webp", tmp_path / "p-400" / f"{BC1}.webp"
+    assert small.read_bytes() == F.thumbnail(jpeg((400, 300)))[0]
+    assert Image.open(big).size == (400, 300) and not Image.open(big).info.get("exif")
+    e = json.loads((tmp_path / "full.json").read_text())["photos"][BC1]
+    assert e["w"] == 160 and e["large"] == {"file": f"{BC1}.webp", "w": 400, "h": 300, "bytes": big.stat().st_size, "sha256": hashlib.sha256(big.read_bytes()).hexdigest(), "source_sha256": e["source_sha256"]}
+    assert json.loads((tmp_path / "slim.json").read_text())["items"]["a-1"] == [{"b": BC1, "s": ["tesco"], "l": 1}]
+
+
+def test_large_fetches_a_held_picture_once_more_and_leaves_the_small_one_and_its_record_alone(tmp_path):
+    lst, calls = two_items(tmp_path), []
+    go(tmp_path, lst, calls)                                                           # without --large: small only
+    assert not (tmp_path / "p-400").exists() and json.loads((tmp_path / "slim.json").read_text())["items"]["a-1"] == [{"b": BC1, "s": ["tesco"]}]
+    before = json.loads((tmp_path / "full.json").read_text())["photos"][BC1]; small = (tmp_path / "p" / f"{BC1}.webp").read_bytes()
+    calls.clear()
+    code, info = go(tmp_path, lst, calls, large=True, dry_run=True)
+    assert info == {"drop": 0, "lookup": 0, "fetch_known": 0, "large_again": 2, "at_most": 2} and calls == []
+    with pytest.raises(SystemExit): go(tmp_path, lst, calls, large=True, max_requests=1)
+    assert calls == []
+    assert go(tmp_path, lst, calls, large=True, max_requests=2)[0] == 0 and len(calls) == 2
+    after = json.loads((tmp_path / "full.json").read_text())["photos"][BC1]
+    assert {k: v for k, v in after.items() if k != "large"} == before and (tmp_path / "p" / f"{BC1}.webp").read_bytes() == small
+    calls.clear(); assert go(tmp_path, lst, calls, large=True)[0] == 0 and calls == []  # held at both sizes: nothing asked
+
+
+def test_a_barcode_that_leaves_the_list_loses_both_sizes_also_without_large_and_a_bad_large_entry_is_refused(tmp_path):
+    lst, calls = two_items(tmp_path), []
+    go(tmp_path, lst, calls, large=True)
+    go(tmp_path, list_file(tmp_path, [("b-2", "s", {"asda": BC2})]), calls)
+    assert sorted(p.name for p in (tmp_path / "p-400").iterdir()) == [f"{BC2}.webp"]
+    m = json.loads((tmp_path / "full.json").read_text()); m["photos"][BC2]["large"]["file"] = "../x.webp"
+    (tmp_path / "full.json").write_text(json.dumps(m))
+    with pytest.raises(SystemExit): F.load_manifest(tmp_path / "full.json")
+
+
+SITE = Path(__file__).resolve().parents[2]
+
+
+def test_every_barcode_of_the_live_list_was_looked_up_or_left_out():
+    """From 17 to 20 December 2026 the list grew by 245 items and nobody ran --list-change: they stood without a picture until 2 January 2027."""
+    m = F.load_manifest(SITE / "tools/basket-photos/photos-full.json")
+    known = {F.gtin(b) for b in (*m["photos"], *m["lookups"])}
+    never = [b for bs in F.list_barcodes(SITE / "data/basket-pilot-list.json", {"s", "o"}).values() for b in bs if F.gtin(b) not in known]
+    assert never == [], f"{len(never)} barcodes were never looked up: run --list-change (README), or put them into left-out.json with the reason"
+
+
+def test_a_picture_that_was_turned_down_is_neither_held_nor_shown_nor_asked_for():
+    no = F.left_out()
+    assert no and all(len(why) > 5 for why in no.values())
+    m = F.load_manifest(SITE / "tools/basket-photos/photos-full.json")
+    assert not no.keys() & {F.gtin(b) for b in (*m["photos"], *m["lookups"])}
+    shown = {F.gtin(e["b"]) for v in json.loads((SITE / "data/basket-photos.json").read_text(encoding="utf-8"))["items"].values() for e in v}
+    assert not no.keys() & shown
+    assert not no.keys() & {F.gtin(b) for bs in F.list_barcodes(SITE / "data/basket-pilot-list.json", {"s", "o"}).values() for b in bs}
+    files = {F.gtin(f.stem) for d in ("basket-photos", "basket-photos-400") for f in (SITE / "assets" / d).glob("*.webp")}
+    assert not no.keys() & files

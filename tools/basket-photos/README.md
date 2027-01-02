@@ -4,6 +4,8 @@
 
 Photos are CC BY-SA 3.0 (Open Food Facts contributors); the page's credits block says so and says our resized copies are shared under the same licence.
 
+Bigger versions: `--large` also keeps a WebP of at most 400 px (never enlarged, no metadata) in `assets/basket-photos-400/<barcode>.webp`, made from the same download. The 160 px thumbnails stay byte for byte. A picture already held without a large version is downloaded once more (one request each, counted in the dry run and in `--max-requests`). The full record keeps it under the photo's `large` (file, size, bytes, sha256, source sha256); the slim page file marks the entry with `"l": 1`. Same licence and credit as the small ones (CC BY-SA 3.0, Open Food Facts contributors; our resized copies are shared under the same licence). The page does not show them yet. Once large versions are kept, give `--large` with every `--list-change` and `--top-up`.
+
 Kinds: `s` by default; `--kinds s,o` adds own-label items (the page shows the photo of the shop the visitor chose as theirs, else the first).
 
     python tools/basket-photos/fetch_basket_photos.py --csv COVERAGE.csv --dry-run      # counts only, no request
@@ -33,3 +35,5 @@ Each real run (not the dry run) is a network action on a public service: it is r
 - After a 403 or 429 the tool writes `tools/basket-photos/STOP_<UTC date>.flag` and exits 3; no run (real or incremental) starts on a day that has such a flag, and the flag is deleted only by a person after looking. A dry run makes no request and may still run.
 - Images: only JPEG, PNG and WebP are opened, the size is checked before decoding (limit 40 million pixels), a decompression-bomb warning is an error, and the thumbnail is built from copied pixels so EXIF, XMP and ICC profiles cannot come along. The committed 590 thumbnails were checked: every file holds a single `VP8 ` image chunk and nothing else (none needed re-encoding).
 - The manifest is validated on every load, before anything is deleted or requested: barcode keys (8 to 14 digits), `file` equal to key plus `.webp`, source and image URLs on `images.openfoodfacts.org` over https, item ids and barcodes in the item lists.
+
+Look at the new pictures after every run. A picture that shows another product, the back of the pack or a blur goes into `left-out.json` with the reason; it is then never fetched or shown again. A site test fails when the list holds a barcode that was never looked up.

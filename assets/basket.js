@@ -790,7 +790,7 @@
     var mine = ok.filter(function (e) { return Array.isArray(e.s) && e.s.indexOf(opts.shop) >= 0; })[0];
     if (it.kind === 'o' && !(mine && S.indexOf(opts.shop) >= 0)) return null;
     mine = mine || ok[0];
-    return { file: mine.b + '.webp', barcode: mine.b, product_url: 'https://world.openfoodfacts.org/product/' + mine.b };
+    return { file: mine.b + '.webp', barcode: mine.b, product_url: 'https://world.openfoodfacts.org/product/' + mine.b, large: mine.l === 1 };
   }
   function thumbNode(it) {
     var box = el('div', null, 'bk-thumb'), e = photoOf(it);
@@ -803,7 +803,8 @@
   var SHARP = 1.5;
   function bigPhoto(it) {
     var box = thumbNode(it), i = box.firstChild, fit = function () { if (i.naturalWidth) i.style.width = Math.round(i.naturalWidth * SHARP) + 'px'; };
-    box.className = 'bk-thumb bk-big'; if (!photoOf(it)) return box;
+    var e = photoOf(it); box.className = 'bk-thumb bk-big'; if (!e) return box;
+    if (e.large) i.src = '/assets/basket-photos-400/' + e.file;   // the same picture, at most 400 px; the lists keep the small one
     i.removeAttribute('width'); i.removeAttribute('height'); i.loading = 'eager'; i.addEventListener('load', fit); fit(); return box;
   }
   // A press on that photo shows it alone, with its credit and the way back.
