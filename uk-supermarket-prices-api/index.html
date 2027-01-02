@@ -57,8 +57,10 @@
 </header>
 <p class="meta" id="affiliate-disclosure">Some links to Apify are affiliate links: if you sign up through them we may earn a commission.</p>
 
-<p>Looking for a Tesco prices API? We know of no public one from Tesco. The <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=api-page&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a> Actor reads what the shops show online and returns one row per product per shop, in one format. The examples were checked against build 0.2.73 on 30 December 2026.</p>
-<p><strong>Before you start.</strong> The shops&rsquo; website terms restrict automated or commercial use and may apply to what you do with the rows; checking that is for you. We have no permission from any retailer and claim none. Product images, descriptions and ingredient text are the retailers&rsquo; content: they are not ours and we do not license them.</p>
+<p>Looking for a Tesco prices API? We know of no public one from Tesco.</p>
+<p>The <a href="https://apify.com/yappman/uk-supermarket-price-scraper?utm_source=data.yappman.com&amp;utm_medium=referral&amp;utm_campaign=api-page&amp;fpr=wy5pu7" rel="sponsored">UK Supermarket &amp; Grocery Prices</a> Actor reads what the shops show online. It returns one row per product per shop, in one format. We checked the examples against build 0.2.73 on 30 December 2026.</p>
+<p><strong>Before you start.</strong> The shops&rsquo; website terms restrict automated or commercial use and may apply to what you do with the rows; checking that is for you. We have no permission from any retailer and claim none.</p>
+<p>Product images, descriptions and ingredient text are the retailers&rsquo; content. They are not ours and we do not license them.</p>
 <p>Put your Apify API token in an environment variable named <code>APIFY_TOKEN</code>. Do not write the token into code.</p>
 
 <h2 id="search">1. Search several shops (curl)</h2>
@@ -70,7 +72,8 @@
 <p>The answer is the rows as a JSON list: up to 20, at most 5 from each shop. On Apify&rsquo;s Free plan this costs at most $0.055 ($0.005 to start and 20 rows at $0.0025).</p>
 
 <h2 id="many">2. Many searches or product links in one run (Python)</h2>
-<p>A program that starts one run for each search pays one start fee for each. Put the searches in one <code>queries</code> list, or the product links in one <code>productUrls</code> list, and it pays one. At the default 512 MB, 50 searches in 50 runs pay $0.25 in start fees; the same 50 searches in one run pay $0.005. Each row costs the same either way.</p>
+<p>Put your searches in one <code>queries</code> list, or your product links in one <code>productUrls</code> list. You then pay one start fee, not one for each search.</p>
+<p>At the default 512 MB, 50 searches in 50 runs pay $0.25 in start fees. The same 50 searches in one run pay $0.005. Each row costs the same either way.</p>
 <pre style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">import json
 import os
 import urllib.request
@@ -107,10 +110,16 @@ rows = run({"mode": "product",
             "maxItems": 10}, "0.05")
 for row in rows:
     print(row["retailer"], row["name"], row["price"])</code></pre>
-<p><code>maxItems</code> is one limit for the whole run. In a search it is split between the shops, and each shop&rsquo;s share between the searches, so set it to about the number of searches times the rows you want for each. The first run above costs at most $0.255 on the Free plan.</p>
-<p><strong>Limits.</strong> A run that reads the shops takes up to 50 searches or 500 product links. Add <code>"source": "snapshot"</code> for up to 1,000 searches, or 5,000 products in product mode, answered from our latest weekly read: those prices are normally up to a week old (never more than 14 days), not today&rsquo;s, and Morrisons is not included.</p>
-<p><strong>Time.</strong> On 28 December 2026 one search over four shops, up to 40 rows, took 3.8, 4.3 and 4.0 seconds from the start to the end of the run (build 0.2.72, 512 MB). On 30 December 2026 one run with ten searches over the same shops, 80 rows, took 65 seconds (build 0.2.73). So with Sainsbury&rsquo;s in the list, a long run saves start fees, not time.</p>
-<p>The call used above waits at most 300 seconds, then answers with status 408. Send it at most 30 live searches with Sainsbury&rsquo;s in the list, or 30 Sainsbury&rsquo;s product links, because the Actor waits 5 seconds between two Sainsbury&rsquo;s pages. For a longer job use the next form.</p>
+<p><code>maxItems</code> is one limit for the whole run. In a search it is split between the shops, and each shop&rsquo;s share between the searches. So set it to about the number of searches times the rows you want for each. The first run above costs at most $0.255 on the Free plan.</p>
+<p><strong>Limits.</strong> A run that reads the shops takes up to 50 searches or 500 product links.</p>
+<p>Need more? Add <code>"source": "snapshot"</code> for up to 1,000 searches, or 5,000 products in product mode. The answers then come from our latest weekly read, not from today. Those prices are normally up to a week old, and never more than 14 days. Morrisons is not included.</p>
+<p><strong>Time.</strong> Two tests over the same four shops:</p>
+<ul>
+  <li>One search, up to 40 rows: 3.8, 4.3 and 4.0 seconds from the start to the end of the run (28 December 2026, build 0.2.72, 512 MB).</li>
+  <li>Ten searches in one run, 80 rows: 65 seconds (30 December 2026, build 0.2.73).</li>
+</ul>
+<p>So with Sainsbury&rsquo;s in the list, a long run saves start fees, not time.</p>
+<p><strong>Waiting time.</strong> The call used above waits at most 300 seconds, then answers with status 408. The Actor waits 5 seconds between two Sainsbury&rsquo;s pages. So send this call at most 30 live searches with Sainsbury&rsquo;s in the list, or 30 Sainsbury&rsquo;s product links. For a longer job use the next form.</p>
 
 <h2 id="rows">3. Read the rows as JSON and CSV (Node)</h2>
 <p>Start the run, wait for it, then read its dataset as often as you need. Node 18 or later; save the file as <code>prices.mjs</code>.</p>
@@ -155,11 +164,11 @@ console.log(rows.length, "rows;", run.statusMessage);</code></pre>
   <li><code>maxTotalChargeUsd</code>, in the address of the API call as above: the most the run may charge. The Actor stops saving rows at that figure and says so in the run&rsquo;s status message.</li>
   <li><code>maxItems</code>, in the input: the most rows the run saves. It is 100 if you leave it out, and 0 means no limit.</li>
 </ul>
-<p>On the Free plan a $0.10 limit allows 38 rows. With <code>includePriceHistory</code> the limit is worked out as if every row carried history ($0.0065 a row), so the same $0.10 allows 14.</p>
+<p>On the Free plan a $0.10 limit allows 38 rows. With <code>includePriceHistory</code> it allows 14, because the limit is then worked out as if every row carried history ($0.0065 a row).</p>
 
 <h2 id="changes">5. A schedule that returns only the changes</h2>
 <p>In Apify Console, save one of these inputs as a Task, add a schedule to the Task and switch the schedule on.</p>
-<p><strong>Watch your own list at the shops (<code>watchlist</code>).</strong> Each run reads the shops and returns only the items whose price moved by at least <code>moveThresholdPct</code>. The first run records starting prices and returns nothing. Tesco, Sainsbury&rsquo;s, Asda and Aldi.</p>
+<p><strong>Watch your own list at the shops (<code>watchlist</code>).</strong> Each run reads the shops and returns only the items whose price moved by at least <code>moveThresholdPct</code>. The first run records starting prices and returns nothing. It works for Tesco, Sainsbury&rsquo;s, Asda and Aldi.</p>
 <pre style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">{
   "mode": "watchlist",
   "watchlistId": "weekly-shop",
@@ -171,7 +180,8 @@ console.log(rows.length, "rows;", run.statusMessage);</code></pre>
   "moveThresholdPct": 1
 }</code></pre>
 <p>The product number is an example: use the <code>retailerProductId</code> of one of your own rows.</p>
-<p><strong>What changed between two weekly reads (<code>changesSince</code>).</strong> No shop is read during the run. It returns one row for each product whose stored price, was-price, loyalty price or promotion text differs from the weekly read before. Schedule it once a week. These rows have no product name: join them to your rows on <code>retailer</code> and <code>retailerProductId</code>.</p>
+<p><strong>What changed between two weekly reads (<code>changesSince</code>).</strong> It returns one row for each product whose stored price, was-price, loyalty price or promotion text differs from the weekly read before. No shop is read during the run. Schedule it once a week.</p>
+<p>These rows have no product name. Join them to your rows on <code>retailer</code> and <code>retailerProductId</code>.</p>
 <pre style="border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:13px"><code style="background:none;padding:0;font-size:inherit">{
   "mode": "changesSince",
   "sinceWeek": "previous",
@@ -179,15 +189,23 @@ console.log(rows.length, "rows;", run.statusMessage);</code></pre>
   "retailers": ["tesco"],
   "maxItems": 1000
 }</code></pre>
-<p>You pay the start fee and the price of each row returned, so a run with no change costs the start fee only. The second input is at most $2.505 on the Free plan. If you want every row, with the price from your last run beside it, use <code>addPreviousPrice</code> with a <code>listName</code> in a search or product run instead.</p>
+<p>You pay the start fee and the price of each row returned. A run with no change costs the start fee only. The second input is at most $2.505 on the Free plan.</p>
+<p>Do you want every row, with the price from your last run beside it? Then use <code>addPreviousPrice</code> with a <code>listName</code> in a search or product run instead.</p>
 
 <h2 id="row">6. What a row holds</h2>
-<p>A search or product row has, among other fields: <code>retailer</code>, <code>retailerProductId</code>, <code>name</code>, <code>brand</code>, <code>packSize</code>, <code>price</code> (pounds, without a member card), <code>wasPrice</code>, <code>loyaltyPrice</code>, <code>promotionText</code>, <code>unitPrice</code>, <code>ean</code> (a list of barcodes), <code>inStock</code>, <code>url</code>, <code>scrapedAt</code> and <code>matchKey</code>. A search row also has <code>searchQuery</code>, the search that found it. A field the shop does not publish is empty. Show <code>scrapedAt</code> with a price: it is a snapshot.</p>
+<p>A search or product row has these fields, among others:</p>
+<ul>
+  <li><strong>The product:</strong> <code>retailer</code>, <code>retailerProductId</code>, <code>name</code>, <code>brand</code>, <code>packSize</code>, <code>ean</code> (a list of barcodes), <code>url</code> and <code>matchKey</code>.</li>
+  <li><strong>The price:</strong> <code>price</code> (pounds, without a member card), <code>wasPrice</code>, <code>loyaltyPrice</code>, <code>promotionText</code> and <code>unitPrice</code>.</li>
+  <li><strong>The moment:</strong> <code>inStock</code> and <code>scrapedAt</code>. Show <code>scrapedAt</code> with a price: it is a snapshot.</li>
+</ul>
+<p>A search row also has <code>searchQuery</code>, the search that found it. A field the shop does not publish is empty.</p>
+<p>Good to know:</p>
 <ul>
   <li><strong>Card prices:</strong> Clubcard (Tesco), Nectar (Sainsbury&rsquo;s) and More Card (Morrisons). Asda and Aldi have none.</li>
   <li><strong>Barcodes:</strong> a usable barcode on 96.6% of Tesco, 84.1% of Sainsbury&rsquo;s and 96.8% of Asda rows in our weekly read of 4 October 2026. Aldi and Morrisons publish none.</li>
   <li><strong>Shops:</strong> Tesco, Sainsbury&rsquo;s, Asda and Aldi by default; Morrisons only when <code>retailers</code> names it, and not in the weekly read or the watchlist. No other shop.</li>
-  <li><strong>A shop can refuse.</strong> The run then stops reading that shop, or for Sainsbury&rsquo;s reads its own search results or aisle pages first, and says what happened in the record <code>RUN_SUMMARY</code>. Build your program so that a missing shop does not break it.</li>
+  <li><strong>A shop can refuse.</strong> The run then stops reading that shop. For Sainsbury&rsquo;s, it reads the shop&rsquo;s own search results or aisle pages before it stops. The record <code>RUN_SUMMARY</code> says what happened. Build your program so that a missing shop does not break it.</li>
 </ul>
 
 <h2 id="price">Price per plan</h2>
@@ -198,11 +216,18 @@ console.log(rows.length, "rows;", run.statusMessage);</code></pre>
 <tr><td>One product row</td><td class="num">0.0025</td><td class="num">0.00225</td><td class="num">0.002</td><td class="num">0.0015</td></tr>
 <tr><td>Price history, added to a row with two or more weeks</td><td class="num">0.004</td><td class="num">0.004</td><td class="num">0.004</td><td class="num">0.004</td></tr>
 </tbody></table></div>
-<p>As read from the Actor&rsquo;s README on 30 December 2026; the Store page gives the current prices. Apify charges the start fee for each GB of memory, so a run given 2 GB pays it twice. A row that is not returned is not charged. The Free plan includes $5 of usage a month, a little under 2,000 product rows.</p>
+<p>As read from the Actor&rsquo;s README on 30 December 2026; the Store page gives the current prices.</p>
+<ul>
+  <li>Apify charges the start fee for each GB of memory, so a run given 2 GB pays it twice.</li>
+  <li>A row that is not returned is not charged.</li>
+  <li>The Free plan includes $5 of usage a month, a little under 2,000 product rows.</li>
+</ul>
 <p>Working in a notebook? <a href="/guides/uk-shop-prices-python-notebook/">UK shop prices in a Python notebook</a>. Looking for an input to start from? <a href="/guides/uk-supermarket-price-inputs/">24 ready inputs</a>, each with the most a run can cost.</p>
 
 <h2 id="use">Using the rows</h2>
-<p>We ask you not to resell the rows or pass them on in bulk; if you need that, contact us. Rows from our weekly read are sold as collected, under Apify&rsquo;s standard terms: we give no warranty of rights in them and no indemnity, and our liability is capped at the fees you paid for the run. This is general information, not legal advice. More for app builders: <a href="/using-the-data-in-your-app/">using the data in your app</a>. Questions: <a href="mailto:info@yappman.com">info@yappman.com</a>.</p>
+<p>We ask you not to resell the rows or pass them on in bulk. If you need that, contact us.</p>
+<p>Rows from our weekly read are sold as collected, under Apify&rsquo;s standard terms: we give no warranty of rights in them and no indemnity, and our liability is capped at the fees you paid for the run. This is general information, not legal advice.</p>
+<p>More for app builders: <a href="/using-the-data-in-your-app/">using the data in your app</a>. Questions: <a href="mailto:info@yappman.com">info@yappman.com</a>.</p>
 <p>Independent tool. Not affiliated with, endorsed by or sponsored by Tesco, Sainsbury&rsquo;s, Asda, Aldi or Morrisons. Their names and brands are trademarks of their owners and are named only to say where the data comes from.</p>
 </main>
 <!-- site:footer -->
